@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Excalidraw PNG export</title>
+<script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://unpkg.com/@excalidraw/excalidraw@0.17.6/dist/excalidraw.production.min.js"></script>
+</head>
+<body>
+<script>
+  // Opened by render.py as export.html?boards=a,b,c. Draws each board with the
+  // official Excalidraw exporter and posts the PNG back to render.py.
+  (async () => {
+    // Without this the first pictures come out in a fallback font.
+    await Promise.all(["Virgil", "Cascadia"].map(f => document.fonts.load(`20px ${f}`, "Aa")));
+    await new Promise(r => setTimeout(r, 500));
+    for (const name of new URLSearchParams(location.search).get("boards").split(",")) {
+      try {
+        const doc = await (await fetch(`${name}.excalidraw`)).json();
+        // The frame is an editing aid; its outline and name don't belong in the picture.
+        const elements = doc.elements
+          .filter(e => e.type !== "frame" && !e.isDeleted)
+          .map(e => ({ ...e, frameId: null }));
+        for (const dark of [false, true]) {
+          const blob = await ExcalidrawLib.exportToBlob({
+            elements, files: doc.files, mimeType: "image/png", exportPadding: 30,
+            appState: { exportBackground: true, viewBackgroundColor: "#ffffff", exportWithDarkMode: dark },
+            getDimensions: (w, h) => ({ width: w * 2, height: h * 2, scale: 2 }),
+          });
+          await fetch(`/save/${name}${dark ? "-dark" : ""}`, { method: "POST", body: blob });
+        }
+      } catch (err) {
+        await fetch(`/error/${name}`, { method: "POST", body: String(err) });
+      }
+    }
+    await fetch("/done", { method: "POST" });
+  })();
+</script>
+</body>
+</html>

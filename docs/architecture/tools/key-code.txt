@@ -1,0 +1,741 @@
+Key code shown in architecture.pptx, one slide per section. Read by build_deck.js.
+Header: === tag | file | title | diagram that shows it. The tag is also on that diagram (see diagrams.py).
+"@1 " at the start of a code line puts marker 1 beside it. Lines before the first === are ignored.
+
+=== S1 | server/migrations/001_init.sql | The tables where everything is kept | data-model
+@1 create table schedules (
+     id       uuid primary key default gen_random_uuid(),
+@2   user_id  uuid not null references users(id),
+     day      date not null,
+     version  int  not null default 1,
+@3   unique (user_id, day)
+   );
+
+   create table blocks (
+     id           uuid primary key default gen_random_uuid(),
+     schedule_id  uuid not null references schedules(id),
+     start_time   time not null,
+     end_time     time not null check (end_time > start_time),
+     title        text not null,
+     category     text not null,
+     notes        text,
+     deleted_at   timestamptz
+   );
+
+@4 create index blocks_by_schedule on blocks (schedule_id);
+--- steps
+A table is like a sheet: columns have a name and a type.
+references: this value must be a real row in users.
+unique: a user can't have two schedules for one day.
+index: a sorted lookup list, so finding a day's blocks is instant.
+--- concept
+Let the database guard the data :: Rules like "end after start" live in the table itself. Even a bug in our code can't save a broken row.
+--- lib
+gen_random_uuid() :: makes an id that no other row will have
+check (...) :: refuses rows that break the rule
+
+=== S2 | server/src/schemas.ts | What a valid block looks like | mcp-server
+   import * as z from 'zod/v4';
+
+@1 const Time = z.string()
+     .regex(/^([01]\d|2[0-3]):[0-5]\d$/, 'Use HH:MM, like 09:00');
+
+   export const Category = z.enum(['github_project', 'leetcode',
+     'contest', 'striver_dsa', 'college', 'break', 'other']);
+
+@2 export const Block = z.object({
+     start: Time,
+     end: Time,
+     title: z.string().min(1).max(120),
+     category: Category,
+     notes: z.string().max(500).optional(),
+@3 }).refine(b => b.end > b.start, 'end must be after start');
+
+   export const SetScheduleInput = z.object({
+     date: z.iso.date(),
+     blocks: z.array(Block).max(40),
+   });
+
+@4 export type Block = z.infer<typeof Block>;
+--- steps
+A time must match the pattern: two digits, a colon, two digits.
+A block is an object with these five fields.
+An extra rule that needs two fields at once.
+The same description also becomes a TypeScript type.
+--- concept
+Validation :: Never trust input, even from an AI. Check its shape at the door, so the code inside can rely on it.
+--- lib
+z.object({...}) :: describes an object, field by field
+z.enum([...]) :: only these exact words are allowed
+.refine(test, message) :: adds your own true/false check
+
+=== S3 | server/src/auth.ts | Who is calling? | mcp-server
+   export async function requireToken(
+     request: Request, sql: Sql, kind: 'agent' | 'device',
+   ) {
+@1   const header = request.headers.get('Authorization') ?? '';
+     const token = header.replace('Bearer ', '');
+
+@2   const bytes = await crypto.subtle.digest(
+       'SHA-256', new TextEncoder().encode(token));
+     const hash = [...new Uint8Array(bytes)]
+       .map(b => b.toString(16).padStart(2, '0')).join('');
+
+@3   const [row] = await sql`
+       update api_tokens set last_used_at = now()
+       where token_hash = ${hash}
+         and kind = ${kind}
+         and revoked_at is null
+       returning user_id`;
+
+@4   if (!row) {
+       throw new HTTPException(401, { message: 'Token not accepted' });
+     }
+     return row.user_id as string;
+   }
+--- steps
+Read the token from the request. ?? '' means "or empty text".
+Turn it into a fingerprint (hash), written as letters and digits.
+Look for that fingerprint, and note when it was last used.
+No row found: stop here with error 401.
+--- concept
+Hashing :: One-way scrambling. The same token always gives the same hash, but a hash can't be turned back into the token.
+--- lib
+crypto.subtle.digest() :: makes the hash; built into the platform
+.map(fn) :: runs fn on every item and collects the results
+HTTPException :: Hono turns it into an error reply
+
+=== S4 | server/src/db.ts + wrangler.jsonc | Connecting to the database | mcp-server
+   // src/db.ts
+   import postgres from 'postgres';
+
+@1 export function connect(env: Env) {
+     return postgres(env.HYPERDRIVE.connectionString, {
+       max: 5,
+       fetch_types: false,
+     });
+   }
+
+
+   // wrangler.jsonc
+   {
+     "name": "daypilot",
+@2   "main": "src/index.ts",
+     "compatibility_date": "2026-12-01",
+     "compatibility_flags": ["nodejs_compat"],
+@3   "hyperdrive": [
+       { "binding": "HYPERDRIVE", "id": "<your id>" }
+     ]
+   }
+--- steps
+Returns a sql function. Everywhere else, sql`...` runs a query.
+Tells Cloudflare which file starts the server.
+Lends the Worker a database connection, named HYPERDRIVE.
+--- concept
+Secrets stay out of code :: The database password lives in Cloudflare. The code only knows the name HYPERDRIVE, so the repo can be public.
+--- lib
+postgres(url, options) :: Postgres.js: opens the connection
+npx wrangler deploy :: uploads the server and prints its address
+
+=== S5 | server/src/index.ts | The front door | mcp-server
+   const app = new Hono<{ Bindings: Env }>();
+
+@1 app.all('/mcp', async (c) => {
+     const sql = connect(c.env);
+     const userId = await requireToken(c.req.raw, sql, 'agent');
+@2   const handler = createMcpHandler(() => buildServer(sql, userId));
+     return handler.fetch(c.req.raw);
+   });
+
+   app.get('/v1/sync', async (c) => {
+     const sql = connect(c.env);
+     const userId = await requireToken(c.req.raw, sql, 'device');
+     const from = c.req.query('from') ?? '';
+     const { etag, days } = await getSync(sql, userId, from, 7);
+
+@3   if (c.req.header('If-None-Match') === etag) {
+       return c.body(null, 304);
+     }
+     return c.json({ days }, 200, { ETag: etag });
+   });
+
+@4 export default app;
+--- steps
+When a request comes to /mcp, run this function.
+The MCP library reads Claude's message and runs the right tool.
+The phone already has this version: reply 304, no data.
+Hands the app to Cloudflare, which calls it for each request.
+--- concept
+Routing :: An address picks a function. /mcp is the AI's door, /v1/sync is the phone's, and each needs its own kind of token.
+--- lib
+app.get(path, fn) :: Hono: "for this address, run fn"
+createMcpHandler(factory) :: MCP SDK: speaks the MCP language for us
+c.json(data) :: replies with data as JSON text
+
+=== S6 | server/src/planner.ts, part 1 | Catching two tasks at the same time | mcp-server
+@1 export function findOverlap(blocks: Block[]) {
+@2   const sorted = [...blocks].sort(
+       (a, b) => a.start.localeCompare(b.start));
+
+@3   for (let i = 1; i < sorted.length; i++) {
+       const before = sorted[i - 1];
+       const current = sorted[i];
+@4     if (current.start < before.end) {
+         return { before, current };
+       }
+     }
+     return null;
+   }
+
+
+   // 09:00-10:30 LeetCode
+   // 10:00-11:00 Striver      10:00 < 10:30, so they overlap
+   // 11:00-12:00 GitHub
+--- steps
+Takes a list of blocks, gives back the first clash or null.
+Copy the list, then sort it by start time.
+Walk through it, looking at neighbours.
+Starts before the last one ended? That's a clash.
+--- concept
+You know this one :: It's LeetCode 252, Meeting Rooms. After sorting, only neighbours need comparing: O(n log n), not O(n²).
+--- lib
+[...blocks] :: copies the list, so the original isn't changed
+.sort(compare) :: orders a list using your rule
+a.localeCompare(b) :: which text comes first?
+
+=== S7 | server/src/planner.ts, part 2 | Saving a new plan | sequence-plan-update
+   export async function setSchedule(sql, userId, date, blocks) {
+     const clash = findOverlap(blocks);
+     if (clash) throw new PlanError(describe(clash));
+
+@1   return sql.begin(async (tx) => {
+@2     const [day] = await tx`
+         insert into schedules (user_id, day)
+         values (${userId}, ${date})
+         on conflict (user_id, day)
+           do update set version = schedules.version + 1
+         returning id, version`;
+
+@3     await tx`
+         update blocks set deleted_at = now()
+         where schedule_id = ${day.id} and deleted_at is null
+           and not exists (
+             select 1 from progress_log p
+             where p.block_id = blocks.id
+               and p.action in ('done', 'skip'))`;
+
+@4     const rows = await withoutKeptBlocks(tx, day.id, blocks);
+       if (rows.length) await tx`insert into blocks ${tx(rows)}`;
+       return { date, version: day.version };
+     });
+   }
+--- steps
+Start a transaction: all of this happens, or none of it.
+Create the day, or raise its version if it exists.
+Hide old blocks, except ones I already answered.
+Add the new blocks in one go.
+--- concept
+Transaction :: Like a bank transfer. If it fails halfway, the database goes back to how it was. The phone never sees half a plan.
+--- lib
+sql.begin(fn) :: Postgres.js: runs fn as one transaction
+${value} in sql`...` :: sent apart from the SQL, so text can never act as a command
+
+=== S8 | server/src/planner.ts, part 3 | How did the day go? | sequence-alarm-fires
+   export async function getProgress(sql, userId, from, to) {
+     const rows = await sql`
+@1     select s.day::text, b.title, b.category, last.action as status
+       from schedules s
+@2     join blocks b on b.schedule_id = s.id and b.deleted_at is null
+@3     left join lateral (
+         select action from progress_log p
+         where p.block_id = b.id and p.action in ('done', 'skip')
+         order by p.at desc limit 1
+       ) last on true
+       where s.user_id = ${userId} and s.day between ${from} and ${to}
+       order by s.day, b.start_time`;
+     return rows.map(r => ({ ...r, status: r.status ?? 'no_answer' }));
+   }
+
+   export async function saveAnswer(sql, userId, a) {
+@4   await sql`
+       insert into progress_log (id, user_id, block_id, action, at)
+       select ${a.id}, ${userId}, b.id, ${a.action}, ${a.at}
+       from blocks b join schedules s on s.id = b.schedule_id
+       where b.id = ${a.blockId} and s.user_id = ${userId}
+       on conflict (id) do nothing`;
+   }
+--- steps
+select: which columns I want back.
+join: put each block beside its day.
+For each block, find only the newest Done or Skip.
+Save a tap. The same id twice is ignored.
+--- concept
+Idempotent :: Doing it twice equals doing it once. The phone can safely resend after a lost connection.
+--- lib
+left join :: keeps the block even when no answer exists
+a ?? b :: use b if a is empty
+
+=== S9 | server/src/tools.ts | The tools Claude can see | mcp-server
+   export function buildServer(sql: Sql, userId: string) {
+@1   const server = new McpServer({ name: 'daypilot', version: '1.0.0' });
+
+@2   server.registerTool(
+       'set_schedule',
+       {
+@3       description: 'Replace the plan for one day. Call get_schedule '
+           + 'first. Blocks already answered are kept.',
+         inputSchema: SetScheduleInput,
+       },
+@4     async ({ date, blocks }) => {
+         const saved = await setSchedule(sql, userId, date, blocks);
+         return {
+           content: [{ type: 'text', text: JSON.stringify(saved) }],
+         };
+       },
+     );
+
+     // get_schedule, update_block, delete_block,
+     // get_progress and add_note look the same.
+     return server;
+   }
+--- steps
+Make an MCP server with a name.
+Add one tool: its name, its description, its function.
+Claude reads this sentence to decide when to use the tool.
+Runs when Claude calls it. The input is already checked.
+--- concept
+The description is part of the program :: Claude can't see our code. A clear sentence here changes how well it plans.
+--- lib
+registerTool(name, info, fn) :: MCP SDK: teaches the AI one new action
+JSON.stringify(x) :: turns data into text, so it can be sent
+
+=== A1 | app/PlanDatabase.kt | The phone's own copy | android-app
+@1 @Entity(tableName = "blocks")
+   data class BlockEntity(
+       @PrimaryKey val id: String,
+       val day: String,
+       val start: String,
+       val end: String,
+       val title: String,
+       val category: String,
+       val notes: String?,
+       val status: String?,
+   )
+
+@2 @Dao
+   interface PlanDao {
+       @Query("SELECT * FROM blocks WHERE day = :day ORDER BY start")
+@3     fun watchDay(day: String): Flow<List<BlockEntity>>
+
+       @Query("SELECT * FROM outbox")
+       suspend fun waiting(): List<Answer>
+
+@4     @Transaction
+       suspend fun replaceAll(blocks: List<BlockEntity>) {
+           clearBlocks()
+           insert(blocks)
+       }
+   }
+--- steps
+Each BlockEntity object is one row in the table.
+A DAO lists what we can ask. Room writes the code behind it.
+Flow: a live answer. The table changes, a new list arrives.
+Clear and refill together, so the screen never flashes empty.
+--- concept
+Local first :: Screens read this database, never the internet. That's why the app opens instantly and works offline.
+--- lib
+@Entity, @Dao, @Query :: Room: classes become tables, SQL becomes functions
+data class :: Kotlin: a class that only holds values
+String? :: the ? means it may be empty (null)
+
+=== A2 | app/PlannerApi.kt | Talking to the server | sequence-plan-update
+   class PlannerApi(val http: HttpClient, val settings: Settings) {
+
+@1     suspend fun sync(from: String, etag: String?): SyncResult {
+@2         val reply = http.get("${settings.serverUrl}/v1/sync") {
+               bearerAuth(settings.token)
+               parameter("from", from)
+               if (etag != null) header("If-None-Match", etag)
+           }
+@3         return when (reply.status) {
+               HttpStatusCode.NotModified  -> SyncResult.Same
+               HttpStatusCode.Unauthorized -> SyncResult.BadToken
+               HttpStatusCode.OK ->
+                   SyncResult.New(reply.headers["ETag"], reply.body())
+               else -> throw IOException("Server said ${reply.status}")
+           }
+       }
+
+       suspend fun send(answers: List<Answer>): List<String> =
+           http.post("${settings.serverUrl}/v1/progress") {
+               bearerAuth(settings.token)
+               contentType(ContentType.Application.Json)
+@4             setBody(answers)
+           }.body()
+   }
+--- steps
+suspend: this function may wait without freezing the screen.
+Ask for the plan, sending my token and the version I have.
+when: choose what to do by the reply code.
+Sends my taps. The server replies with the ids it saved.
+--- concept
+HTTP :: Every web request has a method (GET reads, POST sends), an address, headers, and a reply code like 200, 304 or 401.
+--- lib
+http.get(url) { } :: Ktor: sends the request; the block adds details
+bearerAuth(token) :: adds the Authorization header
+reply.body() :: turns the JSON reply into Kotlin objects
+
+=== A3 | app/SyncRepository.kt | The order that makes sync safe | android-app
+   class SyncRepository(val dao: PlanDao, val api: PlannerApi,
+                        val alarms: AlarmScheduler, val settings: Settings) {
+       suspend fun sync() {
+@1         val waiting = dao.waiting()
+           if (waiting.isNotEmpty()) {
+               val savedIds = api.send(waiting)
+               dao.removeFromOutbox(savedIds)
+           }
+@2         when (val result = api.sync(today(), settings.etag)) {
+               SyncResult.Same     -> Unit
+               SyncResult.BadToken -> settings.needsNewToken = true
+               is SyncResult.New   -> {
+                   dao.replaceAll(result.blocks)
+                   settings.etag = result.etag
+@3                 alarms.reset(dao.upcoming())
+               }
+           }
+       }
+
+@4     suspend fun answer(blockId: String, action: String) {
+           dao.addToOutbox(Answer(newId(), blockId, action, now()))
+           dao.setStatus(blockId, action)
+           syncSoon()
+       }
+   }
+--- steps
+Send my saved taps first. Forget only the confirmed ones.
+Then ask for the plan.
+The plan changed, so set the alarms again.
+A tap is saved on the phone first. The internet comes second.
+--- concept
+Outbox :: Like posting letters. Write it down first, deliver it when you can, cross it off when delivery is confirmed.
+--- lib
+is SyncResult.New :: "is it this kind?" Then Kotlin knows its fields
+Unit :: Kotlin for "nothing to do"
+
+=== A4 | app/SyncWorker.kt | Syncing in the background | android-app
+@1 class SyncWorker(context: Context, params: WorkerParameters)
+       : CoroutineWorker(context, params) {
+
+       override suspend fun doWork(): Result =
+           try {
+               applicationContext.dayPilot.repository.sync()
+@2             Result.success()
+           } catch (e: IOException) {
+               Result.retry()
+           }
+   }
+
+   fun startPeriodicSync(context: Context) {
+@3     val request =
+           PeriodicWorkRequestBuilder<SyncWorker>(15, TimeUnit.MINUTES)
+               .setConstraints(Constraints(
+                   requiredNetworkType = NetworkType.CONNECTED))
+               .build()
+
+@4     WorkManager.getInstance(context).enqueueUniquePeriodicWork(
+           "sync", ExistingPeriodicWorkPolicy.KEEP, request)
+   }
+--- steps
+A Worker is a job that Android runs for us.
+Say how it went. retry means "try again later".
+Every 15 minutes, only with internet. 15 is the minimum.
+Named "sync", so opening the app twice doesn't make two jobs.
+--- concept
+Try and catch :: Internet code will fail sometimes. try runs it, and catch says what to do if it breaks, so the app doesn't crash.
+--- lib
+CoroutineWorker :: WorkManager: a background job that can wait
+Constraints :: what must be true before the job runs
+
+=== A5 | app/AlarmScheduler.kt | Handing the time to Android | android-app
+   class AlarmScheduler(private val context: Context) {
+@1     private val alarms =
+           context.getSystemService(AlarmManager::class.java)
+
+       fun set(block: BlockEntity, at: Long = block.startMillis()) {
+           val openApp = PendingIntent.getActivity(context, 0,
+               Intent(context, MainActivity::class.java), FLAG_IMMUTABLE)
+@2         alarms.setAlarmClock(AlarmClockInfo(at, openApp), ring(block.id))
+       }
+
+       fun cancel(id: String) = alarms.cancel(ring(id))
+
+@3     private fun ring(id: String) = PendingIntent.getBroadcast(
+           context, 0,
+           Intent(context, AlarmReceiver::class.java)
+               .setData("daypilot://block/$id".toUri()),
+           FLAG_UPDATE_CURRENT or FLAG_IMMUTABLE)
+   }
+
+@4 fun BlockEntity.startMillis(): Long =
+       LocalDateTime.parse("${day}T$start")
+           .atZone(ZoneId.systemDefault())
+           .toInstant().toEpochMilli()
+--- steps
+Ask Android for its alarm service.
+"At this moment, do this." It works with the app closed.
+The note Android keeps: wake AlarmReceiver for this block.
+Turns "09:00" into an exact moment in the phone's time zone.
+--- concept
+Give the job to the system :: Our app may not be running at 9:00. Android always is. So we leave instructions and go to sleep.
+--- lib
+setAlarmClock(info, action) :: the alarm type Android never delays
+PendingIntent :: a sealed instruction Android opens later for us
+
+=== A6 | app/AlarmReceiver.kt + BootReceiver.kt | Waking up | sequence-alarm-fires
+@1 class AlarmReceiver : BroadcastReceiver() {
+       override fun onReceive(context: Context, intent: Intent) {
+           val blockId = intent.data?.lastPathSegment ?: return
+@2         ContextCompat.startForegroundService(context,
+               Intent(context, AlarmService::class.java)
+                   .putExtra("blockId", blockId))
+       }
+   }
+
+
+@3 class BootReceiver : BroadcastReceiver() {
+       override fun onReceive(context: Context, intent: Intent) {
+@4         val pending = goAsync()
+           CoroutineScope(Dispatchers.IO).launch {
+               try {
+                   val app = context.dayPilot
+                   app.alarms.reset(app.dao.upcoming())
+               } finally {
+                   pending.finish()
+               }
+           }
+       }
+   }
+--- steps
+Android calls onReceive when the alarm time comes.
+Start the service that rings. A receiver only lives for seconds.
+Runs after a restart, because a restart wipes all alarms.
+"I need a moment": keeps us alive while reading the database.
+--- concept
+Events :: This code never runs from top to bottom. It waits until something happens, then Android calls it.
+--- lib
+BroadcastReceiver :: Android: a class that reacts to a system event
+launch { } :: Kotlin: starts work beside the main flow
+?: return :: if it's empty, stop here
+
+=== A7 | app/AlarmService.kt | Ring first, then speak | android-app
+   override fun onStartCommand(intent: Intent?, flags: Int, id: Int): Int {
+@1     startForeground(NOTIFICATION_ID, alarmNotification(),
+           FOREGROUND_SERVICE_TYPE_SYSTEM_EXEMPTED)
+
+       scope.launch {
+           val block = dao.get(intent?.getStringExtra("blockId"))
+@2         player.start()
+           delay(6.seconds)
+@3         player.setVolume(0.2f, 0.2f)
+           speaker.say("It's ${block.start}. ${block.title}. " +
+                       "Until ${block.end}.")
+           delay(3.minutes)
+           stopSelf()
+       }
+       return START_NOT_STICKY
+   }
+
+   private fun alarmNotification() =
+       NotificationCompat.Builder(this, "alarms")
+           .setSmallIcon(R.drawable.ic_alarm)
+           .setContentTitle("Time for your next block")
+           .setCategory(NotificationCompat.CATEGORY_ALARM)
+@4         .setFullScreenIntent(openAlarmScreen(), true)
+           .build()
+--- steps
+Tell Android "the user can see me, keep me running".
+Play the ringtone for 6 seconds.
+Turn it down, then speak the block.
+Opens the alarm over the lock screen.
+--- concept
+Coroutine :: delay waits without blocking. The buttons keep working while this code is "paused" on a line.
+--- lib
+startForeground() :: Android: protects the service while it works
+setFullScreenIntent() :: Android: show a screen, not just a banner
+delay(6.seconds) :: Kotlin: wait here, freeze nothing
+
+=== A8 | app/AlarmActivity.kt | Done, Snooze, Skip | android-app
+   class AlarmActivity : ComponentActivity() {
+       override fun onCreate(savedInstanceState: Bundle?) {
+           super.onCreate(savedInstanceState)
+@1         setShowWhenLocked(true)
+           setTurnScreenOn(true)
+@2         setContent {
+               AlarmScreen(
+                   onDone   = { finishWith("done") },
+                   onSnooze = { finishWith("snooze") },
+                   onSkip   = { finishWith("skip") },
+               )
+           }
+       }
+
+@3     private fun finishWith(action: String) {
+           lifecycleScope.launch {
+               dayPilot.repository.answer(block.id, action)
+@4             if (action == "snooze") {
+                   dayPilot.alarms.set(block, at = now() + 10 * 60_000)
+               }
+               stopService(Intent(this@AlarmActivity,
+                                  AlarmService::class.java))
+               finish()
+           }
+       }
+   }
+--- steps
+Show over the lock screen and light it up.
+Draw the screen, and say what each button does.
+All three buttons share one function.
+10 × 60,000 milliseconds is 10 minutes from now.
+--- concept
+Functions as values :: { finishWith("done") } isn't run now. It's handed to the button, which runs it when tapped: a lambda.
+--- lib
+setContent { } :: Compose: "this is what the screen shows"
+finish() :: Android: closes this screen
+
+=== A9 | app/Speaker.kt | The voice | sequence-alarm-fires
+   class Speaker(context: Context, val settings: Settings) {
+       private var ready = false
+
+@1     private val tts = TextToSpeech(context) { status ->
+           ready = status == TextToSpeech.SUCCESS
+       }
+
+@2     private fun bestVoice(): Voice? = tts.voices
+           ?.filter { it.locale.language == "en" }
+           ?.filter { !it.isNetworkConnectionRequired }
+           ?.maxByOrNull { it.quality }
+
+       fun say(text: String) {
+@3         if (!ready) return
+           tts.voice = settings.chosenVoice(tts.voices) ?: bestVoice()
+           tts.setSpeechRate(settings.speed)
+           tts.setAudioAttributes(AudioAttributes.Builder()
+               .setUsage(AudioAttributes.USAGE_ALARM).build())
+@4         tts.speak(text, TextToSpeech.QUEUE_FLUSH, null, "block")
+       }
+   }
+--- steps
+The voice engine needs a moment, and tells us when it's ready.
+English voices that work offline, then the best quality one.
+Not ready? The ringtone still plays, so nothing is lost.
+Speak now, cutting off anything said before.
+--- concept
+Chaining on lists :: filter keeps the items that pass a test. maxByOrNull picks the biggest. Read it like a sentence.
+--- lib
+TextToSpeech(context) { } :: Android: starts the phone's voice engine
+USAGE_ALARM :: plays at alarm volume, even in silent mode
+
+=== A10 | app/TodayScreen.kt | Drawing the timeline | android-app
+@1 @Composable
+   fun TodayScreen(dao: PlanDao, repository: SyncRepository) {
+@2     val blocks by dao.watchDay(today()).collectAsState(emptyList())
+       var refreshing by remember { mutableStateOf(false) }
+       val scope = rememberCoroutineScope()
+
+@3     PullToRefreshBox(
+           isRefreshing = refreshing,
+           onRefresh = {
+               scope.launch {
+                   refreshing = true
+                   try { repository.sync() } finally { refreshing = false }
+               }
+           },
+       ) {
+@4         LazyColumn {
+               items(blocks, key = { it.id }) { block ->
+                   BlockCard(block, isNow = block.isHappeningNow())
+               }
+           }
+       }
+   }
+--- steps
+A composable is a function that describes a piece of screen.
+Live data: when the table changes, blocks changes too.
+Pull down: run a sync, and show the spinner until it ends.
+A scrolling list, one card for each block.
+--- concept
+State drives the screen :: We never write "add a card". We change the data and Compose redraws. Screen = function of data.
+--- lib
+mutableStateOf(x) :: a value that redraws the screen when it changes
+collectAsState() :: turns a live Flow into a value for the screen
+LazyColumn :: only builds the rows you can see
+
+=== A11 | app/HistoryScreen.kt + SettingsScreen.kt | Streaks and settings | android-app
+   // HistoryScreen.kt
+@1 fun streak(days: List<DaySummary>): Int =
+       days.sortedByDescending { it.date }
+           .takeWhile { it.percentDone >= 70 }
+           .count()
+
+
+   // SettingsScreen.kt
+   @Composable
+   fun SettingsScreen(settings: Settings, speaker: Speaker) {
+@2     var url by remember { mutableStateOf(settings.serverUrl) }
+       var speed by remember { mutableFloatStateOf(settings.speed) }
+
+@3     OutlinedTextField(
+           value = url,
+           onValueChange = { url = it; settings.serverUrl = it },
+           label = { Text("Server URL") },
+       )
+       Slider(
+           value = speed, valueRange = 0.7f..1.3f,
+           onValueChange = { speed = it; settings.speed = it },
+       )
+@4     ChunkyButton("Test voice", Leaf) { speaker.say("Hello!") }
+   }
+--- steps
+Newest first, keep going while days pass 70%, count them.
+Remember what's typed, so the field can show it.
+A text box: show url, and update it on each key press.
+Hear the voice before trusting it with your morning.
+--- concept
+Small pure functions :: streak only looks at its input and returns a number. That makes it easy to test and hard to break.
+--- lib
+.takeWhile { test } :: takes items until the first one fails
+OutlinedTextField, Slider :: Compose: ready-made input controls
+
+=== A12 | app/ChunkyButton.kt + Theme.kt | The Duolingo-style button | android-app
+   // Theme.kt
+@1 class Chunky(val face: Color, val edge: Color)
+   val Leaf  = Chunky(Color(0xFF4CB944), Color(0xFF36882F))
+   val Sun   = Chunky(Color(0xFFFFC42E), Color(0xFFD69B00))
+   val Coral = Chunky(Color(0xFFFF6B57), Color(0xFFCF4433))
+
+   // ChunkyButton.kt
+   @Composable
+   fun ChunkyButton(text: String, color: Chunky, onClick: () -> Unit) {
+       val touch = remember { MutableInteractionSource() }
+@2     val pressed by touch.collectIsPressedAsState()
+@3     val lift by animateDpAsState(if (pressed) 0.dp else 5.dp)
+       val shape = RoundedCornerShape(18.dp)
+
+       Box(Modifier.background(color.edge, shape)
+           .clickable(touch, indication = null, onClick = onClick)) {
+@4         Text(text, Modifier
+               .offset(y = -lift)
+               .background(color.face, shape)
+               .padding(horizontal = 28.dp, vertical = 16.dp))
+       }
+   }
+--- steps
+Each colour has a face and a darker edge.
+Is a finger on it right now?
+Raised by 5 when free, flat when pressed, moving smoothly.
+The face sits above the edge. Moving it down looks like a press.
+--- concept
+Reuse :: The look is written once. Done, Snooze and Skip are the same button with a different colour and text.
+--- lib
+animateDpAsState(target) :: Compose: glides to a new size or position
+Modifier :: Compose: a chain of "and also" (colour, space, tap)

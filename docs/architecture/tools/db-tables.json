@@ -1,0 +1,123 @@
+[
+  {
+    "name": "users", "color": "gray", "tags": ["S1"],
+    "about": "One row for each person who uses DayPilot. Today that is only me.",
+    "purpose": "It stores who the people are. Every plan, key and note has to belong to somebody, and this is the table they point to.",
+    "links": [
+      ["schedules, api_tokens, notes, progress_log", "Each of these stores a user's id in its user_id column, so we always know whose row it is."]
+    ],
+    "columns": [
+      ["id", "random id", "The permanent name of this person inside the database. Other tables store this id to say \"this belongs to that person\".", "7f3a9c..."],
+      ["name", "text", "The person's name, so Claude knows whose plan it is working on.", "Sam"],
+      ["timezone", "text", "The part of the world this person lives in. The server needs it to know which date \"today\" is.", "Asia/Kolkata"]
+    ],
+    "points": [
+      "The row is added once, during setup, by createTokens() in scripts/create-tokens.ts.",
+      "getSchedule() in src/planner.ts reads timezone when Claude asks for \"today\".",
+      "Nothing in the app changes this table in version 1."
+    ]
+  },
+  {
+    "name": "api_tokens", "color": "red", "tags": ["S3"],
+    "about": "One row for each secret key that may talk to my server. A key is like a password, but for a program.",
+    "purpose": "It stores which programs may talk to my server. Without it, anyone who found the address could read or change my plan.",
+    "links": [
+      ["users", "Every key belongs to one person. When a key arrives, user_id tells the server whose plan to open."]
+    ],
+    "columns": [
+      ["token_hash", "text", "A scrambled copy of the secret key. The real key is never saved, so a thief who steals the database still has no working key.", "9b74c98e..."],
+      ["user_id", "id of a user", "The person this key belongs to. The server uses it to open the right person's plan.", "7f3a9c..."],
+      ["kind", "text", "Which program is holding this key. The word \"agent\" means an AI such as Claude. The word \"device\" means my phone. Each one may only do its own jobs.", "agent"],
+      ["last_used_at", "date and time", "The last time this key was used. For my phone's key, this tells Claude when the phone last contacted the server.", "28 Dec, 14:05"],
+      ["revoked_at", "date and time", "The moment I switched this key off, for example after losing my phone. While this is empty, the key still works.", "(empty)"]
+    ],
+    "points": [
+      "createTokens() in scripts/create-tokens.ts adds two rows: one key for Claude and one for my phone.",
+      "requireToken() in src/auth.ts looks here on every request, before anything else runs. It also updates last_used_at."
+    ]
+  },
+  {
+    "name": "schedules", "color": "orange", "tags": ["S1", "S7"],
+    "about": "One row for each day that has a plan. The tasks themselves are in the blocks table.",
+    "purpose": "It stores one row per planned day. Its main job is to hold the version number, which tells the phone whether anything changed.",
+    "links": [
+      ["users", "user_id says whose day it is."],
+      ["blocks", "Each task stores this row's id in schedule_id. One day has many tasks, so tasks need their own table."]
+    ],
+    "columns": [
+      ["id", "random id", "The permanent name of this day's plan. Each task stores this id to say which day it belongs to.", "c21e04..."],
+      ["user_id", "id of a user", "The person whose day this is. One person can have only one plan for each date.", "7f3a9c..."],
+      ["day", "date", "The date this plan is for.", "2026-12-28"],
+      ["version", "number", "How many times this plan has been saved. The phone remembers the last number it saw. A different number means \"download the plan again\".", "8"]
+    ],
+    "points": [
+      "When Claude calls the set_schedule tool, setSchedule() in src/planner.ts adds the row, or raises version by 1.",
+      "updateBlock() and deleteBlock() in the same file also raise version.",
+      "When the phone calls GET /v1/sync, getSync() reads version to see if anything is new."
+    ]
+  },
+  {
+    "name": "blocks", "color": "orange", "tags": ["S1", "S7"],
+    "about": "One row for each task in a day, such as \"LeetCode from 09:00 to 10:30\".",
+    "purpose": "It stores the tasks: what to do, and from when to when. Each row becomes one alarm on my phone.",
+    "links": [
+      ["schedules", "schedule_id says which day the task is in."],
+      ["progress_log", "Each button press stores this row's id, so we know which task I finished."]
+    ],
+    "columns": [
+      ["id", "random id", "The permanent name of this task. The phone also names the alarm with it, so it can find that alarm later and cancel it.", "a88d17..."],
+      ["schedule_id", "id of a schedule", "The day this task belongs to. It holds the id of one row in the schedules table.", "c21e04..."],
+      ["start_time", "clock time", "The time this task begins. My phone's alarm rings at this time.", "09:00"],
+      ["end_time", "clock time", "The time this task should be finished. It must be later than start_time.", "10:30"],
+      ["title", "text", "The name of the task. The phone shows it on the screen and speaks it aloud.", "Two array problems"],
+      ["category", "text", "The type of work, picked from a fixed list. It lets DayPilot count how much of each type I finished.", "leetcode"],
+      ["notes", "text", "Extra details that help me when the task starts. This can be left empty.", "Try sliding window"],
+      ["deleted_at", "date and time", "The moment this task was taken out of the plan. While this is empty, the task is still in the plan.", "(empty)"]
+    ],
+    "points": [
+      "The set_schedule tool adds rows here through setSchedule() in src/planner.ts.",
+      "update_block and delete_block use updateBlock() and deleteBlock() in the same file.",
+      "The phone copies these rows with GET /v1/sync. replaceAll() in PlanDatabase.kt saves them on the phone."
+    ]
+  },
+  {
+    "name": "progress_log", "color": "orange", "tags": ["S8"],
+    "about": "One row for each time I press Done, Snooze or Skip on my phone.",
+    "purpose": "It stores what really happened. Claude reads it to learn what I finished, and it is also where my streak comes from.",
+    "links": [
+      ["blocks", "block_id says which task I was answering. One task can have many presses, such as snooze, snooze, done."],
+      ["users", "user_id says who pressed the button."]
+    ],
+    "columns": [
+      ["id", "random id", "The permanent name of this button press. The phone creates it. If the same press arrives twice, the server sees the same id and ignores the copy.", "e5b0f2..."],
+      ["user_id", "id of a user", "The person who pressed the button.", "7f3a9c..."],
+      ["block_id", "id of a block", "The task that was ringing when I pressed the button. It holds the id of one row in the blocks table.", "a88d17..."],
+      ["action", "text", "Which button I pressed. It is always one of three words: done, snooze or skip.", "snooze"],
+      ["at", "date and time", "The exact moment I pressed the button.", "28 Dec, 09:01"]
+    ],
+    "points": [
+      "finishWith() in AlarmActivity.kt runs when I press a button. send() in PlannerApi.kt sends it to POST /v1/progress.",
+      "saveAnswer() in src/planner.ts adds the row.",
+      "getProgress() in the same file reads it when Claude calls get_progress.",
+      "Rows are only added. Nothing edits or removes them."
+    ]
+  },
+  {
+    "name": "notes", "color": "orange", "tags": ["S9"],
+    "about": "One row for each thing I told Claude about my situation.",
+    "purpose": "It is Claude's memory between chats. A new chat knows nothing about yesterday, so useful facts are written down here.",
+    "links": [
+      ["users", "user_id says who the note is about. A note is about me, not one task, so it has no link to blocks."]
+    ],
+    "columns": [
+      ["id", "random id", "The permanent name of this note.", "41cc9d..."],
+      ["user_id", "id of a user", "The person who said it.", "7f3a9c..."],
+      ["body", "text", "What I said. Claude reads the newest five notes before it makes a plan.", "I have a fever today"],
+      ["created_at", "date and time", "The moment the note was saved. It is used to find the newest ones.", "28 Dec, 08:10"]
+    ],
+    "points": [
+      "When Claude calls the add_note tool, addNote() in src/planner.ts adds the row.",
+      "getSchedule() in the same file reads the newest five and sends them back to Claude with the day's plan."
+    ]
+  }
+]

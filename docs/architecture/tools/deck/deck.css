@@ -1,0 +1,43 @@
+:root { --bg:#111111; --panel:#1c2026; --line:#363c45; --text:#eceff3; --soft:#b4bcc7; --green:#6bd66b; --blue:#5cb8ff; --yellow:#ffd84d; --coral:#ff8a7a; --orange:#ffa94d; --teal:#4dd4c6; }
+body { font-family:'Lexend', Verdana, sans-serif; color:#eceff3; }
+section { background:#111111; color:#eceff3; }
+h2 { position:absolute; left:96px; top:56px; width:1728px; font-family:'Grandstander', 'Trebuchet MS', sans-serif; font-size:52px; font-weight:700; line-height:1.15; color:#eceff3; }
+.short h2 { width:1300px; }
+.cols { position:absolute; left:96px; top:156px; width:1728px; display:flex; gap:56px; }
+.col { display:flex; flex-direction:column; gap:10px; }
+.s28 .t, .s28 li { font-size:28px; line-height:1.38; }
+.s26 .t, .s26 li { font-size:26px; line-height:1.36; }
+.s24 .t, .s24 li { font-size:24px; line-height:1.34; }
+.t { color:#eceff3; }
+.k { font-size:26px; font-weight:700; line-height:1.3; margin-top:14px; color:#ffd84d; }
+.first { margin-top:0px; }
+.green { color:#6bd66b; } .blue { color:#5cb8ff; } .yellow { color:#ffd84d; } .coral { color:#ff8a7a; } .orange { color:#ffa94d; } .teal { color:#4dd4c6; } .gray { color:#b4bcc7; }
+.m { color:#4dd4c6; }
+.panel { background:#1c2026; border-radius:14px; padding:18px 24px; box-sizing:border-box; }
+.code { font-family:'JetBrains Mono', 'Courier New', monospace; font-size:24px; line-height:1.3; color:#eceff3; white-space:pre; }
+.ck { color:#5cb8ff; } .cs { color:#8fe08f; } .cc { color:#9aa3ae; } .cn { color:#ffa94d; } .ct { color:#ffd84d; } .cm { color:#ffd84d; font-weight:700; }
+.grid { display:grid; gap:32px; width:1728px; }
+.g2 { grid-template-columns:repeat(2, 1fr); } .g3 { grid-template-columns:repeat(3, 1fr); }
+.card { background:#1c2026; border-radius:18px; padding:30px 32px; box-sizing:border-box; display:flex; flex-direction:column; gap:12px; }
+.card .ch { font-size:32px; font-weight:700; line-height:1.2; }
+.tb { color:#eceff3; }
+.s28 .tb { font-size:28px; } .s26 .tb { font-size:26px; } .s24 .tb { font-size:24px; }
+.tb tr { background:#111111; }
+.hd { background:#1c2026; }
+.node { position:absolute; box-sizing:border-box; border-radius:16px; border:3px solid #a5abb3; background:#22252b; padding:8px 14px; font-size:26px; line-height:1.28; text-align:center; align-content:center; color:#eceff3; }
+.n-blue { background:#143d5e; border-color:#5caaf5; } .n-teal { background:#06444a; border-color:#3fb6c4; } .n-yellow { background:#3b2a00; border-color:#f0b429; }
+.n-orange { background:#4a2a05; border-color:#ff8f4d; } .n-coral { background:#562828; border-color:#ff8f8f; } .n-green { background:#0b3d14; border-color:#4bbf60; }
+.n-none { background:transparent; border-color:transparent; border-width:0px; text-align:left; align-content:start; padding:0px; }
+.zone { position:absolute; box-sizing:border-box; border:2px dashed #59616c; border-radius:20px; }
+.zt, .lb { position:absolute; font-size:24px; line-height:1.25; color:#b4bcc7; }
+.lb { text-align:center; }
+.foot { position:absolute; left:96px; top:1030px; width:1300px; font-size:24px; line-height:1.2; color:#b4bcc7; }
+.num { position:absolute; left:1424px; top:1030px; width:400px; font-size:24px; line-height:1.2; text-align:right; color:#b4bcc7; }
+.tag { position:absolute; box-sizing:border-box; background:#ffd84d; color:#111111; border-radius:8px; text-align:center; align-content:center; font-weight:700; font-size:24px; line-height:1; }
+.tag a { color:#111111; }
+.foot a, .num a, .t a { color:#5cb8ff; }
+.cover h1 { position:absolute; left:128px; top:250px; width:900px; font-family:'Grandstander', 'Trebuchet MS', sans-serif; font-size:150px; font-weight:800; line-height:1; color:#eceff3; }
+.cover .sub { position:absolute; left:128px; top:430px; width:800px; font-size:38px; line-height:1.4; color:#b4bcc7; }
+.chap .big { position:absolute; left:128px; top:330px; width:260px; height:260px; border-radius:60px; font-family:'Grandstander', 'Trebuchet MS', sans-serif; font-size:170px; font-weight:800; line-height:1; text-align:center; align-content:center; color:#111111; }
+.chap h2 { left:460px; top:340px; width:1300px; font-size:92px; }
+.chap .sub { position:absolute; left:460px; top:480px; width:1240px; font-size:34px; line-height:1.45; color:#b4bcc7; }
