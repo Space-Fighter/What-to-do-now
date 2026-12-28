@@ -34,7 +34,8 @@ Deck: https://claude.ai/artifact/FyaEFEiDGT3XJu2rwMRS2n
 - [x] Drawings uploaded, 160 slides live (version 1798482444-a294).
 - [x] ARCHITECTURE.md and the READMEs rewritten; deck checked in the real viewer.
 - [x] App screens checked in a browser with made-up tasks. They are on a slide (161 slides now).
-- [ ] Compile the Kotlin code. This needs `dl.google.com`, which the network blocks: ask with `update_environment`, as the last step.
+- [x] Kotlin compiles against the Android 16 system classes, with stand-ins for androidx and Expo.
+- [ ] Full Android build. This needs `dl.google.com`, which the network blocks: ask with `update_environment`, as the last step.
 - [ ] Push. It was refused because the Claude GitHub App isn't connected to the repository.
 - [ ] At the end: cancel the reminders and the scheduled task "Continue DayPilot work", and stop the test Postgres.
 

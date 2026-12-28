@@ -5,7 +5,7 @@ chapter(8, "ch-build", "Running it", "What is finished, how the server gets onto
 slide("order", "What is finished, and what comes next", '<div class="cols">' + table([("Step", 440, "yellow"), ("Where we are", 700, ""), ("What is still missing", 588, "")], [
     ["1. The server", "Written. 15 tests pass, with a real Postgres and a real MCP client.", "It hasn’t run on the Oracle machine yet."],
     ["2. The app’s screens and sync", "Written. The types are correct, 9 tests pass, and the app’s JavaScript builds for both phones.", "It hasn’t run on a phone yet."],
-    ["3. The ring on Android (Kotlin)", "Written. It hasn’t been compiled yet.", "Try it on a real phone, with a black screen."],
+    ["3. The ring on Android (Kotlin)", "Written. It compiles against Android’s own classes, with stand-ins for a few helper libraries. No full build yet.", "Try it on a real phone, with a black screen."],
     ["4. The ring on iPhone (Swift)", "Written, but not compiled. That needs Apple’s tools, which Expo has in the cloud.", "An Apple developer account ($99 a year), then a first build."],
     ["5. Everything together", "Not started.", "Claude makes a plan, my phone rings, I press Done, Claude sees it."]], 1728) + "</div>",
     "Written is not the same as working. The next honest test is the one on your phone.")
