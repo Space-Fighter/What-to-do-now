@@ -1,0 +1,47 @@
+# Progress
+
+Read this first when continuing the work. Don't redo finished parts.
+
+## The task
+
+1. Explain the whole DayPilot project in a Claude deck: system design, AI system design, every table and column, every endpoint, file and function, with the ideas and drawings before the code.
+2. Build the project: a Python server, and one app for iPhone and Android.
+
+Deck: https://claude.ai/artifact/FyaEFEiDGT3XJu2rwMRS2n
+
+## Rules
+
+- "Claude deck" means the slides artifact, not Microsoft PowerPoint.
+- Simple, short, complete sentences. Explain what each column, file, endpoint, function and library parameter is.
+- Clear logical order. First the idea, then the file, then the function, then the code.
+- Drawings must be completely readable inside the slides, without opening Excalidraw.
+- Slide font: IBM Plex Sans, as in the AutopilotFocus slides.
+- Server in Python with FastAPI and SQLAlchemy (models and API schemas kept apart), hosted on Oracle. App in React Native.
+- The alarm must ring like the phone's own alarm clock: continuously, with a black screen and a locked phone, on iPhone and Android. A notification is shown too, and the voice says what to do.
+- Work continuously within the subscription's allowance. Don't use paid extra usage.
+- Commits are in the owner's name only, without co-author or Claude lines. Push only to `main-qs4tsk`. No pull request unless asked.
+- Say plainly what hasn't been tested.
+
+## Done
+
+- [x] Server: written, 15 of 15 tests pass on a real Postgres, tried with a real MCP client.
+- [x] App: screens, sync and ringing code written. Types are correct, 9 of 9 tests pass, the JavaScript builds for both phones.
+- [x] Twelve drawings, including async JavaScript, ringing on time, Android and iPhone.
+- [x] Deck source rewritten for the new design: 160 slides, all fit, all looked at.
+
+## Left
+
+- [ ] Upload the drawings and publish the 160 slides, then check them in the real viewer.
+- [ ] Rewrite `docs/architecture/ARCHITECTURE.md` and `docs/architecture/README.md` for the new design. Add `app/README.md`.
+- [ ] Look at the app's screens in a browser, if it can run there.
+- [ ] Compile the Kotlin code. This needs `dl.google.com`, which the network blocks: ask with `update_environment`, as the last step.
+- [ ] Push. It was refused because the Claude GitHub App isn't connected to the repository.
+- [ ] At the end: cancel the reminders and the scheduled task "Continue DayPilot work", and stop the test Postgres.
+
+## Can't be done here
+
+- Compiling the Swift code (needs Apple's tools), ringing on a real phone, and running on the Oracle machine.
+
+## Next step
+
+Upload the pictures and publish the deck. Commands: `docs/architecture/README.md` and `docs/architecture/tools/deck/`.
