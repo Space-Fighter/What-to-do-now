@@ -37,9 +37,9 @@ Deck: https://claude.ai/artifact/FyaEFEiDGT3XJu2rwMRS2n
 - [x] Kotlin compiles against the Android 16 system classes, with stand-ins for androidx and Expo.
 - [x] Full Android build works (APK for arm64 phones, 33 MB, saved in the scratchpad as `DayPilot.apk`; steps: `gradlew assembleRelease` with JDK 17, Android SDK 37, NDK 27.1).
 - [x] Emulator (Android 14): the test alarm rang on time with the screen off, on the alarm volume, and kept ringing. That image has no real lock screen, voice engine or drawing, so those need a phone.
-- [ ] Emulator: ring after a restart (Done stops it and "app closed" both work).
+- [x] Emulator: Done stops it, it rings when the app is closed, and it rings after a restart.
 - [ ] Push. It was refused because the Claude GitHub App isn't connected to the repository.
-- [ ] At the end: cancel the reminders and the scheduled task "Continue DayPilot work", and stop the test Postgres.
+- [x] Reminders and the scheduled task cancelled, test Postgres and emulator stopped.
 
 ## Can't be done here
 
@@ -47,4 +47,9 @@ Deck: https://claude.ai/artifact/FyaEFEiDGT3XJu2rwMRS2n
 
 ## Next step
 
-Test the ring in the emulator, then update the slide "What is finished", the docs, and finish up.
+Nothing is left that can be done without the owner. Then, together:
+
+1. Connect the Claude GitHub App to the repository, and push `main-qs4tsk`.
+2. Install the app on a phone and go through the checklist in `app/README.md`.
+3. Put the server on Oracle: `server/README.md`.
+4. Answer the questions on the last slide.

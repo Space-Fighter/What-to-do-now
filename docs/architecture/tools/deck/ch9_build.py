@@ -5,7 +5,7 @@ chapter(8, "ch-build", "Running it", "What is finished, how the server gets onto
 slide("order", "What is finished, and what comes next", '<div class="cols">' + table([("Step", 440, "yellow"), ("Where we are", 700, ""), ("What is still missing", 588, "")], [
     ["1. The server", "Written. 15 tests pass, with a real Postgres and a real MCP client.", "It hasn’t run on the Oracle machine yet."],
     ["2. The app’s screens and sync", "Written. The types are correct, 9 tests pass, and the app’s JavaScript builds for both phones.", "Try it on a phone."],
-    ["3. The ring on Android (Kotlin)", "Written. The complete Android app builds, and the install file (33 MB) is ready.", "Try it on a real phone, with a black screen."],
+    ["3. The ring on Android (Kotlin)", "The app builds, and it rang in an Android 14 emulator: screen off, app closed, and after a restart.", "The voice and the locked screen need a real phone."],
     ["4. The ring on iPhone (Swift)", "Written, but not compiled. That needs Apple’s tools, which Expo has in the cloud.", "An Apple developer account ($99 a year), then a first build."],
     ["5. Everything together", "Not started.", "Claude makes a plan, my phone rings, I press Done, Claude sees it."]], 1728) + "</div>",
     "Written is not the same as working. The next honest test is the one on your phone.")
@@ -45,9 +45,9 @@ slide("testing", "How we know that it works", cards([
     ("The tables", "One test compares models.py with the migrations. It fails if someone forgets a step.", "orange"),
     ("The sync", "The app’s tests use a pretend server that can be “offline”. A press must wait in the outbox and be sent later.", "blue"),
     ("With Claude", "We ask for a plan, change it, and ask how the day went. Then we look into the tables to see the truth.", "yellow"),
-    ("The ring", "On a real phone: black screen, locked, silent mode, flight mode. It must ring on the minute, without a break, and speak.", "coral"),
-    ("The bad days", "Restart the phone before an alarm. Cut the internet while a press is being sent.", "teal")]),
-    "The first three are done. The last three need your phone and your Claude account.")
+    ("The ring", "In an Android emulator it rang with the screen off and the app closed, until I pressed Done. Still to try on a phone: locked screen, silent mode, voice.", "coral"),
+    ("The bad days", "After a restart, the alarm rang again in the emulator. Still to try: cut the internet while a press is being sent.", "teal")]),
+    "The first three are done. The last three still need your phone and your Claude account.")
 slide("libraries", "Every library on one page", '<div class="cols">' + table([("Library", 330, "teal"), ("The problem it solves", 760, ""), ("Where to see it", 300, ""), ("Runs on", 338, "")], [
     ["FastAPI + Uvicorn", "Connects an address to a function, and listens to the network", "[[p-fastapi|@app.get()]]", "Server"],
     ["Pydantic", "Refuses data with the wrong shape", "[[p-pydantic|BaseModel]]", "Server"],
