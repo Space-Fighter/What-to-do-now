@@ -6,8 +6,9 @@ import asyncio
 import json
 import os
 import subprocess
+import sys
 import uuid
-from datetime import datetime, timedelta
+from datetime import date, datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -21,7 +22,7 @@ os.environ["DATABASE_URL"] = URL
 
 from scripts.create_tokens import create_tokens  # noqa: E402
 from src import main, planner  # noqa: E402
-from src.schemas import Block  # noqa: E402
+from src.schemas import BlockIn  # noqa: E402
 
 DAY = "2030-01-15"
 LEET = {"start": "09:00", "end": "10:30", "title": "LeetCode", "category": "leetcode"}
@@ -34,7 +35,7 @@ def world():
     def psql(*args):
         subprocess.run(["psql", URL, "-qv", "ON_ERROR_STOP=1", *args], check=True, capture_output=True)
     psql("-c", "drop schema public cascade; create schema public")
-    psql("-f", str(Path(__file__).parents[1] / "migrations" / "001_init.sql"))
+    subprocess.run([sys.executable, "-m", "alembic", "upgrade", "head"], check=True, cwd=Path(__file__).parents[1])
     me = asyncio.run(create_tokens("Sam", "Asia/Kolkata"))
     other = asyncio.run(create_tokens("Someone else", "Europe/Paris"))
     # The real address, because the MCP library may refuse hosts it doesn't know.
@@ -197,11 +198,12 @@ def test_progress_limits_and_bad_requests(world):
 
 
 def test_warns_when_a_task_is_about_to_start():
+    today = date(2030, 1, 15)
     now = datetime(2030, 1, 15, 14, 0, tzinfo=ZoneInfo("Asia/Kolkata"))
-    soon = Block(start="14:10", end="15:00", title="Call", category="other")
-    assert "14:10 Call starts very soon" in planner.starts_soon(now, DAY, [soon])
-    assert planner.starts_soon(now, "2030-01-16", [soon]) is None
-    assert planner.starts_soon(now - timedelta(hours=1), DAY, [soon]) is None
+    soon = BlockIn(start="14:10", end="15:00", title="Call", category="other")
+    assert "14:10 Call starts very soon" in planner.starts_soon(now, today, [soon])
+    assert planner.starts_soon(now, date(2030, 1, 16), [soon]) is None
+    assert planner.starts_soon(now - timedelta(hours=1), today, [soon]) is None
 
 
 def test_two_agents_at_once_take_turns(world):
@@ -213,3 +215,8 @@ def test_two_agents_at_once_take_turns(world):
         list(pool.map(lambda b: tool(http, me["agent"], "set_schedule", date=day, blocks=[b]), [LEET, STRIVER]))
     plan = tool(http, me["agent"], "get_schedule", date=day)
     assert plan["version"] == 2 and len(plan["blocks"]) == 1
+
+
+def test_migrations_match_the_models(world):
+    """Fails if someone changes models.py and forgets the migration."""
+    subprocess.run([sys.executable, "-m", "alembic", "check"], check=True, cwd=Path(__file__).parents[1])

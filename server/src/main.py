@@ -6,8 +6,9 @@ from fastapi import FastAPI, Header, HTTPException, Query, Request, Response
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 
-from src import db, planner
+from src import planner
 from src.auth import require_token
+from src.db import Session, engine
 from src.schemas import Answer, Day
 from src.tools import current_user, mcp
 
@@ -17,8 +18,9 @@ claude_door = mcp.streamable_http_app(
 
 @asynccontextmanager
 async def lifespan(app):
-    async with await db.open_pool(), mcp.session_manager.run():
+    async with mcp.session_manager.run():
         yield
+    await engine.dispose()
 
 
 app = FastAPI(title="DayPilot", lifespan=lifespan)
@@ -45,7 +47,7 @@ async def guard_claude_door(request: Request, call_next):
     if request.url.path == "/mcp":
         try:
             user_id = await require_token(
-                db.pool, request.headers.get("Authorization"), "agent")
+                request.headers.get("Authorization"), "agent")
         except HTTPException as e:
             return await refused(request, e)
         current_user.set(user_id)
@@ -63,8 +65,9 @@ async def sync(
     authorization: Annotated[str | None, Header()] = None,
     if_none_match: Annotated[str | None, Header()] = None,
 ):
-    user_id = await require_token(db.pool, authorization, "device")
-    etag, days = await planner.read_sync(db.pool, user_id, first)
+    user_id = await require_token(authorization, "device")
+    async with Session.begin() as session:
+        etag, days = await planner.read_sync(session, user_id, first)
 
     if if_none_match == etag:
         return Response(status_code=304)
@@ -76,9 +79,10 @@ async def progress(
     answers: list[Answer],
     authorization: Annotated[str | None, Header()] = None,
 ):
-    user_id = await require_token(db.pool, authorization, "device")
-    for answer in answers:
-        await planner.save_answer(db.pool, user_id, answer)
+    user_id = await require_token(authorization, "device")
+    async with Session.begin() as session:
+        for answer in answers:
+            await planner.save_answer(session, user_id, answer)
     return [answer.id for answer in answers]
 
 
@@ -87,8 +91,9 @@ async def history(
     days: Annotated[int, Query(ge=1, le=366)] = 90,
     authorization: Annotated[str | None, Header()] = None,
 ):
-    user_id = await require_token(db.pool, authorization, "device")
-    return await planner.read_history(db.pool, user_id, days)
+    user_id = await require_token(authorization, "device")
+    async with Session.begin() as session:
+        return await planner.read_history(session, user_id, days)
 
 
 app.mount("/", claude_door)

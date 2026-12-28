@@ -1,11 +1,20 @@
-"""The rules and the SQL. Both doors, /mcp and /v1, use these functions."""
+"""The rules. Both doors, /mcp and /v1, use these functions."""
 from datetime import date, datetime, timedelta
+from uuid import UUID
 from zoneinfo import ZoneInfo
 
 from mcp.server.mcpserver.exceptions import ToolError
 from pydantic import ValidationError
+from sqlalchemy import func, select, update
+from sqlalchemy.dialects.postgresql import insert
+from sqlalchemy.ext.asyncio import AsyncSession
+from sqlalchemy.orm import selectinload
 
-from src.schemas import Answer, Block, BlockChanges
+from src.models import ApiToken, Block, Note, ProgressLog, Schedule, User
+from src.schemas import Answer, BlockChanges, BlockIn, BlockOut
+
+# Loads the tasks of a day, and the presses of each task, in two extra queries.
+WITH_BLOCKS = selectinload(Schedule.blocks).selectinload(Block.presses)
 
 
 class PlanError(ToolError):
@@ -28,237 +37,193 @@ def find_overlap(blocks):
 def check_overlap(blocks):
     if clash := find_overlap(blocks):
         before, current = clash
-        raise PlanError(f"{current.start} {current.title} overlaps "
-                        f"{before.start} {before.title}")
+        raise PlanError(f"{current.start:%H:%M} {current.title} overlaps "
+                        f"{before.start:%H:%M} {before.title}")
 
 
-async def local_now(db, user_id):
-    zone = await db.fetchval("select timezone from users where id = $1", user_id)
-    return datetime.now(ZoneInfo(zone))
+async def local_now(session: AsyncSession, user_id):
+    user = await session.get_one(User, user_id)
+    return datetime.now(ZoneInfo(user.timezone))
 
 
-def starts_soon(now, day, blocks):
+def starts_soon(now: datetime, day: date, blocks):
     """A warning if the phone may not hear about a task in time."""
-    if day != now.date().isoformat():
-        return None
-    soon = (now + timedelta(minutes=20)).strftime("%H:%M")
-    if soon < now.strftime("%H:%M"):  # 20 minutes from now is tomorrow
-        soon = "23:59"
-    late = [b for b in blocks if now.strftime("%H:%M") <= b.start <= soon]
-    if late:
-        return (f"{late[0].start} {late[0].title} starts very soon. "
-                "Ask the user to open the app, so the phone gets it in time.")
+    for b in blocks:
+        start = datetime.combine(day, b.start, now.tzinfo)
+        if now <= start <= now + timedelta(minutes=20):
+            return (f"{b.start:%H:%M} {b.title} starts very soon. "
+                    "Ask the user to open the app, so the phone gets it in time.")
+    return None
+
+
+def as_json(block):
+    return BlockOut.model_validate(block).model_dump(mode="json")
 
 
 # ------------------------------------------------------------ for Claude
-BLOCKS = """
-    select b.id, b.start_time as start, b.end_time as "end", b.title,
-           b.category, b.notes, last.action as status
-    from blocks b
-    left join lateral (
-      select action from progress_log p
-      where p.block_id = b.id and p.action in ('done', 'skip')
-      order by p.at desc limit 1
-    ) last on true
-    where b.schedule_id = $1 and b.deleted_at is null
-    order by b.start_time"""
+async def read_schedule(session: AsyncSession, user_id, day: date | None = None):
+    now = await local_now(session, user_id)
+    day = day or now.date()
 
-
-async def read_schedule(pool, user_id, day="today"):
-    now = await local_now(pool, user_id)
-    if day == "today":
-        day = now.date().isoformat()
-
-    plan = await pool.fetchrow(
-        "select id, version from schedules where user_id = $1 and day = $2",
-        user_id, day)
-    blocks = await pool.fetch(BLOCKS, plan["id"]) if plan else []
-    notes = await pool.fetch(
-        """
-        select body from notes
-        where user_id = $1
-        order by created_at desc limit 5
-        """, user_id)
-    seen = await pool.fetchval(
-        "select max(last_used_at) from api_tokens where user_id = $1 and kind = 'device'",
-        user_id)
+    plan = await session.scalar(
+        select(Schedule)
+        .where(Schedule.user_id == user_id, Schedule.day == day)
+        .options(WITH_BLOCKS))
+    notes = await session.scalars(
+        select(Note.body)
+        .where(Note.user_id == user_id)
+        .order_by(Note.created_at.desc())
+        .limit(5))
+    seen = await session.scalar(
+        select(func.max(ApiToken.last_used_at))
+        .where(ApiToken.user_id == user_id, ApiToken.kind == "device"))
 
     return {
-        "date": day,
-        "now": now.strftime("%Y-%m-%d %H:%M"),
-        "version": plan["version"] if plan else 0,
-        "phone_last_seen": seen.astimezone(now.tzinfo).strftime("%Y-%m-%d %H:%M") if seen else None,
-        "blocks": [dict(b) for b in blocks],
-        "notes": [n["body"] for n in notes],
+        "date": day.isoformat(),
+        "now": f"{now:%Y-%m-%d %H:%M}",
+        "version": plan.version if plan else 0,
+        "phone_last_seen": f"{seen.astimezone(now.tzinfo):%Y-%m-%d %H:%M}" if seen else None,
+        "blocks": [as_json(b) for b in plan.blocks] if plan else [],
+        "notes": list(notes),
     }
 
 
-async def save_schedule(pool, user_id, day, blocks: list[Block]):
-    async with pool.acquire() as db, db.transaction():
-        plan = await db.fetchrow(
-            """
-            insert into schedules (user_id, day) values ($1, $2)
-            on conflict (user_id, day)
-              do update set version = schedules.version + 1
-            returning id, version
-            """, user_id, day)
+async def save_schedule(session: AsyncSession, user_id, day: date, blocks: list[BlockIn]):
+    plan = await session.scalar(
+        insert(Schedule)
+        .values(user_id=user_id, day=day)
+        .on_conflict_do_update(
+            index_elements=["user_id", "day"],
+            set_={"version": Schedule.version + 1})
+        .returning(Schedule)
+        .options(WITH_BLOCKS))
 
-        answered = [Block(**b) for b in await db.fetch(BLOCKS, plan["id"])
-                    if b["status"]]
-        finished = {(b.start, b.title) for b in answered}
-        new = [b for b in blocks if (b.start, b.title) not in finished]
-        check_overlap(answered + new)
+    old = {b.start: b for b in plan.blocks}
+    answered = [b for b in plan.blocks if b.status]
+    kept = {(b.start, b.title) for b in answered}
+    new = [b for b in blocks if (b.start, b.title) not in kept]
+    check_overlap(answered + new)
 
-        await db.execute(
-            """
-            update blocks set deleted_at = now()
-            where schedule_id = $1 and deleted_at is null
-              and start_time <> all($2::time[])
-            """, plan["id"], [b.start for b in answered + new])
+    starts = {b.start for b in answered + new}
+    for start, block in old.items():
+        if start not in starts:
+            block.deleted_at = func.now()
 
-        await db.executemany(
-            """
-            insert into blocks
-              (schedule_id, start_time, end_time, title, category, notes)
-            values ($1, $2, $3, $4, $5, $6)
-            on conflict (schedule_id, start_time) where deleted_at is null
-              do update set end_time = excluded.end_time, title = excluded.title,
-                category = excluded.category, notes = excluded.notes
-            """,
-            [(plan["id"], b.start, b.end, b.title, b.category, b.notes)
-             for b in new])
+    for b in new:
+        if b.start in old:
+            change(old[b.start], b.model_dump())
+        else:
+            session.add(Block(schedule_id=plan.id, **b.model_dump()))
 
-        now = await local_now(db, user_id)
-        saved = {"date": day, "version": plan["version"]}
-        if warning := starts_soon(now, day, new):
-            saved["warning"] = warning
-        return saved
+    saved = {"date": day.isoformat(), "version": plan.version}
+    if warning := starts_soon(await local_now(session, user_id), day, new):
+        saved["warning"] = warning
+    return saved
 
 
-async def lock_day_of(db, user_id, block_id):
-    """Raises the version of the day that holds this block, and locks the day."""
-    plan = await db.fetchrow(
-        """
-        update schedules s set version = version + 1
-        from blocks b
-        where b.id = $1 and b.deleted_at is null
-          and s.id = b.schedule_id and s.user_id = $2
-        returning s.id, s.day
-        """, block_id, user_id)
-    if plan is None:
+def change(block: Block, values: dict):
+    for name, value in values.items():
+        setattr(block, name, value)
+
+
+async def open_day_of(session: AsyncSession, user_id, block_id: UUID):
+    """Finds a task of mine. Raises the version of its day, which also locks the day."""
+    day_id = await session.scalar(
+        update(Schedule)
+        .where(Schedule.user_id == user_id,
+               Schedule.id == Block.schedule_id,
+               Block.id == block_id, Block.deleted_at.is_(None))
+        .values(version=Schedule.version + 1)
+        .returning(Schedule.id)
+        .execution_options(synchronize_session=False))
+    if day_id is None:
         raise PlanError("There is no such block. Call get_schedule for the current ids.")
-    return plan
+    plan = await session.get_one(Schedule, day_id, options=[WITH_BLOCKS])
+    return plan, next(b for b in plan.blocks if b.id == block_id)
 
 
-async def change_block(pool, user_id, block_id, changes: BlockChanges):
-    async with pool.acquire() as db, db.transaction():
-        plan = await lock_day_of(db, user_id, block_id)
-        rows = {b["id"]: b for b in await db.fetch(BLOCKS, plan["id"])}
+async def change_block(session: AsyncSession, user_id, block_id: UUID, changes: BlockChanges):
+    plan, block = await open_day_of(session, user_id, block_id)
+    try:
+        checked = BlockIn.model_validate(
+            as_json(block) | changes.model_dump(exclude_unset=True, mode="json"))
+    except ValidationError as e:
+        raise PlanError(e.errors()[0]["msg"]) from e
+    check_overlap([checked, *(b for b in plan.blocks if b is not block)])
 
-        try:
-            block = Block(**{**rows[block_id], **changes.model_dump(exclude_unset=True)})
-        except ValidationError as e:
-            raise PlanError(e.errors()[0]["msg"]) from e
-        others = [Block(**b) for id, b in rows.items() if id != block_id]
-        check_overlap([block, *others])
+    change(block, checked.model_dump())
 
-        await db.execute(
-            """
-            update blocks set start_time = $2, end_time = $3,
-              title = $4, category = $5, notes = $6
-            where id = $1
-            """,
-            block_id, block.start, block.end,
-            block.title, block.category, block.notes)
-
-        result = {"id": block_id, **block.model_dump()}
-        now = await local_now(db, user_id)
-        if warning := starts_soon(now, plan["day"], [block]):
-            result["warning"] = warning
-        return result
+    result = as_json(block)
+    if warning := starts_soon(await local_now(session, user_id), plan.day, [block]):
+        result["warning"] = warning
+    return result
 
 
-async def hide_block(pool, user_id, block_id):
-    async with pool.acquire() as db, db.transaction():
-        await lock_day_of(db, user_id, block_id)
-        await db.execute(
-            "update blocks set deleted_at = now() where id = $1", block_id)
-    return {"deleted": block_id}
+async def hide_block(session: AsyncSession, user_id, block_id: UUID):
+    _, block = await open_day_of(session, user_id, block_id)
+    block.deleted_at = func.now()
+    return {"deleted": str(block_id)}
 
 
-async def read_progress(pool, user_id, first, last):
-    if not 0 <= (date.fromisoformat(last) - date.fromisoformat(first)).days < 92:
+async def days_between(session: AsyncSession, user_id, first: date, last: date):
+    return (await session.scalars(
+        select(Schedule)
+        .where(Schedule.user_id == user_id,
+               Schedule.day.between(first, last))
+        .order_by(Schedule.day)
+        .options(WITH_BLOCKS))).all()
+
+
+async def read_progress(session: AsyncSession, user_id, first: date, last: date):
+    if not 0 <= (last - first).days < 92:
         raise PlanError("Ask for 1 to 92 days, with the earlier date first.")
-    rows = await pool.fetch(
-        """
-        select s.day, b.title, b.category, last.action as status,
-          (select count(*) from progress_log p
-           where p.block_id = b.id and p.action = 'snooze') as snoozed
-        from schedules s
-        join blocks b on b.schedule_id = s.id and b.deleted_at is null
-        left join lateral (
-          select action from progress_log p
-          where p.block_id = b.id and p.action in ('done', 'skip')
-          order by p.at desc limit 1
-        ) last on true
-        where s.user_id = $1 and s.day between $2 and $3
-        order by s.day, b.start_time
-        """, user_id, first, last)
-    return [{**r, "status": r["status"] or "no_answer"} for r in rows]
+
+    plans = await days_between(session, user_id, first, last)
+    return [{
+        "day": plan.day.isoformat(),
+        "title": block.title,
+        "category": block.category,
+        "status": block.status or "no_answer",
+        "snoozed": sum(p.action == "snooze" for p in block.presses),
+    } for plan in plans for block in plan.blocks]
 
 
-async def save_note(pool, user_id, text):
-    await pool.execute(
-        "insert into notes (user_id, body) values ($1, $2)", user_id, text)
+async def save_note(session: AsyncSession, user_id, text: str):
+    session.add(Note(user_id=user_id, body=text))
     return {"saved": True}
 
 
 # ------------------------------------------------------------ for the phone
-async def read_sync(pool, user_id, first, days=7):
-    last = (date.fromisoformat(first) + timedelta(days=days - 1)).isoformat()
-    plans = await pool.fetch(
-        """
-        select id, day, version from schedules
-        where user_id = $1 and day between $2 and $3
-        order by day
-        """, user_id, first, last)
+async def read_sync(session: AsyncSession, user_id, first: date):
+    plans = await days_between(session, user_id, first, first + timedelta(days=6))
 
-    etag = '"' + ",".join(f"{p['day']}:{p['version']}" for p in plans) + '"'
+    etag = '"' + ",".join(f"{p.day}:{p.version}" for p in plans) + '"'
+    days = [{"day": p.day.isoformat(), "version": p.version,
+             "blocks": [as_json(b) for b in p.blocks]} for p in plans]
+    return etag, days
+
+
+async def save_answer(session: AsyncSession, user_id, a: Answer):
+    mine = await session.scalar(
+        select(Block.id)
+        .join(Schedule, Schedule.id == Block.schedule_id)
+        .where(Block.id == a.block_id, Schedule.user_id == user_id))
+    if mine:
+        await session.execute(
+            insert(ProgressLog)
+            .values(user_id=user_id, **a.model_dump())
+            .on_conflict_do_nothing(index_elements=["id"]))
+
+
+async def read_history(session: AsyncSession, user_id, days: int):
+    today = (await local_now(session, user_id)).date()
+    plans = await days_between(session, user_id, today - timedelta(days=days - 1), today)
+
     result = []
-    for p in plans:
-        blocks = await pool.fetch(BLOCKS, p["id"])
-        result.append({"day": p["day"], "version": p["version"],
-                       "blocks": [dict(b) for b in blocks]})
-    return etag, result
-
-
-async def save_answer(pool, user_id, a: Answer):
-    await pool.execute(
-        """
-        insert into progress_log (id, user_id, block_id, action, at)
-        select $1, $2, b.id, $4, $5
-        from blocks b join schedules s on s.id = b.schedule_id
-        where b.id = $3 and s.user_id = $2
-        on conflict (id) do nothing
-        """, a.id, user_id, a.block_id, a.action, a.at)
-
-
-async def read_history(pool, user_id, days):
-    today = (await local_now(pool, user_id)).date()
-    rows = await pool.fetch(
-        """
-        select s.day, count(*) as total,
-          count(*) filter (where last.action = 'done') as done
-        from schedules s
-        join blocks b on b.schedule_id = s.id and b.deleted_at is null
-        left join lateral (
-          select action from progress_log p
-          where p.block_id = b.id and p.action in ('done', 'skip')
-          order by p.at desc limit 1
-        ) last on true
-        where s.user_id = $1 and b.category <> 'break'
-          and s.day between $2 and $3
-        group by s.day
-        order by s.day desc
-        """, user_id, (today - timedelta(days=days - 1)).isoformat(), today.isoformat())
-    return [{**r, "percent_done": round(100 * r["done"] / r["total"])} for r in rows]
+    for plan in reversed(plans):
+        work = [b for b in plan.blocks if b.category != "break"]
+        done = sum(b.status == "done" for b in work)
+        if work:
+            result.append({"day": plan.day.isoformat(), "total": len(work), "done": done,
+                           "percent_done": round(100 * done / len(work))})
+    return result

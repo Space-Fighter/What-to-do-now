@@ -1,29 +1,32 @@
-"""What correct data looks like. Anything else is refused at the door."""
-from datetime import date
+"""What travels in and out. Anything else is refused at the door."""
+from datetime import date, datetime, time
 from typing import Annotated, Literal
 from uuid import UUID
 
-from pydantic import AfterValidator, AwareDatetime, BaseModel, Field, model_validator
+from pydantic import (AwareDatetime, BaseModel, BeforeValidator, ConfigDict, Field,
+                      PlainSerializer, WithJsonSchema, model_validator)
 
 
-def real_date(text: str) -> str:
-    date.fromisoformat(text)  # refuses 2026-02-30
-    return text
+def read_clock(value):
+    if isinstance(value, str):
+        return datetime.strptime(value, "%H:%M").time()
+    return value
 
 
-def real_id(text: str) -> str:
-    return str(UUID(text))
-
-
-Time = Annotated[str, Field(pattern=r"^([01]\d|2[0-3]):[0-5]\d$")]
-Day = Annotated[str, Field(pattern=r"^\d{4}-\d\d-\d\d$"), AfterValidator(real_date)]
-Id = Annotated[str, AfterValidator(real_id)]
+# Outside it is text, such as 09:00. Inside it is a real time.
+Time = Annotated[
+    time,
+    BeforeValidator(read_clock),
+    PlainSerializer(lambda t: t.strftime("%H:%M"), when_used="json"),
+    WithJsonSchema({"type": "string", "description": "HH:MM, like 09:00"}),
+]
+Day = date
 
 Category = Literal["github_project", "leetcode", "contest",
                    "striver_dsa", "college", "break", "other"]
 
 
-class Block(BaseModel):
+class BlockIn(BaseModel):
     start: Time
     end: Time
     title: str = Field(min_length=1, max_length=120)
@@ -46,9 +49,21 @@ class BlockChanges(BaseModel):
     notes: str | None = Field(default=None, max_length=500)
 
 
+class BlockOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: UUID
+    start: Time
+    end: Time
+    title: str
+    category: str
+    notes: str | None
+    status: str | None
+
+
 class Answer(BaseModel):
     """One button press from the phone."""
-    id: Id
-    block_id: Id
+    id: UUID
+    block_id: UUID
     action: Literal["done", "snooze", "skip"]
     at: AwareDatetime

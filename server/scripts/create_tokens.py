@@ -3,26 +3,25 @@
     python -m scripts.create_tokens "Sam" Asia/Kolkata
 """
 import asyncio
-import hashlib
 import secrets
 import sys
 from zoneinfo import ZoneInfo
 
-from src import db
+from src.auth import scramble
+from src.db import Session, engine
+from src.models import ApiToken, User
 
 
 async def create_tokens(name, timezone):
     ZoneInfo(timezone)  # stops here if the name is misspelled
     keys = {kind: secrets.token_urlsafe(32) for kind in ("agent", "device")}
-    async with await db.open_pool() as pool:
-        async with pool.acquire() as conn, conn.transaction():
-            user_id = await conn.fetchval(
-                "insert into users (name, timezone) values ($1, $2) returning id",
-                name, timezone)
-            for kind, key in keys.items():
-                await conn.execute(
-                    "insert into api_tokens (token_hash, user_id, kind) values ($1, $2, $3)",
-                    hashlib.sha256(key.encode()).hexdigest(), user_id, kind)
+    async with Session.begin() as session:
+        me = User(name=name, timezone=timezone)
+        session.add(me)
+        await session.flush()  # now the database knows me, so the keys can point to me
+        for kind, key in keys.items():
+            session.add(ApiToken(token_hash=scramble(key), user_id=me.id, kind=kind))
+    await engine.dispose()
     return keys
 
 
