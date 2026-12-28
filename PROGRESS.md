@@ -31,8 +31,8 @@ Deck: https://claude.ai/artifact/FyaEFEiDGT3XJu2rwMRS2n
 
 ## Left
 
-- [ ] Upload the drawings and publish the 160 slides, then check them in the real viewer.
-- [ ] Rewrite `docs/architecture/ARCHITECTURE.md` and `docs/architecture/README.md` for the new design. Add `app/README.md`.
+- [x] Drawings uploaded, 160 slides live (version 1798482444-a294).
+- [x] ARCHITECTURE.md and the READMEs rewritten; deck checked in the real viewer.
 - [ ] Look at the app's screens in a browser, if it can run there.
 - [ ] Compile the Kotlin code. This needs `dl.google.com`, which the network blocks: ask with `update_environment`, as the last step.
 - [ ] Push. It was refused because the Claude GitHub App isn't connected to the repository.
@@ -44,4 +44,4 @@ Deck: https://claude.ai/artifact/FyaEFEiDGT3XJu2rwMRS2n
 
 ## Next step
 
-Upload the pictures and publish the deck. Commands: `docs/architecture/README.md` and `docs/architecture/tools/deck/`.
+Preview the app screens in a browser (temporary copy outside the repo, with react-native-web and stand-ins for the native parts), fix what looks wrong, then ask for `dl.google.com` and compile the Kotlin.
