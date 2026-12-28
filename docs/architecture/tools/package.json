@@ -1,0 +1,7 @@
+{
+  "name": "daypilot-deck",
+  "private": true,
+  "description": "Builds docs/architecture/architecture.pptx",
+  "scripts": { "build": "node build_deck.js" },
+  "dependencies": { "jszip": "^3.10.1", "pptxgenjs": "4.0.1" }
+}
