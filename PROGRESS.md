@@ -35,7 +35,7 @@ Deck: https://claude.ai/artifact/FyaEFEiDGT3XJu2rwMRS2n
 - [x] ARCHITECTURE.md and the READMEs rewritten; deck checked in the real viewer.
 - [x] App screens checked in a browser with made-up tasks. They are on a slide (161 slides now).
 - [x] Kotlin compiles against the Android 16 system classes, with stand-ins for androidx and Expo.
-- [ ] Full Android build. This needs `dl.google.com`, which the network blocks: ask with `update_environment`, as the last step.
+- [ ] Full Android build. This needs `dl.google.com`, which the network blocks: approved, so it is allowed now. SDK goes in the scratchpad, build in a copy of `app`.
 - [ ] Push. It was refused because the Claude GitHub App isn't connected to the repository.
 - [ ] At the end: cancel the reminders and the scheduled task "Continue DayPilot work", and stop the test Postgres.
 
@@ -45,4 +45,4 @@ Deck: https://claude.ai/artifact/FyaEFEiDGT3XJu2rwMRS2n
 
 ## Next step
 
-Ask for `dl.google.com` with `update_environment`, install the Android SDK outside the repo, run `expo prebuild` in a copy of `app`, and compile the Kotlin.
+Build the APK in a copy of `app` (scratchpad `apk/`), then try the ring in an Android emulator if one can run here.
