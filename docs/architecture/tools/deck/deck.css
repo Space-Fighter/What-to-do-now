@@ -1,8 +1,7 @@
 :root { --bg:#111111; --panel:#1c2026; --line:#363c45; --text:#eceff3; --soft:#b4bcc7; --green:#6bd66b; --blue:#5cb8ff; --yellow:#ffd84d; --coral:#ff8a7a; --orange:#ffa94d; --teal:#4dd4c6; }
-body { font-family:'Lexend', Verdana, sans-serif; color:#eceff3; }
+body { font-family:'IBM Plex Sans', Arial, sans-serif; color:#eceff3; }
 section { background:#111111; color:#eceff3; }
-h2 { position:absolute; left:96px; top:56px; width:1728px; font-family:'Grandstander', 'Trebuchet MS', sans-serif; font-size:52px; font-weight:700; line-height:1.15; color:#eceff3; }
-.short h2 { width:1300px; }
+h2 { position:absolute; left:96px; top:56px; width:1728px; font-family:'IBM Plex Sans', Arial, sans-serif; font-size:52px; font-weight:700; line-height:1.15; color:#eceff3; }
 .cols { position:absolute; left:96px; top:156px; width:1728px; display:flex; gap:56px; }
 .col { display:flex; flex-direction:column; gap:10px; }
 .s28 .t, .s28 li { font-size:28px; line-height:1.38; }
@@ -35,9 +34,13 @@ h2 { position:absolute; left:96px; top:56px; width:1728px; font-family:'Grandsta
 .num { position:absolute; left:1424px; top:1030px; width:400px; font-size:24px; line-height:1.2; text-align:right; color:#b4bcc7; }
 .tag { position:absolute; box-sizing:border-box; background:#ffd84d; color:#111111; border-radius:8px; text-align:center; align-content:center; font-weight:700; font-size:24px; line-height:1; }
 .tag a { color:#111111; }
-.foot a, .num a, .t a, .toc a, .tb a { color:#5cb8ff; }
-.cover h1 { position:absolute; left:128px; top:250px; width:900px; font-family:'Grandstander', 'Trebuchet MS', sans-serif; font-size:150px; font-weight:800; line-height:1; color:#eceff3; }
+.foot a, .num a, .t a, .toc a, .tb a, li a { color:#5cb8ff; }
+.cover h1 { position:absolute; left:128px; top:250px; width:900px; font-family:'IBM Plex Sans', Arial, sans-serif; font-size:150px; font-weight:700; line-height:1; color:#eceff3; }
 .cover .sub { position:absolute; left:128px; top:430px; width:800px; font-size:38px; line-height:1.4; color:#b4bcc7; }
-.chap .big { position:absolute; left:128px; top:330px; width:260px; height:260px; border-radius:60px; font-family:'Grandstander', 'Trebuchet MS', sans-serif; font-size:170px; font-weight:800; line-height:1; text-align:center; align-content:center; color:#111111; }
+.chap .big { position:absolute; left:128px; top:330px; width:260px; height:260px; border-radius:60px; font-family:'IBM Plex Sans', Arial, sans-serif; font-size:170px; font-weight:700; line-height:1; text-align:center; align-content:center; color:#111111; }
 .chap h2 { left:460px; top:340px; width:1364px; font-size:80px; }
 .chap .sub { position:absolute; left:460px; top:480px; width:1240px; font-size:34px; line-height:1.45; color:#b4bcc7; }
+.strip { position:absolute; left:96px; top:138px; width:1728px; display:flex; gap:0px; align-items:center; }
+.strip p { box-sizing:border-box; border-radius:12px; padding:9px 20px; font-size:26px; line-height:1.2; background:#22252b; color:#b4bcc7; }
+.strip .here { background:#ffd84d; color:#111111; font-weight:700; }
+.strip .to { background:transparent; color:#ffd84d; padding:9px 14px; font-weight:700; }

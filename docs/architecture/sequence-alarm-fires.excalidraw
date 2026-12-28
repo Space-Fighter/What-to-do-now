@@ -32,7 +32,7 @@
    "customData": {
     "generated": true
    },
-   "name": "1 · Sequence: an alarm fires"
+   "name": "1 · Sequence: an alarm rings"
   },
   {
    "id": "sequence-alarm-fires.title",
@@ -63,8 +63,8 @@
    "customData": {
     "generated": true
    },
-   "text": "Sequence: an alarm fires",
-   "originalText": "Sequence: an alarm fires",
+   "text": "Sequence: an alarm rings",
+   "originalText": "Sequence: an alarm rings",
    "fontSize": 34,
    "fontFamily": 1,
    "textAlign": "left",
@@ -115,9 +115,9 @@
   {
    "id": "sequence-alarm-fires.an",
    "type": "rectangle",
-   "x": 40,
+   "x": 30,
    "y": 130,
-   "width": 230,
+   "width": 220,
    "height": 70,
    "angle": 0,
    "strokeColor": "#495057",
@@ -152,10 +152,10 @@
   {
    "id": "sequence-alarm-fires.an:label",
    "type": "text",
-   "x": 122.52000000000001,
-   "y": 155.0,
-   "width": 64.96,
-   "height": 20.0,
+   "x": 77.36000000000001,
+   "y": 150.0,
+   "width": 125.27999999999999,
+   "height": 30.0,
    "angle": 0,
    "strokeColor": "#1e1e1e",
    "backgroundColor": "transparent",
@@ -178,9 +178,9 @@
    "customData": {
     "generated": true
    },
-   "text": "Android",
-   "originalText": "Android",
-   "fontSize": 16,
+   "text": "The phone",
+   "originalText": "The phone",
+   "fontSize": 24,
    "fontFamily": 1,
    "textAlign": "center",
    "verticalAlign": "middle",
@@ -191,10 +191,10 @@
   {
    "id": "sequence-alarm-fires.an:life",
    "type": "line",
-   "x": 155.0,
+   "x": 140.0,
    "y": 200,
    "width": 0,
-   "height": 630,
+   "height": 655,
    "angle": 0,
    "strokeColor": "#495057",
    "backgroundColor": "transparent",
@@ -224,7 +224,7 @@
     ],
     [
      0,
-     630
+     655
     ]
    ],
    "lastCommittedPoint": null,
@@ -236,9 +236,9 @@
   {
    "id": "sequence-alarm-fires.ap",
    "type": "rectangle",
-   "x": 350,
+   "x": 370,
    "y": 130,
-   "width": 230,
+   "width": 220,
    "height": 70,
    "angle": 0,
    "strokeColor": "#1971c2",
@@ -273,10 +273,10 @@
   {
    "id": "sequence-alarm-fires.ap:label",
    "type": "text",
-   "x": 409.32,
-   "y": 155.0,
+   "x": 424.32,
+   "y": 150.0,
    "width": 111.35999999999999,
-   "height": 20.0,
+   "height": 30.0,
    "angle": 0,
    "strokeColor": "#1e1e1e",
    "backgroundColor": "transparent",
@@ -299,9 +299,9 @@
    "customData": {
     "generated": true
    },
-   "text": "DayPilot app",
-   "originalText": "DayPilot app",
-   "fontSize": 16,
+   "text": "DayPilot",
+   "originalText": "DayPilot",
+   "fontSize": 24,
    "fontFamily": 1,
    "textAlign": "center",
    "verticalAlign": "middle",
@@ -312,10 +312,10 @@
   {
    "id": "sequence-alarm-fires.ap:life",
    "type": "line",
-   "x": 465.0,
+   "x": 480.0,
    "y": 200,
    "width": 0,
-   "height": 630,
+   "height": 655,
    "angle": 0,
    "strokeColor": "#1971c2",
    "backgroundColor": "transparent",
@@ -345,7 +345,7 @@
     ],
     [
      0,
-     630
+     655
     ]
    ],
    "lastCommittedPoint": null,
@@ -357,9 +357,9 @@
   {
    "id": "sequence-alarm-fires.me",
    "type": "rectangle",
-   "x": 670,
+   "x": 710,
    "y": 130,
-   "width": 230,
+   "width": 220,
    "height": 70,
    "angle": 0,
    "strokeColor": "#a61e4d",
@@ -394,10 +394,10 @@
   {
    "id": "sequence-alarm-fires.me:label",
    "type": "text",
-   "x": 775.72,
-   "y": 155.0,
-   "width": 18.56,
-   "height": 20.0,
+   "x": 806.08,
+   "y": 150.0,
+   "width": 27.839999999999996,
+   "height": 30.0,
    "angle": 0,
    "strokeColor": "#1e1e1e",
    "backgroundColor": "transparent",
@@ -422,7 +422,7 @@
    },
    "text": "Me",
    "originalText": "Me",
-   "fontSize": 16,
+   "fontSize": 24,
    "fontFamily": 1,
    "textAlign": "center",
    "verticalAlign": "middle",
@@ -433,10 +433,10 @@
   {
    "id": "sequence-alarm-fires.me:life",
    "type": "line",
-   "x": 785.0,
+   "x": 820.0,
    "y": 200,
    "width": 0,
-   "height": 630,
+   "height": 655,
    "angle": 0,
    "strokeColor": "#a61e4d",
    "backgroundColor": "transparent",
@@ -466,7 +466,7 @@
     ],
     [
      0,
-     630
+     655
     ]
    ],
    "lastCommittedPoint": null,
@@ -478,9 +478,9 @@
   {
    "id": "sequence-alarm-fires.sv",
    "type": "rectangle",
-   "x": 990,
+   "x": 1050,
    "y": 130,
-   "width": 230,
+   "width": 220,
    "height": 70,
    "angle": 0,
    "strokeColor": "#0c8599",
@@ -515,10 +515,10 @@
   {
    "id": "sequence-alarm-fires.sv:label",
    "type": "text",
-   "x": 1077.16,
-   "y": 155.0,
-   "width": 55.67999999999999,
-   "height": 20.0,
+   "x": 1118.24,
+   "y": 150.0,
+   "width": 83.52,
+   "height": 30.0,
    "angle": 0,
    "strokeColor": "#1e1e1e",
    "backgroundColor": "transparent",
@@ -543,7 +543,7 @@
    },
    "text": "Server",
    "originalText": "Server",
-   "fontSize": 16,
+   "fontSize": 24,
    "fontFamily": 1,
    "textAlign": "center",
    "verticalAlign": "middle",
@@ -554,10 +554,10 @@
   {
    "id": "sequence-alarm-fires.sv:life",
    "type": "line",
-   "x": 1105.0,
+   "x": 1160.0,
    "y": 200,
    "width": 0,
-   "height": 630,
+   "height": 655,
    "angle": 0,
    "strokeColor": "#0c8599",
    "backgroundColor": "transparent",
@@ -587,7 +587,7 @@
     ],
     [
      0,
-     630
+     655
     ]
    ],
    "lastCommittedPoint": null,
@@ -599,9 +599,9 @@
   {
    "id": "sequence-alarm-fires.cl",
    "type": "rectangle",
-   "x": 1330,
+   "x": 1390,
    "y": 130,
-   "width": 230,
+   "width": 220,
    "height": 70,
    "angle": 0,
    "strokeColor": "#e67700",
@@ -636,10 +636,10 @@
   {
    "id": "sequence-alarm-fires.cl:label",
    "type": "text",
-   "x": 1417.16,
-   "y": 155.0,
-   "width": 55.67999999999999,
-   "height": 20.0,
+   "x": 1458.24,
+   "y": 150.0,
+   "width": 83.52,
+   "height": 30.0,
    "angle": 0,
    "strokeColor": "#1e1e1e",
    "backgroundColor": "transparent",
@@ -664,7 +664,7 @@
    },
    "text": "Claude",
    "originalText": "Claude",
-   "fontSize": 16,
+   "fontSize": 24,
    "fontFamily": 1,
    "textAlign": "center",
    "verticalAlign": "middle",
@@ -675,10 +675,10 @@
   {
    "id": "sequence-alarm-fires.cl:life",
    "type": "line",
-   "x": 1445.0,
+   "x": 1500.0,
    "y": 200,
    "width": 0,
-   "height": 630,
+   "height": 655,
    "angle": 0,
    "strokeColor": "#e67700",
    "backgroundColor": "transparent",
@@ -708,7 +708,7 @@
     ],
     [
      0,
-     630
+     655
     ]
    ],
    "lastCommittedPoint": null,
@@ -720,9 +720,9 @@
   {
    "id": "sequence-alarm-fires._1",
    "type": "arrow",
-   "x": 155.0,
-   "y": 260,
-   "width": 310.0,
+   "x": 140.0,
+   "y": 270,
+   "width": 340.0,
    "height": 0,
    "angle": 0,
    "strokeColor": "#1e1e1e",
@@ -752,7 +752,7 @@
      0
     ],
     [
-     310.0,
+     340.0,
      0
     ]
    ],
@@ -765,10 +765,10 @@
   {
    "id": "sequence-alarm-fires._1:label",
    "type": "text",
-   "x": 236.92000000000002,
-   "y": 233.5,
-   "width": 146.16,
-   "height": 22.5,
+   "x": 212.56,
+   "y": 236.0,
+   "width": 194.88,
+   "height": 30.0,
    "angle": 0,
    "strokeColor": "#495057",
    "backgroundColor": "transparent",
@@ -793,7 +793,7 @@
    },
    "text": "1. it is 09:00",
    "originalText": "1. it is 09:00",
-   "fontSize": 18,
+   "fontSize": 24,
    "fontFamily": 1,
    "textAlign": "center",
    "verticalAlign": "top",
@@ -804,9 +804,9 @@
   {
    "id": "sequence-alarm-fires._2",
    "type": "arrow",
-   "x": 465.0,
-   "y": 315,
-   "width": 320.0,
+   "x": 480.0,
+   "y": 335,
+   "width": 340.0,
    "height": 0,
    "angle": 0,
    "strokeColor": "#1e1e1e",
@@ -836,7 +836,7 @@
      0
     ],
     [
-     320.0,
+     340.0,
      0
     ]
    ],
@@ -849,10 +849,10 @@
   {
    "id": "sequence-alarm-fires._2:label",
    "type": "text",
-   "x": 494.5,
-   "y": 288.5,
-   "width": 261.0,
-   "height": 22.5,
+   "x": 594.32,
+   "y": 301.0,
+   "width": 111.35999999999999,
+   "height": 30.0,
    "angle": 0,
    "strokeColor": "#495057",
    "backgroundColor": "transparent",
@@ -875,9 +875,9 @@
    "customData": {
     "generated": true
    },
-   "text": "2. full screen + ringtone",
-   "originalText": "2. full screen + ringtone",
-   "fontSize": 18,
+   "text": "2. rings",
+   "originalText": "2. rings",
+   "fontSize": 24,
    "fontFamily": 1,
    "textAlign": "center",
    "verticalAlign": "top",
@@ -888,9 +888,9 @@
   {
    "id": "sequence-alarm-fires._3",
    "type": "arrow",
-   "x": 465.0,
-   "y": 370,
-   "width": 320.0,
+   "x": 480.0,
+   "y": 400,
+   "width": 340.0,
    "height": 0,
    "angle": 0,
    "strokeColor": "#1e1e1e",
@@ -920,7 +920,7 @@
      0
     ],
     [
-     320.0,
+     340.0,
      0
     ]
    ],
@@ -933,10 +933,10 @@
   {
    "id": "sequence-alarm-fires._3:label",
    "type": "text",
-   "x": 531.04,
-   "y": 343.5,
-   "width": 187.92,
-   "height": 22.5,
+   "x": 524.72,
+   "y": 366.0,
+   "width": 250.55999999999997,
+   "height": 30.0,
    "angle": 0,
    "strokeColor": "#495057",
    "backgroundColor": "transparent",
@@ -961,7 +961,7 @@
    },
    "text": "3. speaks the task",
    "originalText": "3. speaks the task",
-   "fontSize": 18,
+   "fontSize": 24,
    "fontFamily": 1,
    "textAlign": "center",
    "verticalAlign": "top",
@@ -972,9 +972,9 @@
   {
    "id": "sequence-alarm-fires._4",
    "type": "arrow",
-   "x": 785.0,
-   "y": 425,
-   "width": 320.0,
+   "x": 820.0,
+   "y": 465,
+   "width": 340.0,
    "height": 0,
    "angle": 0,
    "strokeColor": "#1e1e1e",
@@ -1004,7 +1004,7 @@
      0
     ],
     [
-     -320.0,
+     -340.0,
      0
     ]
    ],
@@ -1017,10 +1017,10 @@
   {
    "id": "sequence-alarm-fires._4:label",
    "type": "text",
-   "x": 562.36,
-   "y": 398.5,
-   "width": 125.27999999999999,
-   "height": 22.5,
+   "x": 545.6,
+   "y": 431.0,
+   "width": 208.79999999999998,
+   "height": 30.0,
    "angle": 0,
    "strokeColor": "#495057",
    "backgroundColor": "transparent",
@@ -1043,9 +1043,9 @@
    "customData": {
     "generated": true
    },
-   "text": "4. taps Done",
-   "originalText": "4. taps Done",
-   "fontSize": 18,
+   "text": "4. I press Done",
+   "originalText": "4. I press Done",
+   "fontSize": 24,
    "fontFamily": 1,
    "textAlign": "center",
    "verticalAlign": "top",
@@ -1056,10 +1056,10 @@
   {
    "id": "sequence-alarm-fires.save",
    "type": "rectangle",
-   "x": 325,
-   "y": 450,
+   "x": 340,
+   "y": 490,
    "width": 280,
-   "height": 56,
+   "height": 64,
    "angle": 0,
    "strokeColor": "#2f9e44",
    "backgroundColor": "#b2f2bb",
@@ -1093,10 +1093,10 @@
   {
    "id": "sequence-alarm-fires.save:label",
    "type": "text",
-   "x": 372.2,
-   "y": 465.5,
-   "width": 185.6,
-   "height": 25.0,
+   "x": 364.0,
+   "y": 506.375,
+   "width": 231.99999999999997,
+   "height": 31.25,
    "angle": 0,
    "strokeColor": "#1e1e1e",
    "backgroundColor": "transparent",
@@ -1121,7 +1121,7 @@
    },
    "text": "5. save on phone",
    "originalText": "5. save on phone",
-   "fontSize": 20,
+   "fontSize": 25,
    "fontFamily": 1,
    "textAlign": "center",
    "verticalAlign": "middle",
@@ -1132,9 +1132,9 @@
   {
    "id": "sequence-alarm-fires._5",
    "type": "arrow",
-   "x": 465.0,
-   "y": 565,
-   "width": 640.0,
+   "x": 480.0,
+   "y": 615,
+   "width": 680.0,
    "height": 0,
    "angle": 0,
    "strokeColor": "#1e1e1e",
@@ -1164,7 +1164,7 @@
      0
     ],
     [
-     640.0,
+     680.0,
      0
     ]
    ],
@@ -1177,10 +1177,10 @@
   {
    "id": "sequence-alarm-fires._5:label",
    "type": "text",
-   "x": 550.1,
-   "y": 538.5,
-   "width": 469.79999999999995,
-   "height": 22.5,
+   "x": 548.56,
+   "y": 581.0,
+   "width": 542.88,
+   "height": 30.0,
    "angle": 0,
    "strokeColor": "#495057",
    "backgroundColor": "transparent",
@@ -1203,9 +1203,9 @@
    "customData": {
     "generated": true
    },
-   "text": "6. POST /v1/progress (retried until it works)",
-   "originalText": "6. POST /v1/progress (retried until it works)",
-   "fontSize": 18,
+   "text": "6. send it (tried again until it works)",
+   "originalText": "6. send it (tried again until it works)",
+   "fontSize": 24,
    "fontFamily": 1,
    "textAlign": "center",
    "verticalAlign": "top",
@@ -1216,9 +1216,9 @@
   {
    "id": "sequence-alarm-fires._6",
    "type": "arrow",
-   "x": 1105.0,
-   "y": 620,
-   "width": 640.0,
+   "x": 1160.0,
+   "y": 680,
+   "width": 680.0,
    "height": 0,
    "angle": 0,
    "strokeColor": "#1e1e1e",
@@ -1248,7 +1248,7 @@
      0
     ],
     [
-     -640.0,
+     -680.0,
      0
     ]
    ],
@@ -1261,10 +1261,10 @@
   {
    "id": "sequence-alarm-fires._6:label",
    "type": "text",
-   "x": 743.24,
-   "y": 593.5,
-   "width": 83.52,
-   "height": 22.5,
+   "x": 764.32,
+   "y": 646.0,
+   "width": 111.35999999999999,
+   "height": 30.0,
    "angle": 0,
    "strokeColor": "#495057",
    "backgroundColor": "transparent",
@@ -1289,7 +1289,7 @@
    },
    "text": "7. saved",
    "originalText": "7. saved",
-   "fontSize": 18,
+   "fontSize": 24,
    "fontFamily": 1,
    "textAlign": "center",
    "verticalAlign": "top",
@@ -1300,8 +1300,8 @@
   {
    "id": "sequence-alarm-fires._7",
    "type": "arrow",
-   "x": 1445.0,
-   "y": 690,
+   "x": 1500.0,
+   "y": 745,
    "width": 340.0,
    "height": 0,
    "angle": 0,
@@ -1345,10 +1345,10 @@
   {
    "id": "sequence-alarm-fires._7:label",
    "type": "text",
-   "x": 1196.7,
-   "y": 663.5,
-   "width": 156.6,
-   "height": 22.5,
+   "x": 1225.6,
+   "y": 711.0,
+   "width": 208.79999999999998,
+   "height": 30.0,
    "angle": 0,
    "strokeColor": "#495057",
    "backgroundColor": "transparent",
@@ -1373,7 +1373,7 @@
    },
    "text": "8. get_progress",
    "originalText": "8. get_progress",
-   "fontSize": 18,
+   "fontSize": 24,
    "fontFamily": 1,
    "textAlign": "center",
    "verticalAlign": "top",
@@ -1384,8 +1384,8 @@
   {
    "id": "sequence-alarm-fires._8",
    "type": "arrow",
-   "x": 1105.0,
-   "y": 745,
+   "x": 1160.0,
+   "y": 805,
    "width": 340.0,
    "height": 0,
    "angle": 0,
@@ -1429,10 +1429,10 @@
   {
    "id": "sequence-alarm-fires._8:label",
    "type": "text",
-   "x": 1165.38,
-   "y": 718.5,
-   "width": 219.23999999999998,
-   "height": 22.5,
+   "x": 1197.76,
+   "y": 771.0,
+   "width": 264.47999999999996,
+   "height": 30.0,
    "angle": 0,
    "strokeColor": "#495057",
    "backgroundColor": "transparent",
@@ -1455,9 +1455,9 @@
    "customData": {
     "generated": true
    },
-   "text": "9. done / skipped / %",
-   "originalText": "9. done / skipped / %",
-   "fontSize": 18,
+   "text": "9. done, skipped...",
+   "originalText": "9. done, skipped...",
+   "fontSize": 24,
    "fontFamily": 1,
    "textAlign": "center",
    "verticalAlign": "top",
@@ -1466,51 +1466,14 @@
    "autoResize": true
   },
   {
-   "id": "sequence-alarm-fires.n",
-   "type": "rectangle",
-   "x": 40,
-   "y": 850,
-   "width": 1560,
-   "height": 85,
-   "angle": 0,
-   "strokeColor": "#e67700",
-   "backgroundColor": "#ffec99",
-   "fillStyle": "solid",
-   "strokeWidth": 2,
-   "strokeStyle": "solid",
-   "roughness": 1,
-   "opacity": 100,
-   "groupIds": [],
-   "frameId": "sequence-alarm-fires.frame",
-   "roundness": {
-    "type": 3
-   },
-   "seed": 1066116986,
-   "version": 1,
-   "versionNonce": 1020367955,
-   "isDeleted": false,
-   "boundElements": [
-    {
-     "type": "text",
-     "id": "sequence-alarm-fires.n:label"
-    }
-   ],
-   "updated": 1,
-   "link": null,
-   "locked": false,
-   "customData": {
-    "generated": true
-   }
-  },
-  {
-   "id": "sequence-alarm-fires.n:label",
+   "id": "sequence-alarm-fires._9",
    "type": "text",
-   "x": 54,
-   "y": 870.0,
-   "width": 1012.68,
-   "height": 45.0,
+   "x": 30,
+   "y": 885,
+   "width": 1350.24,
+   "height": 30.0,
    "angle": 0,
-   "strokeColor": "#1e1e1e",
+   "strokeColor": "#495057",
    "backgroundColor": "transparent",
    "fillStyle": "solid",
    "strokeWidth": 2,
@@ -1520,9 +1483,9 @@
    "groupIds": [],
    "frameId": "sequence-alarm-fires.frame",
    "roundness": null,
-   "seed": 227174049,
+   "seed": 356192927,
    "version": 1,
-   "versionNonce": 1590218337,
+   "versionNonce": 345866836,
    "isDeleted": false,
    "boundElements": null,
    "updated": 1,
@@ -1531,629 +1494,13 @@
    "customData": {
     "generated": true
    },
-   "text": "Snooze: logged, and the same alarm rings again 10 minutes later.   Skip: logged, the alarm stops.\nNo answer for 3 minutes: the sound stops, a notification stays, and Claude sees \"no answer\".",
-   "originalText": "Snooze: logged, and the same alarm rings again 10 minutes later.   Skip: logged, the alarm stops.\nNo answer for 3 minutes: the sound stops, a notification stays, and Claude sees \"no answer\".",
-   "fontSize": 18,
+   "text": "On an iPhone with iOS 26, the voice starts when I open the alarm. On Android it speaks by itself.",
+   "originalText": "On an iPhone with iOS 26, the voice starts when I open the alarm. On Android it speaks by itself.",
+   "fontSize": 24,
    "fontFamily": 1,
    "textAlign": "left",
-   "verticalAlign": "middle",
-   "containerId": "sequence-alarm-fires.n",
-   "lineHeight": 1.25,
-   "autoResize": true
-  },
-  {
-   "id": "sequence-alarm-fires.tag:A6:8",
-   "type": "rectangle",
-   "x": 413,
-   "y": 267,
-   "width": 42,
-   "height": 26,
-   "angle": 0,
-   "strokeColor": "#1e1e1e",
-   "backgroundColor": "#1e1e1e",
-   "fillStyle": "solid",
-   "strokeWidth": 1,
-   "strokeStyle": "solid",
-   "roughness": 0,
-   "opacity": 100,
-   "groupIds": [],
-   "frameId": "sequence-alarm-fires.frame",
-   "roundness": {
-    "type": 3
-   },
-   "seed": 1978305219,
-   "version": 1,
-   "versionNonce": 963234645,
-   "isDeleted": false,
-   "boundElements": [
-    {
-     "type": "text",
-     "id": "sequence-alarm-fires.tag:A6:8:label"
-    }
-   ],
-   "updated": 1,
-   "link": null,
-   "locked": false,
-   "customData": {
-    "generated": true,
-    "tag": "A6"
-   }
-  },
-  {
-   "id": "sequence-alarm-fires.tag:A6:8:label",
-   "type": "text",
-   "x": 425.2,
-   "y": 270.0,
-   "width": 17.6,
-   "height": 20.0,
-   "angle": 0,
-   "strokeColor": "#ffffff",
-   "backgroundColor": "transparent",
-   "fillStyle": "solid",
-   "strokeWidth": 2,
-   "strokeStyle": "solid",
-   "roughness": 1,
-   "opacity": 100,
-   "groupIds": [],
-   "frameId": "sequence-alarm-fires.frame",
-   "roundness": null,
-   "seed": 2005489626,
-   "version": 1,
-   "versionNonce": 1153525494,
-   "isDeleted": false,
-   "boundElements": null,
-   "updated": 1,
-   "link": null,
-   "locked": false,
-   "customData": {
-    "generated": true
-   },
-   "text": "A6",
-   "originalText": "A6",
-   "fontSize": 16,
-   "fontFamily": 2,
-   "textAlign": "center",
-   "verticalAlign": "middle",
-   "containerId": "sequence-alarm-fires.tag:A6:8",
-   "lineHeight": 1.25,
-   "autoResize": true
-  },
-  {
-   "id": "sequence-alarm-fires.tag:A8:9",
-   "type": "rectangle",
-   "x": 476,
-   "y": 322,
-   "width": 42,
-   "height": 26,
-   "angle": 0,
-   "strokeColor": "#1e1e1e",
-   "backgroundColor": "#1e1e1e",
-   "fillStyle": "solid",
-   "strokeWidth": 1,
-   "strokeStyle": "solid",
-   "roughness": 0,
-   "opacity": 100,
-   "groupIds": [],
-   "frameId": "sequence-alarm-fires.frame",
-   "roundness": {
-    "type": 3
-   },
-   "seed": 141793119,
-   "version": 1,
-   "versionNonce": 992551827,
-   "isDeleted": false,
-   "boundElements": [
-    {
-     "type": "text",
-     "id": "sequence-alarm-fires.tag:A8:9:label"
-    }
-   ],
-   "updated": 1,
-   "link": null,
-   "locked": false,
-   "customData": {
-    "generated": true,
-    "tag": "A8"
-   }
-  },
-  {
-   "id": "sequence-alarm-fires.tag:A8:9:label",
-   "type": "text",
-   "x": 488.2,
-   "y": 325.0,
-   "width": 17.6,
-   "height": 20.0,
-   "angle": 0,
-   "strokeColor": "#ffffff",
-   "backgroundColor": "transparent",
-   "fillStyle": "solid",
-   "strokeWidth": 2,
-   "strokeStyle": "solid",
-   "roughness": 1,
-   "opacity": 100,
-   "groupIds": [],
-   "frameId": "sequence-alarm-fires.frame",
-   "roundness": null,
-   "seed": 423397376,
-   "version": 1,
-   "versionNonce": 816297979,
-   "isDeleted": false,
-   "boundElements": null,
-   "updated": 1,
-   "link": null,
-   "locked": false,
-   "customData": {
-    "generated": true
-   },
-   "text": "A8",
-   "originalText": "A8",
-   "fontSize": 16,
-   "fontFamily": 2,
-   "textAlign": "center",
-   "verticalAlign": "middle",
-   "containerId": "sequence-alarm-fires.tag:A8:9",
-   "lineHeight": 1.25,
-   "autoResize": true
-  },
-  {
-   "id": "sequence-alarm-fires.tag:A9:10",
-   "type": "rectangle",
-   "x": 476,
-   "y": 377,
-   "width": 42,
-   "height": 26,
-   "angle": 0,
-   "strokeColor": "#1e1e1e",
-   "backgroundColor": "#1e1e1e",
-   "fillStyle": "solid",
-   "strokeWidth": 1,
-   "strokeStyle": "solid",
-   "roughness": 0,
-   "opacity": 100,
-   "groupIds": [],
-   "frameId": "sequence-alarm-fires.frame",
-   "roundness": {
-    "type": 3
-   },
-   "seed": 300706964,
-   "version": 1,
-   "versionNonce": 2104948742,
-   "isDeleted": false,
-   "boundElements": [
-    {
-     "type": "text",
-     "id": "sequence-alarm-fires.tag:A9:10:label"
-    }
-   ],
-   "updated": 1,
-   "link": null,
-   "locked": false,
-   "customData": {
-    "generated": true,
-    "tag": "A9"
-   }
-  },
-  {
-   "id": "sequence-alarm-fires.tag:A9:10:label",
-   "type": "text",
-   "x": 488.2,
-   "y": 380.0,
-   "width": 17.6,
-   "height": 20.0,
-   "angle": 0,
-   "strokeColor": "#ffffff",
-   "backgroundColor": "transparent",
-   "fillStyle": "solid",
-   "strokeWidth": 2,
-   "strokeStyle": "solid",
-   "roughness": 1,
-   "opacity": 100,
-   "groupIds": [],
-   "frameId": "sequence-alarm-fires.frame",
-   "roundness": null,
-   "seed": 816980960,
-   "version": 1,
-   "versionNonce": 1423899420,
-   "isDeleted": false,
-   "boundElements": null,
-   "updated": 1,
-   "link": null,
-   "locked": false,
-   "customData": {
-    "generated": true
-   },
-   "text": "A9",
-   "originalText": "A9",
-   "fontSize": 16,
-   "fontFamily": 2,
-   "textAlign": "center",
-   "verticalAlign": "middle",
-   "containerId": "sequence-alarm-fires.tag:A9:10",
-   "lineHeight": 1.25,
-   "autoResize": true
-  },
-  {
-   "id": "sequence-alarm-fires.tag:A3:11",
-   "type": "rectangle",
-   "x": 555,
-   "y": 437,
-   "width": 42,
-   "height": 26,
-   "angle": 0,
-   "strokeColor": "#1e1e1e",
-   "backgroundColor": "#1e1e1e",
-   "fillStyle": "solid",
-   "strokeWidth": 1,
-   "strokeStyle": "solid",
-   "roughness": 0,
-   "opacity": 100,
-   "groupIds": [],
-   "frameId": "sequence-alarm-fires.frame",
-   "roundness": {
-    "type": 3
-   },
-   "seed": 156679266,
-   "version": 1,
-   "versionNonce": 1096754856,
-   "isDeleted": false,
-   "boundElements": [
-    {
-     "type": "text",
-     "id": "sequence-alarm-fires.tag:A3:11:label"
-    }
-   ],
-   "updated": 1,
-   "link": null,
-   "locked": false,
-   "customData": {
-    "generated": true,
-    "tag": "A3"
-   }
-  },
-  {
-   "id": "sequence-alarm-fires.tag:A3:11:label",
-   "type": "text",
-   "x": 567.2,
-   "y": 440.0,
-   "width": 17.6,
-   "height": 20.0,
-   "angle": 0,
-   "strokeColor": "#ffffff",
-   "backgroundColor": "transparent",
-   "fillStyle": "solid",
-   "strokeWidth": 2,
-   "strokeStyle": "solid",
-   "roughness": 1,
-   "opacity": 100,
-   "groupIds": [],
-   "frameId": "sequence-alarm-fires.frame",
-   "roundness": null,
-   "seed": 31963300,
-   "version": 1,
-   "versionNonce": 223743094,
-   "isDeleted": false,
-   "boundElements": null,
-   "updated": 1,
-   "link": null,
-   "locked": false,
-   "customData": {
-    "generated": true
-   },
-   "text": "A3",
-   "originalText": "A3",
-   "fontSize": 16,
-   "fontFamily": 2,
-   "textAlign": "center",
-   "verticalAlign": "middle",
-   "containerId": "sequence-alarm-fires.tag:A3:11",
-   "lineHeight": 1.25,
-   "autoResize": true
-  },
-  {
-   "id": "sequence-alarm-fires.tag:A2:12",
-   "type": "rectangle",
-   "x": 518,
-   "y": 572,
-   "width": 42,
-   "height": 26,
-   "angle": 0,
-   "strokeColor": "#1e1e1e",
-   "backgroundColor": "#1e1e1e",
-   "fillStyle": "solid",
-   "strokeWidth": 1,
-   "strokeStyle": "solid",
-   "roughness": 0,
-   "opacity": 100,
-   "groupIds": [],
-   "frameId": "sequence-alarm-fires.frame",
-   "roundness": {
-    "type": 3
-   },
-   "seed": 686000833,
-   "version": 1,
-   "versionNonce": 507038531,
-   "isDeleted": false,
-   "boundElements": [
-    {
-     "type": "text",
-     "id": "sequence-alarm-fires.tag:A2:12:label"
-    }
-   ],
-   "updated": 1,
-   "link": null,
-   "locked": false,
-   "customData": {
-    "generated": true,
-    "tag": "A2"
-   }
-  },
-  {
-   "id": "sequence-alarm-fires.tag:A2:12:label",
-   "type": "text",
-   "x": 530.2,
-   "y": 575.0,
-   "width": 17.6,
-   "height": 20.0,
-   "angle": 0,
-   "strokeColor": "#ffffff",
-   "backgroundColor": "transparent",
-   "fillStyle": "solid",
-   "strokeWidth": 2,
-   "strokeStyle": "solid",
-   "roughness": 1,
-   "opacity": 100,
-   "groupIds": [],
-   "frameId": "sequence-alarm-fires.frame",
-   "roundness": null,
-   "seed": 1607321858,
-   "version": 1,
-   "versionNonce": 513834765,
-   "isDeleted": false,
-   "boundElements": null,
-   "updated": 1,
-   "link": null,
-   "locked": false,
-   "customData": {
-    "generated": true
-   },
-   "text": "A2",
-   "originalText": "A2",
-   "fontSize": 16,
-   "fontFamily": 2,
-   "textAlign": "center",
-   "verticalAlign": "middle",
-   "containerId": "sequence-alarm-fires.tag:A2:12",
-   "lineHeight": 1.25,
-   "autoResize": true
-  },
-  {
-   "id": "sequence-alarm-fires.tag:S8:13",
-   "type": "rectangle",
-   "x": 1053,
-   "y": 627,
-   "width": 42,
-   "height": 26,
-   "angle": 0,
-   "strokeColor": "#1e1e1e",
-   "backgroundColor": "#1e1e1e",
-   "fillStyle": "solid",
-   "strokeWidth": 1,
-   "strokeStyle": "solid",
-   "roughness": 0,
-   "opacity": 100,
-   "groupIds": [],
-   "frameId": "sequence-alarm-fires.frame",
-   "roundness": {
-    "type": 3
-   },
-   "seed": 712613553,
-   "version": 1,
-   "versionNonce": 693327571,
-   "isDeleted": false,
-   "boundElements": [
-    {
-     "type": "text",
-     "id": "sequence-alarm-fires.tag:S8:13:label"
-    }
-   ],
-   "updated": 1,
-   "link": null,
-   "locked": false,
-   "customData": {
-    "generated": true,
-    "tag": "S8"
-   }
-  },
-  {
-   "id": "sequence-alarm-fires.tag:S8:13:label",
-   "type": "text",
-   "x": 1065.2,
-   "y": 630.0,
-   "width": 17.6,
-   "height": 20.0,
-   "angle": 0,
-   "strokeColor": "#ffffff",
-   "backgroundColor": "transparent",
-   "fillStyle": "solid",
-   "strokeWidth": 2,
-   "strokeStyle": "solid",
-   "roughness": 1,
-   "opacity": 100,
-   "groupIds": [],
-   "frameId": "sequence-alarm-fires.frame",
-   "roundness": null,
-   "seed": 402796409,
-   "version": 1,
-   "versionNonce": 672091210,
-   "isDeleted": false,
-   "boundElements": null,
-   "updated": 1,
-   "link": null,
-   "locked": false,
-   "customData": {
-    "generated": true
-   },
-   "text": "S8",
-   "originalText": "S8",
-   "fontSize": 16,
-   "fontFamily": 2,
-   "textAlign": "center",
-   "verticalAlign": "middle",
-   "containerId": "sequence-alarm-fires.tag:S8:13",
-   "lineHeight": 1.25,
-   "autoResize": true
-  },
-  {
-   "id": "sequence-alarm-fires.tag:S9:14",
-   "type": "rectangle",
-   "x": 1388,
-   "y": 697,
-   "width": 42,
-   "height": 26,
-   "angle": 0,
-   "strokeColor": "#1e1e1e",
-   "backgroundColor": "#1e1e1e",
-   "fillStyle": "solid",
-   "strokeWidth": 1,
-   "strokeStyle": "solid",
-   "roughness": 0,
-   "opacity": 100,
-   "groupIds": [],
-   "frameId": "sequence-alarm-fires.frame",
-   "roundness": {
-    "type": 3
-   },
-   "seed": 211905643,
-   "version": 1,
-   "versionNonce": 1483339495,
-   "isDeleted": false,
-   "boundElements": [
-    {
-     "type": "text",
-     "id": "sequence-alarm-fires.tag:S9:14:label"
-    }
-   ],
-   "updated": 1,
-   "link": null,
-   "locked": false,
-   "customData": {
-    "generated": true,
-    "tag": "S9"
-   }
-  },
-  {
-   "id": "sequence-alarm-fires.tag:S9:14:label",
-   "type": "text",
-   "x": 1400.2,
-   "y": 700.0,
-   "width": 17.6,
-   "height": 20.0,
-   "angle": 0,
-   "strokeColor": "#ffffff",
-   "backgroundColor": "transparent",
-   "fillStyle": "solid",
-   "strokeWidth": 2,
-   "strokeStyle": "solid",
-   "roughness": 1,
-   "opacity": 100,
-   "groupIds": [],
-   "frameId": "sequence-alarm-fires.frame",
-   "roundness": null,
-   "seed": 845642441,
-   "version": 1,
-   "versionNonce": 1624529787,
-   "isDeleted": false,
-   "boundElements": null,
-   "updated": 1,
-   "link": null,
-   "locked": false,
-   "customData": {
-    "generated": true
-   },
-   "text": "S9",
-   "originalText": "S9",
-   "fontSize": 16,
-   "fontFamily": 2,
-   "textAlign": "center",
-   "verticalAlign": "middle",
-   "containerId": "sequence-alarm-fires.tag:S9:14",
-   "lineHeight": 1.25,
-   "autoResize": true
-  },
-  {
-   "id": "sequence-alarm-fires.tag:S8:15",
-   "type": "rectangle",
-   "x": 1158,
-   "y": 752,
-   "width": 42,
-   "height": 26,
-   "angle": 0,
-   "strokeColor": "#1e1e1e",
-   "backgroundColor": "#1e1e1e",
-   "fillStyle": "solid",
-   "strokeWidth": 1,
-   "strokeStyle": "solid",
-   "roughness": 0,
-   "opacity": 100,
-   "groupIds": [],
-   "frameId": "sequence-alarm-fires.frame",
-   "roundness": {
-    "type": 3
-   },
-   "seed": 1125792667,
-   "version": 1,
-   "versionNonce": 1438097722,
-   "isDeleted": false,
-   "boundElements": [
-    {
-     "type": "text",
-     "id": "sequence-alarm-fires.tag:S8:15:label"
-    }
-   ],
-   "updated": 1,
-   "link": null,
-   "locked": false,
-   "customData": {
-    "generated": true,
-    "tag": "S8"
-   }
-  },
-  {
-   "id": "sequence-alarm-fires.tag:S8:15:label",
-   "type": "text",
-   "x": 1170.2,
-   "y": 755.0,
-   "width": 17.6,
-   "height": 20.0,
-   "angle": 0,
-   "strokeColor": "#ffffff",
-   "backgroundColor": "transparent",
-   "fillStyle": "solid",
-   "strokeWidth": 2,
-   "strokeStyle": "solid",
-   "roughness": 1,
-   "opacity": 100,
-   "groupIds": [],
-   "frameId": "sequence-alarm-fires.frame",
-   "roundness": null,
-   "seed": 2077366863,
-   "version": 1,
-   "versionNonce": 1656666153,
-   "isDeleted": false,
-   "boundElements": null,
-   "updated": 1,
-   "link": null,
-   "locked": false,
-   "customData": {
-    "generated": true
-   },
-   "text": "S8",
-   "originalText": "S8",
-   "fontSize": 16,
-   "fontFamily": 2,
-   "textAlign": "center",
-   "verticalAlign": "middle",
-   "containerId": "sequence-alarm-fires.tag:S8:15",
+   "verticalAlign": "top",
+   "containerId": null,
    "lineHeight": 1.25,
    "autoResize": true
   }

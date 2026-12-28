@@ -27,7 +27,7 @@ def data(name):
 
 # ------------------------------------------------------------ text
 CODEISH = re.compile(
-    r"(`[^`]+`|(?:src|scripts|migrations)/[\w.-]+|\b\w+\.(?:ts|kt|sql|jsonc)\b|\b\w+(?:\.\w+)?\(\)|"
+    r"(`[^`]+`|(?:src|scripts|migrations|versions)/[\w.()/-]*\w|\b\w+\.(?:py|tsx?|kt|swift|sql|ini|yaml)\b|\b\w+(?:\.\w+)?\(\)|"
     r"\b(?:GET|POST) /v1/\w+|(?<!\w)/mcp\b|(?<!\w)/v1\b|\b[a-z]+_[a-z_]+\b|\*\*[^*]+\*\*|\[\[[^\]]+\]\])")
 
 
@@ -129,8 +129,8 @@ def table(columns, rows, width):
     return f'<table class="tb" style="width:{width}px"><tr class="hd">{head}</tr>{body}</table>'
 
 
-KEYWORDS = set(("const let var val fun class interface export default import from return if else for while new async await suspend override private when is in as by try catch finally throw extends data object function type "
-                "select insert into values update set where and or not null exists on conflict do nothing create table index primary key references unique check join left lateral true false order limit between returning desc group filter").split())
+KEYWORDS = set(("const let var val fun func struct static class interface export default import from return if elif else for while new async await suspend override private when is in as by with try catch except finally raise throw extends function type "
+                "def lambda yield None True False true false null nil self and or not guard some case select insert into values update set where").split())
 TOKEN = re.compile(r"""((?<!:)//.*$|--\s.*$|#\s.*$)|("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*')|(@\w+)|([A-Za-z_]\w*)|(\d[\d_.]*f?)|(\s+)|(.)""")
 
 
@@ -221,9 +221,9 @@ def board_tags(name):
 
 
 # picture name -> (board, first y, height or None for the rest), in board units
-CROPS = {"system-overview": ("system-overview", 112, 673), "mcp-server": ("mcp-server", 112, None), "android-app": ("android-app", 112, None),
+CROPS = {**{n: (n, 112, None) for n in ("system-overview", "mcp-server", "phone-app", "async-js", "alarm-on-time", "alarm-android", "alarm-iphone", "hosting")},
          "sequence-plan-update": ("sequence-plan-update", 112, None), "sequence-alarm-fires": ("sequence-alarm-fires", 112, None),
-         "db-map": ("data-model", 140, 350), "why-1": ("data-model-why", 135, 345), "why-2": ("data-model-why", 485, 345), "why-3": ("data-model-why", 835, 345)}
+         "db-map": ("data-model", 140, 400), "why-1": ("data-model-why", 135, 475), "why-2": ("data-model-why", 610, 475), "why-3": ("data-model-why", 1085, 475)}
 
 
 def crop_pictures(out):
@@ -240,8 +240,8 @@ def crop_pictures(out):
     return info
 
 
-def picture(name, x, y, w, h, alt, tags=True, ring=None):
-    """A board picture inside a box. Tags become links; ring circles one of them instead."""
+def picture(name, x, y, w, h, alt):
+    """A board picture that fills a box. Its tags become links."""
     b, cy, ch = CROPS[name]
     from PIL import Image
     full = Image.open(os.path.join(DOCS, b + "-dark.png")).size
@@ -249,17 +249,11 @@ def picture(name, x, y, w, h, alt, tags=True, ring=None):
     s = min(w / bw, h / bh)
     dw, dh = bw * s, bh * s
     x += (w - dw) / 2
-    src = ASSETS.get(name, "")
-    out = f'<img src="{src}" data-name="{name}" alt="{esc(alt)}" style="position:absolute; left:{x:.0f}px; top:{y:.0f}px; width:{dw:.0f}px; height:{dh:.0f}px; object-fit:contain">'
+    out = f'<img src="{ASSETS.get(name, "")}" data-name="{name}" alt="{esc(alt)}" style="position:absolute; left:{x:.0f}px; top:{y:.0f}px; width:{dw:.0f}px; height:{dh:.0f}px; object-fit:contain">'
     for t, tx, ty, tw, th in board_tags(b):
-        if not cy <= ty < cy + bh:
-            continue
-        cx, cyy = x + (tx + tw / 2) * s, y + (ty - cy + th / 2) * s
-        if ring:
-            if t == ring:
-                out += f'<x-shape kind="ellipse" style="position:absolute; left:{cx-23:.0f}px; top:{cyy-19:.0f}px; width:46px; height:38px; background:transparent; border:5px solid #ffd84d"></x-shape>'
-        elif tags:
-            out += f'<p class="tag" style="left:{cx-27:.0f}px; top:{cyy-17:.0f}px; width:54px; height:34px">{link(t, t)}</p>'
+        if cy <= ty < cy + bh:
+            cx, cyy = x + (tx + tw / 2) * s, y + (ty - cy + th / 2) * s
+            out += f'<p class="tag" style="left:{cx-33:.0f}px; top:{cyy-19:.0f}px; width:66px; height:38px">{link(t, t)}</p>'
     return out
 
 
@@ -307,9 +301,8 @@ def write(out):
     index = {"v": 5, "createdOnFiles": {"v": 1, "at": "2026-12-28T17:37:06Z"}, "lists": "css", "format": {"v": 1, "shared": ["project/deck.css"]},
              "title": "DayPilot: how it works and how to build it", "cover": SLIDES[0]["id"], "order": [s["id"] for s in SLIDES],
              "sections": {k: {"description": d, "start": sid} for k, d, sid in SECTIONS},
-             "faces": {"lexend": {"family": "Lexend", "href": g + "Lexend:wght@300..800&display=swap"},
-                       "grandstander": {"family": "Grandstander", "href": g + "Grandstander:wght@500..900&display=swap"},
-                       "jetbrains-mono": {"family": "JetBrains Mono", "href": g + "JetBrains+Mono:wght@400..700&display=swap"}},
+             "faces": {"ibm-plex-sans": {"family": "IBM Plex Sans", "href": g + "IBM+Plex+Sans:wght@400;600;700&display=swap"},
+                       "jetbrains-mono": {"family": "JetBrains Mono", "href": g + "JetBrains+Mono:wght@400;600;700&display=swap"}},
              "designSystems": []}
     save("project/deck.json", json.dumps(index, ensure_ascii=False, indent=1))
     save("project/deck.css", open(os.path.join(HERE, "deck.css"), encoding="utf-8").read())

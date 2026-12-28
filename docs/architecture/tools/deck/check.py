@@ -56,7 +56,7 @@ def browse(html, args):
     d = tempfile.mkdtemp(prefix="deck-")
     f = os.path.join(d, "p.html")
     open(f, "w", encoding="utf-8").write(html)
-    r = subprocess.run([find_browser(), "--headless=new", "--disable-gpu", "--hide-scrollbars", "--allow-file-access-from-files", f"--user-data-dir={d}/u", "--virtual-time-budget=15000", *args, "file:///" + f.replace("\\", "/")], capture_output=True, timeout=100)
+    r = subprocess.run([find_browser(), "--headless=new", "--disable-gpu", "--no-sandbox", "--hide-scrollbars", "--allow-file-access-from-files", f"--user-data-dir={d}/u", "--virtual-time-budget=15000", *args, "file:///" + f.replace("\\", "/")], capture_output=True, timeout=100)
     shutil.rmtree(d, ignore_errors=True)
     return r.stdout.decode("utf-8", "replace")
 

@@ -9,7 +9,7 @@
    "x": 0,
    "y": 0,
    "width": 1640,
-   "height": 900,
+   "height": 960,
    "angle": 0,
    "strokeColor": "#bbbbbb",
    "backgroundColor": "transparent",
@@ -32,7 +32,7 @@
    "customData": {
     "generated": true
    },
-   "name": "1 · MCP server"
+   "name": "1 · The server"
   },
   {
    "id": "mcp-server.title",
@@ -63,8 +63,8 @@
    "customData": {
     "generated": true
    },
-   "text": "MCP server",
-   "originalText": "MCP server",
+   "text": "The server",
+   "originalText": "The server",
    "fontSize": 34,
    "fontFamily": 1,
    "textAlign": "left",
@@ -78,7 +78,7 @@
    "type": "text",
    "x": 40,
    "y": 78,
-   "width": 1169.28,
+   "width": 1054.4399999999998,
    "height": 22.5,
    "angle": 0,
    "strokeColor": "#495057",
@@ -102,8 +102,8 @@
    "customData": {
     "generated": true
    },
-   "text": "One small TypeScript program with two doors: /mcp for AI agents, /v1 for the phone. Both use the same functions.",
-   "originalText": "One small TypeScript program with two doors: /mcp for AI agents, /v1 for the phone. Both use the same functions.",
+   "text": "One small Python program with two doors: /mcp for Claude, /v1 for the phone. Both use the same rules.",
+   "originalText": "One small Python program with two doors: /mcp for Claude, /v1 for the phone. Both use the same rules.",
    "fontSize": 18,
    "fontFamily": 1,
    "textAlign": "left",
@@ -115,10 +115,10 @@
   {
    "id": "mcp-server.claude",
    "type": "rectangle",
-   "x": 40,
-   "y": 220,
-   "width": 230,
-   "height": 110,
+   "x": 30,
+   "y": 230,
+   "width": 220,
+   "height": 120,
    "angle": 0,
    "strokeColor": "#e67700",
    "backgroundColor": "#ffec99",
@@ -156,10 +156,10 @@
   {
    "id": "mcp-server.claude:label",
    "type": "text",
-   "x": 39.290000000000006,
-   "y": 251.25,
-   "width": 231.42,
-   "height": 47.5,
+   "x": 91.28,
+   "y": 272.5,
+   "width": 97.44,
+   "height": 35.0,
    "angle": 0,
    "strokeColor": "#1e1e1e",
    "backgroundColor": "transparent",
@@ -182,9 +182,9 @@
    "customData": {
     "generated": true
    },
-   "text": "Claude\n(later: other agents)",
-   "originalText": "Claude\n(later: other agents)",
-   "fontSize": 19,
+   "text": "Claude",
+   "originalText": "Claude",
+   "fontSize": 28,
    "fontFamily": 1,
    "textAlign": "center",
    "verticalAlign": "middle",
@@ -195,10 +195,10 @@
   {
    "id": "mcp-server.phone",
    "type": "rectangle",
-   "x": 40,
-   "y": 600,
-   "width": 230,
-   "height": 110,
+   "x": 30,
+   "y": 690,
+   "width": 220,
+   "height": 120,
    "angle": 0,
    "strokeColor": "#1971c2",
    "backgroundColor": "#a5d8ff",
@@ -236,10 +236,10 @@
   {
    "id": "mcp-server.phone:label",
    "type": "text",
-   "x": 105.41,
-   "y": 643.125,
-   "width": 99.17999999999999,
-   "height": 23.75,
+   "x": 75.04,
+   "y": 732.5,
+   "width": 129.92,
+   "height": 35.0,
    "angle": 0,
    "strokeColor": "#1e1e1e",
    "backgroundColor": "transparent",
@@ -262,9 +262,9 @@
    "customData": {
     "generated": true
    },
-   "text": "Phone app",
-   "originalText": "Phone app",
-   "fontSize": 19,
+   "text": "My phone",
+   "originalText": "My phone",
+   "fontSize": 28,
    "fontFamily": 1,
    "textAlign": "center",
    "verticalAlign": "middle",
@@ -275,10 +275,10 @@
   {
    "id": "mcp-server.w",
    "type": "rectangle",
-   "x": 400,
-   "y": 170,
-   "width": 840,
-   "height": 620,
+   "x": 440,
+   "y": 180,
+   "width": 820,
+   "height": 680,
    "angle": 0,
    "strokeColor": "#0c8599",
    "backgroundColor": "transparent",
@@ -307,10 +307,10 @@
   {
    "id": "mcp-server.w:title",
    "type": "text",
-   "x": 414,
-   "y": 138,
-   "width": 523.74,
-   "height": 26.25,
+   "x": 454,
+   "y": 142,
+   "width": 449.49999999999994,
+   "height": 31.25,
    "angle": 0,
    "strokeColor": "#0c8599",
    "backgroundColor": "transparent",
@@ -333,9 +333,9 @@
    "customData": {
     "generated": true
    },
-   "text": "Cloudflare Worker (free plan, never sleeps)",
-   "originalText": "Cloudflare Worker (free plan, never sleeps)",
-   "fontSize": 21,
+   "text": "FastAPI program, run by Uvicorn",
+   "originalText": "FastAPI program, run by Uvicorn",
+   "fontSize": 25,
    "fontFamily": 1,
    "textAlign": "left",
    "verticalAlign": "top",
@@ -346,10 +346,10 @@
   {
    "id": "mcp-server.auth",
    "type": "rectangle",
-   "x": 430,
-   "y": 380,
-   "width": 200,
-   "height": 180,
+   "x": 470,
+   "y": 410,
+   "width": 210,
+   "height": 220,
    "angle": 0,
    "strokeColor": "#c92a2a",
    "backgroundColor": "#ffc9c9",
@@ -399,10 +399,10 @@
   {
    "id": "mcp-server.auth:label",
    "type": "text",
-   "x": 446.48,
-   "y": 413.75,
-   "width": 167.04,
-   "height": 112.5,
+   "x": 495.25,
+   "y": 457.5,
+   "width": 159.5,
+   "height": 125.0,
    "angle": 0,
    "strokeColor": "#1e1e1e",
    "backgroundColor": "transparent",
@@ -425,9 +425,9 @@
    "customData": {
     "generated": true
    },
-   "text": "requireToken\nwho is calling?\nagent or device?\n\nno match: 401",
-   "originalText": "requireToken\nwho is calling?\nagent or device?\n\nno match: 401",
-   "fontSize": 18,
+   "text": "auth.py\nwho is\ncalling?\nno key: 401",
+   "originalText": "auth.py\nwho is\ncalling?\nno key: 401",
+   "fontSize": 25,
    "fontFamily": 1,
    "textAlign": "center",
    "verticalAlign": "middle",
@@ -438,10 +438,10 @@
   {
    "id": "mcp-server.tools",
    "type": "rectangle",
-   "x": 730,
-   "y": 210,
-   "width": 480,
-   "height": 190,
+   "x": 790,
+   "y": 215,
+   "width": 440,
+   "height": 160,
    "angle": 0,
    "strokeColor": "#0c8599",
    "backgroundColor": "#99e9f2",
@@ -483,10 +483,10 @@
   {
    "id": "mcp-server.tools:label",
    "type": "text",
-   "x": 813.4,
-   "y": 255.0,
-   "width": 313.2,
-   "height": 100.0,
+   "x": 865.0,
+   "y": 263.75,
+   "width": 290.0,
+   "height": 62.5,
    "angle": 0,
    "strokeColor": "#1e1e1e",
    "backgroundColor": "transparent",
@@ -509,9 +509,9 @@
    "customData": {
     "generated": true
    },
-   "text": "/mcp  createMcpHandler\nget_schedule · set_schedule\nupdate_block · delete_block\nget_progress · add_note",
-   "originalText": "/mcp  createMcpHandler\nget_schedule · set_schedule\nupdate_block · delete_block\nget_progress · add_note",
-   "fontSize": 20,
+   "text": "/mcp   tools.py\nsix tools for Claude",
+   "originalText": "/mcp   tools.py\nsix tools for Claude",
+   "fontSize": 25,
    "fontFamily": 1,
    "textAlign": "center",
    "verticalAlign": "middle",
@@ -520,96 +520,12 @@
    "autoResize": true
   },
   {
-   "id": "mcp-server.rest",
-   "type": "rectangle",
-   "x": 730,
-   "y": 590,
-   "width": 480,
-   "height": 150,
-   "angle": 0,
-   "strokeColor": "#0c8599",
-   "backgroundColor": "#99e9f2",
-   "fillStyle": "solid",
-   "strokeWidth": 2,
-   "strokeStyle": "solid",
-   "roughness": 1,
-   "opacity": 100,
-   "groupIds": [],
-   "frameId": "mcp-server.frame",
-   "roundness": {
-    "type": 3
-   },
-   "seed": 2090078412,
-   "version": 1,
-   "versionNonce": 1745646996,
-   "isDeleted": false,
-   "boundElements": [
-    {
-     "type": "text",
-     "id": "mcp-server.rest:label"
-    },
-    {
-     "type": "arrow",
-     "id": "mcp-server._4"
-    },
-    {
-     "type": "arrow",
-     "id": "mcp-server._6"
-    }
-   ],
-   "updated": 1,
-   "link": null,
-   "locked": false,
-   "customData": {
-    "generated": true
-   }
-  },
-  {
-   "id": "mcp-server.rest:label",
-   "type": "text",
-   "x": 784.4,
-   "y": 627.5,
-   "width": 371.2,
-   "height": 75.0,
-   "angle": 0,
-   "strokeColor": "#1e1e1e",
-   "backgroundColor": "transparent",
-   "fillStyle": "solid",
-   "strokeWidth": 2,
-   "strokeStyle": "solid",
-   "roughness": 1,
-   "opacity": 100,
-   "groupIds": [],
-   "frameId": "mcp-server.frame",
-   "roundness": null,
-   "seed": 681622705,
-   "version": 1,
-   "versionNonce": 476391635,
-   "isDeleted": false,
-   "boundElements": null,
-   "updated": 1,
-   "link": null,
-   "locked": false,
-   "customData": {
-    "generated": true
-   },
-   "text": "/v1  Hono routes\nGET /v1/sync · POST /v1/progress\nGET /v1/history",
-   "originalText": "/v1  Hono routes\nGET /v1/sync · POST /v1/progress\nGET /v1/history",
-   "fontSize": 20,
-   "fontFamily": 1,
-   "textAlign": "center",
-   "verticalAlign": "middle",
-   "containerId": "mcp-server.rest",
-   "lineHeight": 1.25,
-   "autoResize": true
-  },
-  {
    "id": "mcp-server.core",
    "type": "rectangle",
-   "x": 730,
-   "y": 455,
-   "width": 480,
-   "height": 80,
+   "x": 790,
+   "y": 445,
+   "width": 440,
+   "height": 150,
    "angle": 0,
    "strokeColor": "#2f9e44",
    "backgroundColor": "#b2f2bb",
@@ -655,10 +571,10 @@
   {
    "id": "mcp-server.core:label",
    "type": "text",
-   "x": 738.0,
-   "y": 482.5,
-   "width": 463.99999999999994,
-   "height": 25.0,
+   "x": 937.5,
+   "y": 488.75,
+   "width": 145.0,
+   "height": 62.5,
    "angle": 0,
    "strokeColor": "#1e1e1e",
    "backgroundColor": "transparent",
@@ -681,9 +597,9 @@
    "customData": {
     "generated": true
    },
-   "text": "planner.ts: the rules (zod checks + SQL)",
-   "originalText": "planner.ts: the rules (zod checks + SQL)",
-   "fontSize": 20,
+   "text": "planner.py\nthe rules",
+   "originalText": "planner.py\nthe rules",
+   "fontSize": 25,
    "fontFamily": 1,
    "textAlign": "center",
    "verticalAlign": "middle",
@@ -692,12 +608,12 @@
    "autoResize": true
   },
   {
-   "id": "mcp-server.hd",
+   "id": "mcp-server.rest",
    "type": "rectangle",
-   "x": 1360,
-   "y": 230,
-   "width": 240,
-   "height": 120,
+   "x": 790,
+   "y": 670,
+   "width": 440,
+   "height": 160,
    "angle": 0,
    "strokeColor": "#0c8599",
    "backgroundColor": "#99e9f2",
@@ -711,14 +627,98 @@
    "roundness": {
     "type": 3
    },
-   "seed": 1870879224,
+   "seed": 2090078412,
    "version": 1,
-   "versionNonce": 211252680,
+   "versionNonce": 1745646996,
    "isDeleted": false,
    "boundElements": [
     {
      "type": "text",
-     "id": "mcp-server.hd:label"
+     "id": "mcp-server.rest:label"
+    },
+    {
+     "type": "arrow",
+     "id": "mcp-server._4"
+    },
+    {
+     "type": "arrow",
+     "id": "mcp-server._6"
+    }
+   ],
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   }
+  },
+  {
+   "id": "mcp-server.rest:label",
+   "type": "text",
+   "x": 828.75,
+   "y": 718.75,
+   "width": 362.5,
+   "height": 62.5,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "mcp-server.frame",
+   "roundness": null,
+   "seed": 681622705,
+   "version": 1,
+   "versionNonce": 476391635,
+   "isDeleted": false,
+   "boundElements": null,
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   },
+   "text": "/v1   main.py\nsync · progress · history",
+   "originalText": "/v1   main.py\nsync · progress · history",
+   "fontSize": 25,
+   "fontFamily": 1,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "containerId": "mcp-server.rest",
+   "lineHeight": 1.25,
+   "autoResize": true
+  },
+  {
+   "id": "mcp-server.orm",
+   "type": "rectangle",
+   "x": 1350,
+   "y": 230,
+   "width": 260,
+   "height": 180,
+   "angle": 0,
+   "strokeColor": "#d9480f",
+   "backgroundColor": "#ffd8a8",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "mcp-server.frame",
+   "roundness": {
+    "type": 3
+   },
+   "seed": 753370444,
+   "version": 1,
+   "versionNonce": 978625808,
+   "isDeleted": false,
+   "boundElements": [
+    {
+     "type": "text",
+     "id": "mcp-server.orm:label"
     },
     {
      "type": "arrow",
@@ -737,12 +737,12 @@
    }
   },
   {
-   "id": "mcp-server.hd:label",
+   "id": "mcp-server.orm:label",
    "type": "text",
-   "x": 1396.48,
-   "y": 256.25,
-   "width": 167.04,
-   "height": 67.5,
+   "x": 1371.25,
+   "y": 273.125,
+   "width": 217.49999999999997,
+   "height": 93.75,
    "angle": 0,
    "strokeColor": "#1e1e1e",
    "backgroundColor": "transparent",
@@ -754,9 +754,9 @@
    "groupIds": [],
    "frameId": "mcp-server.frame",
    "roundness": null,
-   "seed": 2000485228,
+   "seed": 279570930,
    "version": 1,
-   "versionNonce": 1118494708,
+   "versionNonce": 1956996504,
    "isDeleted": false,
    "boundElements": null,
    "updated": 1,
@@ -765,23 +765,23 @@
    "customData": {
     "generated": true
    },
-   "text": "Hyperdrive\nkeeps database\nconnections open",
-   "originalText": "Hyperdrive\nkeeps database\nconnections open",
-   "fontSize": 18,
+   "text": "SQLAlchemy\nturns rows into\nPython objects",
+   "originalText": "SQLAlchemy\nturns rows into\nPython objects",
+   "fontSize": 25,
    "fontFamily": 1,
    "textAlign": "center",
    "verticalAlign": "middle",
-   "containerId": "mcp-server.hd",
+   "containerId": "mcp-server.orm",
    "lineHeight": 1.25,
    "autoResize": true
   },
   {
    "id": "mcp-server.pg:bottom",
    "type": "ellipse",
-   "x": 1360,
-   "y": 579.2,
-   "width": 240,
-   "height": 40.8,
+   "x": 1350,
+   "y": 682.0,
+   "width": 260,
+   "height": 48.0,
    "angle": 0,
    "strokeColor": "#d9480f",
    "backgroundColor": "#ffd8a8",
@@ -812,10 +812,10 @@
   {
    "id": "mcp-server.pg",
    "type": "rectangle",
-   "x": 1360,
-   "y": 470.4,
-   "width": 240,
-   "height": 129.2,
+   "x": 1350,
+   "y": 554.0,
+   "width": 260,
+   "height": 152.0,
    "angle": 0,
    "strokeColor": "transparent",
    "backgroundColor": "#ffd8a8",
@@ -853,10 +853,10 @@
   {
    "id": "mcp-server.pg:side0",
    "type": "line",
-   "x": 1360,
-   "y": 470.4,
+   "x": 1350,
+   "y": 554.0,
    "width": 0,
-   "height": 129.2,
+   "height": 152.0,
    "angle": 0,
    "strokeColor": "#d9480f",
    "backgroundColor": "transparent",
@@ -888,7 +888,7 @@
     ],
     [
      0,
-     129.2
+     152.0
     ]
    ],
    "lastCommittedPoint": null,
@@ -900,10 +900,10 @@
   {
    "id": "mcp-server.pg:side1",
    "type": "line",
-   "x": 1600,
-   "y": 470.4,
+   "x": 1610,
+   "y": 554.0,
    "width": 0,
-   "height": 129.2,
+   "height": 152.0,
    "angle": 0,
    "strokeColor": "#d9480f",
    "backgroundColor": "transparent",
@@ -935,7 +935,7 @@
     ],
     [
      0,
-     129.2
+     152.0
     ]
    ],
    "lastCommittedPoint": null,
@@ -947,10 +947,10 @@
   {
    "id": "mcp-server.pg:top",
    "type": "ellipse",
-   "x": 1360,
-   "y": 450,
-   "width": 240,
-   "height": 40.8,
+   "x": 1350,
+   "y": 530,
+   "width": 260,
+   "height": 48.0,
    "angle": 0,
    "strokeColor": "#d9480f",
    "backgroundColor": "#ffd8a8",
@@ -981,10 +981,10 @@
   {
    "id": "mcp-server.pg:label",
    "type": "text",
-   "x": 1404.6,
-   "y": 520.2,
-   "width": 150.79999999999998,
-   "height": 50.0,
+   "x": 1415.04,
+   "y": 607.0,
+   "width": 129.92,
+   "height": 70.0,
    "angle": 0,
    "strokeColor": "#1e1e1e",
    "backgroundColor": "transparent",
@@ -1007,9 +1007,9 @@
    "customData": {
     "generated": true
    },
-   "text": "Neon Postgres\n6 tables",
-   "originalText": "Neon Postgres\n6 tables",
-   "fontSize": 20,
+   "text": "Postgres\n6 tables",
+   "originalText": "Postgres\n6 tables",
+   "fontSize": 28,
    "fontFamily": 1,
    "textAlign": "center",
    "verticalAlign": "middle",
@@ -1020,10 +1020,10 @@
   {
    "id": "mcp-server._1",
    "type": "arrow",
-   "x": 270,
-   "y": 275,
-   "width": 160,
-   "height": 165,
+   "x": 250,
+   "y": 290,
+   "width": 220,
+   "height": 180,
    "angle": 0,
    "strokeColor": "#1e1e1e",
    "backgroundColor": "transparent",
@@ -1057,16 +1057,16 @@
      0
     ],
     [
-     60,
+     95,
      0
     ],
     [
-     60,
-     165
+     95,
+     180
     ],
     [
-     160,
-     165
+     220,
+     180
     ]
    ],
    "lastCommittedPoint": null,
@@ -1086,10 +1086,10 @@
   {
    "id": "mcp-server._1:label",
    "type": "text",
-   "x": 272.58,
-   "y": 346.25,
-   "width": 114.83999999999999,
-   "height": 22.5,
+   "x": 282.36,
+   "y": 365.0,
+   "width": 125.27999999999999,
+   "height": 30.0,
    "angle": 0,
    "strokeColor": "#495057",
    "backgroundColor": "transparent",
@@ -1112,9 +1112,9 @@
    "customData": {
     "generated": true
    },
-   "text": "agent token",
-   "originalText": "agent token",
-   "fontSize": 18,
+   "text": "agent key",
+   "originalText": "agent key",
+   "fontSize": 24,
    "fontFamily": 1,
    "textAlign": "center",
    "verticalAlign": "middle",
@@ -1125,10 +1125,10 @@
   {
    "id": "mcp-server._2",
    "type": "arrow",
-   "x": 270,
-   "y": 655,
-   "width": 160,
-   "height": 155,
+   "x": 250,
+   "y": 750,
+   "width": 220,
+   "height": 180,
    "angle": 0,
    "strokeColor": "#1e1e1e",
    "backgroundColor": "transparent",
@@ -1162,16 +1162,16 @@
      0
     ],
     [
-     60,
+     95,
      0
     ],
     [
-     60,
-     -155
+     95,
+     -180
     ],
     [
-     160,
-     -155
+     220,
+     -180
     ]
    ],
    "lastCommittedPoint": null,
@@ -1191,10 +1191,10 @@
   {
    "id": "mcp-server._2:label",
    "type": "text",
-   "x": 267.36,
-   "y": 566.25,
-   "width": 125.27999999999999,
-   "height": 22.5,
+   "x": 275.4,
+   "y": 645.0,
+   "width": 139.2,
+   "height": 30.0,
    "angle": 0,
    "strokeColor": "#495057",
    "backgroundColor": "transparent",
@@ -1217,9 +1217,9 @@
    "customData": {
     "generated": true
    },
-   "text": "device token",
-   "originalText": "device token",
-   "fontSize": 18,
+   "text": "device key",
+   "originalText": "device key",
+   "fontSize": 24,
    "fontFamily": 1,
    "textAlign": "center",
    "verticalAlign": "middle",
@@ -1230,10 +1230,10 @@
   {
    "id": "mcp-server._3",
    "type": "arrow",
-   "x": 630,
+   "x": 680,
    "y": 470,
-   "width": 100,
-   "height": 165,
+   "width": 110,
+   "height": 175,
    "angle": 0,
    "strokeColor": "#1e1e1e",
    "backgroundColor": "transparent",
@@ -1262,16 +1262,16 @@
      0
     ],
     [
-     50,
+     55,
      0
     ],
     [
-     50,
-     -165
+     55,
+     -175
     ],
     [
-     100,
-     -165
+     110,
+     -175
     ]
    ],
    "lastCommittedPoint": null,
@@ -1291,10 +1291,10 @@
   {
    "id": "mcp-server._4",
    "type": "arrow",
-   "x": 630,
-   "y": 470,
-   "width": 100,
-   "height": 195,
+   "x": 680,
+   "y": 570,
+   "width": 110,
+   "height": 180,
    "angle": 0,
    "strokeColor": "#1e1e1e",
    "backgroundColor": "transparent",
@@ -1323,16 +1323,16 @@
      0
     ],
     [
-     50,
+     55,
      0
     ],
     [
-     50,
-     195
+     55,
+     180
     ],
     [
-     100,
-     195
+     110,
+     180
     ]
    ],
    "lastCommittedPoint": null,
@@ -1352,10 +1352,10 @@
   {
    "id": "mcp-server._5",
    "type": "arrow",
-   "x": 970.0,
-   "y": 400.0,
+   "x": 1010.0,
+   "y": 375.0,
    "width": 0.0,
-   "height": 55.0,
+   "height": 70.0,
    "angle": 0,
    "strokeColor": "#1e1e1e",
    "backgroundColor": "transparent",
@@ -1387,7 +1387,7 @@
     ],
     [
      0.0,
-     55.0
+     70.0
     ]
    ],
    "lastCommittedPoint": null,
@@ -1407,10 +1407,10 @@
   {
    "id": "mcp-server._6",
    "type": "arrow",
-   "x": 970.0,
-   "y": 590.0,
+   "x": 1010.0,
+   "y": 670.0,
    "width": 0.0,
-   "height": 55.0,
+   "height": 75.0,
    "angle": 0,
    "strokeColor": "#1e1e1e",
    "backgroundColor": "transparent",
@@ -1442,7 +1442,7 @@
     ],
     [
      0.0,
-     -55.0
+     -75.0
     ]
    ],
    "lastCommittedPoint": null,
@@ -1462,10 +1462,10 @@
   {
    "id": "mcp-server._7",
    "type": "arrow",
-   "x": 1210,
-   "y": 495,
-   "width": 150,
-   "height": 205,
+   "x": 1230,
+   "y": 520,
+   "width": 120,
+   "height": 200,
    "angle": 0,
    "strokeColor": "#1e1e1e",
    "backgroundColor": "transparent",
@@ -1494,16 +1494,16 @@
      0
     ],
     [
-     85,
+     75,
      0
     ],
     [
-     85,
-     -205
+     75,
+     -200
     ],
     [
-     150,
-     -205
+     120,
+     -200
     ]
    ],
    "lastCommittedPoint": null,
@@ -1513,7 +1513,7 @@
     "gap": 6
    },
    "endBinding": {
-    "elementId": "mcp-server.hd",
+    "elementId": "mcp-server.orm",
     "focus": 0,
     "gap": 6
    },
@@ -1524,9 +1524,9 @@
    "id": "mcp-server._8",
    "type": "arrow",
    "x": 1480.0,
-   "y": 350.0,
+   "y": 410.0,
    "width": 0.0,
-   "height": 120.39999999999998,
+   "height": 144.0,
    "angle": 0,
    "strokeColor": "#1e1e1e",
    "backgroundColor": "transparent",
@@ -1558,12 +1558,12 @@
     ],
     [
      0.0,
-     120.39999999999998
+     144.0
     ]
    ],
    "lastCommittedPoint": null,
    "startBinding": {
-    "elementId": "mcp-server.hd",
+    "elementId": "mcp-server.orm",
     "focus": 0,
     "gap": 6
    },
@@ -1572,18 +1572,18 @@
     "focus": 0,
     "gap": 6
    },
-   "startArrowhead": null,
+   "startArrowhead": "arrow",
    "endArrowhead": "arrow"
   },
   {
    "id": "mcp-server._9",
    "type": "text",
-   "x": 40,
-   "y": 820,
-   "width": 904.8,
-   "height": 25.0,
+   "x": 30,
+   "y": 885,
+   "width": 1322.3999999999999,
+   "height": 30.0,
    "angle": 0,
-   "strokeColor": "#1e1e1e",
+   "strokeColor": "#495057",
    "backgroundColor": "transparent",
    "fillStyle": "solid",
    "strokeWidth": 2,
@@ -1604,9 +1604,9 @@
    "customData": {
     "generated": true
    },
-   "text": "Deploy: npx wrangler deploy   →   https://daypilot.<your-name>.workers.dev/mcp",
-   "originalText": "Deploy: npx wrangler deploy   →   https://daypilot.<your-name>.workers.dev/mcp",
-   "fontSize": 20,
+   "text": "schemas.py checks everything that comes in. The program remembers nothing between two requests.",
+   "originalText": "schemas.py checks everything that comes in. The program remembers nothing between two requests.",
+   "fontSize": 24,
    "fontFamily": 1,
    "textAlign": "left",
    "verticalAlign": "top",
@@ -1615,51 +1615,12 @@
    "autoResize": true
   },
   {
-   "id": "mcp-server._10",
-   "type": "text",
-   "x": 40,
-   "y": 855,
-   "width": 981.3599999999999,
-   "height": 22.5,
-   "angle": 0,
-   "strokeColor": "#495057",
-   "backgroundColor": "transparent",
-   "fillStyle": "solid",
-   "strokeWidth": 2,
-   "strokeStyle": "solid",
-   "roughness": 1,
-   "opacity": 100,
-   "groupIds": [],
-   "frameId": "mcp-server.frame",
-   "roundness": null,
-   "seed": 1174557014,
-   "version": 1,
-   "versionNonce": 1779448151,
-   "isDeleted": false,
-   "boundElements": null,
-   "updated": 1,
-   "link": null,
-   "locked": false,
-   "customData": {
-    "generated": true
-   },
-   "text": "The Worker remembers nothing between requests, so Cloudflare can run as many copies as needed.",
-   "originalText": "The Worker remembers nothing between requests, so Cloudflare can run as many copies as needed.",
-   "fontSize": 18,
-   "fontFamily": 1,
-   "textAlign": "left",
-   "verticalAlign": "top",
-   "containerId": null,
-   "lineHeight": 1.25,
-   "autoResize": true
-  },
-  {
-   "id": "mcp-server.tag:S3:10",
+   "id": "mcp-server.tag:S3:9",
    "type": "rectangle",
-   "x": 580,
-   "y": 367,
-   "width": 42,
-   "height": 26,
+   "x": 614,
+   "y": 391,
+   "width": 58,
+   "height": 34,
    "angle": 0,
    "strokeColor": "#1e1e1e",
    "backgroundColor": "#1e1e1e",
@@ -1673,14 +1634,14 @@
    "roundness": {
     "type": 3
    },
-   "seed": 1957187108,
+   "seed": 405619112,
    "version": 1,
-   "versionNonce": 815407868,
+   "versionNonce": 691850131,
    "isDeleted": false,
    "boundElements": [
     {
      "type": "text",
-     "id": "mcp-server.tag:S3:10:label"
+     "id": "mcp-server.tag:S3:9:label"
     }
    ],
    "updated": 1,
@@ -1692,12 +1653,12 @@
    }
   },
   {
-   "id": "mcp-server.tag:S3:10:label",
+   "id": "mcp-server.tag:S3:9:label",
    "type": "text",
-   "x": 592.2,
-   "y": 370.0,
-   "width": 17.6,
-   "height": 20.0,
+   "x": 631.45,
+   "y": 394.875,
+   "width": 23.1,
+   "height": 26.25,
    "angle": 0,
    "strokeColor": "#ffffff",
    "backgroundColor": "transparent",
@@ -1709,9 +1670,9 @@
    "groupIds": [],
    "frameId": "mcp-server.frame",
    "roundness": null,
-   "seed": 1635402316,
+   "seed": 2101475099,
    "version": 1,
-   "versionNonce": 710397971,
+   "versionNonce": 1825423805,
    "isDeleted": false,
    "boundElements": null,
    "updated": 1,
@@ -1722,21 +1683,21 @@
    },
    "text": "S3",
    "originalText": "S3",
-   "fontSize": 16,
+   "fontSize": 21,
    "fontFamily": 2,
    "textAlign": "center",
    "verticalAlign": "middle",
-   "containerId": "mcp-server.tag:S3:10",
+   "containerId": "mcp-server.tag:S3:9",
    "lineHeight": 1.25,
    "autoResize": true
   },
   {
-   "id": "mcp-server.tag:S9:11",
+   "id": "mcp-server.tag:S9:10",
    "type": "rectangle",
-   "x": 1160,
-   "y": 197,
-   "width": 42,
-   "height": 26,
+   "x": 1164,
+   "y": 196,
+   "width": 58,
+   "height": 34,
    "angle": 0,
    "strokeColor": "#1e1e1e",
    "backgroundColor": "#1e1e1e",
@@ -1750,14 +1711,14 @@
    "roundness": {
     "type": 3
    },
-   "seed": 1813159634,
+   "seed": 454405704,
    "version": 1,
-   "versionNonce": 1954699197,
+   "versionNonce": 1033356275,
    "isDeleted": false,
    "boundElements": [
     {
      "type": "text",
-     "id": "mcp-server.tag:S9:11:label"
+     "id": "mcp-server.tag:S9:10:label"
     }
    ],
    "updated": 1,
@@ -1769,12 +1730,12 @@
    }
   },
   {
-   "id": "mcp-server.tag:S9:11:label",
+   "id": "mcp-server.tag:S9:10:label",
    "type": "text",
-   "x": 1172.2,
-   "y": 200.0,
-   "width": 17.6,
-   "height": 20.0,
+   "x": 1181.45,
+   "y": 199.875,
+   "width": 23.1,
+   "height": 26.25,
    "angle": 0,
    "strokeColor": "#ffffff",
    "backgroundColor": "transparent",
@@ -1786,9 +1747,9 @@
    "groupIds": [],
    "frameId": "mcp-server.frame",
    "roundness": null,
-   "seed": 1345313080,
+   "seed": 1985532547,
    "version": 1,
-   "versionNonce": 827256966,
+   "versionNonce": 1013825941,
    "isDeleted": false,
    "boundElements": null,
    "updated": 1,
@@ -1799,21 +1760,98 @@
    },
    "text": "S9",
    "originalText": "S9",
-   "fontSize": 16,
+   "fontSize": 21,
    "fontFamily": 2,
    "textAlign": "center",
    "verticalAlign": "middle",
-   "containerId": "mcp-server.tag:S9:11",
+   "containerId": "mcp-server.tag:S9:10",
+   "lineHeight": 1.25,
+   "autoResize": true
+  },
+  {
+   "id": "mcp-server.tag:S2:11",
+   "type": "rectangle",
+   "x": 1164,
+   "y": 651,
+   "width": 58,
+   "height": 34,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "#1e1e1e",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "strokeStyle": "solid",
+   "roughness": 0,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "mcp-server.frame",
+   "roundness": {
+    "type": 3
+   },
+   "seed": 991107538,
+   "version": 1,
+   "versionNonce": 495301819,
+   "isDeleted": false,
+   "boundElements": [
+    {
+     "type": "text",
+     "id": "mcp-server.tag:S2:11:label"
+    }
+   ],
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true,
+    "tag": "S2"
+   }
+  },
+  {
+   "id": "mcp-server.tag:S2:11:label",
+   "type": "text",
+   "x": 1181.45,
+   "y": 654.875,
+   "width": 23.1,
+   "height": 26.25,
+   "angle": 0,
+   "strokeColor": "#ffffff",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "mcp-server.frame",
+   "roundness": null,
+   "seed": 684663490,
+   "version": 1,
+   "versionNonce": 497677130,
+   "isDeleted": false,
+   "boundElements": null,
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   },
+   "text": "S2",
+   "originalText": "S2",
+   "fontSize": 21,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "containerId": "mcp-server.tag:S2:11",
    "lineHeight": 1.25,
    "autoResize": true
   },
   {
    "id": "mcp-server.tag:S5:12",
    "type": "rectangle",
-   "x": 1160,
-   "y": 577,
-   "width": 42,
-   "height": 26,
+   "x": 1100,
+   "y": 651,
+   "width": 58,
+   "height": 34,
    "angle": 0,
    "strokeColor": "#1e1e1e",
    "backgroundColor": "#1e1e1e",
@@ -1848,10 +1886,10 @@
   {
    "id": "mcp-server.tag:S5:12:label",
    "type": "text",
-   "x": 1172.2,
-   "y": 580.0,
-   "width": 17.6,
-   "height": 20.0,
+   "x": 1117.45,
+   "y": 654.875,
+   "width": 23.1,
+   "height": 26.25,
    "angle": 0,
    "strokeColor": "#ffffff",
    "backgroundColor": "transparent",
@@ -1876,7 +1914,7 @@
    },
    "text": "S5",
    "originalText": "S5",
-   "fontSize": 16,
+   "fontSize": 21,
    "fontFamily": 2,
    "textAlign": "center",
    "verticalAlign": "middle",
@@ -1887,10 +1925,10 @@
   {
    "id": "mcp-server.tag:S8:13",
    "type": "rectangle",
-   "x": 1160,
-   "y": 442,
-   "width": 42,
-   "height": 26,
+   "x": 1164,
+   "y": 426,
+   "width": 58,
+   "height": 34,
    "angle": 0,
    "strokeColor": "#1e1e1e",
    "backgroundColor": "#1e1e1e",
@@ -1925,10 +1963,10 @@
   {
    "id": "mcp-server.tag:S8:13:label",
    "type": "text",
-   "x": 1172.2,
-   "y": 445.0,
-   "width": 17.6,
-   "height": 20.0,
+   "x": 1181.45,
+   "y": 429.875,
+   "width": 23.1,
+   "height": 26.25,
    "angle": 0,
    "strokeColor": "#ffffff",
    "backgroundColor": "transparent",
@@ -1953,7 +1991,7 @@
    },
    "text": "S8",
    "originalText": "S8",
-   "fontSize": 16,
+   "fontSize": 21,
    "fontFamily": 2,
    "textAlign": "center",
    "verticalAlign": "middle",
@@ -1964,10 +2002,10 @@
   {
    "id": "mcp-server.tag:S7:14",
    "type": "rectangle",
-   "x": 1112,
-   "y": 442,
-   "width": 42,
-   "height": 26,
+   "x": 1100,
+   "y": 426,
+   "width": 58,
+   "height": 34,
    "angle": 0,
    "strokeColor": "#1e1e1e",
    "backgroundColor": "#1e1e1e",
@@ -2002,10 +2040,10 @@
   {
    "id": "mcp-server.tag:S7:14:label",
    "type": "text",
-   "x": 1124.2,
-   "y": 445.0,
-   "width": 17.6,
-   "height": 20.0,
+   "x": 1117.45,
+   "y": 429.875,
+   "width": 23.1,
+   "height": 26.25,
    "angle": 0,
    "strokeColor": "#ffffff",
    "backgroundColor": "transparent",
@@ -2030,7 +2068,7 @@
    },
    "text": "S7",
    "originalText": "S7",
-   "fontSize": 16,
+   "fontSize": 21,
    "fontFamily": 2,
    "textAlign": "center",
    "verticalAlign": "middle",
@@ -2041,10 +2079,10 @@
   {
    "id": "mcp-server.tag:S6:15",
    "type": "rectangle",
-   "x": 1064,
-   "y": 442,
-   "width": 42,
-   "height": 26,
+   "x": 1036,
+   "y": 426,
+   "width": 58,
+   "height": 34,
    "angle": 0,
    "strokeColor": "#1e1e1e",
    "backgroundColor": "#1e1e1e",
@@ -2079,10 +2117,10 @@
   {
    "id": "mcp-server.tag:S6:15:label",
    "type": "text",
-   "x": 1076.2,
-   "y": 445.0,
-   "width": 17.6,
-   "height": 20.0,
+   "x": 1053.45,
+   "y": 429.875,
+   "width": 23.1,
+   "height": 26.25,
    "angle": 0,
    "strokeColor": "#ffffff",
    "backgroundColor": "transparent",
@@ -2107,7 +2145,7 @@
    },
    "text": "S6",
    "originalText": "S6",
-   "fontSize": 16,
+   "fontSize": 21,
    "fontFamily": 2,
    "textAlign": "center",
    "verticalAlign": "middle",
@@ -2116,12 +2154,12 @@
    "autoResize": true
   },
   {
-   "id": "mcp-server.tag:S2:16",
+   "id": "mcp-server.tag:S4:16",
    "type": "rectangle",
-   "x": 1016,
-   "y": 442,
-   "width": 42,
-   "height": 26,
+   "x": 1544,
+   "y": 211,
+   "width": 58,
+   "height": 34,
    "angle": 0,
    "strokeColor": "#1e1e1e",
    "backgroundColor": "#1e1e1e",
@@ -2135,91 +2173,14 @@
    "roundness": {
     "type": 3
    },
-   "seed": 628591732,
+   "seed": 1889200,
    "version": 1,
-   "versionNonce": 105174824,
+   "versionNonce": 13224394,
    "isDeleted": false,
    "boundElements": [
     {
      "type": "text",
-     "id": "mcp-server.tag:S2:16:label"
-    }
-   ],
-   "updated": 1,
-   "link": null,
-   "locked": false,
-   "customData": {
-    "generated": true,
-    "tag": "S2"
-   }
-  },
-  {
-   "id": "mcp-server.tag:S2:16:label",
-   "type": "text",
-   "x": 1028.2,
-   "y": 445.0,
-   "width": 17.6,
-   "height": 20.0,
-   "angle": 0,
-   "strokeColor": "#ffffff",
-   "backgroundColor": "transparent",
-   "fillStyle": "solid",
-   "strokeWidth": 2,
-   "strokeStyle": "solid",
-   "roughness": 1,
-   "opacity": 100,
-   "groupIds": [],
-   "frameId": "mcp-server.frame",
-   "roundness": null,
-   "seed": 1835539537,
-   "version": 1,
-   "versionNonce": 2111358518,
-   "isDeleted": false,
-   "boundElements": null,
-   "updated": 1,
-   "link": null,
-   "locked": false,
-   "customData": {
-    "generated": true
-   },
-   "text": "S2",
-   "originalText": "S2",
-   "fontSize": 16,
-   "fontFamily": 2,
-   "textAlign": "center",
-   "verticalAlign": "middle",
-   "containerId": "mcp-server.tag:S2:16",
-   "lineHeight": 1.25,
-   "autoResize": true
-  },
-  {
-   "id": "mcp-server.tag:S4:17",
-   "type": "rectangle",
-   "x": 1550,
-   "y": 217,
-   "width": 42,
-   "height": 26,
-   "angle": 0,
-   "strokeColor": "#1e1e1e",
-   "backgroundColor": "#1e1e1e",
-   "fillStyle": "solid",
-   "strokeWidth": 1,
-   "strokeStyle": "solid",
-   "roughness": 0,
-   "opacity": 100,
-   "groupIds": [],
-   "frameId": "mcp-server.frame",
-   "roundness": {
-    "type": 3
-   },
-   "seed": 1998316346,
-   "version": 1,
-   "versionNonce": 1103312534,
-   "isDeleted": false,
-   "boundElements": [
-    {
-     "type": "text",
-     "id": "mcp-server.tag:S4:17:label"
+     "id": "mcp-server.tag:S4:16:label"
     }
    ],
    "updated": 1,
@@ -2231,12 +2192,12 @@
    }
   },
   {
-   "id": "mcp-server.tag:S4:17:label",
+   "id": "mcp-server.tag:S4:16:label",
    "type": "text",
-   "x": 1562.2,
-   "y": 220.0,
-   "width": 17.6,
-   "height": 20.0,
+   "x": 1561.45,
+   "y": 214.875,
+   "width": 23.1,
+   "height": 26.25,
    "angle": 0,
    "strokeColor": "#ffffff",
    "backgroundColor": "transparent",
@@ -2248,9 +2209,9 @@
    "groupIds": [],
    "frameId": "mcp-server.frame",
    "roundness": null,
-   "seed": 1174497213,
+   "seed": 1618373642,
    "version": 1,
-   "versionNonce": 1779029544,
+   "versionNonce": 591197253,
    "isDeleted": false,
    "boundElements": null,
    "updated": 1,
@@ -2261,21 +2222,21 @@
    },
    "text": "S4",
    "originalText": "S4",
-   "fontSize": 16,
+   "fontSize": 21,
    "fontFamily": 2,
    "textAlign": "center",
    "verticalAlign": "middle",
-   "containerId": "mcp-server.tag:S4:17",
+   "containerId": "mcp-server.tag:S4:16",
    "lineHeight": 1.25,
    "autoResize": true
   },
   {
-   "id": "mcp-server.tag:S1:18",
+   "id": "mcp-server.tag:S1:17",
    "type": "rectangle",
-   "x": 1550,
-   "y": 437,
-   "width": 42,
-   "height": 26,
+   "x": 1544,
+   "y": 511,
+   "width": 58,
+   "height": 34,
    "angle": 0,
    "strokeColor": "#1e1e1e",
    "backgroundColor": "#1e1e1e",
@@ -2289,14 +2250,14 @@
    "roundness": {
     "type": 3
    },
-   "seed": 1350176412,
+   "seed": 1086657292,
    "version": 1,
-   "versionNonce": 861300290,
+   "versionNonce": 1164150097,
    "isDeleted": false,
    "boundElements": [
     {
      "type": "text",
-     "id": "mcp-server.tag:S1:18:label"
+     "id": "mcp-server.tag:S1:17:label"
     }
    ],
    "updated": 1,
@@ -2308,12 +2269,12 @@
    }
   },
   {
-   "id": "mcp-server.tag:S1:18:label",
+   "id": "mcp-server.tag:S1:17:label",
    "type": "text",
-   "x": 1562.2,
-   "y": 440.0,
-   "width": 17.6,
-   "height": 20.0,
+   "x": 1561.45,
+   "y": 514.875,
+   "width": 23.1,
+   "height": 26.25,
    "angle": 0,
    "strokeColor": "#ffffff",
    "backgroundColor": "transparent",
@@ -2325,9 +2286,9 @@
    "groupIds": [],
    "frameId": "mcp-server.frame",
    "roundness": null,
-   "seed": 1449188370,
+   "seed": 539536634,
    "version": 1,
-   "versionNonce": 1554383996,
+   "versionNonce": 1629272785,
    "isDeleted": false,
    "boundElements": null,
    "updated": 1,
@@ -2338,11 +2299,11 @@
    },
    "text": "S1",
    "originalText": "S1",
-   "fontSize": 16,
+   "fontSize": 21,
    "fontFamily": 2,
    "textAlign": "center",
    "verticalAlign": "middle",
-   "containerId": "mcp-server.tag:S1:18",
+   "containerId": "mcp-server.tag:S1:17",
    "lineHeight": 1.25,
    "autoResize": true
   }

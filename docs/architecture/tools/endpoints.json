@@ -1,110 +1,186 @@
 [
-  {
-    "name": "GET /v1/sync", "door": "phone",
-    "does": "Gives the phone the plan for the next seven days, but only if something changed.",
-    "caller": "sync() in PlannerApi.kt, when I open the app, pull down to refresh, or about every 15 minutes.",
-    "tables": "It reads schedules, blocks and progress_log. It changes nothing in the plan.",
-    "path": ["src/index.ts receives the request.", "requireToken() checks the device key.", "getSync() in src/planner.ts reads the plan."],
-    "send": "GET /v1/sync?from=2026-12-28\nAuthorization: Bearer <device key>\nIf-None-Match: \"2026-12-28:7\"",
-    "back": "200  { \"days\": [ { \"day\": \"2026-12-28\",\n       \"version\": 8, \"blocks\": [ ... ] } ] }\n304  (empty: you already have the newest plan)",
-    "code": "const etag = '\"' + days\n  .map(d => d.day + ':' + d.version).join(',') + '\"';",
-    "says": "This joins each date and its version into one short text, called an etag. The phone sends it back next time. If the text is still the same, nothing changed, and the server replies 304 without any data.",
-    "tag": "S5"
-  },
-  {
-    "name": "POST /v1/progress", "door": "phone",
-    "does": "Receives the buttons I pressed and stores them in the progress_log table.",
-    "caller": "send() in PlannerApi.kt, as soon as there is internet after I press a button.",
-    "tables": "It adds rows to progress_log. It reads blocks and schedules to make sure the task is mine.",
-    "path": ["src/index.ts receives the list of presses.", "Answer in src/schemas.ts checks each one.", "saveAnswer() in src/planner.ts stores it."],
-    "send": "[ { \"id\": \"e5b0f2...\", \"blockId\": \"a88d17...\",\n    \"action\": \"done\",\n    \"at\": \"2026-12-28T10:28:00+05:30\" } ]",
-    "back": "200  [ \"e5b0f2...\" ]\n400  the data has the wrong shape",
-    "code": "for (const answer of answers) {\n  await saveAnswer(sql, userId, answer);\n}\nreturn c.json(answers.map(a => a.id));",
-    "says": "It saves the presses one by one, then replies with their ids. The phone removes exactly those ids from its waiting list. If the reply gets lost, the phone sends them again, and the copies are ignored.",
-    "tag": "S8"
-  },
-  {
-    "name": "GET /v1/history", "door": "phone",
-    "does": "Gives one line for each past day: how many tasks there were, and how many I finished.",
-    "caller": "history() in PlannerApi.kt, when I open the History screen.",
-    "tables": "It reads schedules, blocks and progress_log. It changes nothing.",
-    "path": ["src/index.ts receives the request.", "requireToken() checks the device key.", "getHistory() in src/planner.ts does the counting."],
-    "send": "GET /v1/history?days=90\nAuthorization: Bearer <device key>",
-    "back": "200  [ { \"day\": \"2026-12-27\",\n         \"total\": 6, \"done\": 5,\n         \"percentDone\": 83 } ]",
-    "code": "select s.day::text, count(*) as total,\n  count(*) filter (where last.action = 'done') as done\n...\ngroup by s.day",
-    "says": "\"group by\" makes one pile of tasks for each day. count(*) counts the whole pile. The filter counts only the finished tasks. The database does the counting, so only a few small numbers travel to the phone.",
-    "tag": "S5"
-  },
-  {
-    "name": "get_schedule", "door": "claude",
-    "does": "Lets Claude read one day's plan, before it changes anything.",
-    "caller": "Claude, when I ask about my day, and before every change it makes.",
-    "tables": "It reads schedules, blocks, progress_log and notes, and last_used_at from api_tokens.",
-    "path": ["The tool in src/tools.ts receives the date.", "getSchedule() in src/planner.ts reads the day."],
-    "send": "{ \"date\": \"2026-12-28\" }",
-    "back": "{ \"version\": 8, \"phoneLastSeen\": \"14:05\",\n  \"blocks\": [ { \"id\": \"a88d17...\", \"start\": \"09:00\",\n    \"title\": \"Two array problems\", \"status\": \"done\" } ],\n  \"notes\": [ \"I have a fever today\" ] }",
-    "code": "select body from notes\nwhere user_id = ${userId}\norder by created_at desc limit 5",
-    "says": "\"order by ... desc\" puts the newest note first, and \"limit 5\" keeps only five. Claude gets the plan and my situation in one reply, so it doesn't have to ask twice.",
-    "tag": "S9"
-  },
-  {
-    "name": "set_schedule", "door": "claude",
-    "does": "Saves a whole day. It stores the day in schedules and each task in blocks.",
-    "caller": "Claude, after it has worked out a plan with me.",
-    "tables": "It writes to schedules and blocks. It reads progress_log, so finished tasks are kept.",
-    "path": ["The tool in src/tools.ts receives the plan.", "SetScheduleInput in src/schemas.ts checks its shape.", "setSchedule() in src/planner.ts saves it."],
-    "send": "{ \"date\": \"2026-12-28\", \"blocks\": [\n  { \"start\": \"09:00\", \"end\": \"10:30\",\n    \"title\": \"Two array problems\",\n    \"category\": \"leetcode\" } ] }",
-    "back": "{ \"date\": \"2026-12-28\", \"version\": 8 }\n\nor: \"10:00 Striver overlaps 09:00 LeetCode\"",
-    "code": "on conflict (user_id, day)\n  do update set version = schedules.version + 1",
-    "says": "\"on conflict\" means: if this day already has a row, don't add a second one. Raise its version number instead. That higher number is how the phone finds out that the plan changed.",
-    "tag": "S7"
-  },
-  {
-    "name": "update_block", "door": "claude",
-    "does": "Changes one task, for example moving LeetCode from 09:00 to 09:30.",
-    "caller": "Claude, for small changes that don't need a whole new plan.",
-    "tables": "It changes one row in blocks and raises version in schedules.",
-    "path": ["The tool in src/tools.ts receives the task's id and the new values.", "updateBlock() in src/planner.ts checks and saves them."],
-    "send": "{ \"id\": \"a88d17...\",\n  \"fields\": { \"start\": \"09:30\", \"end\": \"11:00\" } }",
-    "back": "{ \"id\": \"a88d17...\", \"start\": \"09:30\",\n  \"end\": \"11:00\", \"title\": \"Two array problems\" }",
-    "code": "update blocks b set ${tx(columns)}\nfrom schedules s\nwhere b.id = ${id} and s.id = b.schedule_id\n  and s.user_id = ${userId}",
-    "says": "tx(columns) writes only the values Claude sent, so the title stays as it was. The last line makes sure the task is in my own plan. Nobody can change another person's task by guessing its id.",
-    "tag": "S9"
-  },
-  {
-    "name": "delete_block", "door": "claude",
-    "does": "Takes one task out of the plan. The row stays in the blocks table, but it is hidden.",
-    "caller": "Claude, when I say something like \"drop the contest today\".",
-    "tables": "It fills in deleted_at in blocks and raises version in schedules.",
-    "path": ["The tool in src/tools.ts receives the task's id.", "deleteBlock() in src/planner.ts hides the task."],
-    "send": "{ \"id\": \"a88d17...\" }",
-    "back": "{ \"deleted\": \"a88d17...\" }",
-    "code": "update blocks set deleted_at = now()\nwhere id = ${id} and deleted_at is null\n  and schedule_id in (select id from schedules\n                      where user_id = ${userId})",
-    "says": "This doesn't erase the row. It writes the time of removal into deleted_at. Every other query skips rows where that column is filled in. The last two lines make sure the task is mine. At the next sync, the phone sees the task is gone and cancels its alarm.",
-    "tag": "S9"
-  },
-  {
-    "name": "get_progress", "door": "claude",
-    "does": "Tells Claude what I finished, skipped or ignored between two dates.",
-    "caller": "Claude, when I ask \"how did today go?\", or before it plans tomorrow.",
-    "tables": "It reads schedules, blocks and progress_log. It changes nothing.",
-    "path": ["The tool in src/tools.ts receives two dates.", "getProgress() in src/planner.ts puts tasks and presses together."],
-    "send": "{ \"from\": \"2026-12-22\", \"to\": \"2026-12-28\" }",
-    "back": "[ { \"day\": \"2026-12-28\",\n    \"title\": \"Two array problems\",\n    \"category\": \"leetcode\", \"snoozed\": 2,\n    \"status\": \"done\" } ]",
-    "code": "order by p.at desc limit 1",
-    "says": "A task can have several presses. This line keeps only the newest Done or Skip, and that becomes the task's status. A task with no press gets the status no_answer.",
-    "tag": "S8"
-  },
-  {
-    "name": "add_note", "door": "claude",
-    "does": "Stores something I said in the notes table, so a later chat can use it.",
-    "caller": "Claude, when I mention something that matters for planning, such as being ill.",
-    "tables": "It adds one row to notes.",
-    "path": ["The tool in src/tools.ts receives the text.", "addNote() in src/planner.ts saves it."],
-    "send": "{ \"text\": \"I have a fever today\" }",
-    "back": "{ \"saved\": true }",
-    "code": "insert into notes (user_id, body)\nvalues (${userId}, ${text})",
-    "says": "\"insert into\" adds a row. The database fills in the id and the time by itself. ${text} is sent separately from the command, so words inside a note can never run as a database command.",
-    "tag": "S9"
-  }
+ {
+  "name": "GET /v1/sync",
+  "door": "phone",
+  "does": "Gives the phone the plan for the next seven days, but only if something changed.",
+  "caller": "fetchPlan() in api.ts, when I open the app, pull down to refresh, and now and then in the background.",
+  "tables": "It reads schedules, blocks and progress_log. It changes nothing in the plan.",
+  "path": [
+   "src/main.py receives the request.",
+   "require_token() checks the device key.",
+   "read_sync() in src/planner.py reads the plan."
+  ],
+  "send": "GET /v1/sync?from=2026-12-28\nAuthorization: Bearer <device key>\nIf-None-Match: \"2026-12-28:7\"",
+  "back": "200  { \"days\": [ { \"day\": \"2026-12-28\",\n       \"version\": 8, \"blocks\": [ ... ] } ] }\n304  (empty: you already have the newest plan)",
+  "says": "It joins each date and its version into one short text, the etag. The phone sends it back next time. Still the same text? Then nothing changed, and main.py answers 304 without any data.",
+  "tag": "S5",
+  "take": [
+   "    etag = ",
+   "    etag = "
+  ],
+  "src": "src/planner.py"
+ },
+ {
+  "name": "POST /v1/progress",
+  "door": "phone",
+  "does": "Receives the buttons I pressed and stores them in the progress_log table.",
+  "caller": "sendAnswers() in api.ts, as soon as there is internet after I press a button.",
+  "tables": "It adds rows to progress_log. It reads blocks and schedules to make sure the task is mine.",
+  "path": [
+   "src/main.py receives the list of presses.",
+   "Answer in src/schemas.py checks each one.",
+   "save_answer() in src/planner.py stores it."
+  ],
+  "send": "[ { \"id\": \"e5b0f2...\", \"block_id\": \"a88d17...\",\n    \"action\": \"done\",\n    \"at\": \"2026-12-28T10:28:00+05:30\" } ]",
+  "back": "200  [ \"e5b0f2...\" ]\n400  the data has the wrong shape",
+  "says": "It saves the presses one by one and answers with their ids. The phone removes exactly those from its outbox. If the answer gets lost, the phone sends them again, and the copies are ignored.",
+  "tag": "S8",
+  "take": [
+   "    async with Session.begin() as session:\n        for answer",
+   "return [answer.id"
+  ],
+  "src": "src/main.py"
+ },
+ {
+  "name": "GET /v1/history",
+  "door": "phone",
+  "does": "Gives one line for each past day: how many tasks there were, and how many I finished.",
+  "caller": "fetchHistory() in api.ts, when I open the History screen.",
+  "tables": "It reads schedules, blocks and progress_log. It changes nothing.",
+  "path": [
+   "src/main.py receives the request.",
+   "require_token() checks the device key.",
+   "read_history() in src/planner.py does the counting."
+  ],
+  "send": "GET /v1/history?days=90\nAuthorization: Bearer <device key>",
+  "back": "200  [ { \"day\": \"2026-12-27\",\n         \"total\": 6, \"done\": 5,\n         \"percent_done\": 83 } ]",
+  "says": "It leaves breaks out, counts the finished tasks, and turns that into a percentage. A day with only breaks gets no line.",
+  "tag": "S5",
+  "take": [
+   "        done = sum(",
+   "        if work:"
+  ],
+  "src": "src/planner.py"
+ },
+ {
+  "name": "get_schedule",
+  "door": "claude",
+  "does": "Lets Claude read one day's plan, before it changes anything.",
+  "caller": "Claude, when I ask about my day, and before every change it makes.",
+  "tables": "It reads schedules, blocks, progress_log and notes, and last_used_at from api_tokens.",
+  "path": [
+   "The tool in src/tools.py receives the date.",
+   "read_schedule() in src/planner.py reads the day."
+  ],
+  "send": "{ \"date\": \"2026-12-28\" }",
+  "back": "{ \"version\": 8, \"phone_last_seen\": \"14:05\",\n  \"blocks\": [ { \"id\": \"a88d17...\", \"start\": \"09:00\",\n    \"title\": \"Two array problems\", \"status\": \"done\" } ],\n  \"notes\": [ \"I have a fever today\" ] }",
+  "says": "It sorts the notes by time, newest first, and takes five. Claude gets the plan and my situation in one answer, so it doesn't have to ask twice.",
+  "tag": "S9",
+  "take": [
+   "    notes = await session.scalars(",
+   ".limit(5))"
+  ],
+  "src": "src/planner.py"
+ },
+ {
+  "name": "set_schedule",
+  "door": "claude",
+  "does": "Saves a whole day. It stores the day in schedules and each task in blocks.",
+  "caller": "Claude, after it has worked out a plan with me.",
+  "tables": "It writes to schedules and blocks. It reads progress_log, so finished tasks are kept.",
+  "path": [
+   "The tool in src/tools.py receives the plan.",
+   "BlockIn in src/schemas.py checks its shape.",
+   "save_schedule() in src/planner.py saves it."
+  ],
+  "send": "{ \"date\": \"2026-12-28\", \"blocks\": [\n  { \"start\": \"09:00\", \"end\": \"10:30\",\n    \"title\": \"Two array problems\",\n    \"category\": \"leetcode\" } ] }",
+  "back": "{ \"date\": \"2026-12-28\", \"version\": 8 }\n\nor: \"10:00 Striver overlaps 09:00 LeetCode\"",
+  "says": "If this day already has a row, don't add a second one: raise its version instead. That higher number is how the phone finds out that the plan changed.",
+  "tag": "S7",
+  "take": [
+   ".on_conflict_do_update(",
+   "set_={"
+  ],
+  "src": "src/planner.py"
+ },
+ {
+  "name": "update_block",
+  "door": "claude",
+  "does": "Changes one task, for example moving LeetCode from 09:00 to 09:30.",
+  "caller": "Claude, for small changes that don't need a whole new plan.",
+  "tables": "It changes one row in blocks and raises version in schedules.",
+  "path": [
+   "The tool in src/tools.py receives the task's id and the new values.",
+   "change_block() in src/planner.py checks and saves them."
+  ],
+  "send": "{ \"id\": \"a88d17...\",\n  \"fields\": { \"start\": \"09:30\", \"end\": \"11:00\" } }",
+  "back": "{ \"id\": \"a88d17...\", \"start\": \"09:30\",\n  \"end\": \"11:00\", \"title\": \"Two array problems\" }",
+  "says": "It writes only the values that Claude sent, so the title stays as it was. Before that, `open_day_of()` makes sure that the task is mine.",
+  "tag": "S9",
+  "take": [
+   "def change(block",
+   "setattr("
+  ],
+  "src": "src/planner.py"
+ },
+ {
+  "name": "delete_block",
+  "door": "claude",
+  "does": "Takes one task out of the plan. The row stays in the blocks table, but it is hidden.",
+  "caller": "Claude, when I say something like \"drop the contest today\".",
+  "tables": "It fills in deleted_at in blocks and raises version in schedules.",
+  "path": [
+   "The tool in src/tools.py receives the task's id.",
+   "hide_block() in src/planner.py hides the task."
+  ],
+  "send": "{ \"id\": \"a88d17...\" }",
+  "back": "{ \"deleted\": \"a88d17...\" }",
+  "says": "It doesn't erase the row. It writes the time of removal into deleted_at, and every list skips such rows. At the next sync the phone removes the alarm.",
+  "tag": "S9",
+  "take": [
+   "    _, block = await open_day_of",
+   "return {\"deleted\""
+  ],
+  "src": "src/planner.py"
+ },
+ {
+  "name": "get_progress",
+  "door": "claude",
+  "does": "Tells Claude what I finished, skipped or ignored between two dates.",
+  "caller": "Claude, when I ask \"how did today go?\", or before it plans tomorrow.",
+  "tables": "It reads schedules, blocks and progress_log. It changes nothing.",
+  "path": [
+   "The tool in src/tools.py receives two dates.",
+   "read_progress() in src/planner.py puts tasks and presses together."
+  ],
+  "send": "{ \"from\": \"2026-12-22\", \"to\": \"2026-12-28\" }",
+  "back": "[ { \"day\": \"2026-12-28\",\n    \"title\": \"Two array problems\",\n    \"category\": \"leetcode\", \"snoozed\": 2,\n    \"status\": \"done\" } ]",
+  "says": "A task can have several presses. This leaves out the snoozes and takes the newest of the rest. No press at all means None, and Claude then sees no_answer.",
+  "tag": "S8",
+  "take": [
+   "final = [p for",
+   "return max("
+  ],
+  "src": "src/models.py"
+ },
+ {
+  "name": "add_note",
+  "door": "claude",
+  "does": "Stores something I said in the notes table, so a later chat can use it.",
+  "caller": "Claude, when I mention something that matters for planning, such as being ill.",
+  "tables": "It adds one row to notes.",
+  "path": [
+   "The tool in src/tools.py receives the text.",
+   "save_note() in src/planner.py saves it."
+  ],
+  "send": "{ \"text\": \"I have a fever today\" }",
+  "back": "{ \"saved\": true }",
+  "says": "It makes a Note object and adds it to the session. The database fills in the time. Words in a note are sent separately from the command, so they can never run as a command.",
+  "tag": "S9",
+  "take": [
+   "async def save_note",
+   "return {\"saved\""
+  ],
+  "src": "src/planner.py"
+ }
 ]

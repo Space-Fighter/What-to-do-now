@@ -11,12 +11,12 @@ slide("db-basics", "What is a table?", '<div class="cols">' + f'<div class="col"
                      (0, 700, 1728, "**SQL** is the language for talking to a database: insert adds rows, select reads them, update changes them. Our database program is called Postgres.")], top=230),
       "One-to-many is the most common link: one day has many tasks, so each task stores the id of its day.")
 
-slide("db-map", "How our six tables connect", picture("db-map", 96, 150, 1728, 380, "The six tables and the arrows between them") + dia({}, (), [
-    (0, 420, 820, "**users to schedules:** a person has many days. Each day stores the person’s id."),
-    (908, 420, 820, "**schedules to blocks:** a day has many tasks. Each task stores the day’s id."),
-    (0, 560, 820, "**blocks to progress_log:** a task can have many presses, such as snooze, snooze, done."),
-    (908, 560, 820, "**users to api_tokens and notes:** a person has several keys and many notes."),
-    (0, 700, 1728, "**Why not one big table?** Then every task would repeat my name, my timezone and the date. If one copy changed and another didn’t, we wouldn’t know which is right. Storing each fact once is called **normalisation**.")]),
+slide("db-map", "How our six tables connect", picture("db-map", 96, 134, 1728, 420, "The six tables and the arrows between them") + dia({}, (), [
+    (0, 440, 820, "**users to schedules:** a person has many days. Each day stores the person’s id."),
+    (908, 440, 820, "**schedules to blocks:** a day has many tasks. Each task stores the day’s id."),
+    (0, 580, 820, "**blocks to progress_log:** a task can have many presses, such as snooze, snooze, done."),
+    (908, 580, 820, "**users to api_tokens and notes:** a person has several keys and many notes."),
+    (0, 720, 1728, "**Why not one big table?** Then every task would repeat my name, my timezone and the date. If one copy changed and another didn’t, we wouldn’t know which is right. Storing each fact once is called **normalisation**.")]),
     "Read each arrow as a sentence: one of the left has many of the right.", "The next six slides explain every column of every table.")
 
 for i, t in enumerate(TABLES, 1):
@@ -24,10 +24,10 @@ for i, t in enumerate(TABLES, 1):
 
 slide("t-phone", "The phone has its own three small tables", '<div class="cols">' + f'<div class="col" style="width:1728px">' + table([("Table", 180, "blue"), ("What it is for", 560, ""), ("Its columns", 988, "")], [
     ["blocks", "My copy of the plan. The screens and the alarms read it, so they work without internet.", "`id`, `day`, `start`, `end`, `title`, `category` and `notes` mean the same as on the server. `status` is done, skip or empty, so the screen can show a tick."],
-    ["outbox", "Button presses that the server hasn’t confirmed yet. Usually it is empty.", "`id` is the name of the press. `blockId` is the task. `action` is done, snooze or skip. `at` is the moment I pressed."],
-    ["days", "One line per past day, so History opens at once.", "`date` is the day. `total` is how many tasks it had. `done` is how many I finished. `percentDone` is `done` divided by `total`, as a percentage."]], 1728)
+    ["outbox", "Button presses that the server hasn’t confirmed yet. Usually it is empty.", "`id` is the name of the press. `block_id` is the task. `action` is done, snooze or skip. `at` is the moment I pressed."],
+    ["days", "One line per past day, so History opens at once.", "`day` is the day. `total` is how many tasks it had. `done` is how many I finished. `percent_done` is `done` divided by `total`, as a percentage."]], 1728)
       + p("The phone is not the owner of the plan. If its tables were lost, one sync would bring the plan and the history back. Only presses still in the outbox would be gone.") + "</div></div>",
-      "These tables live inside the app and are managed by a library called Room.", "The code: [[A1|A1. The phone’s own copy]]")
+      "These tables live inside the app and are kept by a small database called SQLite, which is built into every phone.", "The code: [[A1|A1. The phone’s own copy]]")
 
 slide("index", "Idea: an index finds a row without reading them all", dia({
     "q": (0, 20, 420, 90, "Find the tasks of day c21e04", "gray"),
@@ -40,15 +40,49 @@ slide("index", "Idea: an index finds a row without reading them all", dia({
      (0, 680, 820, "**The maths:** halving 1,000,000 again and again reaches 1 after about 20 steps, because 2²⁰ ≈ 1,000,000. We write this as O(log n), against O(n)."),
      (908, 680, 820, "**The cost:** the index takes space, and every insert must also update it. So we only index columns that we search by.")]),
     "Postgres uses a B-tree: the same idea, but each step splits into hundreds of parts instead of two, so it needs even fewer steps.",
-    "Our line is `create index blocks_by_schedule on blocks (schedule_id)`. Next: [[S1|see it in the code]].")
+    "Our index is called blocks_by_schedule. [[S1|See it in the code]].")
 
 for n, title, rows in [
-    (1, "Why these columns? Part 1: plans", ["**In the code:** setSchedule() raises version, and getSync() compares it. See [[S7|S7]] and [[S5|S5]].", "**In the code:** startMillis() on the phone turns 09:00 into an exact moment. See [[A5|A5]].", "**In the code:** setSchedule() fills in deleted_at instead of erasing. See [[S7|S7]]."]),
-    (2, "Why these columns? Part 2: progress", ["**In the code:** answer() makes the id, and saveAnswer() ignores copies. See [[A3|A3]] and [[S8|S8]].", "**In the code:** getProgress() picks the newest Done or Skip from all presses. See [[S8|S8]].", "**In the code:** streak() counts it from the list of days each time. See [[A11|A11]]."]),
-    (3, "Why these columns? Part 3: safety and growth", ["**In the code:** requireToken() scrambles the key before it looks it up. See [[S3|S3]].", "**In the code:** Category in src/schemas.ts is the fixed list. See [[S2|S2]].", "**In the code:** the queries that read my plan also check user_id. See [[S8|S8]]."])]:
-    slide(f"why-{n}", title, picture(f"why-{n}", 96, 170, 1728, 420, title) + "".join(
-        f'<p class="t" style="position:absolute; left:{96+x}px; top:620px; width:510px">{rich(r)}</p>' for x, r in zip((36, 600, 1164), rows)),
+    (1, "Why these columns? Part 1: plans", ["**In the code:** save_schedule() raises version, and read_sync() compares it. See [[S7|S7]] and [[S5|S5]].", "**In the code:** the phone turns 09:00 into an exact moment when it sets the alarm. See [[A6|A6]].", "**In the code:** save_schedule() fills in deleted_at instead of erasing. See [[S7|S7]]."]),
+    (2, "Why these columns? Part 2: progress", ["**In the code:** answer() makes the id, and save_answer() ignores copies. See [[A3|A3]] and [[S8|S8]].", "**In the code:** the property Block.status picks the newest Done or Skip from all presses. See [[S8|S8]].", "**In the code:** streak() counts it from the list of days each time. See [[A12|A12]]."]),
+    (3, "Why these columns? Part 3: safety and growth", ["**In the code:** require_token() scrambles the key before it looks it up. See [[S3|S3]].", "**In the code:** Category in src/schemas.py is the fixed list. See [[S2|S2]].", "**In the code:** the queries that read my plan also check user_id. See [[S8|S8]]."])]:
+    slide(f"why-{n}", title, picture(f"why-{n}", 96, 134, 1728, 520, title) + "".join(
+        f'<p class="t" style="position:absolute; left:{96+x}px; top:690px; width:500px">{rich(r)}</p>' for x, r in zip((20, 600, 1180), rows)),
         "Each card says what we chose, why, and what would go wrong without it.")
 
-file_slide("migrations/001_init.sql")
+slide("py-basics", "Eight things in Python that you will see everywhere", cols(
+    col(860, code([(1, 'title: str = "LeetCode"'), (2, "notes: str | None = None"), (3, "starts = [b.start for b in blocks]"), (None, ""),
+                   (4, "class Block:"), (None, "    title: str"), (None, ""), (5, "@app.get('/health')"), (None, "def health():"), (None, "    return {'ok': True}"), (None, ""),
+                   (6, "if clash := find_overlap(blocks):"), (7, '    raise PlanError(f"{clash} overlaps")'), (None, ""), (8, "async with Session.begin() as session:"), (None, "    ...")], 860)),
+    col(812, sec("What the numbers mean", ["**A type hint.** It says that title is a text. Pydantic and SQLAlchemy read these hints and act on them.", "**Text or nothing.** None is Python's word for “no value”.",
+        "**A list in one line:** take the start of every b in blocks.", "**A class** is a plan for objects. Each task is one object of the class Block.", "**A decorator** (@) adds something to the function below it. Here: “run this for the address /health”.",
+        "**Store and ask** in one line. If there is no clash, the if is skipped.", "**An error** stops the function. The f before the text fills in values.", "**with** opens something and always closes it, even after an error. `async` is explained [[py-async|later]]."], "yellow", first=True, numbered=True))),
+    "If you know these eight, you can read every file of the server.")
+
+slide("orm", "Idea: an ORM turns rows into objects", dia({
+    "r": (0, 60, 520, 130, "**A row in Postgres**\na88d17 | 09:00 | LeetCode", "orange"), "o": (604, 60, 520, 130, "**SQLAlchemy**\ntranslates both ways", "green"), "p": (1208, 60, 520, 130, "**A Python object**\nblock.title is “LeetCode”", "teal")},
+    [("r", "r", "o", "l", "", {"head": "both"}), ("o", "r", "p", "l", "", {"head": "both"})],
+    [(0, 240, 820, "**The problem:** a database speaks SQL and gives back rows. Python wants objects. Without help, you copy each value by hand, in both directions."),
+     (908, 240, 820, "**An ORM** (object-relational mapper) does the copying. One class describes one table, and one object is one row. SQLAlchemy is the best-known ORM for Python.")]) +
+    '<div class="cols" style="top:600px">' + col(836, sec("In Python we write", [], "teal", first=True), code('select(Note.body)\n    .where(Note.user_id == user_id)\n    .order_by(Note.created_at.desc())\n    .limit(5)', 836)) +
+    col(836, sec("SQLAlchemy sends", [], "orange", first=True), code('select body from notes\nwhere user_id = $1\norder by created_at desc\nlimit 5', 836)) + '</div>' + dia({}, (), [(0, 690, 1728, "The two look alike on purpose. **You still need to understand SQL**, because it is what really runs.")]),
+    "$1 is a place for a value. It is sent separately, so a value can never run as a command. That prevents SQL injection.")
+file_slide("f-models")
+params("p-column", "The functions: Mapped and mapped_column()", "**What they do:** `Mapped[...]` says what kind of value a column holds. `mapped_column(...)` adds details, when there are any.",
+       'id: Mapped[UUID] = mapped_column(primary_key=True, default=uuid4)\nschedule_id: Mapped[UUID] = mapped_column(ForeignKey("schedules.id"))\nnotes: Mapped[str | None]',
+       [["Mapped[type]", "The type of the column. With `| None` the column may be empty.", "A Python type: str, int, date, time, UUID."],
+        ["primary_key", "Marks the column that names each row.", "True or False."],
+        ["default", "Fills in a value when we give none.", "A value, or a function such as uuid4, which makes a random id."],
+        ["ForeignKey(...)", "Says that this value must exist in another table.", "The table and column as a text: “schedules.id”."],
+        ["server_default", "Like default, but the database itself fills it in. We use it for the time of a note.", "A database function, such as func.now()."]])
 code_slide("S1")
+
+slide("migrations", "Idea: a migration changes a table that is already in use", dia({
+    "m": (0, 40, 400, 130, "**models.py**\nwhat I want", "teal"), "a": (560, 40, 400, 130, "**Alembic**\nfinds the difference", "green"), "f": (1120, 40, 608, 130, "**versions/0001_init.py**\nthe steps to get there", "yellow"), "d": (1120, 300, 608, 110, "**The real database**\nremembers: step 0001 is done", "orange")},
+    [("m", "r", "a", "l", ""), ("a", "r", "f", "l", ""), ("f", "b", "d", "t", "upgrade"), ("d", "l", "a", "b", "what exists now", {"at": (770, 250), "w": 230})],
+    [(0, 460, 820, "**The problem:** changing a Python class doesn't change the database. And the table is already full of my plans, so we can't delete it and start again."),
+     (908, 460, 820, "**A migration** is one small, numbered step, such as “add the column colour”. Each database does the steps it hasn't done yet, in order."),
+     (0, 680, 820, "**Two commands:**\n`alembic revision --autogenerate -m “add colour”` writes the step.\n`alembic upgrade head` does all open steps."),
+     (908, 680, 820, "**Read each generated file before you run it.** Alembic can't know everything: if you rename a column, it may delete the old one and add a new empty one. A test of ours fails if someone forgets the step.")]),
+    "It is like git for your tables: small steps, in order, kept in the project.")
+file_slide("f-migrations")

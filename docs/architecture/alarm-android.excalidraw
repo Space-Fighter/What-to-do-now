@@ -1,0 +1,1587 @@
+{
+ "type": "excalidraw",
+ "version": 2,
+ "source": "excalidraw-architecture skill",
+ "elements": [
+  {
+   "id": "alarm-android.frame",
+   "type": "frame",
+   "x": 0,
+   "y": 0,
+   "width": 1640,
+   "height": 960,
+   "angle": 0,
+   "strokeColor": "#bbbbbb",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": null,
+   "roundness": null,
+   "seed": 137587039,
+   "version": 1,
+   "versionNonce": 963109267,
+   "isDeleted": false,
+   "boundElements": null,
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   },
+   "name": "1 · The ring on Android"
+  },
+  {
+   "id": "alarm-android.title",
+   "type": "text",
+   "x": 40,
+   "y": 28,
+   "width": 374.67999999999995,
+   "height": 42.5,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "alarm-android.frame",
+   "roundness": null,
+   "seed": 385691132,
+   "version": 1,
+   "versionNonce": 552354271,
+   "isDeleted": false,
+   "boundElements": null,
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   },
+   "text": "The ring on Android",
+   "originalText": "The ring on Android",
+   "fontSize": 34,
+   "fontFamily": 1,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "containerId": null,
+   "lineHeight": 1.25,
+   "autoResize": true
+  },
+  {
+   "id": "alarm-android.subtitle",
+   "type": "text",
+   "x": 40,
+   "y": 78,
+   "width": 887.4,
+   "height": 22.5,
+   "angle": 0,
+   "strokeColor": "#495057",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "alarm-android.frame",
+   "roundness": null,
+   "seed": 1743560022,
+   "version": 1,
+   "versionNonce": 1467501913,
+   "isDeleted": false,
+   "boundElements": null,
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   },
+   "text": "Android starts our own code at 09:00. That code rings without a break until I answer.",
+   "originalText": "Android starts our own code at 09:00. That code rings without a break until I answer.",
+   "fontSize": 18,
+   "fontFamily": 1,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "containerId": null,
+   "lineHeight": 1.25,
+   "autoResize": true
+  },
+  {
+   "id": "alarm-android.sys",
+   "type": "rectangle",
+   "x": 30,
+   "y": 180,
+   "width": 400,
+   "height": 150,
+   "angle": 0,
+   "strokeColor": "#495057",
+   "backgroundColor": "#e9ecef",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "alarm-android.frame",
+   "roundness": {
+    "type": 3
+   },
+   "seed": 853073467,
+   "version": 1,
+   "versionNonce": 1676546969,
+   "isDeleted": false,
+   "boundElements": [
+    {
+     "type": "text",
+     "id": "alarm-android.sys:label"
+    },
+    {
+     "type": "arrow",
+     "id": "alarm-android._1"
+    }
+   ],
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   }
+  },
+  {
+   "id": "alarm-android.sys:label",
+   "type": "text",
+   "x": 70.5,
+   "y": 223.75,
+   "width": 319.0,
+   "height": 62.5,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "alarm-android.frame",
+   "roundness": null,
+   "seed": 193816552,
+   "version": 1,
+   "versionNonce": 1356715858,
+   "isDeleted": false,
+   "boundElements": null,
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   },
+   "text": "Android, at 09:00\n(screen black, locked)",
+   "originalText": "Android, at 09:00\n(screen black, locked)",
+   "fontSize": 25,
+   "fontFamily": 1,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "containerId": "alarm-android.sys",
+   "lineHeight": 1.25,
+   "autoResize": true
+  },
+  {
+   "id": "alarm-android.rec",
+   "type": "rectangle",
+   "x": 620,
+   "y": 180,
+   "width": 400,
+   "height": 150,
+   "angle": 0,
+   "strokeColor": "#c92a2a",
+   "backgroundColor": "#ffc9c9",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "alarm-android.frame",
+   "roundness": {
+    "type": 3
+   },
+   "seed": 1222310198,
+   "version": 1,
+   "versionNonce": 2113720439,
+   "isDeleted": false,
+   "boundElements": [
+    {
+     "type": "text",
+     "id": "alarm-android.rec:label"
+    },
+    {
+     "type": "arrow",
+     "id": "alarm-android._1"
+    },
+    {
+     "type": "arrow",
+     "id": "alarm-android._2"
+    }
+   ],
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   }
+  },
+  {
+   "id": "alarm-android.rec:label",
+   "type": "text",
+   "x": 725.75,
+   "y": 223.75,
+   "width": 188.5,
+   "height": 62.5,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "alarm-android.frame",
+   "roundness": null,
+   "seed": 1346161425,
+   "version": 1,
+   "versionNonce": 833195381,
+   "isDeleted": false,
+   "boundElements": null,
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   },
+   "text": "AlarmReceiver\nis woken up",
+   "originalText": "AlarmReceiver\nis woken up",
+   "fontSize": 25,
+   "fontFamily": 1,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "containerId": "alarm-android.rec",
+   "lineHeight": 1.25,
+   "autoResize": true
+  },
+  {
+   "id": "alarm-android.svc",
+   "type": "rectangle",
+   "x": 1210,
+   "y": 180,
+   "width": 400,
+   "height": 150,
+   "angle": 0,
+   "strokeColor": "#c92a2a",
+   "backgroundColor": "#ffc9c9",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "alarm-android.frame",
+   "roundness": {
+    "type": 3
+   },
+   "seed": 687329939,
+   "version": 1,
+   "versionNonce": 516342273,
+   "isDeleted": false,
+   "boundElements": [
+    {
+     "type": "text",
+     "id": "alarm-android.svc:label"
+    },
+    {
+     "type": "arrow",
+     "id": "alarm-android._2"
+    },
+    {
+     "type": "arrow",
+     "id": "alarm-android._3"
+    },
+    {
+     "type": "arrow",
+     "id": "alarm-android._4"
+    },
+    {
+     "type": "arrow",
+     "id": "alarm-android._5"
+    },
+    {
+     "type": "arrow",
+     "id": "alarm-android._6"
+    }
+   ],
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   }
+  },
+  {
+   "id": "alarm-android.svc:label",
+   "type": "text",
+   "x": 1272.25,
+   "y": 208.125,
+   "width": 275.5,
+   "height": 93.75,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "alarm-android.frame",
+   "roundness": null,
+   "seed": 896788869,
+   "version": 1,
+   "versionNonce": 1982554783,
+   "isDeleted": false,
+   "boundElements": null,
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   },
+   "text": "AlarmService\nkeeps running until\nI answer",
+   "originalText": "AlarmService\nkeeps running until\nI answer",
+   "fontSize": 25,
+   "fontFamily": 1,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "containerId": "alarm-android.svc",
+   "lineHeight": 1.25,
+   "autoResize": true
+  },
+  {
+   "id": "alarm-android._1",
+   "type": "arrow",
+   "x": 430.0,
+   "y": 255.0,
+   "width": 190.0,
+   "height": 0.0,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "alarm-android.frame",
+   "roundness": {
+    "type": 2
+   },
+   "seed": 1324223350,
+   "version": 1,
+   "versionNonce": 679628856,
+   "isDeleted": false,
+   "boundElements": [
+    {
+     "type": "text",
+     "id": "alarm-android._1:label"
+    }
+   ],
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   },
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     190.0,
+     0.0
+    ]
+   ],
+   "lastCommittedPoint": null,
+   "startBinding": {
+    "elementId": "alarm-android.sys",
+    "focus": 0,
+    "gap": 6
+   },
+   "endBinding": {
+    "elementId": "alarm-android.rec",
+    "focus": 0,
+    "gap": 6
+   },
+   "startArrowhead": null,
+   "endArrowhead": "arrow"
+  },
+  {
+   "id": "alarm-android._1:label",
+   "type": "text",
+   "x": 490.2,
+   "y": 240.0,
+   "width": 69.6,
+   "height": 30.0,
+   "angle": 0,
+   "strokeColor": "#495057",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "alarm-android.frame",
+   "roundness": null,
+   "seed": 1010637121,
+   "version": 1,
+   "versionNonce": 632008900,
+   "isDeleted": false,
+   "boundElements": null,
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   },
+   "text": "wakes",
+   "originalText": "wakes",
+   "fontSize": 24,
+   "fontFamily": 1,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "containerId": "alarm-android._1",
+   "lineHeight": 1.25,
+   "autoResize": true
+  },
+  {
+   "id": "alarm-android._2",
+   "type": "arrow",
+   "x": 1020.0,
+   "y": 255.0,
+   "width": 190.0,
+   "height": 0.0,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "alarm-android.frame",
+   "roundness": {
+    "type": 2
+   },
+   "seed": 1474779857,
+   "version": 1,
+   "versionNonce": 1733524405,
+   "isDeleted": false,
+   "boundElements": [
+    {
+     "type": "text",
+     "id": "alarm-android._2:label"
+    }
+   ],
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   },
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     190.0,
+     0.0
+    ]
+   ],
+   "lastCommittedPoint": null,
+   "startBinding": {
+    "elementId": "alarm-android.rec",
+    "focus": 0,
+    "gap": 6
+   },
+   "endBinding": {
+    "elementId": "alarm-android.svc",
+    "focus": 0,
+    "gap": 6
+   },
+   "startArrowhead": null,
+   "endArrowhead": "arrow"
+  },
+  {
+   "id": "alarm-android._2:label",
+   "type": "text",
+   "x": 1073.24,
+   "y": 240.0,
+   "width": 83.52,
+   "height": 30.0,
+   "angle": 0,
+   "strokeColor": "#495057",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "alarm-android.frame",
+   "roundness": null,
+   "seed": 232063908,
+   "version": 1,
+   "versionNonce": 1624447350,
+   "isDeleted": false,
+   "boundElements": null,
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   },
+   "text": "starts",
+   "originalText": "starts",
+   "fontSize": 24,
+   "fontFamily": 1,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "containerId": "alarm-android._2",
+   "lineHeight": 1.25,
+   "autoResize": true
+  },
+  {
+   "id": "alarm-android.p1",
+   "type": "rectangle",
+   "x": 30,
+   "y": 470,
+   "width": 370,
+   "height": 170,
+   "angle": 0,
+   "strokeColor": "#c92a2a",
+   "backgroundColor": "#ffc9c9",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "alarm-android.frame",
+   "roundness": {
+    "type": 3
+   },
+   "seed": 1559376665,
+   "version": 1,
+   "versionNonce": 178218414,
+   "isDeleted": false,
+   "boundElements": [
+    {
+     "type": "text",
+     "id": "alarm-android.p1:label"
+    },
+    {
+     "type": "arrow",
+     "id": "alarm-android._3"
+    }
+   ],
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   }
+  },
+  {
+   "id": "alarm-android.p1:label",
+   "type": "text",
+   "x": 70.0,
+   "y": 508.125,
+   "width": 290.0,
+   "height": 93.75,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "alarm-android.frame",
+   "roundness": null,
+   "seed": 476801479,
+   "version": 1,
+   "versionNonce": 1190126700,
+   "isDeleted": false,
+   "boundElements": null,
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   },
+   "text": "The ring\nmy alarm tone, again\nand again",
+   "originalText": "The ring\nmy alarm tone, again\nand again",
+   "fontSize": 25,
+   "fontFamily": 1,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "containerId": "alarm-android.p1",
+   "lineHeight": 1.25,
+   "autoResize": true
+  },
+  {
+   "id": "alarm-android.p2",
+   "type": "rectangle",
+   "x": 433,
+   "y": 470,
+   "width": 370,
+   "height": 170,
+   "angle": 0,
+   "strokeColor": "#1971c2",
+   "backgroundColor": "#a5d8ff",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "alarm-android.frame",
+   "roundness": {
+    "type": 3
+   },
+   "seed": 1174102692,
+   "version": 1,
+   "versionNonce": 1776267897,
+   "isDeleted": false,
+   "boundElements": [
+    {
+     "type": "text",
+     "id": "alarm-android.p2:label"
+    },
+    {
+     "type": "arrow",
+     "id": "alarm-android._4"
+    }
+   ],
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   }
+  },
+  {
+   "id": "alarm-android.p2:label",
+   "type": "text",
+   "x": 465.75,
+   "y": 508.125,
+   "width": 304.5,
+   "height": 93.75,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "alarm-android.frame",
+   "roundness": null,
+   "seed": 763589466,
+   "version": 1,
+   "versionNonce": 1050158962,
+   "isDeleted": false,
+   "boundElements": null,
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   },
+   "text": "The voice\nafter 6 seconds, then\nevery minute",
+   "originalText": "The voice\nafter 6 seconds, then\nevery minute",
+   "fontSize": 25,
+   "fontFamily": 1,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "containerId": "alarm-android.p2",
+   "lineHeight": 1.25,
+   "autoResize": true
+  },
+  {
+   "id": "alarm-android.p3",
+   "type": "rectangle",
+   "x": 836,
+   "y": 470,
+   "width": 370,
+   "height": 170,
+   "angle": 0,
+   "strokeColor": "#c92a2a",
+   "backgroundColor": "#ffc9c9",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "alarm-android.frame",
+   "roundness": {
+    "type": 3
+   },
+   "seed": 855396918,
+   "version": 1,
+   "versionNonce": 1692811126,
+   "isDeleted": false,
+   "boundElements": [
+    {
+     "type": "text",
+     "id": "alarm-android.p3:label"
+    },
+    {
+     "type": "arrow",
+     "id": "alarm-android._5"
+    }
+   ],
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   }
+  },
+  {
+   "id": "alarm-android.p3:label",
+   "type": "text",
+   "x": 876.0,
+   "y": 523.75,
+   "width": 290.0,
+   "height": 62.5,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "alarm-android.frame",
+   "roundness": null,
+   "seed": 200571117,
+   "version": 1,
+   "versionNonce": 1403997813,
+   "isDeleted": false,
+   "boundElements": null,
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   },
+   "text": "The vibration\nalso without a break",
+   "originalText": "The vibration\nalso without a break",
+   "fontSize": 25,
+   "fontFamily": 1,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "containerId": "alarm-android.p3",
+   "lineHeight": 1.25,
+   "autoResize": true
+  },
+  {
+   "id": "alarm-android.p4",
+   "type": "rectangle",
+   "x": 1240,
+   "y": 470,
+   "width": 370,
+   "height": 170,
+   "angle": 0,
+   "strokeColor": "#a61e4d",
+   "backgroundColor": "#fcc2d7",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "alarm-android.frame",
+   "roundness": {
+    "type": 3
+   },
+   "seed": 748210072,
+   "version": 1,
+   "versionNonce": 942503204,
+   "isDeleted": false,
+   "boundElements": [
+    {
+     "type": "text",
+     "id": "alarm-android.p4:label"
+    },
+    {
+     "type": "arrow",
+     "id": "alarm-android._6"
+    },
+    {
+     "type": "arrow",
+     "id": "alarm-android._7"
+    }
+   ],
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   }
+  },
+  {
+   "id": "alarm-android.p4:label",
+   "type": "text",
+   "x": 1287.25,
+   "y": 508.125,
+   "width": 275.5,
+   "height": 93.75,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "alarm-android.frame",
+   "roundness": null,
+   "seed": 1314080356,
+   "version": 1,
+   "versionNonce": 608627898,
+   "isDeleted": false,
+   "boundElements": null,
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   },
+   "text": "The alarm screen\nopens over the lock\nscreen",
+   "originalText": "The alarm screen\nopens over the lock\nscreen",
+   "fontSize": 25,
+   "fontFamily": 1,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "containerId": "alarm-android.p4",
+   "lineHeight": 1.25,
+   "autoResize": true
+  },
+  {
+   "id": "alarm-android._3",
+   "type": "arrow",
+   "x": 1410,
+   "y": 330,
+   "width": 1195,
+   "height": 140,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "alarm-android.frame",
+   "roundness": null,
+   "seed": 551578203,
+   "version": 1,
+   "versionNonce": 1713563768,
+   "isDeleted": false,
+   "boundElements": [],
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   },
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     70
+    ],
+    [
+     -1195,
+     70
+    ],
+    [
+     -1195,
+     140
+    ]
+   ],
+   "lastCommittedPoint": null,
+   "startBinding": {
+    "elementId": "alarm-android.svc",
+    "focus": 0,
+    "gap": 6
+   },
+   "endBinding": {
+    "elementId": "alarm-android.p1",
+    "focus": 0,
+    "gap": 6
+   },
+   "startArrowhead": null,
+   "endArrowhead": "arrow"
+  },
+  {
+   "id": "alarm-android._4",
+   "type": "arrow",
+   "x": 1410,
+   "y": 330,
+   "width": 792,
+   "height": 140,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "alarm-android.frame",
+   "roundness": null,
+   "seed": 1048903675,
+   "version": 1,
+   "versionNonce": 899874778,
+   "isDeleted": false,
+   "boundElements": [],
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   },
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     70
+    ],
+    [
+     -792,
+     70
+    ],
+    [
+     -792,
+     140
+    ]
+   ],
+   "lastCommittedPoint": null,
+   "startBinding": {
+    "elementId": "alarm-android.svc",
+    "focus": 0,
+    "gap": 6
+   },
+   "endBinding": {
+    "elementId": "alarm-android.p2",
+    "focus": 0,
+    "gap": 6
+   },
+   "startArrowhead": null,
+   "endArrowhead": "arrow"
+  },
+  {
+   "id": "alarm-android._5",
+   "type": "arrow",
+   "x": 1410,
+   "y": 330,
+   "width": 389,
+   "height": 140,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "alarm-android.frame",
+   "roundness": null,
+   "seed": 1233375085,
+   "version": 1,
+   "versionNonce": 43691001,
+   "isDeleted": false,
+   "boundElements": [],
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   },
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     70
+    ],
+    [
+     -389,
+     70
+    ],
+    [
+     -389,
+     140
+    ]
+   ],
+   "lastCommittedPoint": null,
+   "startBinding": {
+    "elementId": "alarm-android.svc",
+    "focus": 0,
+    "gap": 6
+   },
+   "endBinding": {
+    "elementId": "alarm-android.p3",
+    "focus": 0,
+    "gap": 6
+   },
+   "startArrowhead": null,
+   "endArrowhead": "arrow"
+  },
+  {
+   "id": "alarm-android._6",
+   "type": "arrow",
+   "x": 1425,
+   "y": 330,
+   "width": 0,
+   "height": 140,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "alarm-android.frame",
+   "roundness": null,
+   "seed": 1351261912,
+   "version": 1,
+   "versionNonce": 868898790,
+   "isDeleted": false,
+   "boundElements": [],
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   },
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     70
+    ],
+    [
+     0,
+     140
+    ]
+   ],
+   "lastCommittedPoint": null,
+   "startBinding": {
+    "elementId": "alarm-android.svc",
+    "focus": 0,
+    "gap": 6
+   },
+   "endBinding": {
+    "elementId": "alarm-android.p4",
+    "focus": 0,
+    "gap": 6
+   },
+   "startArrowhead": null,
+   "endArrowhead": "arrow"
+  },
+  {
+   "id": "alarm-android.ans",
+   "type": "rectangle",
+   "x": 836,
+   "y": 740,
+   "width": 774,
+   "height": 100,
+   "angle": 0,
+   "strokeColor": "#2f9e44",
+   "backgroundColor": "#b2f2bb",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "alarm-android.frame",
+   "roundness": {
+    "type": 3
+   },
+   "seed": 687418803,
+   "version": 1,
+   "versionNonce": 516964321,
+   "isDeleted": false,
+   "boundElements": [
+    {
+     "type": "text",
+     "id": "alarm-android.ans:label"
+    },
+    {
+     "type": "arrow",
+     "id": "alarm-android._7"
+    }
+   ],
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   }
+  },
+  {
+   "id": "alarm-android.ans:label",
+   "type": "text",
+   "x": 889.5,
+   "y": 774.375,
+   "width": 667.0,
+   "height": 31.25,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "alarm-android.frame",
+   "roundness": null,
+   "seed": 2143630628,
+   "version": 1,
+   "versionNonce": 2120512508,
+   "isDeleted": false,
+   "boundElements": null,
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   },
+   "text": "I press Done, Snooze or Skip: everything stops",
+   "originalText": "I press Done, Snooze or Skip: everything stops",
+   "fontSize": 25,
+   "fontFamily": 1,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "containerId": "alarm-android.ans",
+   "lineHeight": 1.25,
+   "autoResize": true
+  },
+  {
+   "id": "alarm-android._7",
+   "type": "arrow",
+   "x": 1351.936170212766,
+   "y": 640.0,
+   "width": 85.95744680851067,
+   "height": 100.0,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "alarm-android.frame",
+   "roundness": {
+    "type": 2
+   },
+   "seed": 663596610,
+   "version": 1,
+   "versionNonce": 350208970,
+   "isDeleted": false,
+   "boundElements": [],
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   },
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     -85.95744680851067,
+     100.0
+    ]
+   ],
+   "lastCommittedPoint": null,
+   "startBinding": {
+    "elementId": "alarm-android.p4",
+    "focus": 0,
+    "gap": 6
+   },
+   "endBinding": {
+    "elementId": "alarm-android.ans",
+    "focus": 0,
+    "gap": 6
+   },
+   "startArrowhead": null,
+   "endArrowhead": "arrow"
+  },
+  {
+   "id": "alarm-android._8",
+   "type": "text",
+   "x": 30,
+   "y": 725,
+   "width": 501.11999999999995,
+   "height": 60.0,
+   "angle": 0,
+   "strokeColor": "#495057",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "alarm-android.frame",
+   "roundness": null,
+   "seed": 926069714,
+   "version": 1,
+   "versionNonce": 40037051,
+   "isDeleted": false,
+   "boundElements": null,
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   },
+   "text": "The alarm has its own volume. Silent\nmode for calls doesn't mute it.",
+   "originalText": "The alarm has its own volume. Silent\nmode for calls doesn't mute it.",
+   "fontSize": 24,
+   "fontFamily": 1,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "containerId": null,
+   "lineHeight": 1.25,
+   "autoResize": true
+  },
+  {
+   "id": "alarm-android._9",
+   "type": "text",
+   "x": 30,
+   "y": 870,
+   "width": 946.56,
+   "height": 30.0,
+   "angle": 0,
+   "strokeColor": "#495057",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "alarm-android.frame",
+   "roundness": null,
+   "seed": 1077248840,
+   "version": 1,
+   "versionNonce": 1098290933,
+   "isDeleted": false,
+   "boundElements": null,
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   },
+   "text": "After a restart, BootReceiver gives all the alarms to Android again.",
+   "originalText": "After a restart, BootReceiver gives all the alarms to Android again.",
+   "fontSize": 24,
+   "fontFamily": 1,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "containerId": null,
+   "lineHeight": 1.25,
+   "autoResize": true
+  },
+  {
+   "id": "alarm-android.tag:A6:9",
+   "type": "rectangle",
+   "x": 954,
+   "y": 161,
+   "width": 58,
+   "height": 34,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "#1e1e1e",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "strokeStyle": "solid",
+   "roughness": 0,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "alarm-android.frame",
+   "roundness": {
+    "type": 3
+   },
+   "seed": 1360159354,
+   "version": 1,
+   "versionNonce": 931180884,
+   "isDeleted": false,
+   "boundElements": [
+    {
+     "type": "text",
+     "id": "alarm-android.tag:A6:9:label"
+    }
+   ],
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true,
+    "tag": "A6"
+   }
+  },
+  {
+   "id": "alarm-android.tag:A6:9:label",
+   "type": "text",
+   "x": 971.45,
+   "y": 164.875,
+   "width": 23.1,
+   "height": 26.25,
+   "angle": 0,
+   "strokeColor": "#ffffff",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "alarm-android.frame",
+   "roundness": null,
+   "seed": 780028177,
+   "version": 1,
+   "versionNonce": 1165229939,
+   "isDeleted": false,
+   "boundElements": null,
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   },
+   "text": "A6",
+   "originalText": "A6",
+   "fontSize": 21,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "containerId": "alarm-android.tag:A6:9",
+   "lineHeight": 1.25,
+   "autoResize": true
+  },
+  {
+   "id": "alarm-android.tag:A7:10",
+   "type": "rectangle",
+   "x": 1544,
+   "y": 161,
+   "width": 58,
+   "height": 34,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "#1e1e1e",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "strokeStyle": "solid",
+   "roughness": 0,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "alarm-android.frame",
+   "roundness": {
+    "type": 3
+   },
+   "seed": 1521604898,
+   "version": 1,
+   "versionNonce": 2061299692,
+   "isDeleted": false,
+   "boundElements": [
+    {
+     "type": "text",
+     "id": "alarm-android.tag:A7:10:label"
+    }
+   ],
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true,
+    "tag": "A7"
+   }
+  },
+  {
+   "id": "alarm-android.tag:A7:10:label",
+   "type": "text",
+   "x": 1561.45,
+   "y": 164.875,
+   "width": 23.1,
+   "height": 26.25,
+   "angle": 0,
+   "strokeColor": "#ffffff",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "alarm-android.frame",
+   "roundness": null,
+   "seed": 2050991003,
+   "version": 1,
+   "versionNonce": 1472035133,
+   "isDeleted": false,
+   "boundElements": null,
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   },
+   "text": "A7",
+   "originalText": "A7",
+   "fontSize": 21,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "containerId": "alarm-android.tag:A7:10",
+   "lineHeight": 1.25,
+   "autoResize": true
+  },
+  {
+   "id": "alarm-android.tag:A10:11",
+   "type": "rectangle",
+   "x": 1544,
+   "y": 451,
+   "width": 58,
+   "height": 34,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "#1e1e1e",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "strokeStyle": "solid",
+   "roughness": 0,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "alarm-android.frame",
+   "roundness": {
+    "type": 3
+   },
+   "seed": 1306244547,
+   "version": 1,
+   "versionNonce": 553777235,
+   "isDeleted": false,
+   "boundElements": [
+    {
+     "type": "text",
+     "id": "alarm-android.tag:A10:11:label"
+    }
+   ],
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true,
+    "tag": "A10"
+   }
+  },
+  {
+   "id": "alarm-android.tag:A10:11:label",
+   "type": "text",
+   "x": 1555.675,
+   "y": 454.875,
+   "width": 34.650000000000006,
+   "height": 26.25,
+   "angle": 0,
+   "strokeColor": "#ffffff",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "alarm-android.frame",
+   "roundness": null,
+   "seed": 1370896975,
+   "version": 1,
+   "versionNonce": 1006344231,
+   "isDeleted": false,
+   "boundElements": null,
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   },
+   "text": "A10",
+   "originalText": "A10",
+   "fontSize": 21,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "containerId": "alarm-android.tag:A10:11",
+   "lineHeight": 1.25,
+   "autoResize": true
+  }
+ ],
+ "appState": {
+  "viewBackgroundColor": "#ffffff",
+  "gridSize": null
+ },
+ "files": {}
+}

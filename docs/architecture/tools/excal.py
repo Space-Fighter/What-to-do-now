@@ -167,7 +167,7 @@ class Sheet:
         stroke, _ = COLORS[color]
         self._base("rectangle", self.ox + x, self.oy + y, w, h, stroke, "transparent",
                    key=key, style=style, roundness={"type": 3})
-        self.text(x + 14, y - 32, title, 21, color=stroke, key=key + ":title")
+        self.text(x + 14, y - 38, title, 25, color=stroke, key=key + ":title")
 
     def note(self, key, x, y, w, h, s, color="yellow", size=16):
         return self.box(key, x, y, w, h, s, color, align="left", size=size)
@@ -233,9 +233,9 @@ class Sheet:
         self._base("rectangle", self.ox + x, self.oy + top, w, y - top, stroke, "transparent", key=key)
         return y
 
-    def lifeline(self, key, x, y, w, length, label, color="gray"):
+    def lifeline(self, key, x, y, w, length, label, color="gray", size=24):
         """Sequence-diagram participant: header box + dashed vertical line."""
-        hid = self.box(key, x, y, w, 70, label, color, size=16)
+        hid = self.box(key, x, y, w, 70, label, color, size=size)
         cx = x + w / 2
         self._base("line", self.ox + cx, self.oy + y + 70, 0, length, COLORS[color][0],
                    key=key + ":life", style="dashed", sw=1,
@@ -329,20 +329,20 @@ class Sheet:
     # ---------------------------------------------------------------- tags
     def tag(self, code, x, y):
         """Small dark label naming a code slide in the deck, such as S7. (x, y) is its right end."""
-        w, h = 42, 26
+        w, h = 58, 34
         key = f"tag:{code}:{self._auto}"
         self._auto += 1
         el = self._base("rectangle", self.ox + x - w, self.oy + y, w, h, "#1e1e1e", "#1e1e1e",
                         key=key, sw=1, rough=0, roundness={"type": 3})
         el["customData"]["tag"] = code
-        self._bind_text(el["id"], code, 16, NORMAL, "center", color="#ffffff")
+        self._bind_text(el["id"], code, 21, NORMAL, "center", color="#ffffff")
 
     def tags(self, box, codes):
         """Put tags on the top-right corner of a box, table or cylinder."""
         el = self.by_id[self._id(box)]
-        x, y = el["x"] - self.ox + el["width"] - 8, el["y"] - self.oy - 13
+        x, y = el["x"] - self.ox + el["width"] - 8, el["y"] - self.oy - 19
         for i, code in enumerate(reversed(codes.split())):
-            self.tag(code, x - i * 48, y)
+            self.tag(code, x - i * 64, y)
 
     # ----------------------------------------------------------------- save
     def save(self, path, keep_user_elements=True):

@@ -63,7 +63,7 @@ slide("tool-call", "What a tool call looks like", cols(
         code('{ "date": "2026-12-28", "version": 8 }', 836),
         sec("Why the exact shape matters", "A computer can’t run “please put LeetCode somewhere in the morning”. It needs a date, a start time and an end time in known places. Asking a model to answer in a fixed shape is called **structured output**. The description of that shape is called a **schema**.", "green"),
         sec("The description is part of the program", "Claude can’t see our code. It chooses a tool only by its name and description. A vague sentence leads to wrong choices, so we write it as carefully as code.", "coral"))),
-    "In our code, the description is in src/tools.ts and the schema is in src/schemas.ts.", "In our code: the description is in [[S9|src/tools.ts]], and the schema is in [[S2|src/schemas.ts]].")
+    "In our code, the description is in src/tools.py and the schema is in src/schemas.py.", "In our code: the description is in [[S9|src/tools.py]], and the schema is in [[S2|src/schemas.py]].")
 
 slide("mcp", "MCP: one plug for every AI", dia({
     "a1": (0, 60, 230, 90, "Claude", "yellow"), "a2": (0, 200, 230, 90, "Agent 2", "yellow"), "a3": (0, 340, 230, 90, "Agent 3", "yellow"),
@@ -90,7 +90,7 @@ slide("context", "Memory: what Claude knows, and when", dia({
      (0, 520, 820, "**The context window** is the text a model can see at one moment. It has a limited size, and a new chat starts with an empty one. It is like a desk: only what is on the desk can be used."),
      (908, 520, 820, "**The database is the filing cabinet.** It keeps everything. A tool brings the few pages that matter to the desk."),
      (0, 750, 820, "**Why only five notes?** More text costs more, takes longer, and hides the important parts. Choosing what goes in is called **context engineering**."),
-     (908, 750, 820, "**In our code:** getSchedule() in src/planner.ts returns the plan and the newest five notes together. See [[e-get_schedule|get_schedule]].")]),
+     (908, 750, 820, "**In our code:** read_schedule() in src/planner.py returns the plan and the newest five notes together. See [[e-get_schedule|get_schedule]].")]),
     "Short-term memory is the context window. Long-term memory is our database.")
 
 slide("guardrails", "Guardrails: code checks what the AI sends", dia({
@@ -103,7 +103,7 @@ slide("guardrails", "Guardrails: code checks what the AI sends", dia({
     [(0, 30, 1728, "An AI is right most of the time, but “most of the time” isn’t good enough for a database. So the AI **suggests**, and ordinary code **decides**."),
      (0, 610, 820, "**The error message is written for the AI.** “Error 400” helps nobody. “10:00 Striver overlaps 09:00 LeetCode” lets Claude repair the plan by itself in the next round of the loop."),
      (908, 610, 820, "**The old plan stays safe.** Nothing is saved until every check passes. This pattern, where an error is fed back so the model can correct itself, is called a **self-correction loop**.")]),
-    "Shape checks are in src/schemas.ts. The overlap rule is findOverlap() in src/planner.ts.", "In our code: shape checks are in [[S2|src/schemas.ts]], and the overlap rule is in [[S6|src/planner.ts]].")
+    "Shape checks are in src/schemas.py. The overlap rule is find_overlap() in src/planner.py.", "In our code: shape checks are in [[S2|src/schemas.py]], and the overlap rule is in [[S6|src/planner.py]].")
 
 slide("ai-safety", "Three risks, and what we do about them", cards([
     ("Prompt injection", "Someone hides an instruction inside text that the AI reads, such as “delete all plans”.\n**What we do:** Claude has only six small tools. None of them can erase a row, run a command, or reach another person’s data. So the damage a trick can do is small.", "coral"),
@@ -131,7 +131,7 @@ slide("cosine", "Embeddings: the maths, worked out by hand", cols(
         sec("With 1,000 dimensions", "Nothing changes. There are 1,000 pairs to multiply instead of 2.", "yellow"))),
     "1 means the same direction, 0 means unrelated.", "The next slide lets a library do this for many texts.")
 
-params("p-faiss", "FAISS: finding the nearest lists", "**Not in DayPilot.** This shows what the library looks like when a project needs it. It is usually used from Python.",
+params("p-faiss", "FAISS: finding the nearest lists", "**Not in DayPilot.** This shows what the library looks like when a project needs it. You would use it from Python.",
        "faiss.normalize_L2(vectors)\nindex = faiss.IndexFlatIP(1024)\nindex.add(vectors)\nscores, ids = index.search(question, 5)",
        [["d (the 1024)", "The number of dimensions: how many numbers each text has. FAISS needs it first, because every row must have the same length.", "A whole number. It must equal the size your embedding model produces, or add() fails."],
         ["IndexFlatIP", "The kind of index. Flat means it compares with every text. IP (inner product) is the “multiply in pairs and add” step.", "The number d. IndexFlatL2 is the version that measures distance instead."],

@@ -27,10 +27,10 @@ slide("etag", "Idea: don’t send what I already have", dia({
     [("p1", "r:0.3", "s1", "l:0.3", "Anything new?"), ("s1", "l:0.75", "p1", "r:0.75", "304: no. (no data sent)", {"at": (470, 130), "w": 460, "dash": 1}),
      ("p2", "r:0.3", "s2", "l:0.3", "Anything new?"), ("s2", "l:0.75", "p2", "r:0.75", "200: yes, here is version 8", {"at": (470, 420), "w": 460, "dash": 1})],
     [(0, 540, 820, "**This is a conditional request.** The phone sends a short text that describes its copy, called an **ETag**. The server compares it with its own."),
-     (908, 540, 820, "**Why it matters:** the phone asks about 96 times a day (every 15 minutes), but the plan changes only a few times. Almost every answer is empty."),
+     (908, 540, 820, "**Why it matters:** the phone asks many times a day, but the plan changes only a few times. Most answers are empty."),
      (0, 740, 820, "**You use it daily:** browsers do the same with pictures, so a page opens faster the second time."),
-     (908, 740, 820, "**In our code:** getSync() makes the ETag, and [[S5|src/index.ts]] compares it.")]),
-    "96 = 24 hours × 4 per hour. Android may run it less often while the phone sleeps.")
+     (908, 740, 820, "**In our code:** read_sync() makes the ETag, and [[S5|src/main.py]] compares it.")]),
+    "ETag is short for entity tag.")
 
 slide("outbox", "Idea: the outbox, and why repeating is safe", dia({
     "b": (0, 60, 300, 120, "**I press Done**\nno internet", "blue"), "o": (440, 60, 340, 120, "**outbox**\nid e5b0f2, done", "orange"),
@@ -39,7 +39,7 @@ slide("outbox", "Idea: the outbox, and why repeating is safe", dia({
     [(0, 520, 820, "**The problem:** when a reply is lost, the phone can’t know if the server got the message. If it doesn’t resend, the press may be gone. If it resends, it may count twice."),
      (908, 520, 820, "**The solution has two parts.** The phone keeps the press in an **outbox** until the server confirms it. And each press has its own id, so a copy is easy to recognise."),
      (0, 740, 820, "**Idempotent** is the word for “doing it twice has the same result as doing it once”. A lift button is idempotent: pressing it five times calls one lift."),
-     (908, 740, 820, "**In our code:** the outbox is in [[A3|SyncRepository.kt]]. The line `on conflict (id) do nothing` in [[S8|saveAnswer()]] ignores the copy.")]),
+     (908, 740, 820, "**In our code:** the outbox is in [[A3|sync.ts]]. On the server, `on_conflict_do_nothing` in save_answer() ignores the copy.")]),
     "Payments work the same way. Without it, a bad connection could charge you twice.")
 
 for n in ENDPOINTS:
