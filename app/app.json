@@ -1,0 +1,25 @@
+{
+  "expo": {
+    "name": "DayPilot",
+    "slug": "daypilot",
+    "scheme": "daypilot",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "ios": {
+      "bundleIdentifier": "app.daypilot",
+      "infoPlist": {
+        "NSAlarmKitUsageDescription": "DayPilot rings when your next task starts."
+      },
+      "entitlements": { "com.apple.developer.usernotifications.time-sensitive": true }
+    },
+    "android": {
+      "package": "app.daypilot",
+      "adaptiveIcon": { "foregroundImage": "./assets/icon.png", "backgroundColor": "#4cb944" }
+    },
+    "plugins": [
+      "expo-router", "expo-sqlite", "expo-secure-store", "expo-font",
+      "expo-background-task", "expo-notifications", "./plugins/alarm-screen"
+    ]
+  }
+}

@@ -9,3 +9,8 @@ local.properties
 *.log
 ~$*
 .deck/
+.expo/
+app/android/
+app/ios/
+dist/
+expo-env.d.ts
