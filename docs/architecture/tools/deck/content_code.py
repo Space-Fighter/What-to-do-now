@@ -199,7 +199,7 @@ C("A9", IOS + "RepeatingRing.swift", "Older iPhones: sounds in a row", ("alarms.
 C("A10", AP + "src/app/alarm.tsx", "The alarm screen", ("the alarm opens it", "alarm.tsx", "alarms.ts and sync.ts"),
   [("export default function", "}, [block?.id]);"), ("async function finishWith", "^  }"), ("<ChunkyButton text=\"Done\"", "text=\"Done\"")],
   [("useLocalSearchParams", "Which task rang? The id is in the address of this screen."),
-   ("useBlock", "Reads the task from the phone's own copy."),
+   ("useBlock", "Reads the task from the phone's own copy. The test alarm isn't in it, so it has a task of its own."),
    ("useKeepAwake", "Keeps the screen bright."),
    ("say(sentenceFor", "iPhone: speaks now. On Android the service already speaks."),
    ("stopRinging", "First of all: silence."),

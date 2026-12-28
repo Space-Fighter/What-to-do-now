@@ -5,7 +5,7 @@ import { Screen } from '../../Screen';
 import { streak } from '../../streak';
 import { syncHistory } from '../../sync';
 import { body, gray, heading, leaf, line, slate, strong, sun } from '../../theme';
-import { today } from '../../time';
+import { shortDay, today } from '../../time';
 
 export default function HistoryScreen() {
   const days = useDays();
@@ -21,7 +21,7 @@ export default function HistoryScreen() {
         </View>
         {days.map(d => (
           <View key={d.day} style={{ marginBottom: 14 }}>
-            <Text style={{ fontFamily: strong, fontSize: 15, color: slate }}>{d.day}   {d.done} of {d.total}   {d.percent_done}%</Text>
+            <Text style={{ fontFamily: strong, fontSize: 15, color: slate }}>{shortDay(d.day)}   {d.done} of {d.total}   {d.percent_done}%</Text>
             <View style={{ height: 16, borderRadius: 8, backgroundColor: line, marginTop: 4 }}>
               <View style={{ height: 16, borderRadius: 8, width: `${d.percent_done}%`, backgroundColor: d.percent_done >= 70 ? leaf.face : gray }} />
             </View>

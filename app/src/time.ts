@@ -8,6 +8,13 @@ export function clock(d = new Date()): string {
   return `${two(d.getHours())}:${two(d.getMinutes())}`;
 }
 
+/** 2026-12-28 becomes Mon 28 Dec. */
+export function shortDay(day: string): string {
+  const d = new Date(`${day}T12:00:00`);
+  const name = (part: object) => d.toLocaleString('en', part);
+  return `${name({ weekday: 'short' })} ${d.getDate()} ${name({ month: 'short' })}`;
+}
+
 /** 14:05 today, or 27 Dec 14:05. */
 export function when(iso: string): string {
   const d = new Date(iso);

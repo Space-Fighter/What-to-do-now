@@ -3,7 +3,7 @@ import { router, useLocalSearchParams } from 'expo-router';
 import * as Speech from 'expo-speech';
 import { useEffect } from 'react';
 import { BackHandler, Platform, Text, View } from 'react-native';
-import { sentenceFor, snooze, stopRinging } from '../alarms';
+import { sentenceFor, snooze, stopRinging, testBlock } from '../alarms';
 import { ChunkyButton } from '../ChunkyButton';
 import { useBlock } from '../database';
 import { answer } from '../sync';
@@ -12,7 +12,9 @@ import { say } from '../voice';
 
 export default function AlarmScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
-  const block = useBlock(id);
+  const planned = useBlock(id);
+  const isTest = id === testBlock().id;
+  const block = isTest ? testBlock() : planned;
   useKeepAwake();
 
   // On Android the ringing service speaks. On iPhone this screen does.
@@ -30,7 +32,7 @@ export default function AlarmScreen() {
     await stopRinging(id);
     Speech.stop();
     if (block) {
-      await answer(id, action);
+      if (!isTest) await answer(id, action);
       if (action === 'snooze') await snooze(block, 10);
     }
     router.replace('/');

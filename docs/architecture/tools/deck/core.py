@@ -240,6 +240,11 @@ def crop_pictures(out):
     return info
 
 
+def photo(name, x, y, w, h, alt):
+    """A plain picture, without tags."""
+    return f'<img src="{ASSETS.get(name, "")}" data-name="{name}" alt="{esc(alt)}" style="position:absolute; left:{x}px; top:{y}px; width:{w}px; height:{h}px; object-fit:contain">'
+
+
 def picture(name, x, y, w, h, alt):
     """A board picture that fills a box. Its tags become links."""
     b, cy, ch = CROPS[name]

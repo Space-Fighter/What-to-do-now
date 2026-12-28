@@ -22,7 +22,7 @@ function BlockCard({ block, isNow }: { block: Block; isNow: boolean }) {
   return (
     <View style={{ flexDirection: 'row', gap: 14, borderWidth: 3, borderBottomWidth: 7, borderColor: color,
                    borderRadius: 18, padding: 14, marginBottom: 12, opacity: block.status ? 0.65 : 1 }}>
-      <View>
+      <View style={{ width: 56 }}>
         <Text style={{ fontFamily: strong, fontSize: 18, color: slate }}>{block.start}</Text>
         <Text style={{ fontFamily: body, fontSize: 14, color: gray }}>{block.end}</Text>
       </View>

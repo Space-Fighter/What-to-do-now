@@ -1,13 +1,12 @@
 import type { Voice } from 'expo-speech';
 import { useEffect, useState } from 'react';
 import { ScrollView, Text, TextInput, View } from 'react-native';
-import { snooze } from '../../alarms';
+import { snooze, testBlock } from '../../alarms';
 import { ChunkyButton } from '../../ChunkyButton';
 import { Screen } from '../../Screen';
 import { loadSettings, saveSettings, type Settings } from '../../settings';
 import { sync } from '../../sync';
 import { body, coral, gray, leaf, line, sky, slate, strong, sun } from '../../theme';
-import { clock, today } from '../../time';
 import { englishVoices, say } from '../../voice';
 
 const SPEEDS = [0.8, 0.9, 1, 1.1, 1.2];
@@ -43,10 +42,7 @@ export default function SettingsScreen() {
   }
 
   async function testAlarm() {
-    await snooze({
-      id: '00000000-0000-4000-8000-000000000000', day: today(), start: clock(), end: clock(),
-      title: 'This is a test alarm', category: 'other', notes: null, status: null,
-    }, 1);
+    await snooze(testBlock(), 1);
     setNews('Lock your phone now. It rings in one minute.');
   }
 

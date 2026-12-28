@@ -3,6 +3,12 @@ import type { Block } from './database';
 import { loadSettings } from './settings';
 import { clock, today } from './time';
 
+/** For the button in Settings. It isn't part of the plan, so it is never sent to the server. */
+export const testBlock = (): Block => ({
+  id: '00000000-0000-4000-8000-000000000000', day: today(), start: clock(), end: clock(),
+  title: 'This is a test alarm', category: 'other', notes: null, status: null,
+});
+
 type Alarm = {
   id: string; day: string; time: string; title: string;
   sentence: string; voice: string | null; rate: number;
