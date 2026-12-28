@@ -122,7 +122,7 @@ Caddy is the only part that can be reached from outside. It handles HTTPS and pa
 |---|---|
 | Server | 15 tests pass on a real Postgres, also tried with a real MCP client |
 | App logic and sync | 9 tests pass, types are correct, the JavaScript builds for both phones |
-| Android ringing (Kotlin) | Compiles against the Android 16 classes, with stand-ins for the androidx and Expo helpers. No full build yet |
+| Android ringing (Kotlin) | The complete app builds. Not tried on a real phone yet |
 | iPhone ringing (Swift) | Not compiled yet: this needs Apple's tools |
 | Real phones, Docker, Caddy, Oracle | Not tried yet |
 

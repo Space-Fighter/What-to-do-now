@@ -4,8 +4,8 @@ chapter(8, "ch-build", "Running it", "What is finished, how the server gets onto
 
 slide("order", "What is finished, and what comes next", '<div class="cols">' + table([("Step", 440, "yellow"), ("Where we are", 700, ""), ("What is still missing", 588, "")], [
     ["1. The server", "Written. 15 tests pass, with a real Postgres and a real MCP client.", "It hasn’t run on the Oracle machine yet."],
-    ["2. The app’s screens and sync", "Written. The types are correct, 9 tests pass, and the app’s JavaScript builds for both phones.", "It hasn’t run on a phone yet."],
-    ["3. The ring on Android (Kotlin)", "Written. It compiles against Android’s own classes, with stand-ins for a few helper libraries. No full build yet.", "Try it on a real phone, with a black screen."],
+    ["2. The app’s screens and sync", "Written. The types are correct, 9 tests pass, and the app’s JavaScript builds for both phones.", "Try it on a phone."],
+    ["3. The ring on Android (Kotlin)", "Written. The complete Android app builds, and the install file (33 MB) is ready.", "Try it on a real phone, with a black screen."],
     ["4. The ring on iPhone (Swift)", "Written, but not compiled. That needs Apple’s tools, which Expo has in the cloud.", "An Apple developer account ($99 a year), then a first build."],
     ["5. Everything together", "Not started.", "Claude makes a plan, my phone rings, I press Done, Claude sees it."]], 1728) + "</div>",
     "Written is not the same as working. The next honest test is the one on your phone.")
@@ -38,7 +38,7 @@ slide("install", "Getting the app onto your phone", cols(
     col(684, sec("What the numbers mean", ["Downloads the libraries.", "Your free Expo account.", "Builds the Android app in Expo’s cloud.", "The same for iPhone. It asks for your Apple developer account."], "yellow", first=True, numbered=True),
         sec("Android", "Free. You install the file yourself, and the phone asks you to allow it.", "green"),
         sec("iPhone", "Apple wants $99 a year before an app may stay on your phone. You don’t need a Mac.", "coral"),
-        sec("Not tested yet", "These steps are the plan too.", "coral"))),
+        sec("What is tested", "I built the Android app on Linux with the same tools. Expo’s cloud and a real phone haven’t been tried.", "coral"))),
     "EAS is Expo’s build service. Its free offer has a monthly limit, which is enough for us.")
 slide("testing", "How we know that it works", cards([
     ("The rules", "15 server tests run in about 4 seconds: overlaps, wrong keys, the same press twice, two agents at once.", "green"),

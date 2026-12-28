@@ -10,7 +10,7 @@ One app for iPhone and Android: React Native, Expo and TypeScript. The ringing i
 
 ## Put it on your phone
 
-Not tried yet: these steps are the plan. "Expo Go" won't work, because it doesn't contain our ringing code.
+The Android app has been built on Linux (last section), but Expo's cloud build hasn't been tried yet. "Expo Go" won't work, because it doesn't contain our ringing code.
 
 1. Make a free Expo account, then run `npx eas-cli login`.
 2. Android: `npx eas-cli build --profile phone --platform android`
@@ -31,3 +31,13 @@ Use **Ring a test alarm** in Settings. It rings after one minute.
 - [ ] Done, Snooze and Skip each stop the sound. After Snooze it rings again 10 minutes later.
 
 On iPhones older than iOS 26, five sounds play for about 90 seconds, and the silent switch mutes them.
+
+## Build the Android app without Expo's cloud
+
+This is how it was built and checked. It needs JDK 17, Android SDK platform 37, build tools 37.0.0 and NDK 27.1.12297006.
+
+    npx expo prebuild --platform android
+    cd android
+    ./gradlew -PreactNativeArchitectures=arm64-v8a assembleRelease
+
+The file appears in `app/build/outputs/apk/release/`. It is signed with Expo's public test key. That is fine for your own phone, but not for the Play Store. `android/` is made by the first command, so don't commit it.

@@ -35,7 +35,9 @@ Deck: https://claude.ai/artifact/FyaEFEiDGT3XJu2rwMRS2n
 - [x] ARCHITECTURE.md and the READMEs rewritten; deck checked in the real viewer.
 - [x] App screens checked in a browser with made-up tasks. They are on a slide (161 slides now).
 - [x] Kotlin compiles against the Android 16 system classes, with stand-ins for androidx and Expo.
-- [ ] Full Android build. This needs `dl.google.com`, which the network blocks: approved, so it is allowed now. SDK goes in the scratchpad, build in a copy of `app`.
+- [x] Full Android build works (APK for arm64 phones, 33 MB, saved in the scratchpad as `DayPilot.apk`; steps: `gradlew assembleRelease` with JDK 17, Android SDK 37, NDK 27.1).
+- [x] Emulator (Android 14): the test alarm rang on time with the screen off, on the alarm volume, and kept ringing. That image has no real lock screen, voice engine or drawing, so those need a phone.
+- [ ] Emulator: ring after a restart (Done stops it and "app closed" both work).
 - [ ] Push. It was refused because the Claude GitHub App isn't connected to the repository.
 - [ ] At the end: cancel the reminders and the scheduled task "Continue DayPilot work", and stop the test Postgres.
 
@@ -45,4 +47,4 @@ Deck: https://claude.ai/artifact/FyaEFEiDGT3XJu2rwMRS2n
 
 ## Next step
 
-Build the APK in a copy of `app` (scratchpad `apk/`), then try the ring in an Android emulator if one can run here.
+Test the ring in the emulator, then update the slide "What is finished", the docs, and finish up.
