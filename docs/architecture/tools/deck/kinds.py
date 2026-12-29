@@ -33,6 +33,8 @@ def shorter(lines, most):
     for line in lines:
         pad = " " * (len(line) - len(line.lstrip()))
         pad += "# " if line.lstrip().startswith("#") else "    "
+        if line.lstrip().startswith("//"):
+            pad = pad[:-4] + "// "
         while len(line) > most:
             quote, good, spare = None, 0, 0
             for i, ch in enumerate(line[:most]):
@@ -48,6 +50,8 @@ def shorter(lines, most):
                     good = max(good, i + 1) if good < most * 0.6 else good
             cut = good if good > most * 0.45 else spare or most
             out.append(line[:cut].rstrip())
+            if " // " in out[-1] and "// " not in pad:  # a comment at the end of a line stays a comment
+                pad += "// "
             line = pad + line[cut:]
         out.append(line)
     return out

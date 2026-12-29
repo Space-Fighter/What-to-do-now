@@ -4,8 +4,8 @@ chapter(10, "ch-build", "Running it", "What is finished, how the server gets ont
 
 slide("order", "What is finished, and what comes next", '<div class="cols">' + table([("Step", 440, "yellow"), ("Where we are", 700, ""), ("What is still missing", 588, "")], [
     ["1. The server", "Written. 48 tests pass, with a real Postgres and a real MCP client. They also run on GitHub after each change.", "It hasn’t run on the Oracle machine yet."],
-    ["2. The assistant and its memory", "Written. With the real Claude, 63 of 63 test cases gave the right plan. The search finds the right piece in 95 of 100 cases.", "Its screens in the app. The speed on the Oracle machine."],
-    ["3. The app’s screens and sync", "Written. The types are correct, 9 tests pass, and the app’s JavaScript builds for both phones.", "Try it on a phone. The new design with the Talk screen comes next."],
+    ["2. The assistant and its memory", "Written. With the real Claude, 63 of 63 test cases gave the right plan. The search finds the right piece in 95 of 100 cases.", "A try from the app on your phone. The speed on the Oracle machine."],
+    ["3. The app’s screens and sync", "Written: the glass design, Talk, and “Okay DayPilot”. 18 tests pass. It runs in an Android 14 emulator, and the finished app is on GitHub.", "Your phone and your voice. The iPhone version."],
     ["4. The ring on Android (Kotlin)", "It rang in an Android 14 emulator: screen off, app closed, no internet, two alarms close together, and after a restart.", "The voice and the locked screen need a real phone."],
     ["5. The ring on iPhone (Swift)", "Written, but not compiled. That needs Apple’s tools, which Expo has in the cloud.", "An Apple developer account ($99 a year), then a first build."],
     ["6. Everything together", "It works on my computer: a real MCP client saved a plan, the emulator rang, and the press reached the database.", "The same with your own Claude, your phone and the Oracle machine."]], 1728) + "</div>",
@@ -34,19 +34,19 @@ slide("connect", "Connecting Claude to the server", cols(
         sec("The free plan", "Claude’s free plan allows one custom connector. DayPilot needs exactly one.", "green"))),
     "Claude changes its menus from time to time, so a name may differ slightly. The direct page is claude.ai/customize/connectors.")
 slide("install", "Getting the app onto your phone", cols(
-    col(1000, code([(1, "cd app"), (None, "npm install"), (2, "npx eas-cli login"), (3, "npx eas-cli build --profile phone --platform android"), (4, "npx eas-cli build --profile phone --platform ios")], 1000),
-        sec("After the build", ["Expo shows a link and a QR code. Open it on the phone and install the app.", "In the app, open **Settings** and enter the server address and the **device key**.", "Go to **Today** and fix every red card.", "Press **Ring a test alarm**, lock the phone, and wait one minute."], "yellow", numbered=True)),
-    col(684, sec("What the numbers mean", ["Downloads the libraries.", "Your free Expo account.", "Builds the Android app in Expo’s cloud.", "The same for iPhone. It asks for your Apple developer account."], "yellow", first=True, numbered=True),
-        sec("Android", "Free. You install the file yourself, and the phone asks you to allow it.", "green"),
-        sec("iPhone", "Apple wants $99 a year before an app may stay on your phone. You don’t need a Mac.", "coral"),
-        sec("What is tested", "I built the Android app on Linux with the same tools. Expo’s cloud and a real phone haven’t been tried.", "coral"))),
+    col(842, sec("Android: ready to install", ["On the phone, open our repository on GitHub, branch **main-qs4tsk**, folder **downloads**, and download **DayPilot.apk** (39 MB).", "Open the file. The phone asks you to allow it, because it doesn’t come from the Play Store.", "Open DayPilot and fix every red card on **Today**.", "Tap **Try a sample day**, or open **Settings** and ring a test alarm. Lock the phone and wait."], "green", first=True, numbered=True),
+        sec("With your server", "Open **Settings**, then **Server**, and enter the address and the **device key**. Without a server, alarms and the sample day work, but the chat doesn’t.", "yellow")),
+    col(842, sec("Building it yourself, for example for iPhone", [], "blue", first=True),
+        code([(1, "cd app && npm install"), (2, "npx eas-cli login"), (3, "npx eas-cli build --profile phone \\"), (None, "  --platform ios")], 842),
+        sec("What the numbers mean", ["Downloads the libraries.", "Your free Expo account.", "Builds the app in Expo’s cloud. With android instead of ios, it builds the Android app."], "yellow", numbered=True),
+        sec("iPhone", "Apple wants $99 a year before an app may stay on your phone. You don’t need a Mac. This version hasn’t been built yet.", "coral"))),
     "EAS is Expo’s build service. Its free offer has a monthly limit, which is enough for us.")
 slide("testing", "How we know that it works", cards([
     ("The rules", "48 server tests run in about 17 seconds: overlaps, wrong keys, the same press twice, two agents at once, a chat message sent twice.", "green"),
     ("The assistant", "Here a normal test isn’t enough, because an AI doesn’t say the same thing twice. So we have [[evals|evals]]: 63 sentences for the real AI, and a check of the plan.", "orange"),
     ("The sync", "The app’s tests use a pretend server that can be “offline”. A press must wait in the outbox and be sent later.", "blue"),
     ("All parts together", "A test program played Claude and saved a plan. The emulator fetched it, rang and sent my press back. Then I looked into the tables. Still to try: your own Claude.", "yellow"),
-    ("The ring", "In an Android emulator it rang with the screen off and the app closed, until I pressed Done. Still to try on a phone: locked screen, silent mode, voice.", "coral"),
+    ("The ring", "In an Android emulator it rang with the screen off and the app closed, until I pressed Done. The screen also lit up by itself. Still to try on a phone: locked screen, silent mode, voice.", "coral"),
     ("The bad days", "I switched the server off and pressed Done. The press waited on the phone and arrived when the server came back. The alarm also rang after a restart.", "teal")]),
     "The ring still needs a real phone.")
 slide("libraries", "Every library on one page", '<div class="cols">' + table([("Library", 330, "teal"), ("The problem it solves", 760, ""), ("Where to see it", 300, ""), ("Runs on", 338, "")], [
@@ -62,7 +62,9 @@ slide("libraries", "Every library on one page", '<div class="cols">' + table([("
     ["React Native + Expo", "One app for both phones", "[[p-react|useState()]]", "Phone"],
     ["expo-sqlite", "A small database inside the app", "[[p-sqlite|getAllAsync()]]", "Phone"],
     ["expo-background-task", "Syncs while the app is closed", "[[p-background|registerTaskAsync()]]", "Phone"],
-    ["expo-speech", "Speaks when the app is open", "[[p-speech|speak()]]", "Phone"],
+    ["expo-speech, expo-speech-recognition", "Turn text into a voice, and my voice into text", "[[p-speech|speak()]], [[p-ears|start()]]", "Phone"],
+    ["sherpa-onnx", "Hears “Okay DayPilot” without internet", "[[p-kws|KeywordSpotter]]", "Phone"],
+    ["React Native Skia", "Bends the photo behind the glass", "[[p-shader|RuntimeEffect]]", "Phone"],
     ["AlarmManager, AlarmKit", "Ring at the exact time", "[[p-alarm|Android]], [[p-alarmkit|iPhone]]", "Part of the phone"]], 1728) + "</div>",
     "Smaller ones: expo-secure-store keeps my key encrypted, expo-router connects the screens, expo-notifications opens the alarm on older iPhones.")
 slide("quiz", "Can you answer these?", cards([

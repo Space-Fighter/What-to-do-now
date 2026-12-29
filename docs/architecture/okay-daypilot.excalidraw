@@ -1,0 +1,2320 @@
+{
+ "type": "excalidraw",
+ "version": 2,
+ "source": "excalidraw-architecture skill",
+ "elements": [
+  {
+   "id": "okay-daypilot.frame",
+   "type": "frame",
+   "x": 0,
+   "y": 0,
+   "width": 1640,
+   "height": 960,
+   "angle": 0,
+   "strokeColor": "#bbbbbb",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": null,
+   "roundness": null,
+   "seed": 594693497,
+   "version": 1,
+   "versionNonce": 2015370826,
+   "isDeleted": false,
+   "boundElements": null,
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   },
+   "name": "1 · Okay DayPilot"
+  },
+  {
+   "id": "okay-daypilot.title",
+   "type": "text",
+   "x": 40,
+   "y": 28,
+   "width": 256.35999999999996,
+   "height": 42.5,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "okay-daypilot.frame",
+   "roundness": null,
+   "seed": 1035733458,
+   "version": 1,
+   "versionNonce": 807683259,
+   "isDeleted": false,
+   "boundElements": null,
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   },
+   "text": "Okay DayPilot",
+   "originalText": "Okay DayPilot",
+   "fontSize": 34,
+   "fontFamily": 1,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "containerId": null,
+   "lineHeight": 1.25,
+   "autoResize": true
+  },
+  {
+   "id": "okay-daypilot.subtitle",
+   "type": "text",
+   "x": 40,
+   "y": 78,
+   "width": 1012.68,
+   "height": 22.5,
+   "angle": 0,
+   "strokeColor": "#495057",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "okay-daypilot.frame",
+   "roundness": null,
+   "seed": 570805994,
+   "version": 1,
+   "versionNonce": 1848158305,
+   "isDeleted": false,
+   "boundElements": null,
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   },
+   "text": "The upper part always runs, but only inside the phone. The lower part starts after the two words.",
+   "originalText": "The upper part always runs, but only inside the phone. The lower part starts after the two words.",
+   "fontSize": 18,
+   "fontFamily": 1,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "containerId": null,
+   "lineHeight": 1.25,
+   "autoResize": true
+  },
+  {
+   "id": "okay-daypilot.z1",
+   "type": "rectangle",
+   "x": 30,
+   "y": 180,
+   "width": 1580,
+   "height": 270,
+   "angle": 0,
+   "strokeColor": "#2f9e44",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "dashed",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "okay-daypilot.frame",
+   "roundness": {
+    "type": 3
+   },
+   "seed": 1802831319,
+   "version": 1,
+   "versionNonce": 1882400992,
+   "isDeleted": false,
+   "boundElements": [],
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   }
+  },
+  {
+   "id": "okay-daypilot.z1:title",
+   "type": "text",
+   "x": 44,
+   "y": 142,
+   "width": 754.0,
+   "height": 31.25,
+   "angle": 0,
+   "strokeColor": "#2f9e44",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "okay-daypilot.frame",
+   "roundness": null,
+   "seed": 1842548277,
+   "version": 1,
+   "versionNonce": 12936051,
+   "isDeleted": false,
+   "boundElements": null,
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   },
+   "text": "Always listening. Nothing is stored, nothing is sent",
+   "originalText": "Always listening. Nothing is stored, nothing is sent",
+   "fontSize": 25,
+   "fontFamily": 1,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "containerId": null,
+   "lineHeight": 1.25,
+   "autoResize": true
+  },
+  {
+   "id": "okay-daypilot.mic",
+   "type": "rectangle",
+   "x": 60,
+   "y": 215,
+   "width": 290,
+   "height": 135,
+   "angle": 0,
+   "strokeColor": "#495057",
+   "backgroundColor": "#e9ecef",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "okay-daypilot.frame",
+   "roundness": {
+    "type": 3
+   },
+   "seed": 40484643,
+   "version": 1,
+   "versionNonce": 283392495,
+   "isDeleted": false,
+   "boundElements": [
+    {
+     "type": "text",
+     "id": "okay-daypilot.mic:label"
+    },
+    {
+     "type": "arrow",
+     "id": "okay-daypilot._1"
+    },
+    {
+     "type": "arrow",
+     "id": "okay-daypilot._4"
+    }
+   ],
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   }
+  },
+  {
+   "id": "okay-daypilot.mic:label",
+   "type": "text",
+   "x": 103.5,
+   "y": 235.625,
+   "width": 203.0,
+   "height": 93.75,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "okay-daypilot.frame",
+   "roundness": null,
+   "seed": 1107260803,
+   "version": 1,
+   "versionNonce": 1308374674,
+   "isDeleted": false,
+   "boundElements": null,
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   },
+   "text": "Microphone\n16,000 numbers\na second",
+   "originalText": "Microphone\n16,000 numbers\na second",
+   "fontSize": 25,
+   "fontFamily": 1,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "containerId": "okay-daypilot.mic",
+   "lineHeight": 1.25,
+   "autoResize": true
+  },
+  {
+   "id": "okay-daypilot.piece",
+   "type": "rectangle",
+   "x": 440,
+   "y": 215,
+   "width": 290,
+   "height": 135,
+   "angle": 0,
+   "strokeColor": "#2f9e44",
+   "backgroundColor": "#b2f2bb",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "okay-daypilot.frame",
+   "roundness": {
+    "type": 3
+   },
+   "seed": 1379957402,
+   "version": 1,
+   "versionNonce": 1069767220,
+   "isDeleted": false,
+   "boundElements": [
+    {
+     "type": "text",
+     "id": "okay-daypilot.piece:label"
+    },
+    {
+     "type": "arrow",
+     "id": "okay-daypilot._1"
+    },
+    {
+     "type": "arrow",
+     "id": "okay-daypilot._2"
+    }
+   ],
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   }
+  },
+  {
+   "id": "okay-daypilot.piece:label",
+   "type": "text",
+   "x": 447.25,
+   "y": 251.25,
+   "width": 275.5,
+   "height": 62.5,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "okay-daypilot.frame",
+   "roundness": null,
+   "seed": 562118557,
+   "version": 1,
+   "versionNonce": 1787346246,
+   "isDeleted": false,
+   "boundElements": null,
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   },
+   "text": "One piece\na fifth of a second",
+   "originalText": "One piece\na fifth of a second",
+   "fontSize": 25,
+   "fontFamily": 1,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "containerId": "okay-daypilot.piece",
+   "lineHeight": 1.25,
+   "autoResize": true
+  },
+  {
+   "id": "okay-daypilot.model",
+   "type": "rectangle",
+   "x": 820,
+   "y": 215,
+   "width": 290,
+   "height": 135,
+   "angle": 0,
+   "strokeColor": "#e67700",
+   "backgroundColor": "#ffec99",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "okay-daypilot.frame",
+   "roundness": {
+    "type": 3
+   },
+   "seed": 1092551525,
+   "version": 1,
+   "versionNonce": 1205409728,
+   "isDeleted": false,
+   "boundElements": [
+    {
+     "type": "text",
+     "id": "okay-daypilot.model:label"
+    },
+    {
+     "type": "arrow",
+     "id": "okay-daypilot._2"
+    },
+    {
+     "type": "arrow",
+     "id": "okay-daypilot._3"
+    }
+   ],
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   }
+  },
+  {
+   "id": "okay-daypilot.model:label",
+   "type": "text",
+   "x": 841.75,
+   "y": 235.625,
+   "width": 246.49999999999997,
+   "height": 93.75,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "okay-daypilot.frame",
+   "roundness": null,
+   "seed": 225549833,
+   "version": 1,
+   "versionNonce": 1578848825,
+   "isDeleted": false,
+   "boundElements": null,
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   },
+   "text": "Small model, 5 MB\nwhich sounds\nwere that?",
+   "originalText": "Small model, 5 MB\nwhich sounds\nwere that?",
+   "fontSize": 25,
+   "fontFamily": 1,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "containerId": "okay-daypilot.model",
+   "lineHeight": 1.25,
+   "autoResize": true
+  },
+  {
+   "id": "okay-daypilot.q",
+   "type": "rectangle",
+   "x": 1200,
+   "y": 215,
+   "width": 380,
+   "height": 135,
+   "angle": 0,
+   "strokeColor": "#2f9e44",
+   "backgroundColor": "#b2f2bb",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "okay-daypilot.frame",
+   "roundness": {
+    "type": 3
+   },
+   "seed": 116165585,
+   "version": 1,
+   "versionNonce": 813159089,
+   "isDeleted": false,
+   "boundElements": [
+    {
+     "type": "text",
+     "id": "okay-daypilot.q:label"
+    },
+    {
+     "type": "arrow",
+     "id": "okay-daypilot._3"
+    },
+    {
+     "type": "arrow",
+     "id": "okay-daypilot._4"
+    },
+    {
+     "type": "arrow",
+     "id": "okay-daypilot._5"
+    }
+   ],
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   }
+  },
+  {
+   "id": "okay-daypilot.q:label",
+   "type": "text",
+   "x": 1274.0,
+   "y": 251.25,
+   "width": 231.99999999999997,
+   "height": 62.5,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "okay-daypilot.frame",
+   "roundness": null,
+   "seed": 54499023,
+   "version": 1,
+   "versionNonce": 381493155,
+   "isDeleted": false,
+   "boundElements": null,
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   },
+   "text": "Was it\n\"Okay DayPilot\"?",
+   "originalText": "Was it\n\"Okay DayPilot\"?",
+   "fontSize": 25,
+   "fontFamily": 1,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "containerId": "okay-daypilot.q",
+   "lineHeight": 1.25,
+   "autoResize": true
+  },
+  {
+   "id": "okay-daypilot._1",
+   "type": "arrow",
+   "x": 350.0,
+   "y": 282.5,
+   "width": 90.0,
+   "height": 0.0,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "okay-daypilot.frame",
+   "roundness": {
+    "type": 2
+   },
+   "seed": 59168051,
+   "version": 1,
+   "versionNonce": 414176351,
+   "isDeleted": false,
+   "boundElements": [],
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   },
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     90.0,
+     0.0
+    ]
+   ],
+   "lastCommittedPoint": null,
+   "startBinding": {
+    "elementId": "okay-daypilot.mic",
+    "focus": 0,
+    "gap": 6
+   },
+   "endBinding": {
+    "elementId": "okay-daypilot.piece",
+    "focus": 0,
+    "gap": 6
+   },
+   "startArrowhead": null,
+   "endArrowhead": "arrow"
+  },
+  {
+   "id": "okay-daypilot._2",
+   "type": "arrow",
+   "x": 730.0,
+   "y": 282.5,
+   "width": 90.0,
+   "height": 0.0,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "okay-daypilot.frame",
+   "roundness": {
+    "type": 2
+   },
+   "seed": 445613196,
+   "version": 1,
+   "versionNonce": 971808719,
+   "isDeleted": false,
+   "boundElements": [],
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   },
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     90.0,
+     0.0
+    ]
+   ],
+   "lastCommittedPoint": null,
+   "startBinding": {
+    "elementId": "okay-daypilot.piece",
+    "focus": 0,
+    "gap": 6
+   },
+   "endBinding": {
+    "elementId": "okay-daypilot.model",
+    "focus": 0,
+    "gap": 6
+   },
+   "startArrowhead": null,
+   "endArrowhead": "arrow"
+  },
+  {
+   "id": "okay-daypilot._3",
+   "type": "arrow",
+   "x": 1110.0,
+   "y": 282.5,
+   "width": 90.0,
+   "height": 0.0,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "okay-daypilot.frame",
+   "roundness": {
+    "type": 2
+   },
+   "seed": 1837675550,
+   "version": 1,
+   "versionNonce": 2126310609,
+   "isDeleted": false,
+   "boundElements": [],
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   },
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     90.0,
+     0.0
+    ]
+   ],
+   "lastCommittedPoint": null,
+   "startBinding": {
+    "elementId": "okay-daypilot.model",
+    "focus": 0,
+    "gap": 6
+   },
+   "endBinding": {
+    "elementId": "okay-daypilot.q",
+    "focus": 0,
+    "gap": 6
+   },
+   "startArrowhead": null,
+   "endArrowhead": "arrow"
+  },
+  {
+   "id": "okay-daypilot._4",
+   "type": "arrow",
+   "x": 1290,
+   "y": 350,
+   "width": 1085,
+   "height": 55,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "okay-daypilot.frame",
+   "roundness": null,
+   "seed": 1944854976,
+   "version": 1,
+   "versionNonce": 729082944,
+   "isDeleted": false,
+   "boundElements": [
+    {
+     "type": "text",
+     "id": "okay-daypilot._4:label"
+    }
+   ],
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   },
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     55
+    ],
+    [
+     -1085,
+     55
+    ],
+    [
+     -1085,
+     0
+    ]
+   ],
+   "lastCommittedPoint": null,
+   "startBinding": {
+    "elementId": "okay-daypilot.q",
+    "focus": 0,
+    "gap": 6
+   },
+   "endBinding": {
+    "elementId": "okay-daypilot.mic",
+    "focus": 0,
+    "gap": 6
+   },
+   "startArrowhead": null,
+   "endArrowhead": "arrow"
+  },
+  {
+   "id": "okay-daypilot._4:label",
+   "type": "text",
+   "x": 510.86,
+   "y": 390.0,
+   "width": 473.28,
+   "height": 30.0,
+   "angle": 0,
+   "strokeColor": "#495057",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "okay-daypilot.frame",
+   "roundness": null,
+   "seed": 736912678,
+   "version": 1,
+   "versionNonce": 863421446,
+   "isDeleted": false,
+   "boundElements": null,
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   },
+   "text": "no: forget it, take the next piece",
+   "originalText": "no: forget it, take the next piece",
+   "fontSize": 24,
+   "fontFamily": 1,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "containerId": "okay-daypilot._4",
+   "lineHeight": 1.25,
+   "autoResize": true
+  },
+  {
+   "id": "okay-daypilot.z2",
+   "type": "rectangle",
+   "x": 30,
+   "y": 580,
+   "width": 1580,
+   "height": 270,
+   "angle": 0,
+   "strokeColor": "#a61e4d",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "dashed",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "okay-daypilot.frame",
+   "roundness": {
+    "type": 3
+   },
+   "seed": 1920750702,
+   "version": 1,
+   "versionNonce": 560353026,
+   "isDeleted": false,
+   "boundElements": [],
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   }
+  },
+  {
+   "id": "okay-daypilot.z2:title",
+   "type": "text",
+   "x": 44,
+   "y": 542,
+   "width": 275.5,
+   "height": 31.25,
+   "angle": 0,
+   "strokeColor": "#a61e4d",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "okay-daypilot.frame",
+   "roundness": null,
+   "seed": 1547375792,
+   "version": 1,
+   "versionNonce": 94212303,
+   "isDeleted": false,
+   "boundElements": null,
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   },
+   "text": "After the two words",
+   "originalText": "After the two words",
+   "fontSize": 25,
+   "fontFamily": 1,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "containerId": null,
+   "lineHeight": 1.25,
+   "autoResize": true
+  },
+  {
+   "id": "okay-daypilot.open",
+   "type": "rectangle",
+   "x": 60,
+   "y": 610,
+   "width": 290,
+   "height": 135,
+   "angle": 0,
+   "strokeColor": "#a61e4d",
+   "backgroundColor": "#fcc2d7",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "okay-daypilot.frame",
+   "roundness": {
+    "type": 3
+   },
+   "seed": 1120828540,
+   "version": 1,
+   "versionNonce": 1403348833,
+   "isDeleted": false,
+   "boundElements": [
+    {
+     "type": "text",
+     "id": "okay-daypilot.open:label"
+    },
+    {
+     "type": "arrow",
+     "id": "okay-daypilot._5"
+    },
+    {
+     "type": "arrow",
+     "id": "okay-daypilot._6"
+    }
+   ],
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   }
+  },
+  {
+   "id": "okay-daypilot.open:label",
+   "type": "text",
+   "x": 60.0,
+   "y": 646.25,
+   "width": 290.0,
+   "height": 62.5,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "okay-daypilot.frame",
+   "roundness": null,
+   "seed": 1693258443,
+   "version": 1,
+   "versionNonce": 1115390860,
+   "isDeleted": false,
+   "boundElements": null,
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   },
+   "text": "The screen lights up\nand DayPilot opens",
+   "originalText": "The screen lights up\nand DayPilot opens",
+   "fontSize": 25,
+   "fontFamily": 1,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "containerId": "okay-daypilot.open",
+   "lineHeight": 1.25,
+   "autoResize": true
+  },
+  {
+   "id": "okay-daypilot.ears",
+   "type": "rectangle",
+   "x": 440,
+   "y": 610,
+   "width": 290,
+   "height": 135,
+   "angle": 0,
+   "strokeColor": "#1971c2",
+   "backgroundColor": "#a5d8ff",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "okay-daypilot.frame",
+   "roundness": {
+    "type": 3
+   },
+   "seed": 1444068632,
+   "version": 1,
+   "versionNonce": 1518545830,
+   "isDeleted": false,
+   "boundElements": [
+    {
+     "type": "text",
+     "id": "okay-daypilot.ears:label"
+    },
+    {
+     "type": "arrow",
+     "id": "okay-daypilot._6"
+    },
+    {
+     "type": "arrow",
+     "id": "okay-daypilot._7"
+    },
+    {
+     "type": "arrow",
+     "id": "okay-daypilot._9"
+    }
+   ],
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   }
+  },
+  {
+   "id": "okay-daypilot.ears:label",
+   "type": "text",
+   "x": 454.5,
+   "y": 646.25,
+   "width": 261.0,
+   "height": 62.5,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "okay-daypilot.frame",
+   "roundness": null,
+   "seed": 939725071,
+   "version": 1,
+   "versionNonce": 135624550,
+   "isDeleted": false,
+   "boundElements": null,
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   },
+   "text": "The phone turns\nmy words into text",
+   "originalText": "The phone turns\nmy words into text",
+   "fontSize": 25,
+   "fontFamily": 1,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "containerId": "okay-daypilot.ears",
+   "lineHeight": 1.25,
+   "autoResize": true
+  },
+  {
+   "id": "okay-daypilot.srv",
+   "type": "rectangle",
+   "x": 820,
+   "y": 610,
+   "width": 290,
+   "height": 135,
+   "angle": 0,
+   "strokeColor": "#0c8599",
+   "backgroundColor": "#99e9f2",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "okay-daypilot.frame",
+   "roundness": {
+    "type": 3
+   },
+   "seed": 1345986091,
+   "version": 1,
+   "versionNonce": 831968043,
+   "isDeleted": false,
+   "boundElements": [
+    {
+     "type": "text",
+     "id": "okay-daypilot.srv:label"
+    },
+    {
+     "type": "arrow",
+     "id": "okay-daypilot._7"
+    },
+    {
+     "type": "arrow",
+     "id": "okay-daypilot._8"
+    }
+   ],
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   }
+  },
+  {
+   "id": "okay-daypilot.srv:label",
+   "type": "text",
+   "x": 834.5,
+   "y": 646.25,
+   "width": 261.0,
+   "height": 62.5,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "okay-daypilot.frame",
+   "roundness": null,
+   "seed": 835351158,
+   "version": 1,
+   "versionNonce": 1552490806,
+   "isDeleted": false,
+   "boundElements": null,
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   },
+   "text": "My server and the\nAI change the plan",
+   "originalText": "My server and the\nAI change the plan",
+   "fontSize": 25,
+   "fontFamily": 1,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "containerId": "okay-daypilot.srv",
+   "lineHeight": 1.25,
+   "autoResize": true
+  },
+  {
+   "id": "okay-daypilot.say",
+   "type": "rectangle",
+   "x": 1200,
+   "y": 610,
+   "width": 380,
+   "height": 135,
+   "angle": 0,
+   "strokeColor": "#a61e4d",
+   "backgroundColor": "#fcc2d7",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "okay-daypilot.frame",
+   "roundness": {
+    "type": 3
+   },
+   "seed": 560611883,
+   "version": 1,
+   "versionNonce": 1776799528,
+   "isDeleted": false,
+   "boundElements": [
+    {
+     "type": "text",
+     "id": "okay-daypilot.say:label"
+    },
+    {
+     "type": "arrow",
+     "id": "okay-daypilot._8"
+    },
+    {
+     "type": "arrow",
+     "id": "okay-daypilot._9"
+    }
+   ],
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   }
+  },
+  {
+   "id": "okay-daypilot.say:label",
+   "type": "text",
+   "x": 1274.0,
+   "y": 646.25,
+   "width": 231.99999999999997,
+   "height": 62.5,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "okay-daypilot.frame",
+   "roundness": null,
+   "seed": 901133397,
+   "version": 1,
+   "versionNonce": 2012966479,
+   "isDeleted": false,
+   "boundElements": null,
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   },
+   "text": "The phone speaks\nthe answer",
+   "originalText": "The phone speaks\nthe answer",
+   "fontSize": 25,
+   "fontFamily": 1,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "containerId": "okay-daypilot.say",
+   "lineHeight": 1.25,
+   "autoResize": true
+  },
+  {
+   "id": "okay-daypilot._5",
+   "type": "arrow",
+   "x": 1480,
+   "y": 350,
+   "width": 1150,
+   "height": 260,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "okay-daypilot.frame",
+   "roundness": null,
+   "seed": 82514218,
+   "version": 1,
+   "versionNonce": 577599520,
+   "isDeleted": false,
+   "boundElements": [
+    {
+     "type": "text",
+     "id": "okay-daypilot._5:label"
+    }
+   ],
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   },
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     150
+    ],
+    [
+     -1150,
+     150
+    ],
+    [
+     -1150,
+     260
+    ]
+   ],
+   "lastCommittedPoint": null,
+   "startBinding": {
+    "elementId": "okay-daypilot.q",
+    "focus": 0,
+    "gap": 6
+   },
+   "endBinding": {
+    "elementId": "okay-daypilot.open",
+    "focus": 0,
+    "gap": 6
+   },
+   "startArrowhead": null,
+   "endArrowhead": "arrow"
+  },
+  {
+   "id": "okay-daypilot._5:label",
+   "type": "text",
+   "x": 703.1600000000001,
+   "y": 485.0,
+   "width": 403.67999999999995,
+   "height": 30.0,
+   "angle": 0,
+   "strokeColor": "#495057",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "okay-daypilot.frame",
+   "roundness": null,
+   "seed": 228290195,
+   "version": 1,
+   "versionNonce": 1598031359,
+   "isDeleted": false,
+   "boundElements": null,
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   },
+   "text": "yes: let go of the microphone",
+   "originalText": "yes: let go of the microphone",
+   "fontSize": 24,
+   "fontFamily": 1,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "containerId": "okay-daypilot._5",
+   "lineHeight": 1.25,
+   "autoResize": true
+  },
+  {
+   "id": "okay-daypilot._6",
+   "type": "arrow",
+   "x": 350.0,
+   "y": 677.5,
+   "width": 90.0,
+   "height": 0.0,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "okay-daypilot.frame",
+   "roundness": {
+    "type": 2
+   },
+   "seed": 501366931,
+   "version": 1,
+   "versionNonce": 1362084864,
+   "isDeleted": false,
+   "boundElements": [],
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   },
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     90.0,
+     0.0
+    ]
+   ],
+   "lastCommittedPoint": null,
+   "startBinding": {
+    "elementId": "okay-daypilot.open",
+    "focus": 0,
+    "gap": 6
+   },
+   "endBinding": {
+    "elementId": "okay-daypilot.ears",
+    "focus": 0,
+    "gap": 6
+   },
+   "startArrowhead": null,
+   "endArrowhead": "arrow"
+  },
+  {
+   "id": "okay-daypilot._7",
+   "type": "arrow",
+   "x": 730.0,
+   "y": 677.5,
+   "width": 90.0,
+   "height": 0.0,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "okay-daypilot.frame",
+   "roundness": {
+    "type": 2
+   },
+   "seed": 1793421317,
+   "version": 1,
+   "versionNonce": 1816530978,
+   "isDeleted": false,
+   "boundElements": [],
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   },
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     90.0,
+     0.0
+    ]
+   ],
+   "lastCommittedPoint": null,
+   "startBinding": {
+    "elementId": "okay-daypilot.ears",
+    "focus": 0,
+    "gap": 6
+   },
+   "endBinding": {
+    "elementId": "okay-daypilot.srv",
+    "focus": 0,
+    "gap": 6
+   },
+   "startArrowhead": null,
+   "endArrowhead": "arrow"
+  },
+  {
+   "id": "okay-daypilot._8",
+   "type": "arrow",
+   "x": 1110.0,
+   "y": 677.5,
+   "width": 90.0,
+   "height": 0.0,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "okay-daypilot.frame",
+   "roundness": {
+    "type": 2
+   },
+   "seed": 2052746647,
+   "version": 1,
+   "versionNonce": 1484324641,
+   "isDeleted": false,
+   "boundElements": [],
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   },
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     90.0,
+     0.0
+    ]
+   ],
+   "lastCommittedPoint": null,
+   "startBinding": {
+    "elementId": "okay-daypilot.srv",
+    "focus": 0,
+    "gap": 6
+   },
+   "endBinding": {
+    "elementId": "okay-daypilot.say",
+    "focus": 0,
+    "gap": 6
+   },
+   "startArrowhead": null,
+   "endArrowhead": "arrow"
+  },
+  {
+   "id": "okay-daypilot._9",
+   "type": "arrow",
+   "x": 1390,
+   "y": 745,
+   "width": 805,
+   "height": 60,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "okay-daypilot.frame",
+   "roundness": null,
+   "seed": 224222469,
+   "version": 1,
+   "versionNonce": 1569557277,
+   "isDeleted": false,
+   "boundElements": [
+    {
+     "type": "text",
+     "id": "okay-daypilot._9:label"
+    }
+   ],
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   },
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     60
+    ],
+    [
+     -805,
+     60
+    ],
+    [
+     -805,
+     0
+    ]
+   ],
+   "lastCommittedPoint": null,
+   "startBinding": {
+    "elementId": "okay-daypilot.say",
+    "focus": 0,
+    "gap": 6
+   },
+   "endBinding": {
+    "elementId": "okay-daypilot.ears",
+    "focus": 0,
+    "gap": 6
+   },
+   "startArrowhead": null,
+   "endArrowhead": "arrow"
+  },
+  {
+   "id": "okay-daypilot._9:label",
+   "type": "text",
+   "x": 890.06,
+   "y": 790.0,
+   "width": 194.88,
+   "height": 30.0,
+   "angle": 0,
+   "strokeColor": "#495057",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "okay-daypilot.frame",
+   "roundness": null,
+   "seed": 1245381862,
+   "version": 1,
+   "versionNonce": 127738440,
+   "isDeleted": false,
+   "boundElements": null,
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   },
+   "text": "anything else?",
+   "originalText": "anything else?",
+   "fontSize": 24,
+   "fontFamily": 1,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "containerId": "okay-daypilot._9",
+   "lineHeight": 1.25,
+   "autoResize": true
+  },
+  {
+   "id": "okay-daypilot._10",
+   "type": "text",
+   "x": 30,
+   "y": 885,
+   "width": 1016.16,
+   "height": 30.0,
+   "angle": 0,
+   "strokeColor": "#495057",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "okay-daypilot.frame",
+   "roundness": null,
+   "seed": 629561808,
+   "version": 1,
+   "versionNonce": 111965356,
+   "isDeleted": false,
+   "boundElements": null,
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   },
+   "text": "If I say nothing more, the screen closes and the upper part starts again.",
+   "originalText": "If I say nothing more, the screen closes and the upper part starts again.",
+   "fontSize": 24,
+   "fontFamily": 1,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "containerId": null,
+   "lineHeight": 1.25,
+   "autoResize": true
+  },
+  {
+   "id": "okay-daypilot.tag:A18:10",
+   "type": "rectangle",
+   "x": 664,
+   "y": 196,
+   "width": 58,
+   "height": 34,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "#1e1e1e",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "strokeStyle": "solid",
+   "roughness": 0,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "okay-daypilot.frame",
+   "roundness": {
+    "type": 3
+   },
+   "seed": 1549908202,
+   "version": 1,
+   "versionNonce": 111939173,
+   "isDeleted": false,
+   "boundElements": [
+    {
+     "type": "text",
+     "id": "okay-daypilot.tag:A18:10:label"
+    }
+   ],
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true,
+    "tag": "A18"
+   }
+  },
+  {
+   "id": "okay-daypilot.tag:A18:10:label",
+   "type": "text",
+   "x": 675.675,
+   "y": 199.875,
+   "width": 34.650000000000006,
+   "height": 26.25,
+   "angle": 0,
+   "strokeColor": "#ffffff",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "okay-daypilot.frame",
+   "roundness": null,
+   "seed": 728132785,
+   "version": 1,
+   "versionNonce": 801962195,
+   "isDeleted": false,
+   "boundElements": null,
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   },
+   "text": "A18",
+   "originalText": "A18",
+   "fontSize": 21,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "containerId": "okay-daypilot.tag:A18:10",
+   "lineHeight": 1.25,
+   "autoResize": true
+  },
+  {
+   "id": "okay-daypilot.tag:A18:11",
+   "type": "rectangle",
+   "x": 1044,
+   "y": 196,
+   "width": 58,
+   "height": 34,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "#1e1e1e",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "strokeStyle": "solid",
+   "roughness": 0,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "okay-daypilot.frame",
+   "roundness": {
+    "type": 3
+   },
+   "seed": 728139904,
+   "version": 1,
+   "versionNonce": 802012028,
+   "isDeleted": false,
+   "boundElements": [
+    {
+     "type": "text",
+     "id": "okay-daypilot.tag:A18:11:label"
+    }
+   ],
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true,
+    "tag": "A18"
+   }
+  },
+  {
+   "id": "okay-daypilot.tag:A18:11:label",
+   "type": "text",
+   "x": 1055.675,
+   "y": 199.875,
+   "width": 34.650000000000006,
+   "height": 26.25,
+   "angle": 0,
+   "strokeColor": "#ffffff",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "okay-daypilot.frame",
+   "roundness": null,
+   "seed": 219244294,
+   "version": 1,
+   "versionNonce": 1534710052,
+   "isDeleted": false,
+   "boundElements": null,
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   },
+   "text": "A18",
+   "originalText": "A18",
+   "fontSize": 21,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "containerId": "okay-daypilot.tag:A18:11",
+   "lineHeight": 1.25,
+   "autoResize": true
+  },
+  {
+   "id": "okay-daypilot.tag:A17:12",
+   "type": "rectangle",
+   "x": 1514,
+   "y": 196,
+   "width": 58,
+   "height": 34,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "#1e1e1e",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "strokeStyle": "solid",
+   "roughness": 0,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "okay-daypilot.frame",
+   "roundness": {
+    "type": 3
+   },
+   "seed": 1779222933,
+   "version": 1,
+   "versionNonce": 1717142290,
+   "isDeleted": false,
+   "boundElements": [
+    {
+     "type": "text",
+     "id": "okay-daypilot.tag:A17:12:label"
+    }
+   ],
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true,
+    "tag": "A17"
+   }
+  },
+  {
+   "id": "okay-daypilot.tag:A17:12:label",
+   "type": "text",
+   "x": 1525.675,
+   "y": 199.875,
+   "width": 34.650000000000006,
+   "height": 26.25,
+   "angle": 0,
+   "strokeColor": "#ffffff",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "okay-daypilot.frame",
+   "roundness": null,
+   "seed": 1307715093,
+   "version": 1,
+   "versionNonce": 564071057,
+   "isDeleted": false,
+   "boundElements": null,
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   },
+   "text": "A17",
+   "originalText": "A17",
+   "fontSize": 21,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "containerId": "okay-daypilot.tag:A17:12",
+   "lineHeight": 1.25,
+   "autoResize": true
+  },
+  {
+   "id": "okay-daypilot.tag:A17:13",
+   "type": "rectangle",
+   "x": 74,
+   "y": 591,
+   "width": 58,
+   "height": 34,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "#1e1e1e",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "strokeStyle": "solid",
+   "roughness": 0,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "okay-daypilot.frame",
+   "roundness": {
+    "type": 3
+   },
+   "seed": 487323911,
+   "version": 1,
+   "versionNonce": 1263783724,
+   "isDeleted": false,
+   "boundElements": [
+    {
+     "type": "text",
+     "id": "okay-daypilot.tag:A17:13:label"
+    }
+   ],
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true,
+    "tag": "A17"
+   }
+  },
+  {
+   "id": "okay-daypilot.tag:A17:13:label",
+   "type": "text",
+   "x": 85.675,
+   "y": 594.875,
+   "width": 34.650000000000006,
+   "height": 26.25,
+   "angle": 0,
+   "strokeColor": "#ffffff",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "okay-daypilot.frame",
+   "roundness": null,
+   "seed": 1803890082,
+   "version": 1,
+   "versionNonce": 1889812333,
+   "isDeleted": false,
+   "boundElements": null,
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   },
+   "text": "A17",
+   "originalText": "A17",
+   "fontSize": 21,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "containerId": "okay-daypilot.tag:A17:13",
+   "lineHeight": 1.25,
+   "autoResize": true
+  },
+  {
+   "id": "okay-daypilot.tag:A19:14",
+   "type": "rectangle",
+   "x": 138,
+   "y": 591,
+   "width": 58,
+   "height": 34,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "#1e1e1e",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "strokeStyle": "solid",
+   "roughness": 0,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "okay-daypilot.frame",
+   "roundness": {
+    "type": 3
+   },
+   "seed": 1672485783,
+   "version": 1,
+   "versionNonce": 969982240,
+   "isDeleted": false,
+   "boundElements": [
+    {
+     "type": "text",
+     "id": "okay-daypilot.tag:A19:14:label"
+    }
+   ],
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true,
+    "tag": "A19"
+   }
+  },
+  {
+   "id": "okay-daypilot.tag:A19:14:label",
+   "type": "text",
+   "x": 149.675,
+   "y": 594.875,
+   "width": 34.650000000000006,
+   "height": 26.25,
+   "angle": 0,
+   "strokeColor": "#ffffff",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "okay-daypilot.frame",
+   "roundness": null,
+   "seed": 820716446,
+   "version": 1,
+   "versionNonce": 1450047822,
+   "isDeleted": false,
+   "boundElements": null,
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   },
+   "text": "A19",
+   "originalText": "A19",
+   "fontSize": 21,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "containerId": "okay-daypilot.tag:A19:14",
+   "lineHeight": 1.25,
+   "autoResize": true
+  },
+  {
+   "id": "okay-daypilot.tag:A13:15",
+   "type": "rectangle",
+   "x": 664,
+   "y": 591,
+   "width": 58,
+   "height": 34,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "#1e1e1e",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "strokeStyle": "solid",
+   "roughness": 0,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "okay-daypilot.frame",
+   "roundness": {
+    "type": 3
+   },
+   "seed": 2064305001,
+   "version": 1,
+   "versionNonce": 1565233119,
+   "isDeleted": false,
+   "boundElements": [
+    {
+     "type": "text",
+     "id": "okay-daypilot.tag:A13:15:label"
+    }
+   ],
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true,
+    "tag": "A13"
+   }
+  },
+  {
+   "id": "okay-daypilot.tag:A13:15:label",
+   "type": "text",
+   "x": 675.675,
+   "y": 594.875,
+   "width": 34.650000000000006,
+   "height": 26.25,
+   "angle": 0,
+   "strokeColor": "#ffffff",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "okay-daypilot.frame",
+   "roundness": null,
+   "seed": 29276386,
+   "version": 1,
+   "versionNonce": 204934696,
+   "isDeleted": false,
+   "boundElements": null,
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   },
+   "text": "A13",
+   "originalText": "A13",
+   "fontSize": 21,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "containerId": "okay-daypilot.tag:A13:15",
+   "lineHeight": 1.25,
+   "autoResize": true
+  },
+  {
+   "id": "okay-daypilot.tag:A16:16",
+   "type": "rectangle",
+   "x": 1044,
+   "y": 591,
+   "width": 58,
+   "height": 34,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "#1e1e1e",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "strokeStyle": "solid",
+   "roughness": 0,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "okay-daypilot.frame",
+   "roundness": {
+    "type": 3
+   },
+   "seed": 1440574192,
+   "version": 1,
+   "versionNonce": 1494084750,
+   "isDeleted": false,
+   "boundElements": [
+    {
+     "type": "text",
+     "id": "okay-daypilot.tag:A16:16:label"
+    }
+   ],
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true,
+    "tag": "A16"
+   }
+  },
+  {
+   "id": "okay-daypilot.tag:A16:16:label",
+   "type": "text",
+   "x": 1055.675,
+   "y": 594.875,
+   "width": 34.650000000000006,
+   "height": 26.25,
+   "angle": 0,
+   "strokeColor": "#ffffff",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "okay-daypilot.frame",
+   "roundness": null,
+   "seed": 1451190586,
+   "version": 1,
+   "versionNonce": 1568399508,
+   "isDeleted": false,
+   "boundElements": null,
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   },
+   "text": "A16",
+   "originalText": "A16",
+   "fontSize": 21,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "containerId": "okay-daypilot.tag:A16:16",
+   "lineHeight": 1.25,
+   "autoResize": true
+  },
+  {
+   "id": "okay-daypilot.tag:A14:17",
+   "type": "rectangle",
+   "x": 980,
+   "y": 591,
+   "width": 58,
+   "height": 34,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "#1e1e1e",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "strokeStyle": "solid",
+   "roughness": 0,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "okay-daypilot.frame",
+   "roundness": {
+    "type": 3
+   },
+   "seed": 148083444,
+   "version": 1,
+   "versionNonce": 1036584102,
+   "isDeleted": false,
+   "boundElements": [
+    {
+     "type": "text",
+     "id": "okay-daypilot.tag:A14:17:label"
+    }
+   ],
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true,
+    "tag": "A14"
+   }
+  },
+  {
+   "id": "okay-daypilot.tag:A14:17:label",
+   "type": "text",
+   "x": 991.675,
+   "y": 594.875,
+   "width": 34.650000000000006,
+   "height": 26.25,
+   "angle": 0,
+   "strokeColor": "#ffffff",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "okay-daypilot.frame",
+   "roundness": null,
+   "seed": 1962783410,
+   "version": 1,
+   "versionNonce": 854581982,
+   "isDeleted": false,
+   "boundElements": null,
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   },
+   "text": "A14",
+   "originalText": "A14",
+   "fontSize": 21,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "containerId": "okay-daypilot.tag:A14:17",
+   "lineHeight": 1.25,
+   "autoResize": true
+  },
+  {
+   "id": "okay-daypilot.tag:A15:18",
+   "type": "rectangle",
+   "x": 1514,
+   "y": 591,
+   "width": 58,
+   "height": 34,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "#1e1e1e",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "strokeStyle": "solid",
+   "roughness": 0,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "okay-daypilot.frame",
+   "roundness": {
+    "type": 3
+   },
+   "seed": 550561800,
+   "version": 1,
+   "versionNonce": 1706448947,
+   "isDeleted": false,
+   "boundElements": [
+    {
+     "type": "text",
+     "id": "okay-daypilot.tag:A15:18:label"
+    }
+   ],
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true,
+    "tag": "A15"
+   }
+  },
+  {
+   "id": "okay-daypilot.tag:A15:18:label",
+   "type": "text",
+   "x": 1525.675,
+   "y": 594.875,
+   "width": 34.650000000000006,
+   "height": 26.25,
+   "angle": 0,
+   "strokeColor": "#ffffff",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "okay-daypilot.frame",
+   "roundness": null,
+   "seed": 1836558697,
+   "version": 1,
+   "versionNonce": 2118492638,
+   "isDeleted": false,
+   "boundElements": null,
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   },
+   "text": "A15",
+   "originalText": "A15",
+   "fontSize": 21,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "containerId": "okay-daypilot.tag:A15:18",
+   "lineHeight": 1.25,
+   "autoResize": true
+  }
+ ],
+ "appState": {
+  "viewBackgroundColor": "#ffffff",
+  "gridSize": null
+ },
+ "files": {}
+}

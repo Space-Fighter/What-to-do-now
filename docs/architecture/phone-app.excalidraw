@@ -9,7 +9,7 @@
    "x": 0,
    "y": 0,
    "width": 1640,
-   "height": 960,
+   "height": 990,
    "angle": 0,
    "strokeColor": "#bbbbbb",
    "backgroundColor": "transparent",
@@ -78,7 +78,7 @@
    "type": "text",
    "x": 40,
    "y": 78,
-   "width": 1200.6,
+   "width": 1273.6799999999998,
    "height": 22.5,
    "angle": 0,
    "strokeColor": "#495057",
@@ -102,8 +102,8 @@
    "customData": {
     "generated": true
    },
-   "text": "One app for iPhone and Android. Almost everything is TypeScript. Only the ringing is written twice, once per phone.",
-   "originalText": "One app for iPhone and Android. Almost everything is TypeScript. Only the ringing is written twice, once per phone.",
+   "text": "One app for iPhone and Android. Almost everything is TypeScript. Only ringing and listening need the phone's own language.",
+   "originalText": "One app for iPhone and Android. Almost everything is TypeScript. Only ringing and listening need the phone's own language.",
    "fontSize": 18,
    "fontFamily": 1,
    "textAlign": "left",
@@ -118,7 +118,7 @@
    "x": 30,
    "y": 180,
    "width": 390,
-   "height": 670,
+   "height": 655,
    "angle": 0,
    "strokeColor": "#1971c2",
    "backgroundColor": "transparent",
@@ -187,9 +187,9 @@
    "id": "phone-app.today",
    "type": "rectangle",
    "x": 60,
-   "y": 215,
+   "y": 205,
    "width": 330,
-   "height": 120,
+   "height": 105,
    "angle": 0,
    "strokeColor": "#1971c2",
    "backgroundColor": "#a5d8ff",
@@ -228,7 +228,7 @@
    "id": "phone-app.today:label",
    "type": "text",
    "x": 80.0,
-   "y": 243.75,
+   "y": 226.25,
    "width": 290.0,
    "height": 62.5,
    "angle": 0,
@@ -267,9 +267,9 @@
    "id": "phone-app.hist",
    "type": "rectangle",
    "x": 60,
-   "y": 375,
+   "y": 330,
    "width": 330,
-   "height": 120,
+   "height": 105,
    "angle": 0,
    "strokeColor": "#1971c2",
    "backgroundColor": "#a5d8ff",
@@ -307,9 +307,9 @@
   {
    "id": "phone-app.hist:label",
    "type": "text",
-   "x": 159.75,
-   "y": 403.75,
-   "width": 130.5,
+   "x": 72.75,
+   "y": 351.25,
+   "width": 304.5,
    "height": 62.5,
    "angle": 0,
    "strokeColor": "#1e1e1e",
@@ -333,8 +333,8 @@
    "customData": {
     "generated": true
    },
-   "text": "History\nmy streak",
-   "originalText": "History\nmy streak",
+   "text": "History, Settings\nstreak, sounds, voice",
+   "originalText": "History, Settings\nstreak, sounds, voice",
    "fontSize": 25,
    "fontFamily": 1,
    "textAlign": "center",
@@ -344,88 +344,12 @@
    "autoResize": true
   },
   {
-   "id": "phone-app.set",
-   "type": "rectangle",
-   "x": 60,
-   "y": 535,
-   "width": 330,
-   "height": 120,
-   "angle": 0,
-   "strokeColor": "#1971c2",
-   "backgroundColor": "#a5d8ff",
-   "fillStyle": "solid",
-   "strokeWidth": 2,
-   "strokeStyle": "solid",
-   "roughness": 1,
-   "opacity": 100,
-   "groupIds": [],
-   "frameId": "phone-app.frame",
-   "roundness": {
-    "type": 3
-   },
-   "seed": 1708280638,
-   "version": 1,
-   "versionNonce": 1220546225,
-   "isDeleted": false,
-   "boundElements": [
-    {
-     "type": "text",
-     "id": "phone-app.set:label"
-    }
-   ],
-   "updated": 1,
-   "link": null,
-   "locked": false,
-   "customData": {
-    "generated": true
-   }
-  },
-  {
-   "id": "phone-app.set:label",
-   "type": "text",
-   "x": 145.25,
-   "y": 563.75,
-   "width": 159.5,
-   "height": 62.5,
-   "angle": 0,
-   "strokeColor": "#1e1e1e",
-   "backgroundColor": "transparent",
-   "fillStyle": "solid",
-   "strokeWidth": 2,
-   "strokeStyle": "solid",
-   "roughness": 1,
-   "opacity": 100,
-   "groupIds": [],
-   "frameId": "phone-app.frame",
-   "roundness": null,
-   "seed": 153102193,
-   "version": 1,
-   "versionNonce": 1071715345,
-   "isDeleted": false,
-   "boundElements": null,
-   "updated": 1,
-   "link": null,
-   "locked": false,
-   "customData": {
-    "generated": true
-   },
-   "text": "Settings\nkey · voice",
-   "originalText": "Settings\nkey · voice",
-   "fontSize": 25,
-   "fontFamily": 1,
-   "textAlign": "center",
-   "verticalAlign": "middle",
-   "containerId": "phone-app.set",
-   "lineHeight": 1.25,
-   "autoResize": true
-  },
-  {
    "id": "phone-app.al",
    "type": "rectangle",
    "x": 60,
-   "y": 695,
+   "y": 455,
    "width": 330,
-   "height": 130,
+   "height": 105,
    "angle": 0,
    "strokeColor": "#a61e4d",
    "backgroundColor": "#fcc2d7",
@@ -463,9 +387,9 @@
   {
    "id": "phone-app.al:label",
    "type": "text",
-   "x": 80.0,
-   "y": 728.75,
-   "width": 290.0,
+   "x": 94.5,
+   "y": 476.25,
+   "width": 261.0,
    "height": 62.5,
    "angle": 0,
    "strokeColor": "#1e1e1e",
@@ -489,8 +413,8 @@
    "customData": {
     "generated": true
    },
-   "text": "Alarm screen\nDone · Snooze · Skip",
-   "originalText": "Alarm screen\nDone · Snooze · Skip",
+   "text": "Alarm screen\nDone, Snooze, Skip",
+   "originalText": "Alarm screen\nDone, Snooze, Skip",
    "fontSize": 25,
    "fontFamily": 1,
    "textAlign": "center",
@@ -500,12 +424,176 @@
    "autoResize": true
   },
   {
+   "id": "phone-app.talk",
+   "type": "rectangle",
+   "x": 60,
+   "y": 580,
+   "width": 330,
+   "height": 105,
+   "angle": 0,
+   "strokeColor": "#1971c2",
+   "backgroundColor": "#a5d8ff",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "phone-app.frame",
+   "roundness": {
+    "type": 3
+   },
+   "seed": 1219150140,
+   "version": 1,
+   "versionNonce": 2091600033,
+   "isDeleted": false,
+   "boundElements": [
+    {
+     "type": "text",
+     "id": "phone-app.talk:label"
+    },
+    {
+     "type": "arrow",
+     "id": "phone-app._4"
+    }
+   ],
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   }
+  },
+  {
+   "id": "phone-app.talk:label",
+   "type": "text",
+   "x": 167.0,
+   "y": 601.25,
+   "width": 115.99999999999999,
+   "height": 62.5,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "phone-app.frame",
+   "roundness": null,
+   "seed": 976302466,
+   "version": 1,
+   "versionNonce": 391666315,
+   "isDeleted": false,
+   "boundElements": null,
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   },
+   "text": "Talk\nthe chat",
+   "originalText": "Talk\nthe chat",
+   "fontSize": 25,
+   "fontFamily": 1,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "containerId": "phone-app.talk",
+   "lineHeight": 1.25,
+   "autoResize": true
+  },
+  {
+   "id": "phone-app.wake",
+   "type": "rectangle",
+   "x": 60,
+   "y": 705,
+   "width": 330,
+   "height": 105,
+   "angle": 0,
+   "strokeColor": "#a61e4d",
+   "backgroundColor": "#fcc2d7",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "phone-app.frame",
+   "roundness": {
+    "type": 3
+   },
+   "seed": 1927730455,
+   "version": 1,
+   "versionNonce": 609211297,
+   "isDeleted": false,
+   "boundElements": [
+    {
+     "type": "text",
+     "id": "phone-app.wake:label"
+    },
+    {
+     "type": "arrow",
+     "id": "phone-app._5"
+    },
+    {
+     "type": "arrow",
+     "id": "phone-app._14"
+    }
+   ],
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   }
+  },
+  {
+   "id": "phone-app.wake:label",
+   "type": "text",
+   "x": 80.0,
+   "y": 726.25,
+   "width": 290.0,
+   "height": 62.5,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "phone-app.frame",
+   "roundness": null,
+   "seed": 201128136,
+   "version": 1,
+   "versionNonce": 1407896946,
+   "isDeleted": false,
+   "boundElements": null,
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   },
+   "text": "\"Okay DayPilot\"\nover the lock screen",
+   "originalText": "\"Okay DayPilot\"\nover the lock screen",
+   "fontSize": 25,
+   "fontFamily": 1,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "containerId": "phone-app.wake",
+   "lineHeight": 1.25,
+   "autoResize": true
+  },
+  {
    "id": "phone-app.data",
    "type": "rectangle",
    "x": 560,
    "y": 180,
    "width": 400,
-   "height": 670,
+   "height": 655,
    "angle": 0,
    "strokeColor": "#d9480f",
    "backgroundColor": "transparent",
@@ -574,9 +662,9 @@
    "id": "phone-app.db:bottom",
    "type": "ellipse",
    "x": 590,
-   "y": 359.4,
+   "y": 334.2,
    "width": 340,
-   "height": 45.6,
+   "height": 40.8,
    "angle": 0,
    "strokeColor": "#d9480f",
    "backgroundColor": "#ffd8a8",
@@ -608,9 +696,9 @@
    "id": "phone-app.db",
    "type": "rectangle",
    "x": 590,
-   "y": 237.8,
+   "y": 225.4,
    "width": 340,
-   "height": 144.4,
+   "height": 129.2,
    "angle": 0,
    "strokeColor": "transparent",
    "backgroundColor": "#ffd8a8",
@@ -643,7 +731,7 @@
     },
     {
      "type": "arrow",
-     "id": "phone-app._4"
+     "id": "phone-app._6"
     }
    ],
    "updated": 1,
@@ -657,9 +745,9 @@
    "id": "phone-app.db:side0",
    "type": "line",
    "x": 590,
-   "y": 237.8,
+   "y": 225.4,
    "width": 0,
-   "height": 144.4,
+   "height": 129.2,
    "angle": 0,
    "strokeColor": "#d9480f",
    "backgroundColor": "transparent",
@@ -691,7 +779,7 @@
     ],
     [
      0,
-     144.4
+     129.2
     ]
    ],
    "lastCommittedPoint": null,
@@ -704,9 +792,9 @@
    "id": "phone-app.db:side1",
    "type": "line",
    "x": 930,
-   "y": 237.8,
+   "y": 225.4,
    "width": 0,
-   "height": 144.4,
+   "height": 129.2,
    "angle": 0,
    "strokeColor": "#d9480f",
    "backgroundColor": "transparent",
@@ -738,7 +826,7 @@
     ],
     [
      0,
-     144.4
+     129.2
     ]
    ],
    "lastCommittedPoint": null,
@@ -751,9 +839,9 @@
    "id": "phone-app.db:top",
    "type": "ellipse",
    "x": 590,
-   "y": 215,
+   "y": 205,
    "width": 340,
-   "height": 45.6,
+   "height": 40.8,
    "angle": 0,
    "strokeColor": "#d9480f",
    "backgroundColor": "#ffd8a8",
@@ -785,7 +873,7 @@
    "id": "phone-app.db:label",
    "type": "text",
    "x": 673.0,
-   "y": 274.525,
+   "y": 253.325,
    "width": 174.0,
    "height": 93.75,
    "angle": 0,
@@ -824,9 +912,9 @@
    "id": "phone-app.sync",
    "type": "rectangle",
    "x": 590,
-   "y": 490,
+   "y": 435,
    "width": 340,
-   "height": 130,
+   "height": 105,
    "angle": 0,
    "strokeColor": "#2f9e44",
    "backgroundColor": "#b2f2bb",
@@ -855,15 +943,19 @@
     },
     {
      "type": "arrow",
-     "id": "phone-app._4"
-    },
-    {
-     "type": "arrow",
-     "id": "phone-app._5"
-    },
-    {
-     "type": "arrow",
      "id": "phone-app._6"
+    },
+    {
+     "type": "arrow",
+     "id": "phone-app._7"
+    },
+    {
+     "type": "arrow",
+     "id": "phone-app._9"
+    },
+    {
+     "type": "arrow",
+     "id": "phone-app._10"
     }
    ],
    "updated": 1,
@@ -877,7 +969,7 @@
    "id": "phone-app.sync:label",
    "type": "text",
    "x": 622.25,
-   "y": 523.75,
+   "y": 456.25,
    "width": 275.5,
    "height": 62.5,
    "angle": 0,
@@ -913,12 +1005,104 @@
    "autoResize": true
   },
   {
+   "id": "phone-app.ask",
+   "type": "rectangle",
+   "x": 590,
+   "y": 595,
+   "width": 240,
+   "height": 95,
+   "angle": 0,
+   "strokeColor": "#e67700",
+   "backgroundColor": "#ffec99",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "phone-app.frame",
+   "roundness": {
+    "type": 3
+   },
+   "seed": 1809875971,
+   "version": 1,
+   "versionNonce": 1931713556,
+   "isDeleted": false,
+   "boundElements": [
+    {
+     "type": "text",
+     "id": "phone-app.ask:label"
+    },
+    {
+     "type": "arrow",
+     "id": "phone-app._4"
+    },
+    {
+     "type": "arrow",
+     "id": "phone-app._5"
+    },
+    {
+     "type": "arrow",
+     "id": "phone-app._7"
+    },
+    {
+     "type": "arrow",
+     "id": "phone-app._8"
+    }
+   ],
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   }
+  },
+  {
+   "id": "phone-app.ask:label",
+   "type": "text",
+   "x": 594.0,
+   "y": 611.25,
+   "width": 231.99999999999997,
+   "height": 62.5,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "phone-app.frame",
+   "roundness": null,
+   "seed": 542415124,
+   "version": 1,
+   "versionNonce": 1649422215,
+   "isDeleted": false,
+   "boundElements": null,
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   },
+   "text": "assistant.ts\nthe conversation",
+   "originalText": "assistant.ts\nthe conversation",
+   "fontSize": 25,
+   "fontFamily": 1,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "containerId": "phone-app.ask",
+   "lineHeight": 1.25,
+   "autoResize": true
+  },
+  {
    "id": "phone-app.api",
    "type": "rectangle",
    "x": 590,
-   "y": 710,
+   "y": 740,
    "width": 340,
-   "height": 110,
+   "height": 80,
    "angle": 0,
    "strokeColor": "#0c8599",
    "backgroundColor": "#99e9f2",
@@ -943,7 +1127,11 @@
     },
     {
      "type": "arrow",
-     "id": "phone-app._5"
+     "id": "phone-app._8"
+    },
+    {
+     "type": "arrow",
+     "id": "phone-app._9"
     }
    ],
    "updated": 1,
@@ -957,7 +1145,7 @@
    "id": "phone-app.api:label",
    "type": "text",
    "x": 629.5,
-   "y": 733.75,
+   "y": 748.75,
    "width": 261.0,
    "height": 62.5,
    "angle": 0,
@@ -998,7 +1186,7 @@
    "x": 1100,
    "y": 180,
    "width": 510,
-   "height": 670,
+   "height": 425,
    "angle": 0,
    "strokeColor": "#c92a2a",
    "backgroundColor": "transparent",
@@ -1067,9 +1255,9 @@
    "id": "phone-app.js",
    "type": "rectangle",
    "x": 1130,
-   "y": 215,
+   "y": 205,
    "width": 450,
-   "height": 120,
+   "height": 95,
    "angle": 0,
    "strokeColor": "#1971c2",
    "backgroundColor": "#a5d8ff",
@@ -1094,11 +1282,11 @@
     },
     {
      "type": "arrow",
-     "id": "phone-app._6"
+     "id": "phone-app._10"
     },
     {
      "type": "arrow",
-     "id": "phone-app._7"
+     "id": "phone-app._11"
     }
    ],
    "updated": 1,
@@ -1112,7 +1300,7 @@
    "id": "phone-app.js:label",
    "type": "text",
    "x": 1173.75,
-   "y": 243.75,
+   "y": 221.25,
    "width": 362.5,
    "height": 62.5,
    "angle": 0,
@@ -1151,9 +1339,9 @@
    "id": "phone-app.mod",
    "type": "rectangle",
    "x": 1130,
-   "y": 400,
+   "y": 345,
    "width": 450,
-   "height": 100,
+   "height": 75,
    "angle": 0,
    "strokeColor": "#495057",
    "backgroundColor": "#e9ecef",
@@ -1178,15 +1366,15 @@
     },
     {
      "type": "arrow",
-     "id": "phone-app._7"
+     "id": "phone-app._11"
     },
     {
      "type": "arrow",
-     "id": "phone-app._8"
+     "id": "phone-app._12"
     },
     {
      "type": "arrow",
-     "id": "phone-app._9"
+     "id": "phone-app._13"
     }
    ],
    "updated": 1,
@@ -1200,7 +1388,7 @@
    "id": "phone-app.mod:label",
    "type": "text",
    "x": 1166.5,
-   "y": 434.375,
+   "y": 366.875,
    "width": 377.0,
    "height": 31.25,
    "angle": 0,
@@ -1239,9 +1427,9 @@
    "id": "phone-app.kt",
    "type": "rectangle",
    "x": 1130,
-   "y": 580,
+   "y": 475,
    "width": 210,
-   "height": 240,
+   "height": 105,
    "angle": 0,
    "strokeColor": "#c92a2a",
    "backgroundColor": "#ffc9c9",
@@ -1266,7 +1454,7 @@
     },
     {
      "type": "arrow",
-     "id": "phone-app._8"
+     "id": "phone-app._12"
     }
    ],
    "updated": 1,
@@ -1279,10 +1467,10 @@
   {
    "id": "phone-app.kt:label",
    "type": "text",
-   "x": 1178.16,
-   "y": 665.0,
-   "width": 113.67999999999999,
-   "height": 70.0,
+   "x": 1184.25,
+   "y": 496.25,
+   "width": 101.5,
+   "height": 62.5,
    "angle": 0,
    "strokeColor": "#1e1e1e",
    "backgroundColor": "transparent",
@@ -1307,7 +1495,7 @@
    },
    "text": "Android\nKotlin",
    "originalText": "Android\nKotlin",
-   "fontSize": 28,
+   "fontSize": 25,
    "fontFamily": 1,
    "textAlign": "center",
    "verticalAlign": "middle",
@@ -1319,9 +1507,9 @@
    "id": "phone-app.sw",
    "type": "rectangle",
    "x": 1370,
-   "y": 580,
+   "y": 475,
    "width": 210,
-   "height": 240,
+   "height": 105,
    "angle": 0,
    "strokeColor": "#c92a2a",
    "backgroundColor": "#ffc9c9",
@@ -1346,7 +1534,7 @@
     },
     {
      "type": "arrow",
-     "id": "phone-app._9"
+     "id": "phone-app._13"
     }
    ],
    "updated": 1,
@@ -1359,10 +1547,10 @@
   {
    "id": "phone-app.sw:label",
    "type": "text",
-   "x": 1426.28,
-   "y": 665.0,
-   "width": 97.44,
-   "height": 70.0,
+   "x": 1431.5,
+   "y": 496.25,
+   "width": 87.0,
+   "height": 62.5,
    "angle": 0,
    "strokeColor": "#1e1e1e",
    "backgroundColor": "transparent",
@@ -1387,7 +1575,7 @@
    },
    "text": "iPhone\nSwift",
    "originalText": "iPhone\nSwift",
-   "fontSize": 28,
+   "fontSize": 25,
    "fontFamily": 1,
    "textAlign": "center",
    "verticalAlign": "middle",
@@ -1396,10 +1584,161 @@
    "autoResize": true
   },
   {
+   "id": "phone-app.lis",
+   "type": "rectangle",
+   "x": 1100,
+   "y": 680,
+   "width": 510,
+   "height": 155,
+   "angle": 0,
+   "strokeColor": "#2f9e44",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "dashed",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "phone-app.frame",
+   "roundness": {
+    "type": 3
+   },
+   "seed": 1081701856,
+   "version": 1,
+   "versionNonce": 1129462045,
+   "isDeleted": false,
+   "boundElements": [],
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   }
+  },
+  {
+   "id": "phone-app.lis:title",
+   "type": "text",
+   "x": 1114,
+   "y": 642,
+   "width": 333.5,
+   "height": 31.25,
+   "angle": 0,
+   "strokeColor": "#2f9e44",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "phone-app.frame",
+   "roundness": null,
+   "seed": 1304471950,
+   "version": 1,
+   "versionNonce": 541369056,
+   "isDeleted": false,
+   "boundElements": null,
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   },
+   "text": "The listening (Android)",
+   "originalText": "The listening (Android)",
+   "fontSize": 25,
+   "fontFamily": 1,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "containerId": null,
+   "lineHeight": 1.25,
+   "autoResize": true
+  },
+  {
+   "id": "phone-app.ws",
+   "type": "rectangle",
+   "x": 1130,
+   "y": 705,
+   "width": 450,
+   "height": 105,
+   "angle": 0,
+   "strokeColor": "#2f9e44",
+   "backgroundColor": "#b2f2bb",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "phone-app.frame",
+   "roundness": {
+    "type": 3
+   },
+   "seed": 2101410657,
+   "version": 1,
+   "versionNonce": 1824972711,
+   "isDeleted": false,
+   "boundElements": [
+    {
+     "type": "text",
+     "id": "phone-app.ws:label"
+    },
+    {
+     "type": "arrow",
+     "id": "phone-app._14"
+    }
+   ],
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   }
+  },
+  {
+   "id": "phone-app.ws:label",
+   "type": "text",
+   "x": 1202.75,
+   "y": 726.25,
+   "width": 304.5,
+   "height": 62.5,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "phone-app.frame",
+   "roundness": null,
+   "seed": 949109070,
+   "version": 1,
+   "versionNonce": 201312543,
+   "isDeleted": false,
+   "boundElements": null,
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   },
+   "text": "WakeService.kt\nhears \"Okay DayPilot\"",
+   "originalText": "WakeService.kt\nhears \"Okay DayPilot\"",
+   "fontSize": 25,
+   "fontFamily": 1,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "containerId": "phone-app.ws",
+   "lineHeight": 1.25,
+   "autoResize": true
+  },
+  {
    "id": "phone-app._1",
    "type": "arrow",
    "x": 390,
-   "y": 275,
+   "y": 257,
    "width": 200,
    "height": 0,
    "angle": 0,
@@ -1456,9 +1795,9 @@
    "id": "phone-app._2",
    "type": "arrow",
    "x": 390,
-   "y": 435,
+   "y": 382,
    "width": 200,
-   "height": 105,
+   "height": 62,
    "angle": 0,
    "strokeColor": "#1e1e1e",
    "backgroundColor": "transparent",
@@ -1492,11 +1831,11 @@
     ],
     [
      100,
-     -105
+     -62
     ],
     [
      200,
-     -105
+     -62
     ]
    ],
    "lastCommittedPoint": null,
@@ -1517,9 +1856,9 @@
    "id": "phone-app._3",
    "type": "arrow",
    "x": 390,
-   "y": 760,
+   "y": 507,
    "width": 200,
-   "height": 205,
+   "height": 0,
    "angle": 0,
    "strokeColor": "#1e1e1e",
    "backgroundColor": "transparent",
@@ -1535,12 +1874,7 @@
    "version": 1,
    "versionNonce": 1598525135,
    "isDeleted": false,
-   "boundElements": [
-    {
-     "type": "text",
-     "id": "phone-app._3:label"
-    }
-   ],
+   "boundElements": [],
    "updated": 1,
    "link": null,
    "locked": false,
@@ -1557,12 +1891,8 @@
      0
     ],
     [
-     100,
-     -205
-    ],
-    [
      200,
-     -205
+     0
     ]
    ],
    "lastCommittedPoint": null,
@@ -1580,51 +1910,12 @@
    "endArrowhead": "arrow"
   },
   {
-   "id": "phone-app._3:label",
-   "type": "text",
-   "x": 455.2,
-   "y": 642.5,
-   "width": 69.6,
-   "height": 30.0,
-   "angle": 0,
-   "strokeColor": "#495057",
-   "backgroundColor": "transparent",
-   "fillStyle": "solid",
-   "strokeWidth": 2,
-   "strokeStyle": "solid",
-   "roughness": 1,
-   "opacity": 100,
-   "groupIds": [],
-   "frameId": "phone-app.frame",
-   "roundness": null,
-   "seed": 1443515864,
-   "version": 1,
-   "versionNonce": 1514676454,
-   "isDeleted": false,
-   "boundElements": null,
-   "updated": 1,
-   "link": null,
-   "locked": false,
-   "customData": {
-    "generated": true
-   },
-   "text": "press",
-   "originalText": "press",
-   "fontSize": 24,
-   "fontFamily": 1,
-   "textAlign": "center",
-   "verticalAlign": "middle",
-   "containerId": "phone-app._3",
-   "lineHeight": 1.25,
-   "autoResize": true
-  },
-  {
    "id": "phone-app._4",
    "type": "arrow",
-   "x": 760.0,
-   "y": 382.2,
-   "width": 0.0,
-   "height": 107.80000000000001,
+   "x": 390,
+   "y": 632,
+   "width": 200,
+   "height": 0,
    "angle": 0,
    "strokeColor": "#1e1e1e",
    "backgroundColor": "transparent",
@@ -1635,120 +1926,10 @@
    "opacity": 100,
    "groupIds": [],
    "frameId": "phone-app.frame",
-   "roundness": {
-    "type": 2
-   },
+   "roundness": null,
    "seed": 1218806215,
    "version": 1,
    "versionNonce": 2089192558,
-   "isDeleted": false,
-   "boundElements": [],
-   "updated": 1,
-   "link": null,
-   "locked": false,
-   "customData": {
-    "generated": true
-   },
-   "points": [
-    [
-     0.0,
-     0.0
-    ],
-    [
-     0.0,
-     107.80000000000001
-    ]
-   ],
-   "lastCommittedPoint": null,
-   "startBinding": {
-    "elementId": "phone-app.db",
-    "focus": 0,
-    "gap": 6
-   },
-   "endBinding": {
-    "elementId": "phone-app.sync",
-    "focus": 0,
-    "gap": 6
-   },
-   "startArrowhead": "arrow",
-   "endArrowhead": "arrow"
-  },
-  {
-   "id": "phone-app._5",
-   "type": "arrow",
-   "x": 760.0,
-   "y": 620.0,
-   "width": 0.0,
-   "height": 90.0,
-   "angle": 0,
-   "strokeColor": "#1e1e1e",
-   "backgroundColor": "transparent",
-   "fillStyle": "solid",
-   "strokeWidth": 2,
-   "strokeStyle": "solid",
-   "roughness": 1,
-   "opacity": 100,
-   "groupIds": [],
-   "frameId": "phone-app.frame",
-   "roundness": {
-    "type": 2
-   },
-   "seed": 1067626833,
-   "version": 1,
-   "versionNonce": 1030936884,
-   "isDeleted": false,
-   "boundElements": [],
-   "updated": 1,
-   "link": null,
-   "locked": false,
-   "customData": {
-    "generated": true
-   },
-   "points": [
-    [
-     0.0,
-     0.0
-    ],
-    [
-     0.0,
-     90.0
-    ]
-   ],
-   "lastCommittedPoint": null,
-   "startBinding": {
-    "elementId": "phone-app.sync",
-    "focus": 0,
-    "gap": 6
-   },
-   "endBinding": {
-    "elementId": "phone-app.api",
-    "focus": 0,
-    "gap": 6
-   },
-   "startArrowhead": "arrow",
-   "endArrowhead": "arrow"
-  },
-  {
-   "id": "phone-app._6",
-   "type": "arrow",
-   "x": 930,
-   "y": 555,
-   "width": 200,
-   "height": 280,
-   "angle": 0,
-   "strokeColor": "#1e1e1e",
-   "backgroundColor": "transparent",
-   "fillStyle": "solid",
-   "strokeWidth": 2,
-   "strokeStyle": "solid",
-   "roughness": 1,
-   "opacity": 100,
-   "groupIds": [],
-   "frameId": "phone-app.frame",
-   "roundness": null,
-   "seed": 648798444,
-   "version": 1,
-   "versionNonce": 246621808,
    "isDeleted": false,
    "boundElements": [],
    "updated": 1,
@@ -1767,22 +1948,18 @@
      0
     ],
     [
-     100,
-     -280
-    ],
-    [
      200,
-     -280
+     0
     ]
    ],
    "lastCommittedPoint": null,
    "startBinding": {
-    "elementId": "phone-app.sync",
+    "elementId": "phone-app.talk",
     "focus": 0,
     "gap": 6
    },
    "endBinding": {
-    "elementId": "phone-app.js",
+    "elementId": "phone-app.ask",
     "focus": 0,
     "gap": 6
    },
@@ -1790,12 +1967,73 @@
    "endArrowhead": "arrow"
   },
   {
-   "id": "phone-app._7",
+   "id": "phone-app._5",
    "type": "arrow",
-   "x": 1355.0,
-   "y": 335.0,
+   "x": 390,
+   "y": 757,
+   "width": 200,
+   "height": 92,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "phone-app.frame",
+   "roundness": null,
+   "seed": 1067626833,
+   "version": 1,
+   "versionNonce": 1030936884,
+   "isDeleted": false,
+   "boundElements": [],
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   },
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     130,
+     0
+    ],
+    [
+     130,
+     -92
+    ],
+    [
+     200,
+     -92
+    ]
+   ],
+   "lastCommittedPoint": null,
+   "startBinding": {
+    "elementId": "phone-app.wake",
+    "focus": 0,
+    "gap": 6
+   },
+   "endBinding": {
+    "elementId": "phone-app.ask",
+    "focus": 0,
+    "gap": 6
+   },
+   "startArrowhead": null,
+   "endArrowhead": "arrow"
+  },
+  {
+   "id": "phone-app._6",
+   "type": "arrow",
+   "x": 760.0,
+   "y": 354.6,
    "width": 0.0,
-   "height": 65.0,
+   "height": 80.39999999999998,
    "angle": 0,
    "strokeColor": "#1e1e1e",
    "backgroundColor": "transparent",
@@ -1809,9 +2047,9 @@
    "roundness": {
     "type": 2
    },
-   "seed": 1370280062,
+   "seed": 648798444,
    "version": 1,
-   "versionNonce": 1002025840,
+   "versionNonce": 246621808,
    "isDeleted": false,
    "boundElements": [],
    "updated": 1,
@@ -1827,17 +2065,74 @@
     ],
     [
      0.0,
-     65.0
+     80.39999999999998
     ]
    ],
    "lastCommittedPoint": null,
    "startBinding": {
-    "elementId": "phone-app.js",
+    "elementId": "phone-app.db",
     "focus": 0,
     "gap": 6
    },
    "endBinding": {
-    "elementId": "phone-app.mod",
+    "elementId": "phone-app.sync",
+    "focus": 0,
+    "gap": 6
+   },
+   "startArrowhead": "arrow",
+   "endArrowhead": "arrow"
+  },
+  {
+   "id": "phone-app._7",
+   "type": "arrow",
+   "x": 710,
+   "y": 595,
+   "width": 0,
+   "height": 55,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "phone-app.frame",
+   "roundness": null,
+   "seed": 1370280062,
+   "version": 1,
+   "versionNonce": 1002025840,
+   "isDeleted": false,
+   "boundElements": [],
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   },
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     -30
+    ],
+    [
+     0,
+     -55
+    ]
+   ],
+   "lastCommittedPoint": null,
+   "startBinding": {
+    "elementId": "phone-app.ask",
+    "focus": 0,
+    "gap": 6
+   },
+   "endBinding": {
+    "elementId": "phone-app.sync",
     "focus": 0,
     "gap": 6
    },
@@ -1847,10 +2142,10 @@
   {
    "id": "phone-app._8",
    "type": "arrow",
-   "x": 1235,
-   "y": 500,
+   "x": 790,
+   "y": 690,
    "width": 0,
-   "height": 80,
+   "height": 50,
    "angle": 0,
    "strokeColor": "#1e1e1e",
    "backgroundColor": "transparent",
@@ -1880,21 +2175,21 @@
     ],
     [
      0,
-     40
+     25
     ],
     [
      0,
-     80
+     50
     ]
    ],
    "lastCommittedPoint": null,
    "startBinding": {
-    "elementId": "phone-app.mod",
+    "elementId": "phone-app.ask",
     "focus": 0,
     "gap": 6
    },
    "endBinding": {
-    "elementId": "phone-app.kt",
+    "elementId": "phone-app.api",
     "focus": 0,
     "gap": 6
    },
@@ -1904,10 +2199,10 @@
   {
    "id": "phone-app._9",
    "type": "arrow",
-   "x": 1475,
-   "y": 500,
+   "x": 890,
+   "y": 540,
    "width": 0,
-   "height": 80,
+   "height": 200,
    "angle": 0,
    "strokeColor": "#1e1e1e",
    "backgroundColor": "transparent",
@@ -1937,11 +2232,241 @@
     ],
     [
      0,
-     40
+     100
     ],
     [
      0,
-     80
+     200
+    ]
+   ],
+   "lastCommittedPoint": null,
+   "startBinding": {
+    "elementId": "phone-app.sync",
+    "focus": 0,
+    "gap": 6
+   },
+   "endBinding": {
+    "elementId": "phone-app.api",
+    "focus": 0,
+    "gap": 6
+   },
+   "startArrowhead": "arrow",
+   "endArrowhead": "arrow"
+  },
+  {
+   "id": "phone-app._10",
+   "type": "arrow",
+   "x": 930,
+   "y": 487,
+   "width": 200,
+   "height": 235,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "phone-app.frame",
+   "roundness": null,
+   "seed": 2078533986,
+   "version": 1,
+   "versionNonce": 1664836014,
+   "isDeleted": false,
+   "boundElements": [],
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   },
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     100,
+     0
+    ],
+    [
+     100,
+     -235
+    ],
+    [
+     200,
+     -235
+    ]
+   ],
+   "lastCommittedPoint": null,
+   "startBinding": {
+    "elementId": "phone-app.sync",
+    "focus": 0,
+    "gap": 6
+   },
+   "endBinding": {
+    "elementId": "phone-app.js",
+    "focus": 0,
+    "gap": 6
+   },
+   "startArrowhead": null,
+   "endArrowhead": "arrow"
+  },
+  {
+   "id": "phone-app._11",
+   "type": "arrow",
+   "x": 1355.0,
+   "y": 300.0,
+   "width": 0.0,
+   "height": 45.0,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "phone-app.frame",
+   "roundness": {
+    "type": 2
+   },
+   "seed": 216324600,
+   "version": 1,
+   "versionNonce": 1514272194,
+   "isDeleted": false,
+   "boundElements": [],
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   },
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     45.0
+    ]
+   ],
+   "lastCommittedPoint": null,
+   "startBinding": {
+    "elementId": "phone-app.js",
+    "focus": 0,
+    "gap": 6
+   },
+   "endBinding": {
+    "elementId": "phone-app.mod",
+    "focus": 0,
+    "gap": 6
+   },
+   "startArrowhead": null,
+   "endArrowhead": "arrow"
+  },
+  {
+   "id": "phone-app._12",
+   "type": "arrow",
+   "x": 1235,
+   "y": 420,
+   "width": 0,
+   "height": 55,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "phone-app.frame",
+   "roundness": null,
+   "seed": 367888461,
+   "version": 1,
+   "versionNonce": 427735574,
+   "isDeleted": false,
+   "boundElements": [],
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   },
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     30
+    ],
+    [
+     0,
+     55
+    ]
+   ],
+   "lastCommittedPoint": null,
+   "startBinding": {
+    "elementId": "phone-app.mod",
+    "focus": 0,
+    "gap": 6
+   },
+   "endBinding": {
+    "elementId": "phone-app.kt",
+    "focus": 0,
+    "gap": 6
+   },
+   "startArrowhead": null,
+   "endArrowhead": "arrow"
+  },
+  {
+   "id": "phone-app._13",
+   "type": "arrow",
+   "x": 1475,
+   "y": 420,
+   "width": 0,
+   "height": 55,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "phone-app.frame",
+   "roundness": null,
+   "seed": 1659549915,
+   "version": 1,
+   "versionNonce": 879431164,
+   "isDeleted": false,
+   "boundElements": [],
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   },
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     30
+    ],
+    [
+     0,
+     55
     ]
    ],
    "lastCommittedPoint": null,
@@ -1959,11 +2484,77 @@
    "endArrowhead": "arrow"
   },
   {
-   "id": "phone-app._10",
+   "id": "phone-app._14",
+   "type": "arrow",
+   "x": 1355,
+   "y": 810,
+   "width": 1130,
+   "height": 80,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "phone-app.frame",
+   "roundness": null,
+   "seed": 2089692539,
+   "version": 1,
+   "versionNonce": 1742945885,
+   "isDeleted": false,
+   "boundElements": [
+    {
+     "type": "text",
+     "id": "phone-app._14:label"
+    }
+   ],
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   },
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     80
+    ],
+    [
+     -1130,
+     80
+    ],
+    [
+     -1130,
+     0
+    ]
+   ],
+   "lastCommittedPoint": null,
+   "startBinding": {
+    "elementId": "phone-app.ws",
+    "focus": 0,
+    "gap": 6
+   },
+   "endBinding": {
+    "elementId": "phone-app.wake",
+    "focus": 0,
+    "gap": 6
+   },
+   "startArrowhead": null,
+   "endArrowhead": "arrow"
+  },
+  {
+   "id": "phone-app._14:label",
    "type": "text",
-   "x": 30,
-   "y": 885,
-   "width": 988.3199999999999,
+   "x": 678.64,
+   "y": 875.0,
+   "width": 222.71999999999997,
    "height": 30.0,
    "angle": 0,
    "strokeColor": "#495057",
@@ -1976,9 +2567,9 @@
    "groupIds": [],
    "frameId": "phone-app.frame",
    "roundness": null,
-   "seed": 2078533986,
+   "seed": 2021842590,
    "version": 1,
-   "versionNonce": 1664836014,
+   "versionNonce": 1267996242,
    "isDeleted": false,
    "boundElements": null,
    "updated": 1,
@@ -1987,8 +2578,47 @@
    "customData": {
     "generated": true
    },
-   "text": "The next drawings open the two red boxes and show how each phone rings.",
-   "originalText": "The next drawings open the two red boxes and show how each phone rings.",
+   "text": "opens the screen",
+   "originalText": "opens the screen",
+   "fontSize": 24,
+   "fontFamily": 1,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "containerId": "phone-app._14",
+   "lineHeight": 1.25,
+   "autoResize": true
+  },
+  {
+   "id": "phone-app._15",
+   "type": "text",
+   "x": 30,
+   "y": 925,
+   "width": 1350.24,
+   "height": 30.0,
+   "angle": 0,
+   "strokeColor": "#495057",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "phone-app.frame",
+   "roundness": null,
+   "seed": 193535473,
+   "version": 1,
+   "versionNonce": 1354748305,
+   "isDeleted": false,
+   "boundElements": null,
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   },
+   "text": "The groups meet only in the middle, so an alarm rings even without a screen and without internet.",
+   "originalText": "The groups meet only in the middle, so an alarm rings even without a screen and without internet.",
    "fontSize": 24,
    "fontFamily": 1,
    "textAlign": "left",
@@ -1998,10 +2628,10 @@
    "autoResize": true
   },
   {
-   "id": "phone-app.tag:A11:10",
+   "id": "phone-app.tag:A11:15",
    "type": "rectangle",
    "x": 324,
-   "y": 196,
+   "y": 186,
    "width": 58,
    "height": 34,
    "angle": 0,
@@ -2017,14 +2647,14 @@
    "roundness": {
     "type": 3
    },
-   "seed": 1446497418,
+   "seed": 643643399,
    "version": 1,
-   "versionNonce": 1535547332,
+   "versionNonce": 210536493,
    "isDeleted": false,
    "boundElements": [
     {
      "type": "text",
-     "id": "phone-app.tag:A11:10:label"
+     "id": "phone-app.tag:A11:15:label"
     }
    ],
    "updated": 1,
@@ -2036,10 +2666,10 @@
    }
   },
   {
-   "id": "phone-app.tag:A11:10:label",
+   "id": "phone-app.tag:A11:15:label",
    "type": "text",
    "x": 335.675,
-   "y": 199.875,
+   "y": 189.875,
    "width": 34.650000000000006,
    "height": 26.25,
    "angle": 0,
@@ -2053,9 +2683,9 @@
    "groupIds": [],
    "frameId": "phone-app.frame",
    "roundness": null,
-   "seed": 1278341199,
+   "seed": 503963628,
    "version": 1,
-   "versionNonce": 358453799,
+   "versionNonce": 1380261743,
    "isDeleted": false,
    "boundElements": null,
    "updated": 1,
@@ -2070,15 +2700,15 @@
    "fontFamily": 2,
    "textAlign": "center",
    "verticalAlign": "middle",
-   "containerId": "phone-app.tag:A11:10",
+   "containerId": "phone-app.tag:A11:15",
    "lineHeight": 1.25,
    "autoResize": true
   },
   {
-   "id": "phone-app.tag:A12:11",
+   "id": "phone-app.tag:A12:16",
    "type": "rectangle",
    "x": 324,
-   "y": 356,
+   "y": 311,
    "width": 58,
    "height": 34,
    "angle": 0,
@@ -2094,14 +2724,14 @@
    "roundness": {
     "type": 3
    },
-   "seed": 864375794,
+   "seed": 769771092,
    "version": 1,
-   "versionNonce": 1755663258,
+   "versionNonce": 1093430344,
    "isDeleted": false,
    "boundElements": [
     {
      "type": "text",
-     "id": "phone-app.tag:A12:11:label"
+     "id": "phone-app.tag:A12:16:label"
     }
    ],
    "updated": 1,
@@ -2113,10 +2743,10 @@
    }
   },
   {
-   "id": "phone-app.tag:A12:11:label",
+   "id": "phone-app.tag:A12:16:label",
    "type": "text",
    "x": 335.675,
-   "y": 359.875,
+   "y": 314.875,
    "width": 34.650000000000006,
    "height": 26.25,
    "angle": 0,
@@ -2130,9 +2760,9 @@
    "groupIds": [],
    "frameId": "phone-app.frame",
    "roundness": null,
-   "seed": 24199420,
+   "seed": 1154907765,
    "version": 1,
-   "versionNonce": 169395934,
+   "versionNonce": 1641903408,
    "isDeleted": false,
    "boundElements": null,
    "updated": 1,
@@ -2147,15 +2777,15 @@
    "fontFamily": 2,
    "textAlign": "center",
    "verticalAlign": "middle",
-   "containerId": "phone-app.tag:A12:11",
+   "containerId": "phone-app.tag:A12:16",
    "lineHeight": 1.25,
    "autoResize": true
   },
   {
-   "id": "phone-app.tag:A12:12",
+   "id": "phone-app.tag:A10:17",
    "type": "rectangle",
    "x": 324,
-   "y": 516,
+   "y": 436,
    "width": 58,
    "height": 34,
    "angle": 0,
@@ -2171,91 +2801,14 @@
    "roundness": {
     "type": 3
    },
-   "seed": 713818701,
+   "seed": 1894727248,
    "version": 1,
-   "versionNonce": 701763607,
+   "versionNonce": 378188848,
    "isDeleted": false,
    "boundElements": [
     {
      "type": "text",
-     "id": "phone-app.tag:A12:12:label"
-    }
-   ],
-   "updated": 1,
-   "link": null,
-   "locked": false,
-   "customData": {
-    "generated": true,
-    "tag": "A12"
-   }
-  },
-  {
-   "id": "phone-app.tag:A12:12:label",
-   "type": "text",
-   "x": 335.675,
-   "y": 519.875,
-   "width": 34.650000000000006,
-   "height": 26.25,
-   "angle": 0,
-   "strokeColor": "#ffffff",
-   "backgroundColor": "transparent",
-   "fillStyle": "solid",
-   "strokeWidth": 2,
-   "strokeStyle": "solid",
-   "roughness": 1,
-   "opacity": 100,
-   "groupIds": [],
-   "frameId": "phone-app.frame",
-   "roundness": null,
-   "seed": 815356521,
-   "version": 1,
-   "versionNonce": 1412528347,
-   "isDeleted": false,
-   "boundElements": null,
-   "updated": 1,
-   "link": null,
-   "locked": false,
-   "customData": {
-    "generated": true
-   },
-   "text": "A12",
-   "originalText": "A12",
-   "fontSize": 21,
-   "fontFamily": 2,
-   "textAlign": "center",
-   "verticalAlign": "middle",
-   "containerId": "phone-app.tag:A12:12",
-   "lineHeight": 1.25,
-   "autoResize": true
-  },
-  {
-   "id": "phone-app.tag:A10:13",
-   "type": "rectangle",
-   "x": 324,
-   "y": 676,
-   "width": 58,
-   "height": 34,
-   "angle": 0,
-   "strokeColor": "#1e1e1e",
-   "backgroundColor": "#1e1e1e",
-   "fillStyle": "solid",
-   "strokeWidth": 1,
-   "strokeStyle": "solid",
-   "roughness": 0,
-   "opacity": 100,
-   "groupIds": [],
-   "frameId": "phone-app.frame",
-   "roundness": {
-    "type": 3
-   },
-   "seed": 2005072471,
-   "version": 1,
-   "versionNonce": 1150605409,
-   "isDeleted": false,
-   "boundElements": [
-    {
-     "type": "text",
-     "id": "phone-app.tag:A10:13:label"
+     "id": "phone-app.tag:A10:17:label"
     }
    ],
    "updated": 1,
@@ -2267,10 +2820,10 @@
    }
   },
   {
-   "id": "phone-app.tag:A10:13:label",
+   "id": "phone-app.tag:A10:17:label",
    "type": "text",
    "x": 335.675,
-   "y": 679.875,
+   "y": 439.875,
    "width": 34.650000000000006,
    "height": 26.25,
    "angle": 0,
@@ -2284,9 +2837,9 @@
    "groupIds": [],
    "frameId": "phone-app.frame",
    "roundness": null,
-   "seed": 303792623,
+   "seed": 1716823551,
    "version": 1,
-   "versionNonce": 2126548355,
+   "versionNonce": 1280346616,
    "isDeleted": false,
    "boundElements": null,
    "updated": 1,
@@ -2301,15 +2854,15 @@
    "fontFamily": 2,
    "textAlign": "center",
    "verticalAlign": "middle",
-   "containerId": "phone-app.tag:A10:13",
+   "containerId": "phone-app.tag:A10:17",
    "lineHeight": 1.25,
    "autoResize": true
   },
   {
-   "id": "phone-app.tag:A1:14",
+   "id": "phone-app.tag:A19:18",
    "type": "rectangle",
-   "x": 864,
-   "y": 196,
+   "x": 324,
+   "y": 686,
    "width": 58,
    "height": 34,
    "angle": 0,
@@ -2325,14 +2878,91 @@
    "roundness": {
     "type": 3
    },
-   "seed": 346626183,
+   "seed": 492334166,
    "version": 1,
-   "versionNonce": 278899628,
+   "versionNonce": 1298855509,
    "isDeleted": false,
    "boundElements": [
     {
      "type": "text",
-     "id": "phone-app.tag:A1:14:label"
+     "id": "phone-app.tag:A19:18:label"
+    }
+   ],
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true,
+    "tag": "A19"
+   }
+  },
+  {
+   "id": "phone-app.tag:A19:18:label",
+   "type": "text",
+   "x": 335.675,
+   "y": 689.875,
+   "width": 34.650000000000006,
+   "height": 26.25,
+   "angle": 0,
+   "strokeColor": "#ffffff",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "phone-app.frame",
+   "roundness": null,
+   "seed": 1812594400,
+   "version": 1,
+   "versionNonce": 1950742559,
+   "isDeleted": false,
+   "boundElements": null,
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   },
+   "text": "A19",
+   "originalText": "A19",
+   "fontSize": 21,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "containerId": "phone-app.tag:A19:18",
+   "lineHeight": 1.25,
+   "autoResize": true
+  },
+  {
+   "id": "phone-app.tag:A1:19",
+   "type": "rectangle",
+   "x": 864,
+   "y": 186,
+   "width": 58,
+   "height": 34,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "#1e1e1e",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "strokeStyle": "solid",
+   "roughness": 0,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "phone-app.frame",
+   "roundness": {
+    "type": 3
+   },
+   "seed": 1779983420,
+   "version": 1,
+   "versionNonce": 1722465699,
+   "isDeleted": false,
+   "boundElements": [
+    {
+     "type": "text",
+     "id": "phone-app.tag:A1:19:label"
     }
    ],
    "updated": 1,
@@ -2344,10 +2974,10 @@
    }
   },
   {
-   "id": "phone-app.tag:A1:14:label",
+   "id": "phone-app.tag:A1:19:label",
    "type": "text",
    "x": 881.45,
-   "y": 199.875,
+   "y": 189.875,
    "width": 23.1,
    "height": 26.25,
    "angle": 0,
@@ -2361,9 +2991,9 @@
    "groupIds": [],
    "frameId": "phone-app.frame",
    "roundness": null,
-   "seed": 1871926329,
+   "seed": 239351289,
    "version": 1,
-   "versionNonce": 218582415,
+   "versionNonce": 1675459017,
    "isDeleted": false,
    "boundElements": null,
    "updated": 1,
@@ -2378,15 +3008,15 @@
    "fontFamily": 2,
    "textAlign": "center",
    "verticalAlign": "middle",
-   "containerId": "phone-app.tag:A1:14",
+   "containerId": "phone-app.tag:A1:19",
    "lineHeight": 1.25,
    "autoResize": true
   },
   {
-   "id": "phone-app.tag:A4:15",
+   "id": "phone-app.tag:A4:20",
    "type": "rectangle",
    "x": 864,
-   "y": 471,
+   "y": 416,
    "width": 58,
    "height": 34,
    "angle": 0,
@@ -2402,14 +3032,14 @@
    "roundness": {
     "type": 3
    },
-   "seed": 1416681507,
+   "seed": 255295343,
    "version": 1,
-   "versionNonce": 1326835955,
+   "versionNonce": 1787067395,
    "isDeleted": false,
    "boundElements": [
     {
      "type": "text",
-     "id": "phone-app.tag:A4:15:label"
+     "id": "phone-app.tag:A4:20:label"
     }
    ],
    "updated": 1,
@@ -2421,10 +3051,10 @@
    }
   },
   {
-   "id": "phone-app.tag:A4:15:label",
+   "id": "phone-app.tag:A4:20:label",
    "type": "text",
    "x": 881.45,
-   "y": 474.875,
+   "y": 419.875,
    "width": 23.1,
    "height": 26.25,
    "angle": 0,
@@ -2438,9 +3068,9 @@
    "groupIds": [],
    "frameId": "phone-app.frame",
    "roundness": null,
-   "seed": 802002121,
+   "seed": 1937423502,
    "version": 1,
-   "versionNonce": 1319047547,
+   "versionNonce": 677062626,
    "isDeleted": false,
    "boundElements": null,
    "updated": 1,
@@ -2455,15 +3085,15 @@
    "fontFamily": 2,
    "textAlign": "center",
    "verticalAlign": "middle",
-   "containerId": "phone-app.tag:A4:15",
+   "containerId": "phone-app.tag:A4:20",
    "lineHeight": 1.25,
    "autoResize": true
   },
   {
-   "id": "phone-app.tag:A3:16",
+   "id": "phone-app.tag:A3:21",
    "type": "rectangle",
    "x": 800,
-   "y": 471,
+   "y": 416,
    "width": 58,
    "height": 34,
    "angle": 0,
@@ -2479,14 +3109,14 @@
    "roundness": {
     "type": 3
    },
-   "seed": 1353625890,
+   "seed": 1709668163,
    "version": 1,
-   "versionNonce": 885446636,
+   "versionNonce": 1230258900,
    "isDeleted": false,
    "boundElements": [
     {
      "type": "text",
-     "id": "phone-app.tag:A3:16:label"
+     "id": "phone-app.tag:A3:21:label"
     }
    ],
    "updated": 1,
@@ -2498,10 +3128,10 @@
    }
   },
   {
-   "id": "phone-app.tag:A3:16:label",
+   "id": "phone-app.tag:A3:21:label",
    "type": "text",
    "x": 817.45,
-   "y": 474.875,
+   "y": 419.875,
    "width": 23.1,
    "height": 26.25,
    "angle": 0,
@@ -2515,9 +3145,9 @@
    "groupIds": [],
    "frameId": "phone-app.frame",
    "roundness": null,
-   "seed": 2096731438,
+   "seed": 936488003,
    "version": 1,
-   "versionNonce": 1792218178,
+   "versionNonce": 112965074,
    "isDeleted": false,
    "boundElements": null,
    "updated": 1,
@@ -2532,15 +3162,15 @@
    "fontFamily": 2,
    "textAlign": "center",
    "verticalAlign": "middle",
-   "containerId": "phone-app.tag:A3:16",
+   "containerId": "phone-app.tag:A3:21",
    "lineHeight": 1.25,
    "autoResize": true
   },
   {
-   "id": "phone-app.tag:A2:17",
+   "id": "phone-app.tag:A16:22",
    "type": "rectangle",
-   "x": 864,
-   "y": 691,
+   "x": 764,
+   "y": 576,
    "width": 58,
    "height": 34,
    "angle": 0,
@@ -2556,14 +3186,91 @@
    "roundness": {
     "type": 3
    },
-   "seed": 521529044,
+   "seed": 247711456,
    "version": 1,
-   "versionNonce": 1503219655,
+   "versionNonce": 1733980186,
    "isDeleted": false,
    "boundElements": [
     {
      "type": "text",
-     "id": "phone-app.tag:A2:17:label"
+     "id": "phone-app.tag:A16:22:label"
+    }
+   ],
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true,
+    "tag": "A16"
+   }
+  },
+  {
+   "id": "phone-app.tag:A16:22:label",
+   "type": "text",
+   "x": 775.675,
+   "y": 579.875,
+   "width": 34.650000000000006,
+   "height": 26.25,
+   "angle": 0,
+   "strokeColor": "#ffffff",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "phone-app.frame",
+   "roundness": null,
+   "seed": 939392511,
+   "version": 1,
+   "versionNonce": 133296630,
+   "isDeleted": false,
+   "boundElements": null,
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   },
+   "text": "A16",
+   "originalText": "A16",
+   "fontSize": 21,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "containerId": "phone-app.tag:A16:22",
+   "lineHeight": 1.25,
+   "autoResize": true
+  },
+  {
+   "id": "phone-app.tag:A2:23",
+   "type": "rectangle",
+   "x": 590,
+   "y": 719,
+   "width": 58,
+   "height": 34,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "#1e1e1e",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "strokeStyle": "solid",
+   "roughness": 0,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "phone-app.frame",
+   "roundness": {
+    "type": 3
+   },
+   "seed": 861237514,
+   "version": 1,
+   "versionNonce": 1733695298,
+   "isDeleted": false,
+   "boundElements": [
+    {
+     "type": "text",
+     "id": "phone-app.tag:A2:23:label"
     }
    ],
    "updated": 1,
@@ -2575,10 +3282,10 @@
    }
   },
   {
-   "id": "phone-app.tag:A2:17:label",
+   "id": "phone-app.tag:A2:23:label",
    "type": "text",
-   "x": 881.45,
-   "y": 694.875,
+   "x": 607.45,
+   "y": 722.875,
    "width": 23.1,
    "height": 26.25,
    "angle": 0,
@@ -2592,9 +3299,9 @@
    "groupIds": [],
    "frameId": "phone-app.frame",
    "roundness": null,
-   "seed": 894236072,
+   "seed": 1334629976,
    "version": 1,
-   "versionNonce": 1964685204,
+   "versionNonce": 752475238,
    "isDeleted": false,
    "boundElements": null,
    "updated": 1,
@@ -2609,15 +3316,15 @@
    "fontFamily": 2,
    "textAlign": "center",
    "verticalAlign": "middle",
-   "containerId": "phone-app.tag:A2:17",
+   "containerId": "phone-app.tag:A2:23",
    "lineHeight": 1.25,
    "autoResize": true
   },
   {
-   "id": "phone-app.tag:A5:18",
+   "id": "phone-app.tag:A14:24",
    "type": "rectangle",
-   "x": 1514,
-   "y": 196,
+   "x": 652,
+   "y": 719,
    "width": 58,
    "height": 34,
    "angle": 0,
@@ -2633,14 +3340,91 @@
    "roundness": {
     "type": 3
    },
-   "seed": 310232060,
+   "seed": 1302965090,
    "version": 1,
-   "versionNonce": 24140767,
+   "versionNonce": 530821036,
    "isDeleted": false,
    "boundElements": [
     {
      "type": "text",
-     "id": "phone-app.tag:A5:18:label"
+     "id": "phone-app.tag:A14:24:label"
+    }
+   ],
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true,
+    "tag": "A14"
+   }
+  },
+  {
+   "id": "phone-app.tag:A14:24:label",
+   "type": "text",
+   "x": 663.675,
+   "y": 722.875,
+   "width": 34.650000000000006,
+   "height": 26.25,
+   "angle": 0,
+   "strokeColor": "#ffffff",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "phone-app.frame",
+   "roundness": null,
+   "seed": 1356339450,
+   "version": 1,
+   "versionNonce": 904441556,
+   "isDeleted": false,
+   "boundElements": null,
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   },
+   "text": "A14",
+   "originalText": "A14",
+   "fontSize": 21,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "containerId": "phone-app.tag:A14:24",
+   "lineHeight": 1.25,
+   "autoResize": true
+  },
+  {
+   "id": "phone-app.tag:A5:25",
+   "type": "rectangle",
+   "x": 1514,
+   "y": 186,
+   "width": 58,
+   "height": 34,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "#1e1e1e",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "strokeStyle": "solid",
+   "roughness": 0,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "phone-app.frame",
+   "roundness": {
+    "type": 3
+   },
+   "seed": 1205988486,
+   "version": 1,
+   "versionNonce": 1999468455,
+   "isDeleted": false,
+   "boundElements": [
+    {
+     "type": "text",
+     "id": "phone-app.tag:A5:25:label"
     }
    ],
    "updated": 1,
@@ -2652,10 +3436,10 @@
    }
   },
   {
-   "id": "phone-app.tag:A5:18:label",
+   "id": "phone-app.tag:A5:25:label",
    "type": "text",
    "x": 1531.45,
-   "y": 199.875,
+   "y": 189.875,
    "width": 23.1,
    "height": 26.25,
    "angle": 0,
@@ -2669,9 +3453,9 @@
    "groupIds": [],
    "frameId": "phone-app.frame",
    "roundness": null,
-   "seed": 567844408,
+   "seed": 1317074966,
    "version": 1,
-   "versionNonce": 1827427203,
+   "versionNonce": 629590168,
    "isDeleted": false,
    "boundElements": null,
    "updated": 1,
@@ -2686,15 +3470,15 @@
    "fontFamily": 2,
    "textAlign": "center",
    "verticalAlign": "middle",
-   "containerId": "phone-app.tag:A5:18",
+   "containerId": "phone-app.tag:A5:25",
    "lineHeight": 1.25,
    "autoResize": true
   },
   {
-   "id": "phone-app.tag:A7:19",
+   "id": "phone-app.tag:A7:26",
    "type": "rectangle",
    "x": 1274,
-   "y": 561,
+   "y": 456,
    "width": 58,
    "height": 34,
    "angle": 0,
@@ -2710,14 +3494,14 @@
    "roundness": {
     "type": 3
    },
-   "seed": 1332952040,
+   "seed": 1960932791,
    "version": 1,
-   "versionNonce": 740729686,
+   "versionNonce": 841627649,
    "isDeleted": false,
    "boundElements": [
     {
      "type": "text",
-     "id": "phone-app.tag:A7:19:label"
+     "id": "phone-app.tag:A7:26:label"
     }
    ],
    "updated": 1,
@@ -2729,10 +3513,10 @@
    }
   },
   {
-   "id": "phone-app.tag:A7:19:label",
+   "id": "phone-app.tag:A7:26:label",
    "type": "text",
    "x": 1291.45,
-   "y": 564.875,
+   "y": 459.875,
    "width": 23.1,
    "height": 26.25,
    "angle": 0,
@@ -2746,9 +3530,9 @@
    "groupIds": [],
    "frameId": "phone-app.frame",
    "roundness": null,
-   "seed": 56247744,
+   "seed": 2073899702,
    "version": 1,
-   "versionNonce": 393734202,
+   "versionNonce": 1632396026,
    "isDeleted": false,
    "boundElements": null,
    "updated": 1,
@@ -2763,15 +3547,15 @@
    "fontFamily": 2,
    "textAlign": "center",
    "verticalAlign": "middle",
-   "containerId": "phone-app.tag:A7:19",
+   "containerId": "phone-app.tag:A7:26",
    "lineHeight": 1.25,
    "autoResize": true
   },
   {
-   "id": "phone-app.tag:A6:20",
+   "id": "phone-app.tag:A6:27",
    "type": "rectangle",
    "x": 1210,
-   "y": 561,
+   "y": 456,
    "width": 58,
    "height": 34,
    "angle": 0,
@@ -2787,14 +3571,14 @@
    "roundness": {
     "type": 3
    },
-   "seed": 624867303,
+   "seed": 995762759,
    "version": 1,
-   "versionNonce": 79103821,
+   "versionNonce": 527888366,
    "isDeleted": false,
    "boundElements": [
     {
      "type": "text",
-     "id": "phone-app.tag:A6:20:label"
+     "id": "phone-app.tag:A6:27:label"
     }
    ],
    "updated": 1,
@@ -2806,10 +3590,10 @@
    }
   },
   {
-   "id": "phone-app.tag:A6:20:label",
+   "id": "phone-app.tag:A6:27:label",
    "type": "text",
    "x": 1227.45,
-   "y": 564.875,
+   "y": 459.875,
    "width": 23.1,
    "height": 26.25,
    "angle": 0,
@@ -2823,9 +3607,9 @@
    "groupIds": [],
    "frameId": "phone-app.frame",
    "roundness": null,
-   "seed": 2005888179,
+   "seed": 841503296,
    "version": 1,
-   "versionNonce": 1156315365,
+   "versionNonce": 1595555772,
    "isDeleted": false,
    "boundElements": null,
    "updated": 1,
@@ -2840,15 +3624,15 @@
    "fontFamily": 2,
    "textAlign": "center",
    "verticalAlign": "middle",
-   "containerId": "phone-app.tag:A6:20",
+   "containerId": "phone-app.tag:A6:27",
    "lineHeight": 1.25,
    "autoResize": true
   },
   {
-   "id": "phone-app.tag:A9:21",
+   "id": "phone-app.tag:A9:28",
    "type": "rectangle",
    "x": 1514,
-   "y": 561,
+   "y": 456,
    "width": 58,
    "height": 34,
    "angle": 0,
@@ -2864,14 +3648,14 @@
    "roundness": {
     "type": 3
    },
-   "seed": 173709095,
+   "seed": 1938173827,
    "version": 1,
-   "versionNonce": 1215963659,
+   "versionNonce": 682314901,
    "isDeleted": false,
    "boundElements": [
     {
      "type": "text",
-     "id": "phone-app.tag:A9:21:label"
+     "id": "phone-app.tag:A9:28:label"
     }
    ],
    "updated": 1,
@@ -2883,10 +3667,10 @@
    }
   },
   {
-   "id": "phone-app.tag:A9:21:label",
+   "id": "phone-app.tag:A9:28:label",
    "type": "text",
    "x": 1531.45,
-   "y": 564.875,
+   "y": 459.875,
    "width": 23.1,
    "height": 26.25,
    "angle": 0,
@@ -2900,9 +3684,9 @@
    "groupIds": [],
    "frameId": "phone-app.frame",
    "roundness": null,
-   "seed": 552811658,
+   "seed": 896235868,
    "version": 1,
-   "versionNonce": 1722197953,
+   "versionNonce": 1978683776,
    "isDeleted": false,
    "boundElements": null,
    "updated": 1,
@@ -2917,15 +3701,15 @@
    "fontFamily": 2,
    "textAlign": "center",
    "verticalAlign": "middle",
-   "containerId": "phone-app.tag:A9:21",
+   "containerId": "phone-app.tag:A9:28",
    "lineHeight": 1.25,
    "autoResize": true
   },
   {
-   "id": "phone-app.tag:A8:22",
+   "id": "phone-app.tag:A8:29",
    "type": "rectangle",
    "x": 1450,
-   "y": 561,
+   "y": 456,
    "width": 58,
    "height": 34,
    "angle": 0,
@@ -2941,14 +3725,14 @@
    "roundness": {
     "type": 3
    },
-   "seed": 737124860,
+   "seed": 1010661491,
    "version": 1,
-   "versionNonce": 864906720,
+   "versionNonce": 632179490,
    "isDeleted": false,
    "boundElements": [
     {
      "type": "text",
-     "id": "phone-app.tag:A8:22:label"
+     "id": "phone-app.tag:A8:29:label"
     }
    ],
    "updated": 1,
@@ -2960,10 +3744,10 @@
    }
   },
   {
-   "id": "phone-app.tag:A8:22:label",
+   "id": "phone-app.tag:A8:29:label",
    "type": "text",
    "x": 1467.45,
-   "y": 564.875,
+   "y": 459.875,
    "width": 23.1,
    "height": 26.25,
    "angle": 0,
@@ -2977,9 +3761,9 @@
    "groupIds": [],
    "frameId": "phone-app.frame",
    "roundness": null,
-   "seed": 2128170284,
+   "seed": 2094930386,
    "version": 1,
-   "versionNonce": 2012290100,
+   "versionNonce": 1779610814,
    "isDeleted": false,
    "boundElements": null,
    "updated": 1,
@@ -2994,7 +3778,161 @@
    "fontFamily": 2,
    "textAlign": "center",
    "verticalAlign": "middle",
-   "containerId": "phone-app.tag:A8:22",
+   "containerId": "phone-app.tag:A8:29",
+   "lineHeight": 1.25,
+   "autoResize": true
+  },
+  {
+   "id": "phone-app.tag:A18:30",
+   "type": "rectangle",
+   "x": 1514,
+   "y": 686,
+   "width": 58,
+   "height": 34,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "#1e1e1e",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "strokeStyle": "solid",
+   "roughness": 0,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "phone-app.frame",
+   "roundness": {
+    "type": 3
+   },
+   "seed": 420077954,
+   "version": 1,
+   "versionNonce": 793062025,
+   "isDeleted": false,
+   "boundElements": [
+    {
+     "type": "text",
+     "id": "phone-app.tag:A18:30:label"
+    }
+   ],
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true,
+    "tag": "A18"
+   }
+  },
+  {
+   "id": "phone-app.tag:A18:30:label",
+   "type": "text",
+   "x": 1525.675,
+   "y": 689.875,
+   "width": 34.650000000000006,
+   "height": 26.25,
+   "angle": 0,
+   "strokeColor": "#ffffff",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "phone-app.frame",
+   "roundness": null,
+   "seed": 1912724731,
+   "version": 1,
+   "versionNonce": 504171229,
+   "isDeleted": false,
+   "boundElements": null,
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   },
+   "text": "A18",
+   "originalText": "A18",
+   "fontSize": 21,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "containerId": "phone-app.tag:A18:30",
+   "lineHeight": 1.25,
+   "autoResize": true
+  },
+  {
+   "id": "phone-app.tag:A17:31",
+   "type": "rectangle",
+   "x": 1450,
+   "y": 686,
+   "width": 58,
+   "height": 34,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "#1e1e1e",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "strokeStyle": "solid",
+   "roughness": 0,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "phone-app.frame",
+   "roundness": {
+    "type": 3
+   },
+   "seed": 913162562,
+   "version": 1,
+   "versionNonce": 2097170634,
+   "isDeleted": false,
+   "boundElements": [
+    {
+     "type": "text",
+     "id": "phone-app.tag:A17:31:label"
+    }
+   ],
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true,
+    "tag": "A17"
+   }
+  },
+  {
+   "id": "phone-app.tag:A17:31:label",
+   "type": "text",
+   "x": 1461.675,
+   "y": 689.875,
+   "width": 34.650000000000006,
+   "height": 26.25,
+   "angle": 0,
+   "strokeColor": "#ffffff",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "phone-app.frame",
+   "roundness": null,
+   "seed": 628985028,
+   "version": 1,
+   "versionNonce": 107927896,
+   "isDeleted": false,
+   "boundElements": null,
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   },
+   "text": "A17",
+   "originalText": "A17",
+   "fontSize": 21,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "containerId": "phone-app.tag:A17:31",
    "lineHeight": 1.25,
    "autoResize": true
   }

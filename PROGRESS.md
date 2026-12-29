@@ -62,7 +62,7 @@ Review and plan: [docs/architecture/PLAN-V2.md](docs/architecture/PLAN-V2.md). F
 - [x] Steps 1 to 6: 48 server tests, 3 runner tests, 63 of 63 evals.
 - [x] Step 9 for these steps: deck with 248 slides, new drawings, ARCHITECTURE.md.
 - [x] Step 7: the new app (glass with chroma, Talk, sounds, voices, dark mode, "Okay DayPilot", sample day). APK: `downloads/DayPilot.apk`.
-- [ ] The deck's chapter about the phone still shows the old app code. Update it.
+- [x] The deck's chapter about the phone shows the new app: 273 slides (version 1798532486-134f), new drawing “Okay DayPilot”.
 - [ ] Step 8 needs the owner's Firebase and Oracle accounts.
 
 The owner doesn't want a simplified version: good system design and AI system design, low cost, low latency. Read the docs before making claims.

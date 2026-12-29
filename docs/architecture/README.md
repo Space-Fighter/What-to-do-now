@@ -17,6 +17,7 @@
 | The assistant | [excalidraw](assistant.excalidraw) | [png](assistant.png) |
 | Step by step: I ask the assistant | [excalidraw](sequence-chat.excalidraw) | [png](sequence-chat.png) |
 | The memory | [excalidraw](memory.excalidraw) | [png](memory.png) |
+| “Okay DayPilot” | [excalidraw](okay-daypilot.excalidraw) | [png](okay-daypilot.png) |
 | Step by step: I change my plan | [excalidraw](sequence-plan-update.excalidraw) | [png](sequence-plan-update.png) |
 | Step by step: the alarm rings | [excalidraw](sequence-alarm-fires.excalidraw) | [png](sequence-alarm-fires.png) |
 | Hosting | [excalidraw](hosting.excalidraw) | [png](hosting.png) |

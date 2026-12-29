@@ -1,6 +1,6 @@
 from kinds import *
 
-chapter(9, "ch-phone", "The phone app, file by file", "How the app keeps its own copy, sets the alarms, speaks, and remembers what I pressed. Ideas first, then functions, then code.")
+chapter(9, "ch-phone", "The phone app, file by file", "How the app keeps its own copy, sets the alarms, speaks, listens and draws its glass. Ideas first, then functions, then code.")
 
 slide("ts-basics", "TypeScript for someone who knows Python", '<div class="cols">' + table([("In Python", 620, "mono"), ("In TypeScript", 640, "mono"), ("What it means", 468, "")], [
     ['title = "LeetCode"', "const title = 'LeetCode';", "A name for a value. const: it stays the same"],
@@ -88,7 +88,7 @@ params("p-alarmkit", "iPhone: AlarmManager.schedule()", "**The library:** AlarmK
         ["schedule", "When to ring.", ".fixed(date): one exact moment."],
         ["attributes", "What to show: the title, the buttons and a colour.", "An AlarmAttributes object."],
         ["stopIntent, secondaryIntent", "What the two buttons do. Apple allows at most two buttons, so Done, Snooze and Skip are inside the app.", "An intent. Ours opens DayPilot."],
-        ["sound", "Which sound to ring with.", ".default is Apple’s alarm sound."]],
+        ["sound", "Which sound to ring with.", ".default is Apple’s alarm sound. .named(...) is one of our own files."]],
        "**Permission:** the first time, the iPhone asks me if DayPilot may set alarms. Without a yes, nothing rings.")
 code_slide("A8")
 code_slide("A9")
@@ -112,29 +112,144 @@ slide("state", "Idea: the screen is a picture of the data", dia({
      (908, 680, 820, "**Data flows one way:** the data goes down to the screen, and my presses go up to the data. That makes mistakes easy to find.")]),
     "A function that draws a piece of the screen is called a component.")
 params("p-react", "The functions: useState() and useEffect()", "**React’s hooks.** They give a component a memory, and let it do things besides drawing. Their names start with use.",
-       "const [now, setNow] = useState(new Date());\nuseEffect(() => {\n  const timer = setInterval(() => setNow(new Date()), 20_000);\n  return () => clearInterval(timer);\n}, []);",
+       "const [now, setNow] = useState(new Date());\nuseEffect(() => {\n  const timer = setInterval(() => setNow(new Date()), 10_000);\n  return () => clearInterval(timer);\n}, []);",
        [["useState(first)", "Keeps a value between two drawings. You get the value and a function that changes it.", "The first value."],
         ["setNow(value)", "Changes the value **and redraws**. Changing the variable directly would redraw nothing.", "The new value."],
         ["useEffect(fn, list)", "Runs something after drawing: start a timer, listen to the database.", "A function and a list."],
         ["the list", "When to run it again. Empty: only once, at the start. [day]: each time day changes.", "The values that the function depends on."],
         ["the returned function", "Tidies up when the screen closes. Without it, old timers would run forever.", "A function, or nothing."]],
-       "This timer only moves the blue “now” frame while I look at the screen. It has nothing to do with the alarm.")
+       "This timer only moves the green “now” frame while I look at the screen. It has nothing to do with the alarm.")
 file_slide("f-today")
 code_slide("A11")
 file_slide("f-tabs")
 code_slide("A12")
 
-BTN = [("Done", "#4cb944", "#36882f", "#0c1a0a"), ("Snooze", "#ffc42e", "#d69b00", "#211900"), ("Skip", "#ff6b57", "#cf4433", "#210b08")]
-slide("look", "How the app looks", "".join(
-    f'<div style="position:absolute; left:{96+i*340}px; top:180px; width:300px; height:110px; box-sizing:border-box; border-radius:26px; background:{edge}"><p style="position:absolute; left:0px; top:0px; width:300px; height:98px; border-radius:26px; background:{face}; color:{ink}; font-size:40px; font-weight:700; line-height:1; text-align:center; align-content:center">{t}</p></div>' for i, (t, face, edge, ink) in enumerate(BTN))
-    + dia({}, (), [(1080, 30, 648, "The darker bottom edge makes the button look thick. When I press it, the face sinks onto the edge."),
-                   (0, 210, 820, "**Colours:** leaf green for Done, sun yellow for Snooze, coral for Skip, sky blue for information. No purple anywhere."),
-                   (908, 210, 820, "**Fonts in the app:** Grandstander for headings and Lexend for reading. Both are round and friendly."),
-                   (0, 410, 820, "**Three tabs, nothing deeper:** Today, History and Settings. Every action is one tap away from a tab."),
-                   (908, 410, 820, "**Colour is never alone:** each button also has its word, so it works for people who can’t tell green from red."),
-                   (0, 610, 1728, "**Today** shows the tasks, with a blue frame around the current one. **History** shows my streak and one bar per day. **Settings** holds the server address, the key, the voice and the speed, with a button that rings a test alarm.")]),
-    "The style is inspired by Duolingo: thick shapes, bright flat colours and friendly round letters.")
-slide("look-screens", "The four screens", photo("app-screens", 96, 140, 1728, 800, "Today, History, Settings and the alarm screen of the app"),
-      "The tasks are made up. The app hasn’t run on a real phone yet, so small things may look different there.", "Drawn from the real app code in a browser, with made-up tasks.")
-file_slide("f-button")
+# ---------------------------------------------------------------- talking
+slide("voice-path", "Idea: from my voice to an answer I can hear", dia({
+    "a": (0, 60, 300, 130, "**I speak**\n“I’m late, move everything”", "gray"), "b": (357, 60, 300, 130, "**ears.ts**\nmakes a text", "blue"), "c": (714, 60, 300, 130, "**My server**\nand the AI", "yellow"),
+    "d": (1071, 60, 300, 130, "**assistant.ts**\ncollects the pieces", "teal"), "e": (1428, 60, 300, 130, "**voice.ts**\nspeaks", "green")},
+    [("a", "r", "b", "l", ""), ("b", "r", "c", "l", ""), ("c", "r", "d", "l", ""), ("d", "r", "e", "l", "")],
+    [(0, 270, 820, "**The AI only sees text.** The phone turns my voice into text, and the answer back into a voice. Both are built into every phone, so they cost nothing."),
+     (908, 270, 820, "**The other way** would be an AI that listens and speaks by itself. It sounds more natural, but it needs a paid key and sends the sound of my room to a company."),
+     (0, 500, 820, "**Where the time goes:** the phone waits for me to finish, then the AI thinks, then the voice starts. The AI is by far the slowest part."),
+     (908, 500, 820, "**So we never wait for the whole answer.** The first sentence is spoken while the AI still writes the second."),
+     (0, 700, 1728, "**Typing uses the same path**, only without the first and the last box. So there is one conversation, whether I type, tap the microphone, or say “Okay DayPilot”.")]),
+    "The phone does the cheap work at both ends, and the AI does only what needs an AI.")
+file_slide("f-voice")
+params("p-ears", "The function: Ears.start(), which turns speech into text", "**The library:** expo-speech-recognition. It uses the speech recognition of the phone itself: Google’s on Android, Apple’s on iPhone.",
+       "Ears.start({ lang: 'en-IN', interimResults: true, continuous: false });\nuseSpeechRecognitionEvent('result', e => setHeard(e.results[0].transcript));",
+       [["lang", "Which language and accent to expect. The right accent gives fewer mistakes.", "A code. We take it from the phone’s settings, such as en-IN."],
+        ["interimResults", "Sends guesses while I am still speaking, so I see my words at once.", "true or false."],
+        ["continuous", "Goes on after a pause. We say no: a short silence means that I have finished.", "true or false."],
+        ["'result' event", "Arrives with each new guess. The last one is the best.", "A function that receives e.results."],
+        ["'end' event", "Arrives once, when the phone has stopped listening.", "A function."],
+        ["'error' event", "Nothing was heard, there is no internet, or the microphone isn’t allowed.", "A function that receives e.error."]],
+       "**Good to know:** many phones send the sound to Google or Apple to understand it, so this step may need internet.")
 code_slide("A13")
+
+slide("read-pieces", "Idea: the pieces are cut in the wrong places", dia({
+    "a": (0, 60, 820, 80, '`data: {"type":"text","text":"Do`', "blue"), "b": (0, 160, 820, 80, '`ne."}` (empty line) `data: {"ty`', "blue"), "c": (0, 260, 820, 80, '`pe":"done", ...}` (empty line)', "blue"),
+    "k": (1008, 60, 720, 80, "**Keep it:** no empty line yet", "yellow"), "l": (1008, 160, 720, 80, "**One event is complete.** Keep the rest", "green"), "m": (1008, 260, 720, 80, "**The next event is complete**", "green")},
+    [("a", "r", "k", "l", ""), ("b", "r", "l", "l", ""), ("c", "r", "m", "l", "")],
+    [(0, 10, 820, "What arrives from the network"), (1008, 10, 720, "What we do with it"),
+     (0, 400, 820, "**The network knows nothing about our events.** It cuts the text wherever it likes, sometimes in the middle of a word. One piece can also hold several events."),
+     (908, 400, 820, "**So we keep a small store of leftovers**, called a buffer. Each new piece is added to it. Complete events are taken out, and the unfinished rest waits."),
+     (0, 630, 820, "**Why this matters:** without the buffer it works on my desk and fails now and then on a train. Such mistakes are very hard to find later."),
+     (908, 630, 820, "**A test plays the network:** it cuts an event into two pieces on purpose, and checks that it is read exactly once.")]),
+    "This is true for every stream, not only for a chat.", "The other side of this stream: [[sse|the server sends the events]].")
+params("p-reader", "The functions: getReader() and TextDecoder", "**What they are:** parts of JavaScript itself. A reader takes bytes out of a stream, and a decoder turns the bytes into letters.",
+       "const reader = reply.body.getReader();\nconst decoder = new TextDecoder();\nconst { done, value } = await reader.read();\nconst text = decoder.decode(value, { stream: true });",
+       [["fetch from expo/fetch", "Hands over the reply bit by bit. React Native’s own fetch waits for the end.", "The same inputs as the normal fetch()."],
+        ["reply.body", "The stream. It is filled while we read it.", "Nothing."],
+        ["reader.read()", "Waits for the next piece.", "Nothing. It gives back done and value."],
+        ["done", "Whether the stream has ended.", "true or false."],
+        ["value", "The piece itself, as bytes.", "A list of numbers from 0 to 255."],
+        ["{ stream: true }", "More will come. A letter such as “é” has two bytes, and a piece can end between them.", "true or false."]])
+code_slide("A14")
+
+slide("speak-early", "Idea: speak while the answer is still being written", dia({
+    "w1": (260, 60, 420, 80, "“Done. LeetCode moves”", "blue"), "w2": (700, 60, 460, 80, "“ to 14:30. Gym”", "blue"), "w3": (1180, 60, 548, 80, "“ starts at 18:00.”", "blue"),
+    "v1": (420, 200, 220, 80, "“Done.”", "green"), "v2": (900, 200, 460, 80, "“LeetCode moves to 14:30.”", "green"), "v3": (1400, 200, 328, 80, "“Gym starts at 18:00.”", "green")},
+    [], [(0, 78, 240, "**The AI writes**"), (0, 218, 380, "**The phone speaks**"),
+         (0, 350, 820, "**Why not word by word?** A voice needs the whole sentence to put the stress in the right place. Single words sound like a robot from the seventies."),
+         (908, 350, 820, "**Why not wait for the end?** Then I would hear nothing for several seconds, although the first sentence was ready long ago."),
+         (0, 550, 820, "**So we cut at the end of each sentence.** That is after a full stop, a question mark or an exclamation mark, if a space follows. So “14.30” isn’t cut."),
+         (908, 550, 820, "**Sentences wait in a line.** The phone’s voice speaks one after the other, and tells us each time one is finished."),
+         (0, 750, 1728, "**When the last sentence has been spoken**, the phone can listen to me again. If it listened earlier, it would hear its own voice.")]),
+    "This is the cheapest way to make the assistant feel fast: no better model, only a better order of work.")
+code_slide("A15")
+file_slide("f-assistant")
+code_slide("A16")
+file_slide("f-talk")
+
+# ---------------------------------------------------------------- okay daypilot
+slide("wake-word", "Idea: a small ear that is always awake", dia({
+    "s": (0, 60, 820, 150, "**The small model**\n5 MB, on the phone. It knows one phrase.\nIt runs all the time", "green"), "b": (908, 60, 820, 150, "**The big AI**\non the internet. It understands everything.\nIt runs only when I need it", "yellow")},
+    [("s", "r", "b", "l", "")],
+    [(0, 280, 820, "**Why two?** The big AI could listen all day. But then all the sounds of my room would go to the internet, the battery would be empty by noon, and it would cost a fortune."),
+     (908, 280, 820, "**“Okay Google” works the same way.** A tiny model waits for one phrase. Only then does the large system wake up. The phrase is called a **wake word**."),
+     (0, 510, 820, "**It can be wrong in two ways.** It can miss me, or it can wake up when nobody called. If we make it more sensitive, it misses less but wakes up more often by mistake."),
+     (908, 510, 820, "**How good is ours?** I tested it with 60 computer voices. It heard 104 of 120 calls in a quiet room, and 93 of 120 with noise. It woke up once by mistake in 240 tries."),
+     (0, 740, 1728, "**Not tested yet:** your own voice and a real microphone. **On iPhone** Apple doesn’t let apps listen all the time, so there I open Talk by hand.")]),
+    "Use the cheapest thing that can do the job, and wake the expensive one only when it is needed. That is a rule of good AI system design.")
+slide("d-okay-daypilot", "“Okay DayPilot” on one page", picture("okay-daypilot", 96, 130, 1728, 880, "The small model listens on the phone. After the two words the screen opens, listens, asks the server and speaks the answer"),
+      "Top: always running, only on the phone. Bottom: the conversation.", "Click a tag to see its code.")
+slide("one-mic", "Idea: one microphone, shared by two", dia({
+    "a": (0, 60, 420, 130, "**The small model**\nhas the microphone", "green"), "b": (654, 60, 420, 130, "**Nobody**\nhas it, for a moment", "gray"), "c": (1308, 60, 420, 130, "**The assistant**\nhas the microphone", "blue")},
+    [("a", "r", "b", "l", "let go"), ("b", "r", "c", "l", "take it")],
+    [(0, 270, 820, "**Two parts of the app need it:** the small model, and the speech recognition that understands my sentence. Android gives it to only one of them at a time."),
+     (908, 270, 820, "**So they take turns.** The model stops, waits until the microphone is really free, and only then opens the screen. The screen waits another quarter of a second."),
+     (0, 480, 820, "**And back again:** when the conversation is over, the screen says so, and the model starts to listen again."),
+     (908, 480, 820, "**What if the app crashes in between?** Then nobody would give the microphone back, and “Okay DayPilot” would be dead without a word."),
+     (0, 670, 1728, "**So there is a time limit.** If nobody has given it back after 90 seconds, the model takes it. Borrowing something only for a limited time is called a **lease**, and large systems use it everywhere.")]),
+    "Whoever borrows something in a system may crash before giving it back. So plan for that.")
+file_slide("f-wake")
+params("p-kws", "The library: sherpa-onnx, which finds a phrase in sound", "**What it is:** a free library that runs small speech models on a phone. Its KeywordSpotter looks for a few phrases only.",
+       "val model = KeywordSpotter(context.assets, KeywordSpotterConfig(\n  featConfig, modelConfig, keywordsFile = \"wake/keywords.txt\",\n  keywordsScore = 3.5f, keywordsThreshold = 0.05f))",
+       [["featConfig", "What the sound looks like: 16,000 numbers a second, seen as 80 tones from low to high.", "sampleRate and featureDim."],
+        ["modelConfig", "The model’s three files, and its list of sounds.", "File names. numThreads = 1 saves battery."],
+        ["keywordsFile", "The phrases to look for, written as pieces of words. Ours also has spellings that the model often hears instead.", "A text file with one phrase per line."],
+        ["keywordsScore", "A bonus for sounds that fit our phrase. Higher: it wakes up more easily.", "A number. Ours is 3.5."],
+        ["keywordsThreshold", "How sure it must be. Lower: it wakes up more easily, also by mistake.", "0 to 1. Ours is 0.05."]],
+       "Both numbers come from the test with 60 voices, not from a guess.")
+code_slide("A17")
+code_slide("A18")
+file_slide("f-wake-screen")
+code_slide("A19")
+slide("wake-screens", "What I see on the locked phone", photo("wake-screens", 96, 140, 1728, 800, "The ringing alarm, and the assistant while it listens, thinks and answers"),
+      "The answer in the picture is made up. Your own voice on a real phone is still to be tested.", "The real app code, drawn in a browser with a made-up answer.")
+
+# ---------------------------------------------------------------- the look
+slide("look", "How the app looks", cards([
+    ("Liquid glass", "A photo fills the screen. The cards are pieces of glass, and the photo bends at their edges. It is the look of your Gymodoros website.", "teal"),
+    ("Chroma", "Red, green and blue bend by different amounts. That gives the rainbow at the edges, like in a real prism.", "orange"),
+    ("Light and dark", "Each has its own photo and colours. The app follows the phone, or I choose. Alarms are always dark, because they often ring at night.", "blue"),
+    ("Settings without searching", "Cards open and close. All sounds and voices are in one list, each with a play button. I can listen, compare and go back.", "green"),
+    ("One place for all numbers", "Every colour, size and strength is in frontend-controls.json. Change a number there and build the app again.", "yellow"),
+    ("Readable on every photo", "Text has a soft shadow, the photo has a thin veil, and each colour comes with a word. So “Done” is also clear without seeing green.", "coral")]),
+    "Four tabs: Today, Talk, History and Settings. Every action is one tap away from a tab.")
+slide("look-screens", "The four tabs", photo("app-screens", 96, 140, 1728, 800, "Today, Talk, History and Settings of the app"),
+      "The tasks are made up. On a real phone small things may look different.", "The real app code, drawn in a browser with made-up tasks.")
+slide("chroma", "Idea: how glass bends light, and why there is a rainbow", dia({
+    "w": (0, 60, 300, 120, "**White light**\n= red + green + blue", "gray"), "g": (440, 60, 300, 120, "**The edge of the glass**\nbends it", "teal"),
+    "r": (1000, 0, 728, 70, "**Red** looks up to 54 points aside", "coral"), "gr": (1000, 85, 728, 70, "**Green** looks up to 40 points aside", "green"), "bl": (1000, 170, 728, 70, "**Blue** looks up to 26 points aside", "blue")},
+    [("w", "r", "g", "l", ""), ("g", "r:0.3", "r", "l", "", {"route": "elbow", "color": "coral"}), ("g", "r", "gr", "l", "", {"color": "green"}), ("g", "r:0.7", "bl", "l", "", {"route": "elbow", "color": "blue"})],
+    [(0, 310, 820, "**In real glass** light changes its direction where the glass is curved, which is at the edges. Each colour bends a little differently, so they separate."),
+     (908, 310, 820, "**On the screen** we do the same with sums. For each dot of a card we ask: which place of the photo would I see here, if this were glass?"),
+     (0, 510, 820, "**We ask three times,** once for each colour, and look at three slightly different places. In the middle of the card all three are the same, so the photo stays clear there."),
+     (908, 510, 820, "**A shader** is a small program that runs on the graphics chip. The chip runs it for thousands of dots at the same time. The normal processor would need far too long."),
+     (0, 710, 820, "**Why not like the website?** It uses an SVG filter of the browser. An app has no browser, so the sums are the same but written again for the chip."),
+     (908, 710, 820, "**What is slow?** Blurring. So each photo is blurred once and kept, and while I scroll only the quick bending is done again.")]),
+    "Do the expensive part once and keep the result. This is the same idea as a cache on a server.")
+params("p-shader", "The function: Skia.RuntimeEffect.Make()", "**The library:** React Native Skia. Skia is the drawing engine that Chrome and Android use too.",
+       "const BEND = Skia.RuntimeEffect.Make(`half4 main(float2 at) { ... }`);\n<Shader source={BEND} uniforms={{ box, round_, scale, chroma, soften }}>\n  <ImageShader image={photo} tx=\"clamp\" ty=\"clamp\" />\n</Shader>",
+       [["the text in Make(...)", "The program. main() gets the place of one dot and gives back its colour.", "Code in Skia’s own small language, which looks like C."],
+        ["uniforms", "Numbers that are the same for all dots. They can change with each picture, for example while I scroll.", "An object with the names from the program."],
+        ["scale", "How strongly the edges bend.", "-60 is gentle, -180 is dramatic. Our cards use -108."],
+        ["chroma", "How far the three colours drift apart. 0 means no rainbow.", "Our cards use 28."],
+        ["soften", "How wide the bent edge is. In the JSON file it is called mapBlur.", "Our cards use 13."],
+        ["tx, ty", "What to show beyond the edge of the photo.", "“clamp” repeats the last dot."]],
+       foot="You can change these numbers in `app/frontend-controls.json`.")
+file_slide("f-glass")
+code_slide("A20")
+file_slide("f-parts")

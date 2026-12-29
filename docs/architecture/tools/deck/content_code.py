@@ -13,6 +13,7 @@ def C(tag, file, title, flow, take, marks, concept=(), lib=()):
 SV, AP = "server/", "app/"
 KT = "app/modules/daypilot-alarm/android/src/main/java/app/daypilot/alarm/"
 IOS = "app/modules/daypilot-alarm/ios/"
+WK = "app/modules/daypilot-wake/android/src/main/java/app/daypilot/wake/"
 
 C("S1", SV + "src/models.py", "A table, written as a class", ("planner.py", "models.py", "Postgres"),
   [("class Block(Base)", "end_after_start"), ("        ExcludeConstraint", 'initially="DEFERRED"'), ("    id: Mapped[RandomId]\n    schedule_id: Mapped[UUID] = mapped_column(ForeignKey(\"schedules.id\"))\n    start:", "notes: Mapped"), ("    presses: Mapped", "presses: Mapped")],
@@ -341,7 +342,7 @@ C("A7", KT + "AlarmService.kt", "Android: ring without a break", ("AlarmReceiver
   [("quiet()", "Two alarms never ring over each other."),
    ("ringing = alarm.id", "Remembers which alarm it is, so that answering an old one can't silence this one."),
    ("raiseVolumeIfMuted", "If the alarm volume is at zero, it turns it up."),
-   ("player = ring()", "Starts the sound."),
+   ("player = ring(", "Starts the sound that I chose in Settings."),
    ("prepareVoice", "The voice speaks after 6 seconds, and then every minute."),
    ("START_REDELIVER", "If Android stops us, it starts us again with the same alarm."),
    ("setAudioAttributes", "Uses the alarm volume. Silent mode for calls doesn't matter."),
@@ -349,12 +350,12 @@ C("A7", KT + "AlarmService.kt", "Android: ring without a break", ("AlarmReceiver
    ("isLooping", "Again and again, until I answer. This makes it a ring and not a notification sound.")])
 
 C("A8", IOS + "AppleAlarmClock.swift", "iPhone with iOS 26: a real alarm", ("alarms.ts", "AppleAlarmClock.swift", "Apple's AlarmKit"),
-  [("let alert = ", "secondaryButtonBehavior"), ("// Both buttons", "sound: .default))"), ("struct OpenAlarm", "openAppWhenRun"), ("func perform", "return .result()")],
+  [("let alert = ", "secondaryButtonBehavior"), ("// Both buttons", "alarm.sound).wav"), ("struct OpenAlarm", "openAppWhenRun"), ("func perform", "forKey: openedKey")],
   [("let alert", "What the iPhone shows while it rings: a title and two buttons."),
    ("AlarmManager.shared.schedule", "Gives the alarm to the iPhone."),
    ("schedule: .fixed", "The exact moment."),
    ("stopIntent", "What a button does: open DayPilot at this task."),
-   ("sound: .default", "Apple's own alarm sound. It rings until I press a button."),
+   ("sound: alarm.sound", "Apple's own alarm sound, or one of ours. It rings until I press a button."),
    ("openAppWhenRun", "Brings DayPilot to the front."),
    ("UserDefaults", "Leaves a note: which task rang. `takeOpened()` reads it.")])
 
@@ -369,25 +370,28 @@ C("A9", IOS + "RepeatingRing.swift", "Older iPhones: sounds in a row", ("alarms.
   [("The honest limit", "The silent switch still mutes these sounds, and they end after about 90 seconds.")])
 
 C("A10", AP + "src/app/alarm.tsx", "The alarm screen", ("the alarm opens it", "alarm.tsx", "alarms.ts and sync.ts"),
-  [("export default function", "}, [block?.id]);"), ("async function finishWith", "^  }"), ("<ChunkyButton text=\"Done\"", "text=\"Done\"")],
+  [("const { id } = useLocal", "const block"), ("if (block && Platform.OS", "say("), ("async function finishWith", "^  }"), ("async function tell", "listen: '1'")],
   [("useLocalSearchParams", "Which task rang? The id is in the address of this screen."),
-   ("useBlock", "Reads the task from the phone's own copy. The test alarm isn't in it, so it has a task of its own."),
-   ("useKeepAwake", "Keeps the screen bright."),
+   ("useBlock", "Reads the task from the phone's own copy."),
+   ("isTest ?", "The test alarm isn't in the plan, so it has a task of its own."),
    ("say(sentenceFor", "iPhone: speaks now. On Android the service already speaks."),
    ("stopRinging", "First of all: silence."),
    ("await snooze", "Snooze: rings again in 10 minutes. This comes before the sync, so it can't get lost."),
    ("await answer", "Saves the press on the phone, then sends it."),
-   ('text="Done"', "One of three buttons. All three use the same function.")])
+   ("leaveIfLocked", "If the phone was locked, the lock screen comes back."),
+   ("listen: '1'", "“Tell me instead”: opens Talk, which starts to listen at once.")])
 
 C("A11", AP + "src/app/(tabs)/index.tsx", "The Today screen", ("I open the app", "index.tsx", "database.ts, sync.ts"),
-  [("export default function", "const [refreshing"), ("async function refresh", "^  }"), ("<FlatList", "onRefresh")],
-  [("const [now", "State: the time now. It decides which task is “now”."),
+  [("const isNow", "const isNow"), ("export default function", "const loaded"), ("const timer = setInterval(() => setNow(new Date()), 10_000)", "const timer"), ("async function refresh", "^  }"), ("<Screen title", "blocks.map")],
+  [("const isNow", "A task is “now” if it has started, hasn't ended, and has no answer yet."),
+   ("const [now", "State: the time now. When it changes, the screen is drawn again."),
    ("useBlocks", "Today's tasks, live. When the database changes, the screen changes."),
-   ("async function refresh", "Runs when I pull the list down."),
-   ("await sync()", "If there is no internet, the saved plan stays."),
-   ("<FlatList", "A list that draws only the cards I can see."),
-   ("keyExtractor", "The task's id tells the cards apart."),
-   ("renderItem", "How one task becomes one card.")])
+   ("setInterval", "Looks at the clock every 10 seconds."),
+   ("async function refresh", "Runs when I pull the page down."),
+   ("await sync()", "If there is no internet, a short message appears and the saved plan stays."),
+   ("<Screen", "The frame that all tabs share: the photo, the title and the scrolling."),
+   ("<Hero", "The large timer. It is a part of its own, so only the timer is drawn again each second, not the whole list."),
+   ("blocks.map", "One glass card for each task. `key` tells the cards apart.")])
 
 C("A12", AP + "src/streak.ts", "Counting my streak", ("history.tsx", "streak.ts", "nothing: it only counts"),
   [("export function streak", "^}")],
@@ -397,11 +401,96 @@ C("A12", AP + "src/streak.ts", "Counting my streak", ("history.tsx", "streak.ts"
    ("return firstMiss", "Everything before that day is the streak. No bad day at all (-1): every day counts.")],
   [("Why it has its own file", "It needs no phone and no internet, so a test can check it in a moment. See [[testing|how we test]].")])
 
-C("A13", AP + "src/ChunkyButton.tsx", "The Duolingo-style button", ("every screen", "ChunkyButton.tsx", "theme.ts"),
-  [("type Props", "translateY")],
-  [("type Props", "What the button needs: a text, a colour, and what to do."),
-   ("<Pressable", "A piece of the screen that notices touches."),
-   ("pressed })", "Tells us if a finger is on it right now."),
-   ("color.edge", "The dark layer behind."),
-   ("color.face", "The bright layer in front."),
-   ("translateY", "The face sits 5 points higher. When pressed it moves down, and it looks like a real key.")])
+C("A13", AP + "src/ears.ts", "From my voice to a text", ("Talk and the lock screen", "ears.ts", "the phone's speech recognition"),
+  [("useSpeechRecognitionEvent('result'", "^  });"), ("useSpeechRecognitionEvent('end'", "^  });"), ("async function listen", "return Ears.stop()"), ("requestPermissionsAsync", "onProblem"), ("setHearing(true)", "Ears.start")],
+  [("'result'", "Comes many times while I speak, each time with a better guess."),
+   ("!mine.current", "Two screens can listen for these events. Only the one that started reacts."),
+   ("setHeard", "Shows the words on the screen while I speak."),
+   ("'end'", "I was silent for a moment, so the phone thinks I have finished."),
+   ("onText(", "Hands over the final text. From here on it is the same as typing."),
+   ("return Ears.stop()", "A second tap means: I have finished."),
+   ("requestPermissions", "Asks for the microphone, but only when I first use it."),
+   ("Ears.start", "Starts to listen.")])
+
+C("A14", AP + "src/api.ts", "Reading the answer in pieces", ("assistant.ts", "api.ts", "POST /v1/chat"),
+  [("export function readEvents", "^}"), ("const reply = await streamingFetch", "body:"), ("const reader", "forEach(onEvent)")],
+  [("split('\\n\\n')", "An empty line ends each event, so we cut there."),
+   ("parts.pop()", "The last part may be only half an event. We keep it for the next round."),
+   ("JSON.parse", "Takes away “data: ” and turns the text into an object."),
+   ("streamingFetch", "Expo's own fetch. The normal one waits until everything is there."),
+   ("{ id, text }", "The id makes sure that the message is carried out only once."),
+   ("getReader", "Opens the reply as something to read from, bit by bit."),
+   ("reader.read()", "Waits for the next piece. `done` means: that was all."),
+   ("decoder.decode", "Turns bytes into letters, and waits if a letter was cut in half."),
+   ("forEach(onEvent)", "Hands each event to assistant.ts at once.")])
+
+C("A15", AP + "src/voice.ts", "Speaking before the answer is complete", ("assistant.ts", "voice.ts", "expo-speech"),
+  [("export function sentences", "return [parts"), ("  add(piece", "^  }"), ("  end(whole", "^  }"), ("  private speak", "say(sentence")],
+  [("text.split", "Cuts after a full stop, a question mark or an exclamation mark."),
+   ("parts.pop()", "The last part isn't finished yet, so it waits."),
+   ("add(piece", "A new piece of the answer has arrived."),
+   ("forEach(s =>", "Speaks each sentence as soon as it is complete."),
+   ("!this.spoke", "Nothing was spoken yet? Then speak the whole answer now."),
+   ("this.ended = true", "No more text will come."),
+   ("this.open++", "Counts the sentences that wait to be spoken or are being spoken."),
+   ("this.open--", "One is finished. When none is left, the phone can listen to me again.")])
+
+C("A16", AP + "src/assistant.ts", "One message and its answer", ("Talk and the lock screen", "assistant.ts", "api.ts, voice.ts, sync.ts"),
+  [("const id = again", "const id = again"), ("await chat(id, text", "const done"), ("speaker?.end(last.text)", "moves(before")],
+  [("again ?? randomUUID", "A new id for a new message. If I tap “try again”, the old id is used."),
+   ("await chat(", "Sends it. The function inside runs once for each event."),
+   ("'working'", "Shows what the assistant is doing: “Changing your plan…”."),
+   ("written += e.text", "Adds the new words to the answer on the screen."),
+   ("speaker?.add", "Speaks them too, if I asked with my voice."),
+   ("'restart'", "Those words weren't the answer, so throw them away."),
+   ("const done", "The end: the whole answer, and if the plan changed."),
+   ("await sync()", "A changed plan also needs new alarms, so sync at once."),
+   ("moves(before", "Compares the day before and after: “LeetCode 14:00 to 14:30”.")])
+
+C("A17", WK + "WakeService.kt", "Who has the microphone?", ("Settings switches it on", "WakeService.kt", "the model, then the screen"),
+  [("val should", "ears?.stop()"), ("  private fun heard()", "^  }"), ("  private fun makeRoom()", "^  }"), ("  private fun talkIsOver()", "talkIsOver()"), ("    talking = false", "    woken = false")],
+  [("val should", "Listen only if nobody is talking to the assistant, and only while charging if I chose that."),
+   ("ears = Ears(", "Starts the listener on a thread of its own."),
+   ("ears?.stop()", "Stops it and waits until the microphone is free."),
+   ("private fun heard", "The model heard “Okay DayPilot”."),
+   ("woken = true", "A note for the app. `takeWoken()` reads it once."),
+   ("showAssistant()", "Lights the screen and opens DayPilot."),
+   ("talking = true", "From now on the assistant has the microphone."),
+   ("postDelayed", "If the app crashes and never reports back, it listens again after 90 seconds."),
+   ("private fun talkIsOver", "The app says that the conversation is over.")])
+
+C("A18", WK + "WakeService.kt", "The small model that listens", ("WakeService", "Ears, in WakeService.kt", "sherpa-onnx"),
+  [("val piece = ShortArray", "^      }"), ("keywordsFile =", "keywordsThreshold")],
+  [("ShortArray(RATE / 5)", "Room for 3,200 numbers, which is a fifth of a second of sound."),
+   ("while (on", "Runs until it hears the words, or until someone stops it."),
+   ("mic.read", "Waits for sound and fills the piece. While it waits, the processor has nothing to do."),
+   ("acceptWaveform", "Gives the sound to the model, as numbers from -1 to 1. The next round overwrites the piece."),
+   ("model.isReady", "Is there enough new sound for one step?"),
+   ("model.decode", "One step: which sounds were that?"),
+   ("isNotBlank", "Not empty means: it was our phrase."),
+   ("keywordsFile", "The phrase, in several spellings."),
+   ("keywordsScore", "These two numbers decide how easily it wakes up.")])
+
+C("A19", AP + "src/app/wake.tsx", "The conversation on the lock screen", ("“Okay DayPilot” opens it", "wake.tsx", "ears.ts, assistant.ts"),
+  [("const ears = useEars", "return close()"), ("const start = setTimeout", "const start"), ("listenAgain()", "listenAgain()"), ("async function talk", "setCanUndo")],
+  [("useEars(talk", "When my sentence is complete, `talk` runs."),
+   ("return close()", "I said nothing more, so the screen closes."),
+   ("setTimeout(ears.listen", "Starts to listen after a quarter of a second. The other listener needs a moment to let go of the microphone."),
+   ("listenAgain()", "However this screen closes, the phone listens for “Okay DayPilot” again."),
+   ("setPhase('thinking')", "Shows “One moment”."),
+   ("await ask(", "The same function as in Talk, but the answer is spoken."),
+   ("ears.listen()", "The answer has been spoken. Now it listens for my next sentence."),
+   ("setMoved", "Shows at most four tasks that moved."),
+   ("setCanUndo", "If the plan changed, there is a button that undoes it.")])
+
+C("A20", AP + "src/Glass.tsx", "The glass, calculated on the graphics chip", ("every screen", "Glass.tsx", "Skia"),
+  [("half4 main(float2 at)", "^}`)"), ("<Shader source", "</Shader>")],
+  [("half4 main", "Runs once for each dot of the card. `at` is the place of the dot."),
+   ("float inside", "Outside of the round corners there is no glass."),
+   ("float calm", "In the middle almost 1: the light goes straight on. At the edge 0: it bends."),
+   ("float2 bend", "The direction in which this dot looks aside."),
+   ("scale).r", "Red: looks at the photo a bit further inside, up to 54 points."),
+   ("chroma)).g", "Green: looks up to 40 points aside."),
+   ("chroma)).b", "Blue: up to 26. The three colours drift apart, and that is the rainbow."),
+   ("<Shader", "Gives the program its numbers: where the card is, and how strongly it bends."),
+   ("<ImageShader", "The photo that the program looks at. It was blurred before, only once.")])

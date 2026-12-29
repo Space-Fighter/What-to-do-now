@@ -93,7 +93,7 @@ slide("sse", "Idea: streaming, so I see the first words at once", dia({
          (0, 600, 820, "**Our events:** `working` says which tool is running. `text` brings some letters. `restart` means: those words weren’t the answer yet. `done` brings the complete answer. `failed` says that something broke."),
          (908, 600, 820, "**Why not WebSockets?** They let both sides talk at any time. We only need one direction: I send one message, and the answer comes in pieces. The simpler tool is enough."),
          (0, 815, 1728, "**Caddy must not collect the pieces first**, so its settings say `flush_interval -1`: pass everything on at once.")]),
-    "The app will use this once the new screens are built.")
+    "The total time is the same. The waiting is not.", "The phone’s side: [[read-pieces|reading the pieces]].")
 params("p-stream", "The function: StreamingResponse()", "**The library:** FastAPI. It sends a reply piece by piece, instead of all at once.",
        'async def stream():\n    async for event in events:\n        yield f"data: {json.dumps(event)}\\n\\n"\n\nreturn StreamingResponse(stream(), media_type="text/event-stream")',
        [["yield", "Hands out one value and pauses the function until the next one is wanted. A function with yield is a **generator**.", "Any value."],

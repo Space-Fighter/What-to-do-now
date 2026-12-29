@@ -67,8 +67,8 @@ slide("local-first", "Principle 2: local first", dia({
 
 board("d-mcp-server", "mcp-server", "Inside the server", "Every request is checked first (red box). Both doors then use the same rules (green boxes).",
       "Two doors, one set of rules. The left side shows who calls, the middle is our code, the right side is storage and the AI.")
-board("d-phone-app", "phone-app", "Inside the phone app", "Left: what I see. Middle: the copy of my plan. Right: the ringing, which works without internet.",
-      "The three groups only meet at the database in the middle. That keeps the alarm independent of the screens and of the internet.")
+board("d-phone-app", "phone-app", "Inside the phone app", "Left: what I see. Middle: the copy of my plan. Right: the ringing, and the listening for “Okay DayPilot”.",
+      "The groups only meet in the middle. That keeps the alarm independent of the screens and of the internet.")
 
 slide("failures", "What if something breaks?", '<div class="cols">' + table([("What breaks", 470, "coral"), ("What I notice", 560, ""), ("How it recovers", 698, "")], [
     ["No internet", "“Last synced 2 hours ago”. Alarms ring as normal.", "The phone tries again by itself, waiting longer each time."],
