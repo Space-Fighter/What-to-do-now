@@ -29,14 +29,16 @@ async def get_schedule(date: Day | Literal["today"] = "today") -> dict:
 async def set_schedule(
     date: Day,
     blocks: Annotated[list[BlockIn], Field(max_length=40)],
+    expected_version: Annotated[int, Field(ge=0)],
 ) -> dict:
-    """Replace the plan for one day. Call get_schedule first.
+    """Replace the plan for one day. Call get_schedule first, and send
+    its version as expected_version: if the day changed since, nothing is saved.
     Blocks already done or skipped are kept, but their time is free
     again: a new task may use it from now on. Times are HH:MM and must
     not overlap. Split a task that passes midnight into two days."""
     async with Session.begin() as session:
         return await planner.save_schedule(
-            session, current_user.get(), date, blocks)
+            session, current_user.get(), date, blocks, expected_version)
 
 
 @mcp.tool()

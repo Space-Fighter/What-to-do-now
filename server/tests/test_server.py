@@ -3,17 +3,20 @@
 TEST_DATABASE_URL must name a throwaway database: every table in it is dropped.
 """
 import asyncio
+import io
 import json
 import os
 import subprocess
 import sys
 import uuid
+from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
 import pytest
 from fastapi.testclient import TestClient
+from sqlalchemy import event
 
 URL = os.environ.get("TEST_DATABASE_URL")
 if not URL:
@@ -21,7 +24,8 @@ if not URL:
 os.environ["DATABASE_URL"] = URL
 
 from scripts.create_tokens import create_tokens  # noqa: E402
-from src import main, planner  # noqa: E402
+from src import auth, limits, logs, main, planner  # noqa: E402
+from src.db import engine  # noqa: E402
 from src.schemas import BlockIn  # noqa: E402
 
 DAY = "2030-01-15"
@@ -43,6 +47,13 @@ def world():
         yield http, me, other
 
 
+@pytest.fixture(autouse=True)
+def full_buckets():
+    """The tests are faster than any person, so each one starts with full buckets."""
+    auth.by_key.buckets.clear()
+    main.by_address.buckets.clear()
+
+
 def rpc(http, key, method, params=None):
     return http.post("/mcp", headers={"Authorization": f"Bearer {key}", "Accept": "application/json, text/event-stream",
                                       "MCP-Protocol-Version": "2025-06-18"},
@@ -60,6 +71,12 @@ def tool(http, key, name, **arguments):
         data = result["structuredContent"]
         return data["result"] if set(data) == {"result"} else data
     return json.loads(text)
+
+
+def plan(http, key, day, tasks):
+    """Reads the day and then replaces it, as Claude does."""
+    version = tool(http, key, "get_schedule", date=day)["version"]
+    return tool(http, key, "set_schedule", date=day, blocks=tasks, expected_version=version)
 
 
 def phone(key):
@@ -100,7 +117,7 @@ def test_claude_sees_six_tools(world):
 
 def test_plan_reaches_the_phone_once(world):
     http, me, _ = world
-    assert tool(http, me["agent"], "set_schedule", date=DAY, blocks=[STRIVER, LEET, REST]) == {"date": DAY, "version": 1}
+    assert plan(http, me["agent"], DAY, [STRIVER, LEET, REST]) == {"date": DAY, "version": 1}
     r = http.get("/v1/sync", params={"from": DAY}, headers=phone(me["device"]))
     assert r.headers["etag"] == f'"{DAY}:1"'
     assert [b["start"] for b in r.json()["days"][0]["blocks"]] == ["09:00", "11:00", "12:00"]
@@ -112,11 +129,11 @@ def test_bad_plans_are_explained_and_change_nothing(world):
     http, me, _ = world
     before = tool(http, me["agent"], "get_schedule", date=DAY)["version"]
     clash = {**STRIVER, "start": "10:00"}
-    assert "10:00 Striver overlaps 09:00 LeetCode" in tool(http, me["agent"], "set_schedule", date=DAY, blocks=[LEET, clash])
-    assert "end must be after start" in tool(http, me["agent"], "set_schedule", date=DAY, blocks=[{**LEET, "end": "08:00"}])
+    assert "10:00 Striver overlaps 09:00 LeetCode" in plan(http, me["agent"], DAY, [LEET, clash])
+    assert "end must be after start" in plan(http, me["agent"], DAY, [{**LEET, "end": "08:00"}])
     for wrong in [{**LEET, "start": "9am"}, {**LEET, "start": "25:00"}, {**LEET, "category": "chess"}, {**LEET, "title": ""}]:
         assert isinstance(tool(http, me["agent"], "set_schedule", date=DAY, blocks=[wrong]), str)
-    assert isinstance(tool(http, me["agent"], "set_schedule", date="2030-02-30", blocks=[]), str)
+    assert isinstance(tool(http, me["agent"], "set_schedule", date="2030-02-30", blocks=[], expected_version=0), str)
     assert tool(http, me["agent"], "get_schedule", date=DAY)["version"] == before
 
 
@@ -128,13 +145,13 @@ def test_same_press_twice_counts_once_and_finished_work_is_kept(world):
     press(http, me["device"], leet, "done", at="2030-01-15T10:20:00+05:30")
 
     # A new plan without LeetCode: it was done, so it stays. Striver moves, so it gets a new row.
-    tool(http, me["agent"], "set_schedule", date=DAY, blocks=[{**STRIVER, "start": "11:30"}, REST])
+    plan(http, me["agent"], DAY, [{**STRIVER, "start": "11:30"}, REST])
     now = blocks(http, me)
     assert now["LeetCode"]["id"] == leet and now["LeetCode"]["status"] == "done"
 
     # Its time is free again, so a new task may use it. Only the same start time is refused.
-    assert "already answered" in tool(http, me["agent"], "set_schedule", date=DAY, blocks=[{**STRIVER, "start": "09:00"}])
-    assert "version" in tool(http, me["agent"], "set_schedule", date=DAY, blocks=[{**STRIVER, "start": "09:40"}, REST])
+    assert "already answered" in plan(http, me["agent"], DAY, [{**STRIVER, "start": "09:00"}])
+    assert "version" in plan(http, me["agent"], DAY, [{**STRIVER, "start": "09:40"}, REST])
     now = blocks(http, me)
     assert now["LeetCode"]["status"] == "done" and now["Striver"]["start"] == "09:40"
     moved = tool(http, me["agent"], "update_block", id=now["Striver"]["id"], fields={"start": "09:20"})
@@ -149,7 +166,7 @@ def test_same_press_twice_counts_once_and_finished_work_is_kept(world):
 def test_unchanged_task_keeps_its_id(world):
     http, me, _ = world
     before = blocks(http, me)["Lunch"]["id"]
-    tool(http, me["agent"], "set_schedule", date=DAY, blocks=[STRIVER, {**REST, "end": "12:45"}])
+    plan(http, me["agent"], DAY, [STRIVER, {**REST, "end": "12:45"}])
     after = blocks(http, me)["Lunch"]
     assert (after["id"], after["end"]) == (before, "12:45")
 
@@ -191,7 +208,7 @@ def test_newest_five_notes(world):
 def test_history_leaves_out_breaks(world):
     http, me, _ = world
     today = datetime.now(ZoneInfo("Asia/Kolkata")).date().isoformat()
-    tool(http, me["agent"], "set_schedule", date=today, blocks=[LEET, STRIVER, REST])
+    plan(http, me["agent"], today, [LEET, STRIVER, REST])
     press(http, me["device"], blocks(http, me, today)["LeetCode"]["id"], "done")
     assert http.get("/v1/history", headers=phone(me["device"])).json() == [
         {"day": today, "total": 2, "done": 1, "percent_done": 50}]
@@ -214,15 +231,99 @@ def test_warns_when_a_task_is_about_to_start():
     assert planner.starts_soon(now - timedelta(hours=1), today, [soon]) is None
 
 
-def test_two_agents_at_once_take_turns(world):
-    """Both saves succeed, and the version shows two changes."""
+def test_the_second_of_two_agents_must_read_again(world):
+    """Both read version 0. Only one may save, or it would erase the other's plan unseen."""
     http, me, _ = world
-    from concurrent.futures import ThreadPoolExecutor
     day = "2030-03-01"
     with ThreadPoolExecutor(2) as pool:
-        list(pool.map(lambda b: tool(http, me["agent"], "set_schedule", date=day, blocks=[b]), [LEET, STRIVER]))
-    plan = tool(http, me["agent"], "get_schedule", date=day)
-    assert plan["version"] == 2 and len(plan["blocks"]) == 1
+        replies = list(pool.map(lambda b: tool(http, me["agent"], "set_schedule", date=day, blocks=[b],
+                                               expected_version=0), [LEET, STRIVER]))
+    refused = [r for r in replies if isinstance(r, str)]
+    assert len(refused) == 1 and "Call get_schedule again" in refused[0]
+    saved = tool(http, me["agent"], "get_schedule", date=day)
+    assert saved["version"] == 1 and len(saved["blocks"]) == 1
+    assert "changed after you read it" in tool(http, me["agent"], "set_schedule", date="2030-03-02",
+                                               blocks=[LEET], expected_version=3)
+    assert tool(http, me["agent"], "get_schedule", date="2030-03-02")["version"] == 0
+
+
+def test_an_answer_reaches_a_second_phone(world):
+    http, me, _ = world
+    day = "2030-03-05"
+    plan(http, me["agent"], day, [LEET])
+    ask = lambda etag="": http.get("/v1/sync", params={"from": day}, headers={**phone(me["device"]), "If-None-Match": etag})
+    before = ask().headers["etag"]
+    leet = blocks(http, me, day)["LeetCode"]["id"]
+    press(http, me["device"], leet, "snooze")
+    assert ask(before).status_code == 304
+    done = press(http, me["device"], leet, "done")
+    after = ask(before)
+    assert after.json()["days"][0]["blocks"][0]["status"] == "done"
+    press(http, me["device"], leet, "done", done)  # sent again after a lost reply
+    assert ask(after.headers["etag"]).status_code == 304
+
+
+def test_reading_a_day_costs_three_queries(world):
+    http, me, _ = world
+    blocks(http, me)  # the key is remembered now
+    seen = []
+    listen = lambda conn, cursor, statement, *rest: seen.append(statement)
+    event.listen(engine.sync_engine, "before_cursor_execute", listen)
+    try:
+        blocks(http, me)
+    finally:
+        event.remove(engine.sync_engine, "before_cursor_execute", listen)
+    assert len(seen) == 3, seen
+
+
+def script(name, *words):
+    """Runs a script as I would on the server, and returns the last word that it prints."""
+    done = subprocess.run([sys.executable, "-m", f"scripts.{name}", *words], check=True,
+                          capture_output=True, text=True, cwd=Path(__file__).parents[1])
+    return done.stdout.split()[-1]
+
+
+def test_old_and_replaced_keys_stop_working(world):
+    http, me, _ = world
+    key = script("create_tokens", "Old key", "Asia/Kolkata")
+    ask = lambda k: http.get("/v1/history", headers=phone(k)).status_code
+    assert ask(key) == 200
+    new = script("replace_key", "Old key", "device")
+    auth.checked.clear()  # as if a minute had passed
+    assert (ask(key), ask(new)) == (401, 200)
+    subprocess.run(["psql", URL, "-qc", f"update api_tokens set expires_at = now() where token_hash = '{auth.scramble(new)}'"], check=True)
+    auth.checked.clear()
+    assert ask(new) == 401
+
+
+def test_too_many_requests_are_refused(world):
+    http, _, other = world
+    replies = [http.get("/v1/history", headers=phone(other["device"])).status_code for _ in range(70)]
+    assert replies[0] == 200 and replies[-1] == 429
+
+
+def test_the_bucket_fills_up_again(monkeypatch):
+    clock = [0.0]
+    monkeypatch.setattr(limits.time, "monotonic", lambda: clock[0])
+    limit = limits.Limit(per_minute=60, burst=2)
+    assert [limit.take("me") for _ in range(3)] == [True, True, False]
+    clock[0] = 1
+    assert [limit.take("me") for _ in range(2)] == [True, False]
+
+
+def test_ready_checks_the_database_and_logs_hold_no_secrets(world):
+    http, me, _ = world
+    assert http.get("/ready").json() == {"ok": True}
+    screen, written = logs._out.stream, io.StringIO()
+    logs._out.setStream(written)
+    try:
+        r = http.get("/v1/history", headers=phone(me["device"]))
+    finally:
+        logs._out.setStream(screen)
+    line = json.loads(written.getvalue())
+    assert line["path"] == "/v1/history"
+    assert line["request"] == r.headers["x-request-id"] and line["status"] == 200 and line["ms"] > 0
+    assert me["device"] not in json.dumps(line)
 
 
 def test_migrations_match_the_models(world):

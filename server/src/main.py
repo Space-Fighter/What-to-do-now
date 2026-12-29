@@ -1,14 +1,20 @@
 """The front door. /mcp is for Claude, /v1 is for the phone."""
+import time
 from contextlib import asynccontextmanager
 from typing import Annotated
+from uuid import uuid4
 
 from fastapi import FastAPI, Header, HTTPException, Query, Request, Response
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
+from pydantic import Field
+from sqlalchemy import text
 
 from src import planner
 from src.auth import require_token
 from src.db import Session, engine
+from src.limits import Limit
+from src.logs import log, note, request_id
 from src.schemas import Answer, Day
 from src.tools import current_user, mcp
 
@@ -24,6 +30,9 @@ async def lifespan(app):
 
 
 app = FastAPI(title="DayPilot", lifespan=lifespan)
+
+# For callers without a key too, so nobody can try out keys quickly.
+by_address = Limit(per_minute=300, burst=150)
 
 
 def error(status, code, message):
@@ -54,8 +63,43 @@ async def guard_claude_door(request: Request, call_next):
     return await call_next(request)
 
 
+# Added last, so it runs first.
+@app.middleware("http")
+async def watch(request: Request, call_next):
+    """Numbers each request, limits it, measures it and writes one line about it."""
+    number = uuid4().hex[:12]
+    request_id.set(number)
+    began = time.perf_counter()
+    address = request.client.host if request.client else "unknown"
+    try:
+        if by_address.take(address):
+            reply = await call_next(request)
+        else:
+            reply = error(429, "refused", "Too many requests. Try again in a minute")
+    except Exception:
+        log.exception("crash")
+        reply = error(500, "crash", f"Something went wrong. Request {number}")
+    reply.headers["X-Request-ID"] = number
+    note("request", method=request.method, path=request.url.path, status=reply.status_code,
+         ms=round(1000 * (time.perf_counter() - began), 1))
+    return reply
+
+
 @app.get("/health")
 async def health():
+    """The program runs."""
+    return {"ok": True}
+
+
+@app.get("/ready")
+async def ready():
+    """The program runs and reaches the database. This also wakes a sleeping database."""
+    try:
+        async with engine.connect() as connection:
+            await connection.execute(text("select 1"))
+    except Exception:
+        log.exception("database not reached")
+        return error(503, "not_ready", "The database can't be reached")
     return {"ok": True}
 
 
@@ -76,7 +120,7 @@ async def sync(
 
 @app.post("/v1/progress")
 async def progress(
-    answers: list[Answer],
+    answers: Annotated[list[Answer], Field(max_length=1000)],
     authorization: Annotated[str | None, Header()] = None,
 ):
     user_id = await require_token(authorization, "device")

@@ -7,4 +7,5 @@ COPY scripts scripts
 COPY migrations migrations
 COPY alembic.ini .
 USER nobody
-CMD ["uvicorn", "src.main:app", "--host", "0.0.0.0", "--port", "8000"]
+# Only Caddy can reach this port, so its word about the caller's address is trusted.
+CMD ["uvicorn", "src.main:app", "--host", "0.0.0.0", "--port", "8000", "--proxy-headers", "--forwarded-allow-ips", "*", "--no-access-log"]

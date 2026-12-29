@@ -8,13 +8,13 @@ from pydantic import ValidationError
 from sqlalchemy import func, select, update
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.ext.asyncio import AsyncSession
-from sqlalchemy.orm import selectinload
+from sqlalchemy.orm import joinedload, selectinload
 
 from src.models import ApiToken, Block, Note, ProgressLog, Schedule, User
 from src.schemas import Answer, BlockChanges, BlockIn, BlockOut
 
-# Loads the tasks of a day, and the presses of each task, in two extra queries.
-WITH_BLOCKS = selectinload(Schedule.blocks).selectinload(Block.presses)
+# Loads the tasks of all the days, together with their presses, in one extra query.
+WITH_BLOCKS = selectinload(Schedule.blocks).joinedload(Block.presses)
 
 
 class PlanError(ToolError):
@@ -72,21 +72,23 @@ def as_json(block):
 
 # ------------------------------------------------------------ for Claude
 async def read_schedule(session: AsyncSession, user_id, day: date | None = None):
-    now = await local_now(session, user_id)
-    day = day or now.date()
+    newest = (select(Note.body)
+              .where(Note.user_id == user_id)
+              .order_by(Note.created_at.desc())
+              .limit(5))
+    seen = (select(func.max(ApiToken.last_used_at))
+            .where(ApiToken.user_id == user_id, ApiToken.kind == "device"))
+    # Three answers in one trip to the database.
+    timezone, notes, seen = (await session.execute(
+        select(User.timezone, func.array(newest.scalar_subquery()), seen.scalar_subquery())
+        .where(User.id == user_id))).one()
 
+    now = datetime.now(ZoneInfo(timezone))
+    day = day or now.date()
     plan = await session.scalar(
         select(Schedule)
         .where(Schedule.user_id == user_id, Schedule.day == day)
         .options(WITH_BLOCKS))
-    notes = await session.scalars(
-        select(Note.body)
-        .where(Note.user_id == user_id)
-        .order_by(Note.created_at.desc())
-        .limit(5))
-    seen = await session.scalar(
-        select(func.max(ApiToken.last_used_at))
-        .where(ApiToken.user_id == user_id, ApiToken.kind == "device"))
 
     return {
         "date": day.isoformat(),
@@ -94,19 +96,25 @@ async def read_schedule(session: AsyncSession, user_id, day: date | None = None)
         "version": plan.version if plan else 0,
         "phone_last_seen": f"{seen.astimezone(now.tzinfo):%Y-%m-%d %H:%M}" if seen else None,
         "blocks": [as_json(b) for b in plan.blocks] if plan else [],
-        "notes": list(notes),
+        "notes": notes,
     }
 
 
-async def save_schedule(session: AsyncSession, user_id, day: date, blocks: list[BlockIn]):
+async def save_schedule(session: AsyncSession, user_id, day: date, blocks: list[BlockIn],
+                        expected_version: int):
+    """Replaces a day, but only if nobody changed it since it was read."""
     plan = await session.scalar(
         insert(Schedule)
         .values(user_id=user_id, day=day)
         .on_conflict_do_update(
             index_elements=["user_id", "day"],
-            set_={"version": Schedule.version + 1})
+            set_={"version": Schedule.version + 1},
+            where=Schedule.version == expected_version)
         .returning(Schedule)
         .options(WITH_BLOCKS))
+    if plan is None or plan.version != expected_version + 1:
+        raise PlanError("This day was changed after you read it, so nothing was saved. "
+                        "Call get_schedule again, and plan from its new version.")
 
     old = {b.start: b for b in plan.blocks}
     answered = [b for b in plan.blocks if b.status]
@@ -218,15 +226,23 @@ async def read_sync(session: AsyncSession, user_id, first: date):
 
 
 async def save_answer(session: AsyncSession, user_id, a: Answer):
-    mine = await session.scalar(
-        select(Block.id)
+    day_id = await session.scalar(
+        select(Block.schedule_id)
         .join(Schedule, Schedule.id == Block.schedule_id)
         .where(Block.id == a.block_id, Schedule.user_id == user_id))
-    if mine:
+    if day_id is None:
+        return
+    is_new = await session.scalar(
+        insert(ProgressLog)
+        .values(user_id=user_id, **a.model_dump())
+        .on_conflict_do_nothing(index_elements=["id"])
+        .returning(ProgressLog.id))
+    if is_new and a.action != "snooze":
+        # The day looks different now, so its version must say so.
         await session.execute(
-            insert(ProgressLog)
-            .values(user_id=user_id, **a.model_dump())
-            .on_conflict_do_nothing(index_elements=["id"]))
+            update(Schedule).where(Schedule.id == day_id)
+            .values(version=Schedule.version + 1)
+            .execution_options(synchronize_session=False))
 
 
 async def read_history(session: AsyncSession, user_id, days: int):

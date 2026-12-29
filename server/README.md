@@ -18,4 +18,12 @@ Not tried yet: these steps are the plan.
 3. Start everything: `docker compose up -d --build`
 4. Create the tables: `docker compose exec server alembic upgrade head`
 5. Make my two keys: `docker compose exec server python -m scripts.create_tokens "Sam" Asia/Kolkata`
-6. Check it: `https://your-name.duckdns.org/health` should answer `{"ok":true}`.
+6. Check it: `https://your-name.duckdns.org/ready` should answer `{"ok":true}`. `/health` checks only the program, `/ready` also checks the database.
+
+## Keys
+
+A key works for one year. To replace one, because it is old or somebody saw it: `docker compose exec server python -m scripts.replace_key "Sam" device` (or `agent`). The old one stops working within a minute.
+
+## Logs
+
+`docker compose logs server` shows one line of JSON for each request. Its `request` number is also in the reply, as `X-Request-ID`. Titles, notes and keys are never logged.

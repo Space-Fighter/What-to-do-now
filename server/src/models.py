@@ -30,6 +30,7 @@ class ApiToken(Base):
     user_id: Mapped[UserId]
     kind: Mapped[str]
     last_used_at: Mapped[datetime | None]
+    expires_at: Mapped[datetime] = mapped_column(server_default=text("now() + interval '1 year'"))
     revoked_at: Mapped[datetime | None]
 
 
