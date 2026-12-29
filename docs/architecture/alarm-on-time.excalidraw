@@ -78,7 +78,7 @@
    "type": "text",
    "x": 40,
    "y": 78,
-   "width": 1096.1999999999998,
+   "width": 1085.76,
    "height": 22.5,
    "angle": 0,
    "strokeColor": "#495057",
@@ -102,8 +102,8 @@
    "customData": {
     "generated": true
    },
-   "text": "Read from left to right. DayPilot isn't running between 08:05 and 09:00. The phone keeps the time for it.",
-   "originalText": "Read from left to right. DayPilot isn't running between 08:05 and 09:00. The phone keeps the time for it.",
+   "text": "Read from left to right. DayGoof isn't running between 08:05 and 09:00. The phone keeps the time for it.",
+   "originalText": "Read from left to right. DayGoof isn't running between 08:05 and 09:00. The phone keeps the time for it.",
    "fontSize": 18,
    "fontFamily": 1,
    "textAlign": "left",
@@ -410,8 +410,8 @@
    "customData": {
     "generated": true
    },
-   "text": "DayPilot\ngives the phone a time\nand a sentence",
-   "originalText": "DayPilot\ngives the phone a time\nand a sentence",
+   "text": "DayGoof\ngives the phone a time\nand a sentence",
+   "originalText": "DayGoof\ngives the phone a time\nand a sentence",
    "fontSize": 25,
    "fontFamily": 1,
    "textAlign": "center",

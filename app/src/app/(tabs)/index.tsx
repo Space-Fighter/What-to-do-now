@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { AppState, Pressable, Text, View } from 'react-native';
+import { AppState, Image, Pressable, Text, View } from 'react-native';
 import { useBlocks, type Block } from '../../database';
 import { Icon } from '../../Icon';
 import { accent, controls, font, halo, useLook } from '../../look';
@@ -100,9 +100,10 @@ export default function TodayScreen() {
       {blocks.map(b => <Task key={b.id} block={b} now={isNow(b, clock(now))} />)}
       {loaded?.length === 0 && (
         <Card>
+          <Image source={require('../../../assets/mascot.png')} accessible={false} resizeMode="contain" style={{ width: '100%', height: 150 }} />
           <Text style={[words(colors, 17), { fontFamily: font.strong }]}>No plan for today</Text>
           <Text style={[words(colors), { color: colors.soft }]}>
-            {settings.url ? 'Open Talk and tell DayPilot about your day.'
+            {settings.url ? 'Open Talk and tell DayGoof about your day.'
               : 'Connect your server in Settings, or try the app with a sample day first. A sample task rings about two minutes later.'}
           </Text>
           {!settings.url && <BigButton text="Try a sample day" icon="alarm" onPress={startSampleDay} />}

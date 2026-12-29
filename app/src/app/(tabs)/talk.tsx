@@ -64,7 +64,7 @@ export default function TalkScreen() {
     listen();
   }, [startNow]);
 
-  // "Okay DayPilot" and this screen can't use the microphone at the same time.
+  // "Okay DayGoof" and this screen can't use the microphone at the same time.
   const used = useRef(false);
   async function listen() {
     hush();

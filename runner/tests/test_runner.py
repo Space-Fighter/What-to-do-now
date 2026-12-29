@@ -40,7 +40,7 @@ def test_passes_on_only_what_is_needed_and_hides_keys(fake):
     fake("""
 say({'type': 'system', 'tools': []})
 say({'type': 'stream_event', 'event': {'type': 'message_start'}})
-say({'type': 'result', 'heard': sys.stdin.read(), 'words': sys.argv[1:], 'turn': os.environ['DAYPILOT_TURN'], 'own': os.environ.get('RUNNER_KEY')})
+say({'type': 'result', 'heard': sys.stdin.read(), 'words': sys.argv[1:], 'turn': os.environ['DAYGOOF_TURN'], 'own': os.environ.get('RUNNER_KEY')})
 time.sleep(30)""")
     began = time.monotonic()
     first, last = run()

@@ -135,7 +135,7 @@ slide("transaction", "Idea: a transaction, all or nothing", dia({
      (908, 700, 820, "**The usual example** is a bank transfer: taking money from one account and adding it to another must never happen only halfway.")]),
     "Databases promise four things, known as ACID: atomic, consistent, isolated and durable. This slide shows the first and the third.")
 slide("optimistic", "Idea: optimistic locking", dia({
-    "a": (0, 40, 400, 110, "**Claude’s app**\nreads version 7", "yellow"), "b": (0, 330, 400, 110, "**Chat in DayPilot**\nreads version 7 too", "blue"),
+    "a": (0, 40, 400, 110, "**Claude’s app**\nreads version 7", "yellow"), "b": (0, 330, 400, 110, "**Chat in DayGoof**\nreads version 7 too", "blue"),
     "a2": (664, 40, 440, 110, "saves, “I read 7”", "green"), "b2": (664, 330, 440, 110, "saves, “I read 7”", "coral"),
     "d1": (1328, 40, 400, 110, "**7 is right**\nnow it is version 8", "teal"), "d2": (1328, 330, 400, 110, "**It is 8 already**\nnothing is saved", "coral")},
     [("a", "r", "a2", "l", ""), ("a2", "r", "d1", "l", ""), ("b", "r", "b2", "l", ""), ("b2", "r", "d2", "l", "a moment later")],

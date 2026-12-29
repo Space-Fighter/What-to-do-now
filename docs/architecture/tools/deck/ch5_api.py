@@ -16,13 +16,13 @@ slide("api-map", "All endpoints for the phone, and the runner’s own", '<div cl
     ["GET /v1/history", "[[e-get-history|Counts]] the finished tasks of past days", "None"],
     ["POST /v1/chat", "[[e-post-chat|Takes]] a message to the assistant and streams the answer", "messages, traces, and what the tools change"],
     ["GET /v1/chat", "[[e-get-chat|Gives]] the newest messages", "None"],
-    ["GET /v1/memory", "[[e-get-memory|Shows]] what DayPilot remembers about me", "None"],
+    ["GET /v1/memory", "[[e-get-memory|Shows]] what DayGoof remembers about me", "None"],
     ["DELETE /v1/memory/{id}", "[[e-delete-memory|Forgets]] one of these things", "facts, commitments or documents"],
     ["POST /run", "[[e-post-run|Runs]] the agent loop. It belongs to the runner, and only our server can reach it", "None"],
     ["GET /health", "Says that the program runs. It needs no key", "None"],
     ["GET /ready", "Says that the program also reaches the database. It needs no key", "None"]], 1728) + "</div>",
-    "The app uses the first three today. The chat and memory endpoints are ready and tested, and the new app screens will use them.",
-    "The app uses the first three today. The others are ready for the new screens.")
+    "The app uses all of them: the first three to keep the plan up to date, the chat ones on Talk, and the memory ones in Settings.",
+    "The app uses the first seven. The runner’s own is only for our server.")
 slide("tool-map", "All 17 tools behind /mcp", '<div class="cols">' + table([("Tool", 400, "teal")] + W[1:], [
     ["get_schedule", "[[e-get_schedule|Reads]] one day with everything that matters", "None"],
     ["set_schedule", "[[e-set_schedule|Saves]] a whole day", "schedules, blocks, plan_changes"],
@@ -36,7 +36,7 @@ slide("tool-map", "All 17 tools behind /mcp", '<div class="cols">' + table([("To
     ["add_note, save_document", "[[e-add_note|Save]] something I said, or [[e-save_document|a longer text]]", "documents, chunks"],
     ["search_memory, forget", "[[e-search_memory|Find]] something in my texts, or [[e-forget|forget]] it", "None, or what is forgotten"]], 1728) + "</div>",
     "All tools share one address, /mcp. The AI names the tool it wants.",
-    "Claude’s own app and the assistant inside DayPilot use the same tools.")
+    "Claude’s own app and the assistant inside DayGoof use the same tools.")
 
 slide("etag", "Idea: don’t send what I already have", dia({
     "p1": (0, 40, 400, 110, "**Phone**\n“I have version 7”", "blue"), "s1": (1000, 40, 480, 110, "**Server**\nthe newest is 7", "teal"),

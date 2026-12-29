@@ -9,7 +9,7 @@ export type Block = {
 export type Answer = { id: string; block_id: string; action: string; at: string };
 export type Day = { day: string; total: number; done: number; percent_done: number };
 
-const db = SQLite.openDatabaseSync('daypilot.db',
+const db = SQLite.openDatabaseSync('daygoof.db',
   { enableChangeListener: true });
 
 // The screens read while a sync writes. WAL allows both at once.

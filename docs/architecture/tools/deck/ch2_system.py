@@ -1,6 +1,6 @@
 from core import *
 
-chapter(1, "ch-system", "System design", "System design means choosing the parts of a program, deciding what each part does, and planning what happens when something breaks. This chapter does that for DayPilot.")
+chapter(1, "ch-system", "System design", "System design means choosing the parts of a program, deciding what each part does, and planning what happens when something breaks. This chapter does that for DayGoof.")
 
 slide("sd-questions", "Five questions that design any system", cards([
     ("1. Who uses it?", "Me, through two programs: an AI (to plan) and my phone (to be reminded and to talk). So the server needs two doors.", "green"),
@@ -29,8 +29,8 @@ def board(sid, name, title, foot, notes):
     slide(sid, title, picture(name, 96, 140, 1728, 860, title), notes, foot)
 
 
-board("d-system-overview", "system-overview", "DayPilot: the whole system", "Follow 1 to 7. Dashed arrow: sent in the background and retried. Click a tag to see its code.",
-      "I talk to Claude, in its own app or inside DayPilot. The plan lands on my server. My phone copies it, rings, speaks, and reports what I did.")
+board("d-system-overview", "system-overview", "DayGoof: the whole system", "Follow 1 to 7. Dashed arrow: sent in the background and retried. Click a tag to see its code.",
+      "I talk to Claude, in its own app or inside DayGoof. The plan lands on my server. My phone copies it, rings, speaks, and reports what I did.")
 
 slide("walk", "The seven steps, one by one", '<div class="cols">' + table([("Step", 100, "yellow"), ("What happens", 830, ""), ("What travels", 798, "")], [
     ["1", "I tell Claude about my day in its own app.", "My words: “college until 1, then LeetCode”"],
@@ -39,7 +39,7 @@ slide("walk", "The seven steps, one by one", '<div class="cols">' + table([("Ste
     ["4", "At 09:00 the phone wakes up by itself. It rings, then speaks the task.", "Nothing. This works without internet"],
     ["5", "I press Done, Snooze or Skip.", "One button press, saved on the phone first"],
     ["6", "The phone sends the press to the server, which stores it in progress_log.", "The task’s id, which button, and the time"],
-    ["7", "Or I talk inside DayPilot. The server asks a Claude model through the runner, which uses the same tools.", "My message, then the answer word by word"]], 1728) + "</div>",
+    ["7", "Or I talk inside DayGoof. The server asks a Claude model through the runner, which uses the same tools.", "My message, then the answer word by word"]], 1728) + "</div>",
     "Compare each row with the same number on the diagram before this slide.", "Compare each row with the same number on the [[d-system-overview|overview diagram]].")
 
 slide("stateless", "Principle 1: a stateless server", dia({
@@ -67,7 +67,7 @@ slide("local-first", "Principle 2: local first", dia({
 
 board("d-mcp-server", "mcp-server", "Inside the server", "Every request is checked first (red box). Both doors then use the same rules (green boxes).",
       "Two doors, one set of rules. The left side shows who calls, the middle is our code, the right side is storage and the AI.")
-board("d-phone-app", "phone-app", "Inside the phone app", "Left: what I see. Middle: the copy of my plan. Right: the ringing, and the listening for “Okay DayPilot”.",
+board("d-phone-app", "phone-app", "Inside the phone app", "Left: what I see. Middle: the copy of my plan. Right: the ringing, and the listening for “Okay DayGoof”.",
       "The groups only meet in the middle. That keeps the alarm independent of the screens and of the internet.")
 
 slide("failures", "What if something breaks?", '<div class="cols">' + table([("What breaks", 470, "coral"), ("What I notice", 560, ""), ("How it recovers", 698, "")], [

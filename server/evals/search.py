@@ -1,7 +1,7 @@
 """Measures the search: how often is the right piece among the first five (recall@5),
 and how far up is it (MRR: 1 for the first place, 1/2 for the second, and so on)?
 
-    EVAL_DATABASE_URL=postgresql://localhost/daypilot_eval python -m evals.search
+    EVAL_DATABASE_URL=postgresql://localhost/daygoof_eval python -m evals.search
 
 It needs no Claude, so it also runs in GitHub Actions, inside the tests.
 """

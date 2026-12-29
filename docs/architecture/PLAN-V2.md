@@ -1,10 +1,10 @@
-# DayPilot version 2: review and plan
+# DayGoof version 2: review and plan
 
 Nothing here is built yet, unless it says "measured". [ARCHITECTURE.md](ARCHITECTURE.md) describes what exists.
 
 ## 1. Goals
 
-1. I talk to my assistant inside DayPilot, by typing or by voice.
+1. I talk to my assistant inside DayGoof, by typing or by voice.
 2. It knows me: everyday facts always, older things when they matter.
 3. Good system design and AI system design, low cost, low latency, all of it measured.
 
@@ -22,7 +22,7 @@ Nothing here is built yet, unless it says "measured". [ARCHITECTURE.md](ARCHITEC
 | # | Flaw | Why it matters | Fix |
 |---|---|---|---|
 | S1 | The phone only asks for changes. Nothing tells it that the plan changed | A new alarm can come too late | A push message (Firebase) makes the phone sync. The chat in the app syncs right after each answer |
-| S2 | `set_schedule` replaces a day without checking that it is still the version Claude read | With two writers (Claude app and DayPilot chat), the later one silently erases the other's change: a lost update | Optimistic locking: send `expected_version`, refuse if it is old |
+| S2 | `set_schedule` replaces a day without checking that it is still the version Claude read | With two writers (Claude app and DayGoof chat), the later one silently erases the other's change: a lost update | Optimistic locking: send `expected_version`, refuse if it is old |
 | S3 | Every request writes `last_used_at` to the database | A read costs a write, and extra waiting | Keep checked keys in memory for 60 s, write at most once a minute |
 | S4 | `get_schedule` runs six queries one after another, and the key check adds one | Each is a trip to Neon and back | Fewer queries, and server and database in the same region |
 | S5 | Neon's free database sleeps after 5 minutes | The first request afterwards waits a few hundred milliseconds | Accept it, and wake the database when the app opens |
@@ -58,14 +58,14 @@ Nothing here is built yet, unless it says "measured". [ARCHITECTURE.md](ARCHITEC
 1. The phone turns speech into text and sends `POST /v1/chat` with its own message id. A repeated message is recognised and not carried out twice.
 2. **Router:** exact commands ("skip", "snooze 10 minutes") are carried out at once, without AI. Changes go to a fast model. Planning a day or a week goes to a stronger one.
 3. **Context builder:** collects everyday facts, today's plan, the last messages, and the best memories, within a fixed token budget. The parts that never change come first, so they can be cached.
-4. **Agent loop:** Claude Code runs on the server with my subscription. It gets the DayPilot tools and nothing else. It has a time limit and a step limit. Only one message per user runs at a time.
+4. **Agent loop:** Claude Code runs on the server with my subscription. It gets the DayGoof tools and nothing else. It has a time limit and a step limit. Only one message per user runs at a time.
 5. The answer is streamed to the phone, so speaking can start early. Then the phone syncs and sets the alarms.
 
 **Model gateway:** `assistant.py` talks to an interface, not to Claude Code directly. A second version uses the Claude API. Reasons: the subscription is only for me, so other users need an API key, and a subscription limit must not break the design.
 
-**If Claude can't be reached** or the limit is used up, DayPilot says so. Exact commands, alarms and sync go on working.
+**If Claude can't be reached** or the limit is used up, DayGoof says so. Exact commands, alarms and sync go on working.
 
-### "Okay DayPilot" on the lock screen
+### "Okay DayGoof" on the lock screen
 
 1. A small model on the phone listens only for these two words. No sound leaves the phone before that. First choice to test: the keyword spotter of sherpa-onnx, which is open source.
 2. When it hears them, the screen turns on and the assistant opens over the lock screen, like the alarm does. It shows what it heard, what it changed, and an Undo button.
@@ -73,8 +73,8 @@ Nothing here is built yet, unless it says "measured". [ARCHITECTURE.md](ARCHITEC
 
 | Phone | What is possible |
 |---|---|
-| Android | Works while DayPilot's listening service runs, with a permanent notification and the microphone sign. Android 14 and newer don't let an app start the microphone from the background or after a restart. So after a restart I must open DayPilot once. Setting DayPilot as the phone's assistant app may avoid this: to be tested |
-| iPhone | As far as we know, an app can't have its own wake word on the lock screen. "Hey Siri" with a DayPilot shortcut is the closest |
+| Android | Works while DayGoof's listening service runs, with a permanent notification and the microphone sign. Android 14 and newer don't let an app start the microphone from the background or after a restart. So after a restart I must open DayGoof once. Setting DayGoof as the phone's assistant app may avoid this: to be tested |
+| iPhone | As far as we know, an app can't have its own wake word on the lock screen. "Hey Siri" with a DayGoof shortcut is the closest |
 
 - **Battery:** switch for "only while charging". The real use must be measured on a phone.
 - **Safety:** anybody near the phone can speak to it. While it is locked, only today's plan can be changed. Memories aren't read out, and nothing is cleared.
@@ -97,7 +97,7 @@ The right method for each kind of data:
 
 **Embeddings:** `all-MiniLM-L6-v2`, 384 numbers for each text, running on our own server. It is free and works best with English.
 
-**A changed fact replaces the old one.** "I can focus after lunch now" must not stand next to its opposite. I can see and delete everything that DayPilot remembers.
+**A changed fact replaces the old one.** "I can focus after lunch now" must not stand next to its opposite. I can see and delete everything that DayGoof remembers.
 
 ## 5. Safety
 
@@ -132,7 +132,7 @@ The right method for each kind of data:
 4. **Done.** The assistant and `POST /v1/chat`.
 5. **Done.** Facts, commitments, conversation. The evals also led to pinned tasks: an exam rings like a task, but nothing moves it.
 6. **Done.** RAG. There is no jobs table: a chunk without an embedding is the job.
-7. **Done.** App: the approved design, the Talk screen, voice, "Okay DayPilot", dark mode, sound and voice lists, `frontend-controls.json`.
+7. **Done.** App: the approved design, the Talk screen, voice, "Okay DayGoof", dark mode, sound and voice lists, `frontend-controls.json`.
 8. Push, backup and restore. These need my Firebase and Oracle accounts.
 9. **Done for steps 1 to 6.** Slides and Excalidraw diagrams for all of it, with the skill `project-explainer`. They are updated after each step.
 
@@ -145,7 +145,7 @@ The right method for each kind of data:
 
 ## 10. Future: the phone's own assistants
 
-DayPilot's tools could also be offered to Gemini and Siri. The rules in `planner.py` stay the same, only a new door is added.
+DayGoof's tools could also be offered to Gemini and Siri. The rules in `planner.py` stay the same, only a new door is added.
 
 - **Android:** AppFunctions, which Google calls the mobile equivalent of MCP tools. It needs Android 16. In May 2026 the connection to Gemini was a private preview.
 - **iPhone:** App Intents, Apple's way to let Siri use an app.

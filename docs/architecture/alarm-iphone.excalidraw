@@ -227,9 +227,9 @@
   {
    "id": "alarm-iphone.n1:label",
    "type": "text",
-   "x": 125.0,
+   "x": 132.25,
    "y": 264.375,
-   "width": 580.0,
+   "width": 565.5,
    "height": 31.25,
    "angle": 0,
    "strokeColor": "#1e1e1e",
@@ -253,8 +253,8 @@
    "customData": {
     "generated": true
    },
-   "text": "DayPilot gives Apple's AlarmKit the time",
-   "originalText": "DayPilot gives Apple's AlarmKit the time",
+   "text": "DayGoof gives Apple's AlarmKit the time",
+   "originalText": "DayGoof gives Apple's AlarmKit the time",
    "fontSize": 25,
    "fontFamily": 1,
    "textAlign": "center",
@@ -417,8 +417,8 @@
    "customData": {
     "generated": true
    },
-   "text": "The button opens DayPilot,\nwhich speaks and shows Done, Snooze, Skip",
-   "originalText": "The button opens DayPilot,\nwhich speaks and shows Done, Snooze, Skip",
+   "text": "The button opens DayGoof,\nwhich speaks and shows Done, Snooze, Skip",
+   "originalText": "The button opens DayGoof,\nwhich speaks and shows Done, Snooze, Skip",
    "fontSize": 25,
    "fontFamily": 1,
    "textAlign": "center",
@@ -652,9 +652,9 @@
   {
    "id": "alarm-iphone.o1:label",
    "type": "text",
-   "x": 935.0,
+   "x": 942.25,
    "y": 254.375,
-   "width": 580.0,
+   "width": 565.5,
    "height": 31.25,
    "angle": 0,
    "strokeColor": "#1e1e1e",
@@ -678,8 +678,8 @@
    "customData": {
     "generated": true
    },
-   "text": "DayPilot plans five sounds for each task",
-   "originalText": "DayPilot plans five sounds for each task",
+   "text": "DayGoof plans five sounds for each task",
+   "originalText": "DayGoof plans five sounds for each task",
    "fontSize": 25,
    "fontFamily": 1,
    "textAlign": "center",

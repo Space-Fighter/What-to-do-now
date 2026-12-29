@@ -23,7 +23,7 @@ const L = require("./lessons.js");
 
 // ---------------------------------------------------------------- theme
 const THEME = {
-  name: "DayPilot Dark",
+  name: "DayGoof Dark",
   colors: {
     dk1: "ECEFF3", lt1: "111111", dk2: "AEB6C1", lt2: "1E2228",
     accent1: "6BD66B", accent2: "5CB8FF", accent3: "FFD84D",
@@ -33,7 +33,7 @@ const THEME = {
 };
 const pres = new PptxGenJS();
 pres.layout = "LAYOUT_WIDE"; // 13.33 x 7.5 inches
-pres.title = "DayPilot: how it works and how to build it";
+pres.title = "DayGoof: how it works and how to build it";
 pres.author = "Space-Fighter";
 pres.theme = { headFontFace: "Arial Rounded MT Bold", bodyFontFace: "Calibri" };
 const C = pres.SchemeColor;

@@ -1,4 +1,4 @@
-"""What DayPilot knows about me: facts, fixed times, and a searchable store of texts (RAG)."""
+"""What DayGoof knows about me: facts, fixed times, and a searchable store of texts (RAG)."""
 import asyncio
 from datetime import date, timedelta
 from uuid import UUID
@@ -209,7 +209,7 @@ async def search(session: AsyncSession, user_id, question: str, today: date, lim
 
 # ------------------------------------------------------------ seeing and forgetting
 async def read_all(session: AsyncSession, user_id):
-    """Everything DayPilot remembers, so that I can check it and delete what is wrong."""
+    """Everything DayGoof remembers, so that I can check it and delete what is wrong."""
     fixed = await session.scalars(
         select(Commitment).where(Commitment.user_id == user_id, Commitment.deleted_at.is_(None))
         .order_by(Commitment.weekday, Commitment.start))

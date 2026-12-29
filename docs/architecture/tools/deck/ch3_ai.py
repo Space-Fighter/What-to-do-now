@@ -22,7 +22,7 @@ slide("agent-loop", "The agent loop: how Claude gets things done", dia({
     [("goal", "r", "think", "l", ""), ("think", "r", "act", "l", "needs a tool"), ("act", "b", "see", "t", "our server\nruns it", {"w": 170}),
      ("see", "l", "think", "b:0.7", "the result goes back in", {"route": "hv", "at": (840, 440), "w": 360}), ("think", "b:0.2", "done", "r", "no more\ntools needed", {"route": "vh", "at": (400, 270), "w": 190})],
     [(0, 650, 820, "**An agent is a model running in a loop.** It thinks, uses a tool, looks at the result, and thinks again. It stops when it has enough to answer."),
-     (908, 650, 820, "**Who runs the loop?** A program from Anthropic: Claude’s own app, or [[claude-code|Claude Code]] for the chat inside DayPilot. Our server supplies the tools and runs them when asked.")]),
+     (908, 650, 820, "**Who runs the loop?** A program from Anthropic: Claude’s own app, or [[claude-code|Claude Code]] for the chat inside DayGoof. Our server supplies the tools and runs them when asked.")]),
     "In code, an agent loop is a while loop: while the model asks for a tool, run the tool, add the result to the conversation, and call the model again.",
     "The next slide shows the same loop written as code.")
 
@@ -48,9 +48,9 @@ slide("agent-loop-code", "The same loop as code", cols(
         "**3. Act.** The tool runs on our server, not inside the model.",
         "**4. Observe.** The result is added to the conversation, so the model can use it in the next round."], "yellow", first=True),
         sec("Where is this in our project?", "This loop runs inside Claude’s app and inside Claude Code. This is a simplified version of it. Our part begins where run_tool calls /mcp.", "coral"))),
-    "With an API key you could write this loop yourself. DayPilot uses the tested one inside Claude Code, which also works with a subscription.")
+    "With an API key you could write this loop yourself. DayGoof uses the tested one inside Claude Code, which also works with a subscription.")
 
-slide("d-sequence-plan-update", "The loop in DayPilot: I change my plan", picture("sequence-plan-update", 96, 130, 1728, 880, "Sequence diagram: I tell Claude I am late, Claude reads and saves the schedule, and the phone syncs it"),
+slide("d-sequence-plan-update", "The loop in DayGoof: I change my plan", picture("sequence-plan-update", 96, 130, 1728, 880, "Sequence diagram: I tell Claude I am late, Claude reads and saves the schedule, and the phone syncs it"),
       "Steps 2 and 3 are the first round of the agent loop. Steps 4 to 6 are the second round. Step 7 is the answer. Steps 8 to 10 are the phone catching up.",
       "Steps 2–3 are round 1 of the loop, steps 4–6 are round 2, and step 7 is the answer. Then the phone catches up.")
 
@@ -67,10 +67,10 @@ slide("tool-call", "What a tool call looks like", cols(
 
 slide("mcp", "MCP: one plug for every AI", dia({
     "a1": (0, 60, 230, 90, "Claude", "yellow"), "a2": (0, 200, 230, 90, "Agent 2", "yellow"), "a3": (0, 340, 230, 90, "Agent 3", "yellow"),
-    "b1": (530, 60, 230, 90, "DayPilot", "teal"), "b2": (530, 200, 230, 90, "Calendar", "teal"), "b3": (530, 340, 230, 90, "GitHub", "teal"),
+    "b1": (530, 60, 230, 90, "DayGoof", "teal"), "b2": (530, 200, 230, 90, "Calendar", "teal"), "b3": (530, 340, 230, 90, "GitHub", "teal"),
     "c1": (930, 60, 210, 90, "Claude", "yellow"), "c2": (930, 200, 210, 90, "Agent 2", "yellow"), "c3": (930, 340, 210, 90, "Agent 3", "yellow"),
     "mcp": (1240, 160, 170, 170, "**MCP**", "green"),
-    "e1": (1510, 60, 218, 90, "DayPilot", "teal"), "e2": (1510, 200, 218, 90, "Calendar", "teal"), "e3": (1510, 340, 218, 90, "GitHub", "teal")},
+    "e1": (1510, 60, 218, 90, "DayGoof", "teal"), "e2": (1510, 200, 218, 90, "Calendar", "teal"), "e3": (1510, 340, 218, 90, "GitHub", "teal")},
     [(a, "r", b, "l", "", {"route": "straight", "head": "none"}) for a in ("a1", "a2", "a3") for b in ("b1", "b2", "b3")]
     + [("c1", "r", "mcp", "t", "", {"head": "none"}), ("c2", "r", "mcp", "l", "", {"head": "none"}), ("c3", "r", "mcp", "b", "", {"head": "none"}),
        ("mcp", "t:0.8", "e1", "l", "", {"head": "none"}), ("mcp", "r", "e2", "l", "", {"head": "none"}), ("mcp", "b:0.8", "e3", "l", "", {"head": "none"})],
@@ -78,7 +78,7 @@ slide("mcp", "MCP: one plug for every AI", dia({
      (0, 490, 820, "**MCP (Model Context Protocol)** is an agreed way for an AI to ask “which tools do you have?” and “run this one”. It is like USB: any mouse fits any laptop."),
      (908, 490, 820, "**The maths:** with N agents and M services, custom connections need N × M pieces of code. With one standard, each side is written once: N + M. For 10 and 50 that is 500 against 60."),
      (0, 720, 820, "**Two messages matter most:** `tools/list` (what can you do?) and `tools/call` (do this)."),
-     (908, 720, 820, "**For us:** another AI agent that supports MCP and lets me enter a key can use DayPilot too, without any new code.")]),
+     (908, 720, 820, "**For us:** another AI agent that supports MCP and lets me enter a key can use DayGoof too, without any new code.")]),
     "Our server speaks MCP at the address /mcp. The library does the talking; we only write the tools.")
 
 slide("context", "Memory: what Claude knows, and when", dia({

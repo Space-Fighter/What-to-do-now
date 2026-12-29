@@ -13,12 +13,12 @@ from fastapi import FastAPI, Header, HTTPException
 from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, Field
 
-app = FastAPI(title="DayPilot runner", docs_url=None, openapi_url=None)
+app = FastAPI(title="DayGoof runner", docs_url=None, openapi_url=None)
 at_once = asyncio.Semaphore(int(os.environ.get("AT_ONCE", "2")))
 
-MCP = json.dumps({"mcpServers": {"daypilot": {
+MCP = json.dumps({"mcpServers": {"daygoof": {
     "type": "http", "url": os.environ.get("MCP_URL", "http://server:8000/mcp"),
-    "headers": {"Authorization": "Bearer ${DAYPILOT_TURN}"}}}})
+    "headers": {"Authorization": "Bearer ${DAYGOOF_TURN}"}}}})
 
 
 class Job(BaseModel):
@@ -45,13 +45,13 @@ async def run(job: Job, authorization: str = Header("")):
 
 async def lines(job: Job):
     # The keys travel in the environment, because other programs can read a command line.
-    env = {k: v for k, v in os.environ.items() if k != "RUNNER_KEY"} | {"DAYPILOT_TURN": job.key}
+    env = {k: v for k, v in os.environ.items() if k != "RUNNER_KEY"} | {"DAYGOOF_TURN": job.key}
     async with at_once:
         with tempfile.TemporaryDirectory() as empty:
             claude = await asyncio.create_subprocess_exec(
                 "claude", "--print", "--model", job.model, "--effort", job.effort, "--system-prompt", job.system,
                 "--tools", "", "--mcp-config", MCP, "--strict-mcp-config",
-                "--allowedTools", "mcp__daypilot__*", "--max-turns", str(job.max_steps),
+                "--allowedTools", "mcp__daygoof__*", "--max-turns", str(job.max_steps),
                 "--output-format", "stream-json", "--include-partial-messages", "--verbose",
                 "--no-session-persistence",
                 cwd=empty, env=env, limit=4 * 1024 * 1024,

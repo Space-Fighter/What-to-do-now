@@ -1,6 +1,6 @@
 """Asks the real Claude all cases, and compares the plan in the database with the wanted one.
 
-    EVAL_DATABASE_URL=postgresql://localhost/daypilot_eval python -m evals.run [--quick haiku:low] [--only move]
+    EVAL_DATABASE_URL=postgresql://localhost/daygoof_eval python -m evals.run [--quick haiku:low] [--only move]
 
 It uses my Claude plan, so it is started by hand. Every table in that database is dropped first.
 """

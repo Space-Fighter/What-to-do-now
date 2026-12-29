@@ -78,7 +78,7 @@
    "type": "text",
    "x": 40,
    "y": 78,
-   "width": 929.16,
+   "width": 918.7199999999999,
    "height": 22.5,
    "angle": 0,
    "strokeColor": "#495057",
@@ -102,8 +102,8 @@
    "customData": {
     "generated": true
    },
-   "text": "Every column of the six tables for what DayPilot remembers and what we say to each other.",
-   "originalText": "Every column of the six tables for what DayPilot remembers and what we say to each other.",
+   "text": "Every column of the six tables for what DayGoof remembers and what we say to each other.",
+   "originalText": "Every column of the six tables for what DayGoof remembers and what we say to each other.",
    "fontSize": 18,
    "fontFamily": 1,
    "textAlign": "left",

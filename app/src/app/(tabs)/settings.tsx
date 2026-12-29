@@ -121,11 +121,11 @@ export default function SettingsScreen() {
         <Choices all={controls.speeds} now={settings.rate} onChoose={async rate => { quietNow(); await change({ rate }); say('This is how fast I speak.'); }} />
       </Fold>
 
-      <Fold title="Okay DayPilot" icon="lock" note={!canWake ? 'Not possible on iPhone' : !settings.wake ? 'Off' : settings.wakeCharging ? 'On while charging' : 'On, also when the phone is locked'}>
+      <Fold title="Okay DayGoof" icon="lock" note={!canWake ? 'Not possible on iPhone' : !settings.wake ? 'Off' : settings.wakeCharging ? 'On while charging' : 'On, also when the phone is locked'}>
         {canWake ? <>
-          <Toggle text="Listen for “Okay DayPilot”" on={settings.wake} onChange={wake => setWake({ wake })} />
+          <Toggle text="Listen for “Okay DayGoof”" on={settings.wake} onChange={wake => setWake({ wake })} />
           {settings.wake && <Toggle text="Only while charging" on={settings.wakeCharging} onChange={wakeCharging => setWake({ wakeCharging })} />}
-          <Text style={quiet(colors)}>The phone itself listens for these two words. Nothing is sent before it hears them. Android shows a small microphone sign, and it uses some battery. After a restart, open DayPilot once. Anybody near the phone can speak to it.</Text>
+          <Text style={quiet(colors)}>The phone itself listens for these two words. Nothing is sent before it hears them. Android shows a small microphone sign, and it uses some battery. After a restart, open DayGoof once. Anybody near the phone can speak to it.</Text>
         </> : <Text style={quiet(colors)}>Apple doesn’t let other apps listen for their own words.</Text>}
       </Fold>
 

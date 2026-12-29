@@ -1,0 +1,5 @@
+{
+  "platforms": ["apple", "android"],
+  "apple": { "modules": ["DayGoofAlarmModule"] },
+  "android": { "modules": ["app.daygoof.alarm.DayGoofAlarmModule"] }
+}

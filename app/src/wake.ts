@@ -2,14 +2,14 @@ import { requireOptionalNativeModule } from 'expo';
 import { PermissionsAndroid, Platform } from 'react-native';
 import { loadSettings } from './settings';
 
-// Listens for "Okay DayPilot". Written in Kotlin: see modules/daypilot-wake. iPhones don't allow this.
+// Listens for "Okay DayGoof". Written in Kotlin: see modules/daygoof-wake. iPhones don't allow this.
 const Native = requireOptionalNativeModule<{
   start(onlyCharging: boolean): Promise<void>;
   stop(): Promise<void>;
   pause(): Promise<void>;
   resume(): Promise<void>;
   takeWoken(): Promise<boolean>;
-}>('DayPilotWake');
+}>('DayGoofWake');
 
 export const canWake = Native !== null;
 
@@ -24,7 +24,7 @@ export async function applyWake(askMe = false): Promise<boolean> {
   return allowed;
 }
 
-/** Did "Okay DayPilot" just open the app? Answers yes once. */
+/** Did "Okay DayGoof" just open the app? Answers yes once. */
 export const takeWoken = async () => (await Native?.takeWoken()) ?? false;
 
 /** Frees the microphone for a moment. */

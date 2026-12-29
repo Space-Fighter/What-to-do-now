@@ -14,7 +14,7 @@ type Alarm = {
   sentence: string; voice: string | null; rate: number; sound: string;
 };
 
-// Written in Kotlin and Swift: see modules/daypilot-alarm.
+// Written in Kotlin and Swift: see modules/daygoof-alarm.
 const Native = requireNativeModule<{
   setAll(alarms: Alarm[]): Promise<void>;
   snooze(alarm: Alarm, minutes: number): Promise<void>;
@@ -25,7 +25,7 @@ const Native = requireNativeModule<{
   playSound(sound: string): Promise<number>;
   stopSound(): Promise<void>;
   leaveIfLocked(): Promise<void>;
-}>('DayPilotAlarm');
+}>('DayGoofAlarm');
 
 export const { stopRinging, takeOpened, problems, fix } = Native;
 

@@ -11,9 +11,9 @@ def C(tag, file, title, flow, take, marks, concept=(), lib=()):
 
 
 SV, AP = "server/", "app/"
-KT = "app/modules/daypilot-alarm/android/src/main/java/app/daypilot/alarm/"
-IOS = "app/modules/daypilot-alarm/ios/"
-WK = "app/modules/daypilot-wake/android/src/main/java/app/daypilot/wake/"
+KT = "app/modules/daygoof-alarm/android/src/main/java/app/daygoof/alarm/"
+IOS = "app/modules/daygoof-alarm/ios/"
+WK = "app/modules/daygoof-wake/android/src/main/java/app/daygoof/wake/"
 
 C("S1", SV + "src/models.py", "A table, written as a class", ("planner.py", "models.py", "Postgres"),
   [("class Block(Base)", "end_after_start"), ("        ExcludeConstraint", 'initially="DEFERRED"'), ("    id: Mapped[RandomId]\n    schedule_id: Mapped[UUID] = mapped_column(ForeignKey(\"schedules.id\"))\n    start:", "notes: Mapped"), ("    presses: Mapped", "presses: Mapped")],
@@ -317,7 +317,7 @@ C("A4", AP + "src/background.ts", "Syncing while the app is closed", ("the phone
   [("Not for the alarm", "This job may run late, and on iPhone sometimes only at night. That's fine for copying a plan, but not for ringing.")])
 
 C("A5", AP + "src/alarms.ts", "From task to alarm", ("sync.ts", "alarms.ts", "Kotlin or Swift"),
-  [("const Native = ", "}>('DayPilotAlarm');"), ("export async function resetAlarms", "^}")],
+  [("const Native = ", "}>('DayGoofAlarm');"), ("export async function resetAlarms", "^}")],
   [("requireNativeModule", "Finds our Kotlin or Swift code. This is the bridge."),
    ("setAll(", "Replaces all planned alarms."),
    ("snooze(", "Rings one alarm again later."),
@@ -354,9 +354,9 @@ C("A8", IOS + "AppleAlarmClock.swift", "iPhone with iOS 26: a real alarm", ("ala
   [("let alert", "What the iPhone shows while it rings: a title and two buttons."),
    ("AlarmManager.shared.schedule", "Gives the alarm to the iPhone."),
    ("schedule: .fixed", "The exact moment."),
-   ("stopIntent", "What a button does: open DayPilot at this task."),
+   ("stopIntent", "What a button does: open DayGoof at this task."),
    ("sound: alarm.sound", "Apple's own alarm sound, or one of ours. It rings until I press a button."),
-   ("openAppWhenRun", "Brings DayPilot to the front."),
+   ("openAppWhenRun", "Brings DayGoof to the front."),
    ("UserDefaults", "Leaves a note: which task rang. `takeOpened()` reads it.")])
 
 C("A9", IOS + "RepeatingRing.swift", "Older iPhones: sounds in a row", ("alarms.ts", "RepeatingRing.swift", "iPhone notifications"),
@@ -452,9 +452,9 @@ C("A17", WK + "WakeService.kt", "Who has the microphone?", ("Settings switches i
   [("val should", "Listen only if nobody is talking to the assistant, and only while charging if I chose that."),
    ("ears = Ears(", "Starts the listener on a thread of its own."),
    ("ears?.stop()", "Stops it and waits until the microphone is free."),
-   ("private fun heard", "The model heard “Okay DayPilot”."),
+   ("private fun heard", "The model heard “Okay DayGoof”."),
    ("woken = true", "A note for the app. `takeWoken()` reads it once."),
-   ("showAssistant()", "Lights the screen and opens DayPilot."),
+   ("showAssistant()", "Lights the screen and opens DayGoof."),
    ("talking = true", "From now on the assistant has the microphone."),
    ("postDelayed", "If the app crashes and never reports back, it listens again after 90 seconds."),
    ("private fun talkIsOver", "The app says that the conversation is over.")])
@@ -471,12 +471,12 @@ C("A18", WK + "WakeService.kt", "The small model that listens", ("WakeService", 
    ("keywordsFile", "The phrase, in several spellings."),
    ("keywordsScore", "These two numbers decide how easily it wakes up.")])
 
-C("A19", AP + "src/app/wake.tsx", "The conversation on the lock screen", ("“Okay DayPilot” opens it", "wake.tsx", "ears.ts, assistant.ts"),
+C("A19", AP + "src/app/wake.tsx", "The conversation on the lock screen", ("“Okay DayGoof” opens it", "wake.tsx", "ears.ts, assistant.ts"),
   [("const ears = useEars", "return close()"), ("const start = setTimeout", "const start"), ("listenAgain()", "listenAgain()"), ("async function talk", "setCanUndo")],
   [("useEars(talk", "When my sentence is complete, `talk` runs."),
    ("return close()", "I said nothing more, so the screen closes."),
    ("setTimeout(ears.listen", "Starts to listen after a quarter of a second. The other listener needs a moment to let go of the microphone."),
-   ("listenAgain()", "However this screen closes, the phone listens for “Okay DayPilot” again."),
+   ("listenAgain()", "However this screen closes, the phone listens for “Okay DayGoof” again."),
    ("setPhase('thinking')", "Shows “One moment”."),
    ("await ask(", "The same function as in Talk, but the answer is spoken."),
    ("ears.listen()", "The answer has been spoken. Now it listens for my next sentence."),

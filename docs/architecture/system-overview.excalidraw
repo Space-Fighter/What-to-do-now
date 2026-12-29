@@ -32,14 +32,14 @@
    "customData": {
     "generated": true
    },
-   "name": "1 · DayPilot: system overview"
+   "name": "1 · DayGoof: system overview"
   },
   {
    "id": "system-overview.title",
    "type": "text",
    "x": 40,
    "y": 28,
-   "width": 492.99999999999994,
+   "width": 473.28,
    "height": 42.5,
    "angle": 0,
    "strokeColor": "#1e1e1e",
@@ -63,8 +63,8 @@
    "customData": {
     "generated": true
    },
-   "text": "DayPilot: system overview",
-   "originalText": "DayPilot: system overview",
+   "text": "DayGoof: system overview",
+   "originalText": "DayGoof: system overview",
    "fontSize": 34,
    "fontFamily": 1,
    "textAlign": "left",
@@ -78,7 +78,7 @@
    "type": "text",
    "x": 40,
    "y": 78,
-   "width": 1158.84,
+   "width": 1148.3999999999999,
    "height": 22.5,
    "angle": 0,
    "strokeColor": "#495057",
@@ -102,8 +102,8 @@
    "customData": {
     "generated": true
    },
-   "text": "I talk to Claude, in its own app or inside DayPilot. The plan lands on my server. My phone copies it and rings.",
-   "originalText": "I talk to Claude, in its own app or inside DayPilot. The plan lands on my server. My phone copies it and rings.",
+   "text": "I talk to Claude, in its own app or inside DayGoof. The plan lands on my server. My phone copies it and rings.",
+   "originalText": "I talk to Claude, in its own app or inside DayGoof. The plan lands on my server. My phone copies it and rings.",
    "fontSize": 18,
    "fontFamily": 1,
    "textAlign": "left",

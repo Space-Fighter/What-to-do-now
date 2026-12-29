@@ -11,7 +11,7 @@ from src.db import Session
 from src.schemas import Answer, BlockChanges, BlockIn, CommitmentIn, Day, Time
 from src.turn import current_turn
 
-mcp = MCPServer("daypilot")
+mcp = MCPServer("daygoof")
 
 # Whose plan is this? The front door fills it in for each request.
 current_user: ContextVar[UUID] = ContextVar("current_user")

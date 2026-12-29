@@ -35,7 +35,7 @@ async def lifespan(app):
     await engine.dispose()
 
 
-app = FastAPI(title="DayPilot", lifespan=lifespan)
+app = FastAPI(title="DayGoof", lifespan=lifespan)
 
 # For callers without a key too, so nobody can try out keys quickly.
 by_address = Limit(per_minute=300, burst=150)

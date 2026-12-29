@@ -1,6 +1,6 @@
 {
   "_readme": [
-    "Every look setting of DayPilot is here. Change a value, save, and build the app again.",
+    "Every look setting of DayGoof is here. Change a value, save, and build the app again.",
     "liquidGlass: how the glass bends the picture behind it. panel = cards, tight = buttons, bottomBar = the bar at the bottom.",
     "  scale     - how strongly the edges bend. -60 is subtle, -180 is dramatic.",
     "  chroma    - the rainbow colours at the edges. 0 turns them off.",

@@ -72,7 +72,7 @@ def test_exact_commands_need_no_ai(world, claude, me):
     day, tasks = today_tasks()
     plan(http, me["agent"], day, tasks)
     before = blocks(http, me, day)
-    reply = say(http, me, "Okay DayPilot, I’m late, move everything by 5 minutes!")[-1]
+    reply = say(http, me, "Okay DayGoof, I’m late, move everything by 5 minutes!")[-1]
     assert reply["type"] == "done" and reply["changed"] and "and 2 more moved too" in reply["text"]
     assert say(http, me, "what's next?")[-1]["text"].startswith("LeetCode at ")
     assert "moving tasks by 5 minutes" in say(http, me, "Undo that")[-1]["text"]
@@ -204,7 +204,7 @@ def test_too_many_messages(world, claude, me):
 def test_reading_claude_codes_output():
     line = lambda e: {"type": "stream_event", "event": e}
     assert list(gateway.read(line({"type": "content_block_delta", "delta": {"type": "text_delta", "text": "Hi"}}))) == [("text", "Hi")]
-    use = {"type": "content_block_start", "content_block": {"type": "tool_use", "name": "mcp__daypilot__undo_last_change"}}
+    use = {"type": "content_block_start", "content_block": {"type": "tool_use", "name": "mcp__daygoof__undo_last_change"}}
     assert list(gateway.read(line(use))) == [("restart", None), ("tool", "undo_last_change")]
     assert list(gateway.read(line({"type": "content_block_delta", "delta": {"type": "thinking_delta", "thinking": ""}}))) == []
     [(_, r)] = gateway.read({"type": "result", "result": "Done.", "num_turns": 2, "usage": {

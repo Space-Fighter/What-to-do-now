@@ -1,4 +1,4 @@
-"""Drawing helpers for the DayPilot Claude deck. The words are in the chapter files."""
+"""Drawing helpers for the DayGoof Claude deck. The words are in the chapter files."""
 import html
 import json
 import os
@@ -221,7 +221,7 @@ def board_tags(name):
 
 
 # picture name -> (board, first y, height or None for the rest), in board units
-CROPS = {**{n: (n, 112, None) for n in ("system-overview", "mcp-server", "phone-app", "async-js", "alarm-on-time", "alarm-android", "alarm-iphone", "hosting", "okay-daypilot", "timer", "glass")},
+CROPS = {**{n: (n, 112, None) for n in ("system-overview", "mcp-server", "phone-app", "async-js", "alarm-on-time", "alarm-android", "alarm-iphone", "hosting", "okay-daygoof", "timer", "glass")},
          "sequence-plan-update": ("sequence-plan-update", 112, None), "sequence-alarm-fires": ("sequence-alarm-fires", 112, None),
          **{n: (n, 112, None) for n in ("assistant", "sequence-chat", "memory")},
          "db-map": ("data-model", 140, 690), "why-4": ("data-model-why", 1560, 475), "why-1": ("data-model-why", 135, 475), "why-2": ("data-model-why", 610, 475), "why-3": ("data-model-why", 1085, 475)}
@@ -305,7 +305,7 @@ def write(out):
         save(f"project/slides/{s['id']}.html", re.sub(r"@@to:([^@]+)@@", url, text) + "\n")
     g = "https://fonts.googleapis.com/css2?family="
     index = {"v": 5, "createdOnFiles": {"v": 1, "at": "2026-12-28T17:37:06Z"}, "lists": "css", "format": {"v": 1, "shared": ["project/deck.css"]},
-             "title": "DayPilot: how it works and how to build it", "cover": SLIDES[0]["id"], "order": [s["id"] for s in SLIDES],
+             "title": "DayGoof: how it works and how to build it", "cover": SLIDES[0]["id"], "order": [s["id"] for s in SLIDES],
              "sections": {k: {"description": d, "start": sid} for k, d, sid in SECTIONS},
              "faces": {"ibm-plex-sans": {"family": "IBM Plex Sans", "href": g + "IBM+Plex+Sans:wght@400;600;700&display=swap"},
                        "jetbrains-mono": {"family": "JetBrains Mono", "href": g + "JetBrains+Mono:wght@400;600;700&display=swap"}},

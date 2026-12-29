@@ -6,10 +6,10 @@ import { font, useLook } from './look';
 import { BigButton, Card, quiet, words } from './parts';
 
 const WORDS: Record<string, string> = {
-  notifications: 'DayPilot may not show alarms yet.',
+  notifications: 'DayGoof may not show alarms yet.',
   exact: 'Alarms may ring late.',
   fullScreen: 'The alarm can’t open over the lock screen.',
-  battery: 'Battery saving may stop DayPilot in the background.',
+  battery: 'Battery saving may stop DayGoof in the background.',
 };
 
 /** Red cards for anything that could stop an alarm. Nothing to fix, nothing shown. */

@@ -7,10 +7,10 @@ import { Caption, Fold, quiet, toast, words } from './parts';
 
 const DAYS = ['', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 
-/** Everything DayPilot remembers about me. I can delete each part. */
+/** Everything DayGoof remembers about me. I can delete each part. */
 export function MemoryCard({ connected }: { connected: boolean }) {
   return (
-    <Fold title="What DayPilot remembers" icon="book" note={connected ? 'Look at it, or delete something' : 'Connect your server first'}>
+    <Fold title="What DayGoof remembers" icon="book" note={connected ? 'Look at it, or delete something' : 'Connect your server first'}>
       {connected ? <Remembered /> : <Nothing text="The memory is on your server." />}
     </Fold>
   );

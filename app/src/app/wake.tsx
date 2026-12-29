@@ -19,10 +19,10 @@ import { listenAgain } from '../wake';
 const colors = controls.dark;
 type Phase = 'listening' | 'thinking' | 'answered' | 'more';
 const PHASES: Record<Phase, string> = {
-  listening: 'Listening', thinking: 'One moment', answered: 'DayPilot', more: 'Anything else? Listening for a moment',
+  listening: 'Listening', thinking: 'One moment', answered: 'DayGoof', more: 'Anything else? Listening for a moment',
 };
 
-/** Opens when the phone hears "Okay DayPilot", also over the lock screen. */
+/** Opens when the phone hears "Okay DayGoof", also over the lock screen. */
 export default function WakeScreen() {
   const { top, bottom } = useSafeAreaInsets();
   const [phase, setPhase] = useState<Phase>('listening');

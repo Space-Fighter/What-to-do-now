@@ -2,7 +2,7 @@
 services:
   server:
     environment:
-      DATABASE_URL: postgresql://daypilot:${DB_PASSWORD}@db:5432/daypilot
+      DATABASE_URL: postgresql://daygoof:${DB_PASSWORD}@db:5432/daygoof
     # Only this PC reaches the port. Tailscale passes my phone's requests on to it.
     ports: ["127.0.0.1:8000:8000"]
     networks: [front, inside, data]
@@ -13,13 +13,13 @@ services:
   db:
     image: pgvector/pgvector:pg17
     environment:
-      POSTGRES_USER: daypilot
+      POSTGRES_USER: daygoof
       POSTGRES_PASSWORD: ${DB_PASSWORD}
     volumes:
       - db_data:/var/lib/postgresql/data
     networks: [data]
     healthcheck:
-      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "daypilot"]
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "daygoof"]
       interval: 2s
       retries: 30
     restart: unless-stopped

@@ -1125,7 +1125,7 @@
    "type": "text",
    "x": 44,
    "y": 572,
-   "width": 463.99999999999994,
+   "width": 449.49999999999994,
    "height": 31.25,
    "angle": 0,
    "strokeColor": "#2f9e44",
@@ -1149,8 +1149,8 @@
    "customData": {
     "generated": true
    },
-   "text": "What DayPilot remembers about me",
-   "originalText": "What DayPilot remembers about me",
+   "text": "What DayGoof remembers about me",
+   "originalText": "What DayGoof remembers about me",
    "fontSize": 25,
    "fontFamily": 1,
    "textAlign": "left",
@@ -2064,7 +2064,7 @@
    "type": "text",
    "x": 56,
    "y": 924,
-   "width": 679.25,
+   "width": 668.8000000000001,
    "height": 23.75,
    "angle": 0,
    "strokeColor": "#ffffff",
@@ -2088,8 +2088,8 @@
    "customData": {
     "generated": true
    },
-   "text": "One row for each person who uses DayPilot. Today that is only me.",
-   "originalText": "One row for each person who uses DayPilot. Today that is only me.",
+   "text": "One row for each person who uses DayGoof. Today that is only me.",
+   "originalText": "One row for each person who uses DayGoof. Today that is only me.",
    "fontSize": 19,
    "fontFamily": 2,
    "textAlign": "left",
@@ -6882,7 +6882,7 @@
    "type": "text",
    "x": 410,
    "y": 2516,
-   "width": 940.5000000000001,
+   "width": 930.0500000000001,
    "height": 47.5,
    "angle": 0,
    "strokeColor": "#1e1e1e",
@@ -6906,8 +6906,8 @@
    "customData": {
     "generated": true
    },
-   "text": "The type of work, picked from a fixed list. It lets DayPilot count how much of each type I\nfinished.",
-   "originalText": "The type of work, picked from a fixed list. It lets DayPilot count how much of each type I\nfinished.",
+   "text": "The type of work, picked from a fixed list. It lets DayGoof count how much of each type I\nfinished.",
+   "originalText": "The type of work, picked from a fixed list. It lets DayGoof count how much of each type I\nfinished.",
    "fontSize": 19,
    "fontFamily": 2,
    "textAlign": "left",

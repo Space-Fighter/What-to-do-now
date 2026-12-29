@@ -42,12 +42,12 @@ code_slide("S18")
 
 slide("claude-code", "Claude Code: the agent loop with my own subscription", dia({
     "a": (0, 60, 520, 230, "**An API key**\nI pay for each token,\non top of my subscription.\nI write the loop myself.", "gray"),
-    "b": (604, 60, 520, 230, "**Claude’s own app**\nuses my subscription and\nour tools, but I have to\nleave DayPilot.", "yellow"),
-    "c": (1208, 60, 520, 230, "**Claude Code on my server**\nuses my subscription and our\ntools, and the answer\nappears in DayPilot.", "green")},
+    "b": (604, 60, 520, 230, "**Claude’s own app**\nuses my subscription and\nour tools, but I have to\nleave DayGoof.", "yellow"),
+    "c": (1208, 60, 520, 230, "**Claude Code on my server**\nuses my subscription and our\ntools, and the answer\nappears in DayGoof.", "green")},
     [], [(1208, 300, 520, "We chose this one.", "green"),
          (0, 380, 820, "**Claude Code** is Anthropic’s own agent. You know it as a tool for programming, but it is really a tested agent loop: think, use a tool, read the result, repeat."),
          (908, 380, 820, "**It can also run without a window.** With `--print` it takes one prompt, does its work and stops. Signed in with my subscription, this uses the limits of my plan, so it costs nothing extra."),
-         (0, 600, 820, "**The limit:** a subscription is only for me. Anthropic doesn’t allow other people’s messages on it. If DayPilot gets other users, it needs an API key."),
+         (0, 600, 820, "**The limit:** a subscription is only for me. Anthropic doesn’t allow other people’s messages on it. If DayGoof gets other users, it needs an API key."),
          (908, 600, 820, "**That is why there is a gateway.** Only one small file knows how we reach the model. Changing to an API key would mean changing that file, and nothing else."),
          (0, 820, 1728, "**An open point:** Anthropic’s rules allow my own use in Claude Code. They don’t mention a small private server like this one.")]),
     "Both other ways still work: Claude’s own app uses the same tools through /mcp.")
@@ -63,12 +63,12 @@ slide("runner-why", "Idea: the sign-in lives in a room of its own", dia({
     "Giving each part only what it needs is called least privilege.")
 file_slide("f-runner")
 params("p-claude", "The command: claude --print", "**What it does:** runs the whole agent loop once, without a window. Our runner starts it for each message.",
-       'claude --print --model haiku --effort low --system-prompt "You are DayPilot..."\n       --tools "" --mcp-config {...} --strict-mcp-config\n       --allowedTools "mcp__daypilot__*" --max-turns 8 --output-format stream-json',
+       'claude --print --model haiku --effort low --system-prompt "You are DayGoof..."\n       --tools "" --mcp-config {...} --strict-mcp-config\n       --allowedTools "mcp__daygoof__*" --max-turns 8 --output-format stream-json',
        [["--model, --effort", "Which model, and how long it thinks before it answers.", "haiku or sonnet; low, medium or high. Low was best in our [[evals|evals]]."],
         ["--system-prompt", "Our fixed rules, instead of Claude Code’s own.", "A text."],
         ["--tools \"\"", "Which built-in tools it may use. Empty means none.", "A list of names, or nothing."],
         ["--mcp-config, --strict-mcp-config", "Where our tools are. Strict means: use no other servers.", "JSON with the address and the key."],
-        ["--allowedTools", "What it may use without asking a person.", "Names. The star means: all tools of DayPilot."],
+        ["--allowedTools", "What it may use without asking a person.", "Names. The star means: all tools of DayGoof."],
         ["--max-turns", "The largest number of rounds in the loop.", "A whole number: 8, or 16 for planning."],
         ["--output-format stream-json", "Writes every step as a line of JSON, at once.", "text, json or stream-json."]])
 code_slide("S20")

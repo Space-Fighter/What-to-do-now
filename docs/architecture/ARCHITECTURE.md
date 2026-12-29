@@ -1,4 +1,4 @@
-# DayPilot: architecture
+# DayGoof: architecture
 
 This is version 2, with an assistant and a memory. The server side is written. The new app screens are not built yet: see section 8 of [PLAN-V2.md](PLAN-V2.md).
 
@@ -6,9 +6,9 @@ This is the short written version. The slides explain the same things slowly, wi
 
 ## 1. The idea
 
-A plan made in a chat can't ring, and nobody knows in the evening what was really done. DayPilot joins the two halves:
+A plan made in a chat can't ring, and nobody knows in the evening what was really done. DayGoof joins the two halves:
 
-1. I describe my day to Claude, in its own app or inside DayPilot. The plan is saved on my server.
+1. I describe my day to Claude, in its own app or inside DayGoof. The plan is saved on my server.
 2. My phone copies the plan, rings at each task like an alarm clock, and says what to do.
 3. I press Done, Snooze or Skip. Claude reads the answers and plans tomorrow better.
 
@@ -54,7 +54,7 @@ It has two doors: `/mcp` for the AI and `/v1` for the phone. Both use the same f
 | `GET /v1/history` | One line per past day |
 | `POST /v1/chat` | Takes a message to the assistant and streams the answer |
 | `GET /v1/chat` | The newest messages |
-| `GET /v1/memory`, `DELETE /v1/memory/{id}` | Show what DayPilot remembers, and forget one thing |
+| `GET /v1/memory`, `DELETE /v1/memory/{id}` | Show what DayGoof remembers, and forget one thing |
 
 Rules checked before saving: the end is after the start, tasks don't overlap each other or a fixed time, a title has 1 to 120 characters, and a day has at most 40 tasks. If a rule is broken, the AI gets a clear sentence and can correct the plan. If somebody else changed the day in the meantime, nothing is saved and the AI reads it again (optimistic locking).
 
@@ -101,7 +101,7 @@ Twelve tables: `users`, `api_tokens`, `schedules`, `blocks`, `progress_log`, `pl
 - **The background job may be late**, on iPhone often until the night. That is fine for a copy of the plan. The alarm never depends on it.
 
 - **Talk:** I type or speak. The phone turns my speech into text, sends the text to `/v1/chat`, and reads the answer aloud sentence by sentence while it is still being written. A message that didn't arrive keeps its id, so trying again never does a thing twice.
-- **"Okay DayPilot" (Android):** a small speech model on the phone (sherpa-onnx, 5 MB) listens for these two words. The sound never leaves the phone. Then the assistant opens over the lock screen. It is off until I switch it on. iPhones don't allow it.
+- **"Okay DayGoof" (Android):** a small speech model on the phone (sherpa-onnx, 5 MB) listens for these two words. The sound never leaves the phone. Then the assistant opens over the lock screen. It is off until I switch it on. iPhones don't allow it.
 - **Liquid glass:** a shader (a small program for the graphics chip) bends the photo behind each card. Red, green and blue bend by different amounts, which gives the rainbow edges. The blurred photo is made once and kept, so scrolling stays cheap. The colours and strengths are in `app/frontend-controls.json`.
 - **Sample day:** without a server, the app can fill in a day of its own, to try the screens and the alarm.
 
@@ -121,9 +121,9 @@ The app hands each alarm to the phone's own system beforehand. JavaScript isn't 
 
 ![iPhone](alarm-iphone.png)
 
-**iPhone, iOS 26 and newer:** AlarmKit rings like the Clock app, also in silent mode. Its button opens DayPilot, which then speaks.
+**iPhone, iOS 26 and newer:** AlarmKit rings like the Clock app, also in silent mode. Its button opens DayGoof, which then speaks.
 
-**Older iPhones:** Apple doesn't let other apps ring like that. DayPilot plays five sounds in a row, ring and voice, for about 90 seconds. The silent switch mutes them.
+**Older iPhones:** Apple doesn't let other apps ring like that. DayGoof plays five sounds in a row, ring and voice, for about 90 seconds. The silent switch mutes them.
 
 ![09:00, step by step](sequence-alarm-fires.png)
 
@@ -165,7 +165,7 @@ Caddy is the only part that can be reached from outside. It handles HTTPS and pa
 | Assistant | 63 of 63 evals give the right plan with the real Claude (an earlier run: 62). Half of the quick answers take under 2.2 seconds, 95 of 100 under 4.8 seconds, on a cloud computer |
 | Search | The right piece is among the first five for 95 of 100 questions |
 | App logic, sync and chat | 18 tests pass, types are correct |
-| "Okay DayPilot" | Tested with 60 computer voices: it heard 104 of 120 calls in a quiet room and 93 of 120 with noise. Similar sentences woke it once in 240 tries. In the emulator the listener starts and runs, but the emulator is too slow to follow speech. Not tried with real voices or on a real phone |
+| "Okay DayGoof" | Tested with 60 computer voices: it heard 110 of 120 calls in a quiet room and 68 of 120 with noise. Similar sentences woke it 8 times in 180 tries, 7 of them "Okay, they goofed it up". In the emulator the listener starts and runs, but the emulator is too slow to follow speech. Not tried with real voices or on a real phone |
 | New screens | Looked at in an Android 14 emulator, dark and light: sample day, alarm, sounds, Talk with the keyboard, Settings |
 | Android ringing (Kotlin) | The app builds. In an Android 14 emulator it rang on time with the screen off, with the app closed, without internet, with two alarms close together and after a restart, and stopped on Done. A press made without a server arrived later. The voice and the lock screen need a real phone |
 | iPhone ringing (Swift) | Not compiled yet: this needs Apple's tools |
@@ -173,4 +173,4 @@ Caddy is the only part that can be reached from outside. It handles HTTPS and pa
 
 ## 11. Left out for now
 
-A login page, push messages, and several users. "Okay DayPilot" doesn't check whose voice it is, so anybody near the phone can speak to it while it is on. Without push, the phone learns about a changed plan at the next sync. If a new task starts within 20 minutes, Claude tells me to open the app.
+A login page, push messages, and several users. "Okay DayGoof" doesn't check whose voice it is, so anybody near the phone can speak to it while it is on. Without push, the phone learns about a changed plan at the next sync. If a new task starts within 20 minutes, Claude tells me to open the app.

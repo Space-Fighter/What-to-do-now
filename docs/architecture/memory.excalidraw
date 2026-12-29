@@ -32,14 +32,14 @@
    "customData": {
     "generated": true
    },
-   "name": "1 · What DayPilot remembers, and how it finds it"
+   "name": "1 · What DayGoof remembers, and how it finds it"
   },
   {
    "id": "memory.title",
    "type": "text",
    "x": 40,
    "y": 28,
-   "width": 867.68,
+   "width": 847.9599999999999,
    "height": 42.5,
    "angle": 0,
    "strokeColor": "#1e1e1e",
@@ -63,8 +63,8 @@
    "customData": {
     "generated": true
    },
-   "text": "What DayPilot remembers, and how it finds it",
-   "originalText": "What DayPilot remembers, and how it finds it",
+   "text": "What DayGoof remembers, and how it finds it",
+   "originalText": "What DayGoof remembers, and how it finds it",
    "fontSize": 34,
    "fontFamily": 1,
    "textAlign": "left",

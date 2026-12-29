@@ -17,7 +17,7 @@ slide("ts-basics", "TypeScript for someone who knows Python", '<div class="cols"
 file_slide("f-layout")
 file_slide("f-database")
 params("p-sqlite", "The library: expo-sqlite, a database inside the app", "**What it is:** SQLite, a small database in one file. It is built into every phone. Here we write SQL ourselves, because there are only three small tables.",
-       "const db = SQLite.openDatabaseSync('daypilot.db', { enableChangeListener: true });\nconst blocks = await db.getAllAsync<Block>(\n  'select * from blocks where day = ? order by start', day);",
+       "const db = SQLite.openDatabaseSync('daygoof.db', { enableChangeListener: true });\nconst blocks = await db.getAllAsync<Block>(\n  'select * from blocks where day = ? order by start', day);",
        [["openDatabaseSync(name, options)", "Opens the file, or creates it the first time.", "A file name. enableChangeListener tells us about each change."],
         ["getAllAsync<Type>(sql, ...values)", "Asks a question and gives back all rows.", "SQL with a ? for each value, then the values in the same order."],
         ["getFirstAsync", "The same, but only the first row, or null.", "As above."],
@@ -87,9 +87,9 @@ params("p-alarmkit", "iPhone: AlarmManager.schedule()", "**The library:** AlarmK
        [["id", "The name of the alarm, so we can cancel it later.", "A UUID, which is a random id."],
         ["schedule", "When to ring.", ".fixed(date): one exact moment."],
         ["attributes", "What to show: the title, the buttons and a colour.", "An AlarmAttributes object."],
-        ["stopIntent, secondaryIntent", "What the two buttons do. Apple allows at most two buttons, so Done, Snooze and Skip are inside the app.", "An intent. Ours opens DayPilot."],
+        ["stopIntent, secondaryIntent", "What the two buttons do. Apple allows at most two buttons, so Done, Snooze and Skip are inside the app.", "An intent. Ours opens DayGoof."],
         ["sound", "Which sound to ring with.", ".default is Apple’s alarm sound. .named(...) is one of our own files."]],
-       "**Permission:** the first time, the iPhone asks me if DayPilot may set alarms. Without a yes, nothing rings.")
+       "**Permission:** the first time, the iPhone asks me if DayGoof may set alarms. Without a yes, nothing rings.")
 code_slide("A8")
 code_slide("A9")
 
@@ -145,7 +145,7 @@ slide("voice-path", "Idea: from my voice to an answer I can hear", dia({
      (908, 270, 820, "**The other way** would be an AI that listens and speaks by itself. It sounds more natural, but it needs a paid key and sends the sound of my room to a company."),
      (0, 500, 820, "**Where the time goes:** the phone waits for me to finish, then the AI thinks, then the voice starts. The AI is by far the slowest part."),
      (908, 500, 820, "**So we never wait for the whole answer.** The first sentence is spoken while the AI still writes the second."),
-     (0, 700, 1728, "**Typing uses the same path**, only without the first and the last box. So there is one conversation, whether I type, tap the microphone, or say “Okay DayPilot”.")]),
+     (0, 700, 1728, "**Typing uses the same path**, only without the first and the last box. So there is one conversation, whether I type, tap the microphone, or say “Okay DayGoof”.")]),
     "The phone does the cheap work at both ends, and the AI does only what needs an AI.")
 file_slide("f-voice")
 params("p-ears", "The function: Ears.start(), which turns speech into text", "**The library:** expo-speech-recognition. It uses the speech recognition of the phone itself: Google’s on Android, Apple’s on iPhone.",
@@ -194,17 +194,17 @@ file_slide("f-assistant")
 code_slide("A16")
 file_slide("f-talk")
 
-# ---------------------------------------------------------------- okay daypilot
+# ---------------------------------------------------------------- okay daygoof
 slide("wake-word", "Idea: a small ear that is always awake", dia({
     "s": (0, 60, 820, 150, "**The small model**\n5 MB, on the phone. It knows one phrase.\nIt runs all the time", "green"), "b": (908, 60, 820, 150, "**The big AI**\non the internet. It understands everything.\nIt runs only when I need it", "yellow")},
     [("s", "r", "b", "l", "")],
     [(0, 280, 820, "**Why two?** The big AI could listen all day. But then all the sounds of my room would go to the internet, the battery would be empty by noon, and it would cost a fortune."),
      (908, 280, 820, "**“Okay Google” works the same way.** A tiny model waits for one phrase. Only then does the large system wake up. The phrase is called a **wake word**."),
      (0, 510, 820, "**It can be wrong in two ways.** It can miss me, or it can wake up when nobody called. If we make it more sensitive, it misses less but wakes up more often by mistake."),
-     (908, 510, 820, "**How good is ours?** I tested it with 60 computer voices. It heard 104 of 120 calls in a quiet room, and 93 of 120 with noise. It woke up once by mistake in 240 tries."),
+     (908, 510, 820, "**How good is ours?** I tested it with 60 computer voices. It heard 110 of 120 calls in a quiet room, but only 68 of 120 with noise. It woke up by mistake 8 times in 180 tries, 7 of them for “Okay, they goofed it up”."),
      (0, 740, 1728, "**Not tested yet:** your own voice and a real microphone. **On iPhone** Apple doesn’t let apps listen all the time, so there I open Talk by hand.")]),
     "Use the cheapest thing that can do the job, and wake the expensive one only when it is needed. That is a rule of good AI system design.")
-slide("d-okay-daypilot", "“Okay DayPilot” on one page", picture("okay-daypilot", 96, 130, 1728, 880, "The small model listens on the phone. After the two words the screen opens, listens, asks the server and speaks the answer"),
+slide("d-okay-daygoof", "“Okay DayGoof” on one page", picture("okay-daygoof", 96, 130, 1728, 880, "The small model listens on the phone. After the two words the screen opens, listens, asks the server and speaks the answer"),
       "Top: always running, only on the phone. Bottom: the conversation.", "Click a tag to see its code.")
 slide("one-mic", "Idea: one microphone, shared by two", dia({
     "a": (0, 60, 420, 130, "**The small model**\nhas the microphone", "green"), "b": (654, 60, 420, 130, "**Nobody**\nhas it, for a moment", "gray"), "c": (1308, 60, 420, 130, "**The assistant**\nhas the microphone", "blue")},
@@ -212,7 +212,7 @@ slide("one-mic", "Idea: one microphone, shared by two", dia({
     [(0, 270, 820, "**Two parts of the app need it:** the small model, and the speech recognition that understands my sentence. Android gives it to only one of them at a time."),
      (908, 270, 820, "**So they take turns.** The model stops, waits until the microphone is really free, and only then opens the screen. The screen waits another quarter of a second."),
      (0, 480, 820, "**And back again:** when the conversation is over, the screen says so, and the model starts to listen again."),
-     (908, 480, 820, "**What if the app crashes in between?** Then nobody would give the microphone back, and “Okay DayPilot” would be dead without a word."),
+     (908, 480, 820, "**What if the app crashes in between?** Then nobody would give the microphone back, and “Okay DayGoof” would be dead without a word."),
      (0, 670, 1728, "**So there is a time limit.** If nobody has given it back after 90 seconds, the model takes it. Borrowing something only for a limited time is called a **lease**, and large systems use it everywhere.")]),
     "Whoever borrows something in a system may crash before giving it back. So plan for that.")
 file_slide("f-wake")

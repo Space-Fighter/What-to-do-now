@@ -1,4 +1,4 @@
-# DayPilot server
+# DayGoof server
 
 Python: FastAPI for the phone (`/v1`), the MCP SDK for Claude (`/mcp`), SQLAlchemy and Alembic for Postgres.
 
@@ -8,14 +8,14 @@ They need an empty throwaway Postgres database with the extension `pgvector`. **
 
     pip install -r requirements-dev.txt
     export EMBED_MODEL=path/to/all-MiniLM-L6-v2   # the Dockerfile shows where to download it
-    TEST_DATABASE_URL=postgresql://localhost/daypilot_test python -m pytest
+    TEST_DATABASE_URL=postgresql://localhost/daygoof_test python -m pytest
 
 ## Run the evals
 
 The evals ask the real Claude 63 things and check the plan afterwards. They use my Claude plan, so I start them by hand. Results: [evals/RESULTS.md](evals/RESULTS.md).
 
-    EVAL_DATABASE_URL=postgresql://localhost/daypilot_eval python -m evals.run
-    EVAL_DATABASE_URL=postgresql://localhost/daypilot_eval python -m evals.search   # needs no Claude
+    EVAL_DATABASE_URL=postgresql://localhost/daygoof_eval python -m evals.run
+    EVAL_DATABASE_URL=postgresql://localhost/daygoof_eval python -m evals.search   # needs no Claude
 
 ## Run it on my own PC
 

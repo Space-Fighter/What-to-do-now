@@ -1,6 +1,6 @@
 from kinds import *
 
-chapter(7, "ch-memory", "Memory and search", "How DayPilot remembers me: a few facts that are always there, and a searchable store for everything else. With the maths of embeddings, and how two searches are joined.")
+chapter(7, "ch-memory", "Memory and search", "How DayGoof remembers me: a few facts that are always there, and a searchable store for everything else. With the maths of embeddings, and how two searches are joined.")
 
 slide("d-memory", "The memory on one page", picture("memory", 96, 134, 1728, 860, "Facts and fixed times are always loaded, longer texts are cut, turned into numbers and searched"),
       "Few things are always in the prompt. Everything else waits in the database until a search finds it.",
@@ -83,7 +83,7 @@ params("p-pgvector", "The type and the function: Vector and cosine_distance()", 
         ["order_by(distance)", "The nearest first.", "A column or a calculation."],
         ["limit(20)", "At most 20 results.", "A whole number."]],
        "**In SQL,** the sign for this distance is `<=>`.")
-params("p-faiss", "FAISS: the other well-known way", "**Not in DayPilot.** FAISS is a library from Meta that finds the nearest lists very fast. This shows what the same search looks like there, so you can compare it with pgvector.",
+params("p-faiss", "FAISS: the other well-known way", "**Not in DayGoof.** FAISS is a library from Meta that finds the nearest lists very fast. This shows what the same search looks like there, so you can compare it with pgvector.",
        "faiss.normalize_L2(vectors)\nindex = faiss.IndexFlatIP(384)\nindex.add(vectors)\nscores, ids = index.search(question, 5)",
        [["d (the 384)", "The number of dimensions: how many numbers each text has. FAISS needs it first, because every row must have the same length.", "A whole number. It must equal the size your embedding model produces, or add() fails."],
         ["IndexFlatIP", "The kind of index. Flat means it compares with every text. IP (inner product) is the “multiply in pairs and add” step.", "The number d. IndexFlatL2 is the version that measures distance instead."],

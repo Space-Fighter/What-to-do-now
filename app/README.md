@@ -1,6 +1,6 @@
-# DayPilot app
+# DayGoof app
 
-One app for iPhone and Android: React Native, Expo and TypeScript. The ringing is in `modules/daypilot-alarm`, in Kotlin and Swift.
+One app for iPhone and Android: React Native, Expo and TypeScript. The ringing is in `modules/daygoof-alarm`, in Kotlin and Swift.
 
 ## Where things are
 
@@ -10,8 +10,8 @@ One app for iPhone and Android: React Native, Expo and TypeScript. The ringing i
 | `src/Glass.tsx` | The liquid glass and its rainbow edges (chroma) |
 | `src/assistant.ts`, `ears.ts`, `voice.ts` | The conversation, my speech to text, and the spoken answers |
 | `frontend-controls.json` | All numbers and colours of the look. More `chroma` gives stronger rainbow edges |
-| `modules/daypilot-alarm/` | The ringing |
-| `modules/daypilot-wake/` | "Okay DayPilot" (Android only) |
+| `modules/daygoof-alarm/` | The ringing |
+| `modules/daygoof-wake/` | "Okay DayGoof" (Android only) |
 
 ## Check the code
 

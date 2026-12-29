@@ -66,7 +66,7 @@
   "name": "POST /v1/chat",
   "door": "phone",
   "does": "Takes one message to the assistant and answers with a stream: what it is doing, then the words of the answer, then the end.",
-  "caller": "The Talk screen, once the new app screens are built. Until then I test it with a small program.",
+  "caller": "The Talk screen, and the screen that opens after “Okay DayGoof”.",
   "tables": "It adds two rows to messages (mine and the answer) and one to traces. The tools it uses change schedules, blocks and the memory tables.",
   "path": [
    "require_token() checks the device key, and a limit allows 10 messages a minute.",
@@ -108,8 +108,8 @@
  {
   "name": "GET /v1/memory",
   "door": "phone",
-  "does": "Shows everything that DayPilot remembers about me, so I can check it.",
-  "caller": "The Memory screen, once the new app screens are built.",
+  "does": "Shows everything that DayGoof remembers about me, so I can check it.",
+  "caller": "The card “What DayGoof remembers” in Settings.",
   "tables": "It reads facts, commitments and documents. It changes nothing.",
   "path": [
    "src/main.py receives the request.",
@@ -129,8 +129,8 @@
  {
   "name": "DELETE /v1/memory/{id}",
   "door": "phone",
-  "does": "Makes DayPilot forget one fact, one fixed time or one text.",
-  "caller": "The Memory screen, when I press the delete button.",
+  "does": "Makes DayGoof forget one fact, one fixed time or one text.",
+  "caller": "The card “What DayGoof remembers” in Settings, when I press the delete button.",
   "tables": "It fills in replaced_at in facts, or deleted_at in commitments or documents.",
   "path": [
    "src/main.py receives the id from the address.",
@@ -500,7 +500,7 @@
    "Claude Code runs the agent loop and calls our tools at /mcp.",
    "The server reads each line as it arrives."
   ],
-  "send": "{ \"model\": \"haiku\", \"effort\": \"low\", \"max_steps\": 8,\n  \"seconds\": 45, \"system\": \"You are DayPilot...\",\n  \"prompt\": \"<context>...\", \"key\": \"turn_...\" }",
+  "send": "{ \"model\": \"haiku\", \"effort\": \"low\", \"max_steps\": 8,\n  \"seconds\": 45, \"system\": \"You are DayGoof...\",\n  \"prompt\": \"<context>...\", \"key\": \"turn_...\" }",
   "back": "{\"type\": \"stream_event\", ...}\n{\"type\": \"result\", \"result\": \"Done. LeetCode...\", ...}\n\n401  wrong runner key",
   "says": "It compares the keys with a function that always takes the same time. So nobody can guess a key letter by letter by measuring how long a refusal takes.",
   "tag": "S20",

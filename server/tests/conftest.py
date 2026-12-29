@@ -29,7 +29,7 @@ def world():
     me = asyncio.run(create_tokens("Sam", "Asia/Kolkata"))
     other = asyncio.run(create_tokens("Someone else", "Europe/Paris"))
     # The real address, because the MCP library may refuse hosts it doesn't know.
-    with TestClient(main.app, base_url="https://daypilot.example.org") as http:
+    with TestClient(main.app, base_url="https://daygoof.example.org") as http:
         yield http, me, other
 
 

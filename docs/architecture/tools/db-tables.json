@@ -5,7 +5,7 @@
   "tags": [
    "S1"
   ],
-  "about": "One row for each person who uses DayPilot. Today that is only me.",
+  "about": "One row for each person who uses DayGoof. Today that is only me.",
   "purpose": "It stores who the people are. Every plan, key and note has to belong to somebody, and this is the table they point to.",
   "links": [
    [
@@ -204,7 +204,7 @@
    [
     "category",
     "text",
-    "The type of work, picked from a fixed list. It lets DayPilot count how much of each type I finished.",
+    "The type of work, picked from a fixed list. It lets DayGoof count how much of each type I finished.",
     "leetcode"
    ],
    [

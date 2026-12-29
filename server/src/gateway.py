@@ -57,7 +57,7 @@ def read(event: dict):
     match event:
         case {"type": "stream_event", "event": {"type": "content_block_start", "content_block": {"type": "tool_use", "name": name}}}:
             yield "restart", None
-            yield "tool", name.removeprefix("mcp__daypilot__")
+            yield "tool", name.removeprefix("mcp__daygoof__")
         case {"type": "stream_event", "event": {"type": "content_block_delta", "delta": {"type": "text_delta", "text": text}}}:
             yield "text", text
         case {"type": "result"}:

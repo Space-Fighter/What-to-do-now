@@ -1,4 +1,4 @@
-# DayPilot architecture
+# DayGoof architecture
 
 - **The slides:** https://claude.ai/artifact/FyaEFEiDGT3XJu2rwMRS2n (private to the owner)
 - **The short written version:** [ARCHITECTURE.md](ARCHITECTURE.md)
@@ -17,7 +17,7 @@
 | The assistant | [excalidraw](assistant.excalidraw) | [png](assistant.png) |
 | Step by step: I ask the assistant | [excalidraw](sequence-chat.excalidraw) | [png](sequence-chat.png) |
 | The memory | [excalidraw](memory.excalidraw) | [png](memory.png) |
-| “Okay DayPilot” | [excalidraw](okay-daypilot.excalidraw) | [png](okay-daypilot.png) |
+| “Okay DayGoof” | [excalidraw](okay-daygoof.excalidraw) | [png](okay-daygoof.png) |
 | The timer and the alarm | [excalidraw](timer.excalidraw) | [png](timer.png) |
 | The glass | [excalidraw](glass.excalidraw) | [png](glass.png) |
 | Step by step: I change my plan | [excalidraw](sequence-plan-update.excalidraw) | [png](sequence-plan-update.png) |

@@ -31,7 +31,7 @@ slide("ring-vs-notification", "A ring is not a notification", '<div class="cols"
      (0, 660, 1728, "**The one exception:** iPhones older than iOS 26 don’t let any app ring like the Clock app. There we play long sounds one after another. The slide [[d-alarm-iphone|The ring on iPhone]] shows it.")]),
     "This table is the requirement. Everything in this chapter exists to meet it.")
 slide("handover", "Idea: who keeps the time while the app is closed?", dia({
-    "app": (0, 60, 400, 130, "**DayPilot**\n“wake me at 09:00”", "blue"), "os": (680, 60, 400, 130, "**The phone’s system**\nalways running", "green"), "app2": (1328, 60, 400, 130, "**The ring**\nstarts", "coral")},
+    "app": (0, 60, 400, 130, "**DayGoof**\n“wake me at 09:00”", "blue"), "os": (680, 60, 400, 130, "**The phone’s system**\nalways running", "green"), "app2": (1328, 60, 400, 130, "**The ring**\nstarts", "coral")},
     [("app", "r", "os", "l", "hand over"), ("os", "r", "app2", "l", "at 09:00")],
     [(420, 210, 900, "Between these two moments, our app may be completely closed.", "gray"),
      (0, 330, 820, "**The wrong way:** keep the app open and look at the clock every second. In JavaScript that is `setInterval`. It drains the battery, and the phone stops such apps within minutes."),

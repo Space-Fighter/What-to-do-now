@@ -4,7 +4,7 @@ Read this first when continuing the work. Don't redo finished parts.
 
 ## The task
 
-1. Explain the whole DayPilot project in a Claude deck: system design, AI system design, every table and column, every endpoint, file and function, with the ideas and drawings before the code.
+1. Explain the whole DayGoof project in a Claude deck: system design, AI system design, every table and column, every endpoint, file and function, with the ideas and drawings before the code.
 2. Build the project: a Python server, and one app for iPhone and Android.
 
 Deck: https://claude.ai/artifact/FyaEFEiDGT3XJu2rwMRS2n
@@ -35,7 +35,7 @@ Deck: https://claude.ai/artifact/FyaEFEiDGT3XJu2rwMRS2n
 - [x] ARCHITECTURE.md and the READMEs rewritten; deck checked in the real viewer.
 - [x] App screens checked in a browser with made-up tasks. They are on a slide (161 slides now).
 - [x] Kotlin compiles against the Android 16 system classes, with stand-ins for androidx and Expo.
-- [x] Full Android build works (APK for arm64 phones, 33 MB, saved in the scratchpad as `DayPilot.apk`; steps: `gradlew assembleRelease` with JDK 17, Android SDK 37, NDK 27.1).
+- [x] Full Android build works (APK for arm64 phones, 33 MB, saved in the scratchpad as `DayGoof.apk`; steps: `gradlew assembleRelease` with JDK 17, Android SDK 37, NDK 27.1).
 - [x] Emulator (Android 14): the test alarm rang on time with the screen off, on the alarm volume, and kept ringing. That image has no real lock screen, voice engine or drawing, so those need a phone.
 - [x] Emulator: Done stops it, it rings when the app is closed, and it rings after a restart.
 - [x] Reminders and the scheduled task cancelled, test Postgres and emulator stopped.
@@ -58,12 +58,13 @@ Review and plan: [docs/architecture/PLAN-V2.md](docs/architecture/PLAN-V2.md). F
 - [x] Architecture reviewed, plan written, speed of the main idea measured.
 - [x] Skill `project-explainer`: the owner's rules for slides and diagrams.
 - [x] Look of the prototype approved: https://claude.ai/artifact/58abZ5BBrvZzUvGzirqCDy
-- [x] Prototype: Talk screen, and "Okay DayPilot" on the lock screen.
+- [x] Prototype: Talk screen, and "Okay DayGoof" on the lock screen.
 - [x] Steps 1 to 6: 48 server tests, 3 runner tests, 63 of 63 evals.
 - [x] Step 9 for these steps: deck with 248 slides, new drawings, ARCHITECTURE.md.
-- [x] Step 7: the new app (glass with chroma, Talk, sounds, voices, dark mode, "Okay DayPilot", sample day). APK: `downloads/DayPilot.apk`.
-- [x] The deck's chapter about the phone shows the new app: 273 slides (version 1798532486-134f), new drawing “Okay DayPilot”.
+- [x] Step 7: the new app (glass with chroma, Talk, sounds, voices, dark mode, "Okay DayGoof", sample day). APK: `downloads/DayGoof.apk`.
+- [x] The deck's chapter about the phone shows the new app: 273 slides (version 1798532486-134f), new drawing “Okay DayGoof”.
 - [x] Slides and drawings for the timer and for the glass: 278 slides, 19 drawings.
+- [x] Project renamed from its first name to **DayGoof**: app, server, slides, drawings, wake phrase "Okay DayGoof". Own mascot and icon, drawn by `docs/logo/make.py`. App version 2.1.0.
 - [ ] Step 8 needs the owner's Firebase and Oracle accounts.
 
 The owner doesn't want a simplified version: good system design and AI system design, low cost, low latency. Read the docs before making claims.

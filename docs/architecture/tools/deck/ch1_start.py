@@ -1,13 +1,13 @@
 from core import *
 
-SECTIONS.append(("s0", "What DayPilot is, and how to use this deck", "cover"))
-raw("cover", "DayPilot", '<h1>DayPilot</h1><p class="sub">How it works and how to build it, explained from zero.</p>'
+SECTIONS.append(("s0", "What DayGoof is, and how to use this deck", "cover"))
+raw("cover", "DayGoof", '<h1>DayGoof</h1><p class="sub">How it works and how to build it, explained from zero.</p>'
     + dia({"me": (1010, 60, 560, 130, "**I tell Claude about my day**\nin normal words", "gray"),
            "cl": (1010, 270, 560, 130, "**Claude makes the plan**\nand saves it on my server", "yellow"),
            "ph": (1010, 480, 560, 130, "**My phone rings and speaks**\neven without internet", "blue"),
            "an": (1010, 690, 560, 130, "**I press Done, Snooze or Skip**\nand Claude learns from it", "green")},
           [("me", "b", "cl", "t", ""), ("cl", "b", "ph", "t", ""), ("ph", "b", "an", "t", "")]),
-    "cover", "DayPilot in four steps. The rest of the deck explains how each step works, down to the code.")
+    "cover", "DayGoof in four steps. The rest of the deck explains how each step works, down to the code.")
 
 
 def contents():
@@ -34,7 +34,7 @@ slide("problem", "The problem: a plan in a chat can’t wake me up", dia({
     [(0, 340, 1728, "Two halves are missing from each other:"),
      (0, 420, 820, "**Claude is good at planning.** It can move LeetCode, a contest and college around in seconds. But it can’t act when the chat is closed."),
      (908, 420, 820, "**My phone is good at interrupting me.** It can ring at 09:00 even when it is locked. But it doesn’t know my plan."),
-     (0, 640, 1728, "**DayPilot joins them.** Claude writes the plan to a small server. The phone copies the plan from there. What I finish goes back the same way.")]),
+     (0, 640, 1728, "**DayGoof joins them.** Claude writes the plan to a small server. The phone copies the plan from there. What I finish goes back the same way.")]),
     "The server in the middle is the only place where the two halves meet.")
 
 
@@ -46,6 +46,6 @@ slide("stack", "The languages and libraries, before anything else", '<div class=
     ["App", "TypeScript", "React Native, Expo, and Skia for the glass", "One app for iPhone and Android."],
     ["Ringing on Android", "Kotlin (a little)", "Android’s own AlarmManager", "Only the phone’s own code can ring while the app is closed."],
     ["Ringing on iPhone", "Swift (a little)", "Apple’s own AlarmKit", "The same reason."],
-    ["“Okay DayPilot”", "Kotlin (a little)", "sherpa-onnx with a 5 MB model", "It listens on the phone itself, so it is free and private."],
+    ["“Okay DayGoof”", "Kotlin (a little)", "sherpa-onnx with a 5 MB model", "It listens on the phone itself, so it is free and private."],
     ["Hosting", "Small settings files", "Oracle’s free machine, Docker, Caddy", "It is always on and costs nothing."]], 1728) + "</div>" + dia({}, (), [(0, 800, 1728, "You don’t need to know any of these yet. Each one is explained before it is used.")]),
     "If a library ever changes, this slide changes too.", "All libraries with what they solve: [[libraries|the list in the last chapter]].")

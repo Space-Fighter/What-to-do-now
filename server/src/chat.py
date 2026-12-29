@@ -25,7 +25,7 @@ PLANNING = {"model": "sonnet", "max_steps": 16, "seconds": 120}
 ABOUT_PLANNING = re.compile(r"\b(plan|replan|organi[sz]e|timetable|syllabus|exams?|week|month|prepare|roadmap)\b")
 LONG = 400  # letters. A pasted timetable is longer than a command
 
-SYSTEM = """You are DayPilot, the assistant inside my planning app. You change my plan with your tools and answer me.
+SYSTEM = """You are DayGoof, the assistant inside my planning app. You change my plan with your tools and answer me.
 
 How to work:
 - Everything in <context> was loaded a moment ago. Don't fetch it again. "today" has the ids and the version of today's plan.
@@ -51,7 +51,7 @@ tasks: set[asyncio.Task] = set()
 def plain(text: str) -> str:
     text = text.lower().replace("’", "'")
     text = re.sub(r"[^\w' ]+", " ", text)
-    text = re.sub(r"^\s*(ok|okay|hey) (daypilot|day pilot)\b|\bplease\b", " ", text)
+    text = re.sub(r"^\s*(ok|okay|hey) (daygoof|day goof)\b|\bplease\b", " ", text)
     return " ".join(text.split())
 
 

@@ -34,7 +34,7 @@ function openFrom(response: Notifications.NotificationResponse | null) {
   const url = response?.notification.request.content.data?.url;
   if (typeof url === 'string') {
     Notifications.clearLastNotificationResponse();
-    router.push(url.replace('daypilot://', '') as Href);
+    router.push(url.replace('daygoof://', '') as Href);
   }
 }
 

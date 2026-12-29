@@ -577,8 +577,8 @@
    "customData": {
     "generated": true
    },
-   "text": "\"Okay DayPilot\"\nover the lock screen",
-   "originalText": "\"Okay DayPilot\"\nover the lock screen",
+   "text": "\"Okay DayGoof\"\nover the lock screen",
+   "originalText": "\"Okay DayGoof\"\nover the lock screen",
    "fontSize": 25,
    "fontFamily": 1,
    "textAlign": "center",
@@ -1698,9 +1698,9 @@
   {
    "id": "phone-app.ws:label",
    "type": "text",
-   "x": 1202.75,
+   "x": 1210.0,
    "y": 726.25,
-   "width": 304.5,
+   "width": 290.0,
    "height": 62.5,
    "angle": 0,
    "strokeColor": "#1e1e1e",
@@ -1724,8 +1724,8 @@
    "customData": {
     "generated": true
    },
-   "text": "WakeService.kt\nhears \"Okay DayPilot\"",
-   "originalText": "WakeService.kt\nhears \"Okay DayPilot\"",
+   "text": "WakeService.kt\nhears \"Okay DayGoof\"",
+   "originalText": "WakeService.kt\nhears \"Okay DayGoof\"",
    "fontSize": 25,
    "fontFamily": 1,
    "textAlign": "center",

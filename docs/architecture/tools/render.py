@@ -26,7 +26,7 @@ BROWSERS = [
 ]
 
 
-VENDOR = os.path.join(tempfile.gettempdir(), "daypilot-excalidraw")
+VENDOR = os.path.join(tempfile.gettempdir(), "daygoof-excalidraw")
 PACKAGES = {"react": "react/-/react-18.3.1.tgz", "react-dom": "react-dom/-/react-dom-18.3.1.tgz",
             "excalidraw": "@excalidraw/excalidraw/-/excalidraw-0.17.6.tgz"}
 

@@ -5,7 +5,7 @@ chapter(10, "ch-build", "Running it", "What is finished, how the server gets ont
 slide("order", "What is finished, and what comes next", '<div class="cols">' + table([("Step", 440, "yellow"), ("Where we are", 700, ""), ("What is still missing", 588, "")], [
     ["1. The server", "Written. 48 tests pass, with a real Postgres and a real MCP client. They also run on GitHub after each change. The whole server starts in Docker.", "It hasn’t run on your PC or on the Oracle machine yet."],
     ["2. The assistant and its memory", "Written. With the real Claude, 63 of 63 test cases gave the right plan. The search finds the right piece in 95 of 100 cases.", "A try from the app on your phone. The speed on the Oracle machine."],
-    ["3. The app’s screens and sync", "Written: the glass design, Talk, and “Okay DayPilot”. 18 tests pass. It runs in an Android 14 emulator, and the finished app is on GitHub.", "Your phone and your voice. The iPhone version."],
+    ["3. The app’s screens and sync", "Written: the glass design, Talk, and “Okay DayGoof”. 18 tests pass. It runs in an Android 14 emulator, and the finished app is on GitHub.", "Your phone and your voice. The iPhone version."],
     ["4. The ring on Android (Kotlin)", "It rang in an Android 14 emulator: screen off, app closed, no internet, two alarms close together, and after a restart.", "The voice and the locked screen need a real phone."],
     ["5. The ring on iPhone (Swift)", "Written, but not compiled. That needs Apple’s tools, which Expo has in the cloud.", "An Apple developer account ($99 a year), then a first build."],
     ["6. Everything together", "It works on my computer: a real MCP client saved a plan, the emulator rang, and the press reached the database.", "The same with your own Claude, your phone and the Oracle machine."]], 1728) + "</div>",
@@ -39,10 +39,10 @@ slide("connect", "Connecting Claude to the server", cols(
     col(1000, sec("Six steps", ["Open Claude in the browser, then **Settings**, then **Connectors**.", "Press **Add**, then **Add custom connector**.", "Paste the address, with /mcp at the end: `https://your-name.duckdns.org/mcp`", "Choose **API key** and paste the agent key.", "Save. Claude now asks the server which tools it has.", "Test it: “Plan my evening: LeetCode at 7, Striver’s sheet at 8.”"], "yellow", first=True, numbered=True)),
     col(684, sec("What happens behind step 5", "Claude sends `tools/list` to /mcp. The server answers with 17 names, descriptions and schemas. From then on, Claude can use them in the agent loop.", "teal", first=True),
         sec("If the key must change", "Claude doesn’t let you edit the key of a saved connector. Remove it and add it again.", "coral"),
-        sec("The free plan", "Claude’s free plan allows one custom connector. DayPilot needs exactly one.", "green"))),
+        sec("The free plan", "Claude’s free plan allows one custom connector. DayGoof needs exactly one.", "green"))),
     "Claude changes its menus from time to time, so a name may differ slightly. The direct page is claude.ai/customize/connectors.")
 slide("install", "Getting the app onto your phone", cols(
-    col(842, sec("Android: ready to install", ["On the phone, open our repository on GitHub, branch **main-qs4tsk**, folder **downloads**, and download **DayPilot.apk** (39 MB).", "Open the file. The phone asks you to allow it, because it doesn’t come from the Play Store.", "Open DayPilot and fix every red card on **Today**.", "Tap **Try a sample day**, or open **Settings** and ring a test alarm. Lock the phone and wait."], "green", first=True, numbered=True),
+    col(842, sec("Android: ready to install", ["On the phone, open our repository on GitHub, branch **main-qs4tsk**, folder **downloads**, and download **DayGoof.apk** (39 MB).", "Open the file. The phone asks you to allow it, because it doesn’t come from the Play Store.", "Open DayGoof and fix every red card on **Today**.", "Tap **Try a sample day**, or open **Settings** and ring a test alarm. Lock the phone and wait."], "green", first=True, numbered=True),
         sec("With your server", "Open **Settings**, then **Server**, and enter the address and the **device key**. Without a server, alarms and the sample day work, but the chat doesn’t.", "yellow")),
     col(842, sec("Building it yourself, for example for iPhone", [], "blue", first=True),
         code([(1, "cd app && npm install"), (2, "npx eas-cli login"), (3, "npx eas-cli build --profile phone \\"), (None, "  --platform ios")], 842),
@@ -71,12 +71,12 @@ slide("libraries", "Every library on one page", '<div class="cols">' + table([("
     ["expo-sqlite", "A small database inside the app", "[[p-sqlite|getAllAsync()]]", "Phone"],
     ["expo-background-task", "Syncs while the app is closed", "[[p-background|registerTaskAsync()]]", "Phone"],
     ["expo-speech, expo-speech-recognition", "Turn text into a voice, and my voice into text", "[[p-speech|speak()]], [[p-ears|start()]]", "Phone"],
-    ["sherpa-onnx", "Hears “Okay DayPilot” without internet", "[[p-kws|KeywordSpotter]]", "Phone"],
+    ["sherpa-onnx", "Hears “Okay DayGoof” without internet", "[[p-kws|KeywordSpotter]]", "Phone"],
     ["React Native Skia", "Bends the photo behind the glass", "[[p-shader|RuntimeEffect]]", "Phone"],
     ["AlarmManager, AlarmKit", "Ring at the exact time", "[[p-alarm|Android]], [[p-alarmkit|iPhone]]", "Part of the phone"]], 1728) + "</div>",
     "Smaller ones: expo-secure-store keeps my key encrypted, expo-router connects the screens, expo-notifications opens the alarm on older iPhones.")
 slide("quiz", "Can you answer these?", cards([
-    ("1. The loop", "Who runs the agent loop, and why does DayPilot need no paid API key?\n[[claude-code|Look it up]]", "yellow"),
+    ("1. The loop", "Who runs the agent loop, and why does DayGoof need no paid API key?\n[[claude-code|Look it up]]", "yellow"),
     ("2. The lost reply", "The server saved my press, but the reply got lost. Why isn’t it counted twice?\n[[outbox|Look it up]]", "blue"),
     ("3. The two searches", "Why do we search by meaning and by words, and how do we join the two?\n[[rrf|Look it up]]", "orange"),
     ("4. The closed app", "My app is closed at 09:00. Who makes the phone ring?\n[[handover|Look it up]]", "green"),

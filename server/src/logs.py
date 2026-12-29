@@ -16,7 +16,7 @@ class AsJson(logging.Formatter):
         return json.dumps(line, default=str)
 
 
-log = logging.getLogger("daypilot")
+log = logging.getLogger("daygoof")
 log.setLevel(logging.INFO)
 log.propagate = False
 _out = logging.StreamHandler()

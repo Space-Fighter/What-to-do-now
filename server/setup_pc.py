@@ -1,4 +1,4 @@
-"""Sets up the DayPilot server on my own PC: Windows, Mac or Linux.
+"""Sets up the DayGoof server on my own PC: Windows, Mac or Linux.
 
     python setup_pc.py "Sam" Asia/Kolkata
 
@@ -92,7 +92,7 @@ def wait_until_ready():
 
 def make_keys(name, timezone):
     """Makes my two keys, but only the first time."""
-    users = ask("docker", "compose", "exec", "-T", "db", "psql", "-U", "daypilot", "-tAc", "select count(*) from users")
+    users = ask("docker", "compose", "exec", "-T", "db", "psql", "-U", "daygoof", "-tAc", "select count(*) from users")
     if users is None:
         sys.exit("\nThe database doesn't answer. Run 'docker compose logs db' and show it to Claude.")
     if users != "0":

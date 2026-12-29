@@ -1,4 +1,4 @@
-"""DayPilot architecture diagrams (Excalidraw). Source of truth for all the boards.
+"""DayGoof architecture diagrams (Excalidraw). Source of truth for all the boards.
 
 Regenerate:  python docs/architecture/diagrams.py
 Export PNGs: python docs/architecture/tools/render.py
@@ -27,8 +27,8 @@ def board(name, title, w, h, subtitle):
 
 
 # ------------------------------------------------------------------ 1
-S, frame, OUT = board("system-overview", "DayPilot: system overview", 1640, 960,
-                      "I talk to Claude, in its own app or inside DayPilot. The plan lands on my server. My phone copies it and rings.")
+S, frame, OUT = board("system-overview", "DayGoof: system overview", 1640, 960,
+                      "I talk to Claude, in its own app or inside DayGoof. The plan lands on my server. My phone copies it and rings.")
 with frame:
     S.box("me", 30, 250, 170, 130, "Me", "gray", shape="ellipse", size=30)
     S.box("claude", 300, 225, 280, 180, "Claude's own app\nor claude.ai", "yellow", size=B)
@@ -119,7 +119,7 @@ with frame:
     S.box("hist", 60, 330, 330, 105, "History, Settings\nstreak, sounds, voice", "blue", size=B)
     S.box("al", 60, 455, 330, 105, "Alarm screen\nDone, Snooze, Skip", "pink", size=B)
     S.box("talk", 60, 580, 330, 105, "Talk\nthe chat", "blue", size=B)
-    S.box("wake", 60, 705, 330, 105, "\"Okay DayPilot\"\nover the lock screen", "pink", size=B)
+    S.box("wake", 60, 705, 330, 105, "\"Okay DayGoof\"\nover the lock screen", "pink", size=B)
     S.zone("data", 560, 180, 400, 655, "The plan", "orange")
     S.cylinder("db", 590, 205, 340, 170, "database.ts\nits own copy\nof the plan", "orange", size=B)
     S.box("sync", 590, 435, 340, 105, "sync.ts\nkeeps it up to date", "green", size=B)
@@ -131,7 +131,7 @@ with frame:
     S.box("kt", 1130, 475, 210, 105, "Android\nKotlin", "red", size=B)
     S.box("sw", 1370, 475, 210, 105, "iPhone\nSwift", "red", size=B)
     S.zone("lis", 1100, 680, 510, 155, "The listening (Android)", "green")
-    S.box("ws", 1130, 705, 450, 105, "WakeService.kt\nhears \"Okay DayPilot\"", "green", size=B)
+    S.box("ws", 1130, 705, 450, 105, "WakeService.kt\nhears \"Okay DayGoof\"", "green", size=B)
     S.arrow("today", "db", "", via=[(490, 257)])
     S.arrow("hist", "db", "", via=[(490, 382), (490, 320)])
     S.arrow("al", "sync", "", via=[(490, 507)])
@@ -189,13 +189,13 @@ S.save(OUT)
 
 # ------------------------------------------------------------------ 5
 S, frame, OUT = board("alarm-on-time", "How it rings at exactly 09:00", 1640, 960,
-                      "Read from left to right. DayPilot isn't running between 08:05 and 09:00. The phone keeps the time for it.")
+                      "Read from left to right. DayGoof isn't running between 08:05 and 09:00. The phone keeps the time for it.")
 with frame:
     S.box("t1", 30, 170, 360, 80, "08:05  sync", "blue", size=28)
     S.box("t2", 430, 170, 780, 80, "08:05 to 09:00  screen black, app closed", "gray", size=28)
     S.box("t3", 1250, 170, 360, 80, "09:00  ring!", "red", size=28)
 
-    S.box("js", 30, 330, 360, 170, "DayPilot\ngives the phone a time\nand a sentence", "blue", size=B)
+    S.box("js", 30, 330, 360, 170, "DayGoof\ngives the phone a time\nand a sentence", "blue", size=B)
     S.box("os", 430, 330, 380, 170, "The phone's system\nwrites down 09:00\nand never sleeps", "green", size=B)
     S.box("chip", 850, 330, 360, 170, "The clock chip\ncounts, using almost\nno battery", "gray", size=B)
     S.box("wake", 1250, 330, 360, 170, "The chip wakes\nthe phone, and the\nsystem starts the ring", "red", size=B)
@@ -248,13 +248,13 @@ S, frame, OUT = board("alarm-iphone", "The ring on iPhone", 1640, 960,
                       "Apple decides what an app may do. From iOS 26 on there are real alarms. Before that, there are only sounds in a row.")
 with frame:
     S.zone("new", 30, 190, 770, 610, "iOS 26 or newer: AlarmKit", "green")
-    S.box("n1", 60, 225, 710, 110, "DayPilot gives Apple's AlarmKit the time", "blue", size=B)
+    S.box("n1", 60, 225, 710, 110, "DayGoof gives Apple's AlarmKit the time", "blue", size=B)
     S.box("n2", 60, 395, 710, 130, "iPhone rings by itself, like the Clock app,\nalso in silent mode, until I press a button", "red", size=B)
-    S.box("n3", 60, 585, 710, 130, "The button opens DayPilot,\nwhich speaks and shows Done, Snooze, Skip", "pink", size=B)
+    S.box("n3", 60, 585, 710, 130, "The button opens DayGoof,\nwhich speaks and shows Done, Snooze, Skip", "pink", size=B)
     S.arrow("n1", "n2", "")
     S.arrow("n2", "n3", "")
     S.zone("old", 840, 190, 770, 610, "Older than iOS 26: sounds in a row", "yellow")
-    S.box("o1", 870, 225, 710, 90, "DayPilot plans five sounds for each task", "blue", size=B)
+    S.box("o1", 870, 225, 710, 90, "DayGoof plans five sounds for each task", "blue", size=B)
     for i, (t, words, c) in enumerate([("0 s", "ring", "red"), ("9 s", "voice", "blue"), ("20 s", "ring", "red"), ("50 s", "voice", "blue"), ("61 s", "ring", "red")]):
         S.box(f"q{i}", 870 + i * 144, 405, 134, 120, f"{t}\n{words}", c, size=B)
     S.arrow("o1", "q2", "")
@@ -297,7 +297,7 @@ S, frame, OUT = board("sequence-alarm-fires", "Sequence: an alarm rings", 1640, 
                       "Steps 1 to 5 need no internet. The answer waits on the phone until the server confirms it.")
 with frame:
     x = {}
-    for key, left, label, color in [("an", 30, "The phone", "gray"), ("ap", 370, "DayPilot", "blue"),
+    for key, left, label, color in [("an", 30, "The phone", "gray"), ("ap", 370, "DayGoof", "blue"),
                                     ("me", 710, "Me", "pink"), ("sv", 1050, "Server", "cyan"),
                                     ("cl", 1390, "Claude", "yellow")]:
         x[key] = S.lifeline(key, left, 130, 220, 655, label, color)
@@ -323,7 +323,7 @@ with frame:
     S.zone("o", 470, 180, 760, 650, "Oracle machine (Linux)", "gray")
     S.zone("d", 500, 235, 700, 570, "Docker", "cyan")
     S.box("ca", 530, 340, 270, 200, "Caddy\nopens the locked\ndoor (HTTPS)", "green", size=B)
-    S.box("ap", 900, 340, 270, 200, "DayPilot\nour Python\nserver", "cyan", size=B)
+    S.box("ap", 900, 340, 270, 200, "DayGoof\nour Python\nserver", "cyan", size=B)
     S.box("ru", 900, 620, 270, 160, "Runner\nholds my Claude\nsign-in", "yellow", size=B)
     S.cylinder("pg", 1370, 330, 240, 220, "Neon\nPostgres", "orange", size=28)
     S.box("an", 1370, 635, 240, 130, "Claude models\nat Anthropic", "yellow", size=B)
@@ -353,7 +353,7 @@ with frame:
              ("commitments", "a fixed time", "orange", 480, 660), ("documents", "a longer text", "orange", 920, 660), ("chunks", "a piece of it", "orange", 1350, 660)]
     for name, words, color, x, y in cells:
         S.box("m-" + name, x, y, 250, 110, f"{name}\n{words}", color, size=B)
-    S.zone("mz", 30, 610, 1580, 185, "What DayPilot remembers about me", "green")
+    S.zone("mz", 30, 610, 1580, 185, "What DayGoof remembers about me", "green")
     for one, many, words in [("users", "schedules", "has many"), ("schedules", "blocks", "has many"), ("blocks", "progress_log", "has many"), ("users", "api_tokens", "has many"),
                              ("schedules", "plan_changes", "has many"), ("messages", "plan_changes", "makes"), ("messages", "traces", "has one"), ("documents", "chunks", "has many")]:
         S.arrow("m-" + one, "m-" + many, words, size=F)
@@ -364,7 +364,7 @@ with frame:
 S.save(OUT)
 
 S, frame, OUT = board("data-model-memory", "Database: memory and chat", 1640, 3591,
-                      "Every column of the six tables for what DayPilot remembers and what we say to each other.")
+                      "Every column of the six tables for what DayGoof remembers and what we say to each other.")
 with frame:
     y = 150
     for t in TABLES[6:]:
@@ -402,7 +402,7 @@ with frame:
          "Claude must pick one of seven words, such\nas leetcode or college.\n\n"
          "Without it, we could end up with\n\"LeetCode\", \"leetcode\" and \"LC\" counted as\nthree different types of work.", "green"),
         ("9. Rows know which person they belong to",
-         "Only I use DayPilot now, but every plan\nalready says whose it is.\n\n"
+         "Only I use DayGoof now, but every plan\nalready says whose it is.\n\n"
          "Without it, adding a second person would\nmean changing every table and every\nquestion we ask the database.", "green"),
         ("10. A copy is kept before each change",
          "Before a day changes, all its tasks are\ncopied into one row of plan_changes.\n\n"
@@ -482,7 +482,7 @@ S.save(OUT)
 
 
 # ------------------------------------------------------------------ 15
-S, frame, OUT = board("memory", "What DayPilot remembers, and how it finds it", 1640, 960,
+S, frame, OUT = board("memory", "What DayGoof remembers, and how it finds it", 1640, 960,
                       "Few things are always in the prompt. Everything else waits in the database until a search finds it (RAG).")
 with frame:
     S.zone("z1", 30, 180, 1580, 170, "Always loaded: no search needed", "green")
@@ -522,21 +522,21 @@ S.save(OUT)
 
 
 # ------------------------------------------------------------------ 13
-S, frame, OUT = board("okay-daypilot", "Okay DayPilot", 1640, 960,
+S, frame, OUT = board("okay-daygoof", "Okay DayGoof", 1640, 960,
                       "The upper part always runs, but only inside the phone. The lower part starts after the two words.")
 with frame:
     S.zone("z1", 30, 180, 1580, 270, "Always listening. Nothing is stored, nothing is sent", "green")
     S.box("mic", 60, 215, 290, 135, "Microphone\n16,000 numbers\na second", "gray", size=B)
     S.box("piece", 440, 215, 290, 135, "One piece\na fifth of a second", "green", size=B)
     S.box("model", 820, 215, 290, 135, "Small model, 5 MB\nwhich sounds\nwere that?", "yellow", size=B)
-    S.box("q", 1200, 215, 380, 135, "Was it\n\"Okay DayPilot\"?", "green", size=B)
+    S.box("q", 1200, 215, 380, 135, "Was it\n\"Okay DayGoof\"?", "green", size=B)
     S.arrow("mic", "piece", "")
     S.arrow("piece", "model", "")
     S.arrow("model", "q", "")
     S.arrow("q", "mic", "no: forget it, take the next piece", size=F, via=[(1290, 405), (205, 405)])
 
     S.zone("z2", 30, 580, 1580, 270, "After the two words", "pink")
-    S.box("open", 60, 610, 290, 135, "The screen lights up\nand DayPilot opens", "pink", size=B)
+    S.box("open", 60, 610, 290, 135, "The screen lights up\nand DayGoof opens", "pink", size=B)
     S.box("ears", 440, 610, 290, 135, "The phone turns\nmy words into text", "blue", size=B)
     S.box("srv", 820, 610, 290, 135, "My server and the\nAI change the plan", "cyan", size=B)
     S.box("say", 1200, 610, 380, 135, "The phone speaks\nthe answer", "pink", size=B)

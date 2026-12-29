@@ -13,7 +13,7 @@ export type Settings = {
   sound: string;         // 'phone' is the phone's own alarm sound
   theme: Mode | 'system' | null;           // null means: as in frontend-controls.json
   scene: Partial<Record<Mode, string>>;    // the photo I chose for each mode
-  wake: boolean;         // listen for "Okay DayPilot"
+  wake: boolean;         // listen for "Okay DayGoof"
   wakeCharging: boolean; // but only while charging
 };
 

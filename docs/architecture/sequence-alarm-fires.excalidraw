@@ -273,9 +273,9 @@
   {
    "id": "sequence-alarm-fires.ap:label",
    "type": "text",
-   "x": 424.32,
+   "x": 431.28,
    "y": 150.0,
-   "width": 111.35999999999999,
+   "width": 97.44,
    "height": 30.0,
    "angle": 0,
    "strokeColor": "#1e1e1e",
@@ -299,8 +299,8 @@
    "customData": {
     "generated": true
    },
-   "text": "DayPilot",
-   "originalText": "DayPilot",
+   "text": "DayGoof",
+   "originalText": "DayGoof",
    "fontSize": 24,
    "fontFamily": 1,
    "textAlign": "center",
