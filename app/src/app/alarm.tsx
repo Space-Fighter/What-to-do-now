@@ -5,7 +5,7 @@ import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
 import { BackHandler, Platform, Pressable, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { leaveIfLocked, sentenceFor, snooze, stopRinging, testBlock } from '../alarms';
+import { leaveIfLocked, sentenceFor, snooze, stopRinging, testBlock, testWasAnswered } from '../alarms';
 import { useBlock } from '../database';
 import { answer } from '../sync';
 import { Glass, Scene } from '../Glass';
@@ -38,6 +38,7 @@ export default function AlarmScreen() {
       if (action === 'snooze') await snooze(block, 10);  // first, so it can't get lost
       if (!isTest) await answer(id, action);
     }
+    if (isTest) testWasAnswered();
     router.replace('/');
     leaveIfLocked().catch(() => {});
   }

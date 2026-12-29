@@ -1,3 +1,4 @@
+import { router } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { AppState, Image, Pressable, Text, View } from 'react-native';
 import { useBlocks, type Block } from '../../database';
@@ -7,7 +8,7 @@ import { BigButton, Card, quiet, toast, words } from '../../parts';
 import { Problems } from '../../Problems';
 import { isSample, startSampleDay } from '../../sample';
 import { Screen } from '../../Screen';
-import { useSettings } from '../../settings';
+import { saveSettings, useSettings } from '../../settings';
 import { sync } from '../../sync';
 import { clock, countdown, today, when } from '../../time';
 
@@ -104,8 +105,9 @@ export default function TodayScreen() {
           <Text style={[words(colors, 17), { fontFamily: font.strong }]}>No plan for today</Text>
           <Text style={[words(colors), { color: colors.soft }]}>
             {settings.url ? 'Open Talk and tell DayGoof about your day.'
-              : 'Connect your server in Settings, or try the app with a sample day first. A sample task rings about two minutes later.'}
+              : 'Connect me to your server, or try a sample day first. A sample task rings about two minutes later.'}
           </Text>
+          {!settings.url && <BigButton text="Connect me" icon="server" onPress={async () => { await saveSettings({ welcomeStep: 4 }); router.push('/welcome'); }} />}
           {!settings.url && <BigButton text="Try a sample day" icon="alarm" onPress={startSampleDay} />}
         </Card>
       )}

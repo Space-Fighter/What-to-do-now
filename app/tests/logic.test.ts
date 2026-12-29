@@ -59,3 +59,11 @@ test('the sample day rings two minutes from now, and never passes midnight', asy
   expect(next).toMatchObject({ start: '09:32', title: 'Break' });
   for (const b of sampleDay(new Date(2030, 0, 15, 23, 40))) expect(b.start < b.end).toBe(true);
 });
+
+test('a server address is cleaned up, and must be safe', async () => {
+  const { cleanAddress } = await import('../src/address');
+  expect(cleanAddress(' DayGoof.onrender.com/connect#x ')).toBe('https://daygoof.onrender.com');
+  expect(cleanAddress('https://my-pc.tail1234.ts.net/')).toBe('https://my-pc.tail1234.ts.net');
+  expect(cleanAddress('https://daygoof.com:8443')).toBe('https://daygoof.com:8443');
+  for (const bad of ['http://daygoof.com', 'daygoof', '', 'javascript:alert(1)', 'https://a@evil.com', 'https://a b.com']) expect(cleanAddress(bad)).toBeNull();
+});

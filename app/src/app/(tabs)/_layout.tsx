@@ -1,4 +1,4 @@
-import { Tabs } from 'expo-router';
+import { Redirect, Tabs } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { Keyboard, Pressable, Text, useWindowDimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -7,6 +7,7 @@ import { Icon, type IconName } from '../../Icon';
 import { font, useLook } from '../../look';
 import { Toasts } from '../../parts';
 import { BAR, barTop } from '../../Screen';
+import { useSettings } from '../../settings';
 
 const PAGES: Record<string, { title: string; icon: IconName }> = {
   index: { title: 'Today', icon: 'clock' },
@@ -52,6 +53,8 @@ function Bar({ state, navigateToTab }: BarProps) {
 }
 
 export default function TabsLayout() {
+  const { onboarded, url } = useSettings();
+  if (!onboarded && !url) return <Redirect href="/welcome" />;
   return (
     <>
       <Tabs screenOptions={{ headerShown: false, tabBarStyle: { position: 'absolute' } }} tabBar={props => <Bar {...props} />}>

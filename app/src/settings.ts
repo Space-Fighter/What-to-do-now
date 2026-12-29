@@ -15,12 +15,15 @@ export type Settings = {
   scene: Partial<Record<Mode, string>>;    // the photo I chose for each mode
   wake: boolean;         // listen for "Okay DayGoof"
   wakeCharging: boolean; // but only while charging
+  onboarded: boolean;    // the welcome is finished, or I skipped it
+  welcomeStep: number;   // where I was in it, because fixing something leads out of the app
 };
 
 const empty: Settings = {
   url: '', key: '', etag: '', lastSync: '',
   needsNewKey: false, voice: null, rate: 1, sound: 'phone',
   theme: null, scene: {}, wake: false, wakeCharging: false,
+  onboarded: false, welcomeStep: 0,
 };
 
 // Encrypted by the phone. It must be readable while the phone is locked,

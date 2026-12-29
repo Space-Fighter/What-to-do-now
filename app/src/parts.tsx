@@ -1,6 +1,6 @@
 // Small pieces that several screens share.
 import { useEffect, useState, type ReactNode } from 'react';
-import { Pressable, Text, View, type StyleProp, type TextStyle, type ViewStyle } from 'react-native';
+import { Pressable, Text, TextInput, View, type StyleProp, type TextInputProps, type TextStyle, type ViewStyle } from 'react-native';
 import Animated, { FadeInDown, FadeOutDown } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Glass } from './Glass';
@@ -26,6 +26,18 @@ export function BigButton({ text, icon, onPress }: { text: string; icon?: IconNa
       {icon && <Icon name={icon} color={ink} />}
       <Text style={{ fontFamily: font.bold, fontSize: 16, color: ink }}>{text}</Text>
     </Pressable>
+  );
+}
+
+/** One line to type in, with its name above it. */
+export function Field({ label, ...input }: TextInputProps & { label: string }) {
+  const { colors } = useLook();
+  return (
+    <View style={{ marginTop: 10 }}>
+      <Text style={quiet(colors)}>{label}</Text>
+      <TextInput {...input} accessibilityLabel={label} autoCapitalize="none" autoCorrect={false} placeholderTextColor={colors.soft}
+        style={{ height: 48, marginTop: 4, paddingHorizontal: 12, borderWidth: 1, borderColor: colors.line, borderRadius: 10, backgroundColor: colors.row, fontFamily: font.normal, fontSize: 16, color: colors.text }} />
+    </View>
   );
 }
 

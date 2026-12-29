@@ -1,27 +1,17 @@
-import { useFocusEffect } from 'expo-router';
+import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Image, Platform, Pressable, ScrollView, Text, TextInput, View, type TextInputProps } from 'react-native';
+import { Image, Platform, Pressable, ScrollView, Text, View } from 'react-native';
 import { playSound, resetAlarms, snooze, SOUNDS, stopSound, testBlock } from '../../alarms';
 import { upcoming } from '../../database';
 import { accent, controls, font, PHOTOS, useLook } from '../../look';
 import { MemoryCard } from '../../MemoryCard';
-import { BigButton, Caption, Choices, Fold, PlayRow, quiet, toast, Toggle, words } from '../../parts';
+import { BigButton, Caption, Choices, Field, Fold, PlayRow, quiet, toast, Toggle, words } from '../../parts';
 import { Screen } from '../../Screen';
+import { Quiet } from '../../Steps';
 import { saveSettings, useSettings, type Settings } from '../../settings';
-import { sync } from '../../sync';
+import { connectTo } from '../../sync';
 import { hush, say, useVoices } from '../../voice';
 import { applyWake, canWake } from '../../wake';
-
-function Field({ label, ...input }: TextInputProps & { label: string }) {
-  const { colors } = useLook();
-  return (
-    <View style={{ marginTop: 10 }}>
-      <Text style={quiet(colors)}>{label}</Text>
-      <TextInput {...input} accessibilityLabel={label} autoCapitalize="none" autoCorrect={false} placeholderTextColor={colors.soft}
-        style={{ height: 48, marginTop: 4, paddingHorizontal: 12, borderWidth: 1, borderColor: colors.line, borderRadius: 10, backgroundColor: colors.row, fontFamily: font.normal, fontSize: 16, color: colors.text }} />
-    </View>
-  );
-}
 
 /** The alarms carry the sound and the voice with them, so they are set again after a change. */
 async function change(part: Partial<Settings>) {
@@ -67,12 +57,10 @@ export default function SettingsScreen() {
   }
 
   async function connect() {
-    const url = server.url.trim().replace(/\/+$/, ''), key = server.key.trim();
-    if (!url || !key) return toast('Fill in the address and the key first.');
+    if (!server.url.trim() || !server.key.trim()) return toast('Fill in the address and the key first.');
     setConnecting(true);
     try {
-      await saveSettings({ url, key, etag: '' });
-      await sync();
+      await connectTo(server.url, server.key, () => toast('The server is waking up. This can take a minute.'));
       toast('Connected. Your plan is on this phone.');
     } catch (e) {
       toast(e instanceof Error ? e.message : 'That didn’t work.');
@@ -147,12 +135,14 @@ export default function SettingsScreen() {
       <MemoryCard connected={!!settings.url} />
 
       <Fold title="Server" icon="server" note={!settings.url ? 'Not connected yet' : settings.needsNewKey ? 'Key not accepted' : settings.lastSync ? 'Connected' : 'Not synced yet'}>
-        <Field label="Server address" value={server.url} onChangeText={url => setServer(s => ({ ...s, url }))} placeholder="https://your-name.duckdns.org" keyboardType="url" />
+        <Field label="Server address" value={server.url} onChangeText={url => setServer(s => ({ ...s, url }))} placeholder="daygoof.onrender.com" keyboardType="url" />
         <Field label="Device key" value={server.key} onChangeText={key => setServer(s => ({ ...s, key }))} secureTextEntry />
         <BigButton text={connecting ? 'Connecting…' : 'Connect'} onPress={connect} />
+        <Quiet text="Show me how, step by step" onPress={() => router.push({ pathname: '/setup', params: { kind: 'online' } })} />
       </Fold>
 
       <BigButton text="Ring a test alarm" icon="alarm" onPress={testAlarm} />
+      <Quiet text="Show the welcome again" onPress={async () => { await saveSettings({ welcomeStep: 0 }); router.push('/welcome'); }} />
     </Screen>
   );
 }

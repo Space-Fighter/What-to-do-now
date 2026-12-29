@@ -6,10 +6,11 @@ import { useFonts } from 'expo-font';
 import * as Notifications from 'expo-notifications';
 import { router, Stack, type Href } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { AppState } from 'react-native';
 import { takeOpened } from '../alarms';
 import { startBackgroundSync } from '../background';
+import { loadSettings } from '../settings';
 import { sync } from '../sync';
 import { useLook } from '../look';
 import { applyWake, takeWoken } from '../wake';
@@ -40,9 +41,12 @@ function openFrom(response: Notifications.NotificationResponse | null) {
 
 export default function App() {
   const { mode } = useLook();
-  const [ready] = useFonts({
+  const [loaded, setLoaded] = useState(false);
+  useEffect(() => { loadSettings().finally(() => setLoaded(true)); }, []);
+  const [fonts] = useFonts({
     Poppins_400Regular, Poppins_500Medium, Poppins_600SemiBold, Poppins_700Bold,
   });
+  const ready = fonts && loaded;  // the settings say whether the welcome comes first
 
   useEffect(() => {
     if (!ready) return;
@@ -62,6 +66,9 @@ export default function App() {
       <StatusBar style={mode === 'dark' ? 'light' : 'dark'} />
       <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: '#1a2226' } }}>
         <Stack.Screen name="(tabs)" />
+        <Stack.Screen name="welcome" dangerouslySingular options={{ animation: 'fade' }} />
+        <Stack.Screen name="setup" options={{ animation: 'slide_from_right' }} />
+        <Stack.Screen name="connect" dangerouslySingular options={{ animation: 'fade' }} />
         <Stack.Screen name="alarm" dangerouslySingular options={{ gestureEnabled: false, animation: 'none' }} />
         <Stack.Screen name="wake" dangerouslySingular options={{ animation: 'fade' }} />
       </Stack>

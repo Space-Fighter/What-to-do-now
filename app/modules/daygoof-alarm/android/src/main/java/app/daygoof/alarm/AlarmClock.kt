@@ -60,8 +60,8 @@ class AlarmClock(private val context: Context) {
     new.forEach(::set)
   }
 
-  fun snooze(alarm: Alarm, minutes: Int) = synchronized(LOCK) {
-    val later = alarm.copy(snoozedUntil = System.currentTimeMillis() + minutes * 60_000L)
+  fun snooze(alarm: Alarm, minutes: Double) = synchronized(LOCK) {
+    val later = alarm.copy(snoozedUntil = System.currentTimeMillis() + (minutes * 60_000).toLong())
     save(saved().filter { it.id != alarm.id } + later)
     set(later)
   }

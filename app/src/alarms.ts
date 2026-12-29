@@ -9,6 +9,11 @@ export const testBlock = (): Block => ({
   title: 'This is a test alarm', category: 'other', notes: null, status: null,
 });
 
+let rang = false;
+/** The test alarm was answered, so the welcome doesn't need to ask whether it rang. */
+export const testWasAnswered = () => { rang = true; };
+export const takeTestAnswer = () => { const it = rang; rang = false; return it; };
+
 type Alarm = {
   id: string; day: string; time: string; title: string;
   sentence: string; voice: string | null; rate: number; sound: string;

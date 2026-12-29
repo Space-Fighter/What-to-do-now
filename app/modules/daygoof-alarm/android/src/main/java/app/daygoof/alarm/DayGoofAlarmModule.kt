@@ -40,7 +40,7 @@ class DayGoofAlarmModule : Module() {
     AsyncFunction("setAll") { alarms: List<AlarmRecord> ->
       AlarmClock(context).setAll(alarms.map { it.toAlarm() })
     }
-    AsyncFunction("snooze") { alarm: AlarmRecord, minutes: Int ->
+    AsyncFunction("snooze") { alarm: AlarmRecord, minutes: Double ->
       AlarmClock(context).snooze(alarm.toAlarm(), minutes)
     }
     AsyncFunction("stopRinging") { id: String ->
