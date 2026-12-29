@@ -18,7 +18,6 @@ G=f'''<g transform="rotate(-9 512 512)">
 <path d="M322 634C430 676 610 664 724 584C744 572 760 586 757 610C742 730 640 794 530 790C420 786 336 730 306 660C298 640 306 628 322 634Z" fill="{D}"/>
 <path d="M452 716C500 690 560 690 606 706L612 800C612 880 572 912 530 912C486 912 450 878 450 800Z" fill="#F4677B"/><path d="M530 744V830" stroke="#D84C63" stroke-width="14" stroke-linecap="round"/>
 </g>'''
-H=re.sub(r'<path d="M250 640.*?\n','',G); H=re.sub(r'<g transform="translate\(146.*?\n','',H)
 svg=lambda bg,s,G=G,dy=0:f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">{bg}<g transform="translate(512 {512+dy}) scale({s}) translate(-512 -530)">{G}</g></svg>'
 BG='<rect width="1024" height="1024" fill="#123A4A"/>'
-for n,b,s,g in (('mascot','',1,G),('icon',BG,1.02,H),('icon-front','',.72,H)): open(os.path.join(os.path.dirname(os.path.abspath(__file__)),f'{n}.svg'),'w').write(svg(b,s,g))
+for n,b,s,g in (('mascot','',1,G),('icon',BG,.98,G),('icon-front','',.62,G)): open(os.path.join(os.path.dirname(os.path.abspath(__file__)),f'{n}.svg'),'w').write(svg(b,s,g))
