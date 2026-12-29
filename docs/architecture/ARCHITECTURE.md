@@ -165,7 +165,8 @@ Caddy is the only part that can be reached from outside. It handles HTTPS and pa
 | Assistant | 63 of 63 evals give the right plan with the real Claude (an earlier run: 62). Half of the quick answers take under 2.2 seconds, 95 of 100 under 4.8 seconds, on a cloud computer |
 | Search | The right piece is among the first five for 95 of 100 questions |
 | App logic, sync and chat | 18 tests pass, types are correct |
-| "Okay DayPilot" | Tested with 60 computer voices: it heard 104 of 120 calls in a quiet room and 93 of 120 with noise. Similar sentences woke it once in 240 tries. Not tried with real voices or on a real phone |
+| "Okay DayPilot" | Tested with 60 computer voices: it heard 104 of 120 calls in a quiet room and 93 of 120 with noise. Similar sentences woke it once in 240 tries. In the emulator the listener starts and runs, but the emulator is too slow to follow speech. Not tried with real voices or on a real phone |
+| New screens | Looked at in an Android 14 emulator, dark and light: sample day, alarm, sounds, Talk with the keyboard, Settings |
 | Android ringing (Kotlin) | The app builds. In an Android 14 emulator it rang on time with the screen off, with the app closed, without internet, with two alarms close together and after a restart, and stopped on Done. A press made without a server arrived later. The voice and the lock screen need a real phone |
 | iPhone ringing (Swift) | Not compiled yet: this needs Apple's tools |
 | Real phones, all containers together, Oracle, Neon | Not tried yet |
