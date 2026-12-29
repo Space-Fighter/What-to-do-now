@@ -63,6 +63,7 @@ Review and plan: [docs/architecture/PLAN-V2.md](docs/architecture/PLAN-V2.md). F
 - [x] Step 9 for these steps: deck with 248 slides, new drawings, ARCHITECTURE.md.
 - [x] Step 7: the new app (glass with chroma, Talk, sounds, voices, dark mode, "Okay DayPilot", sample day). APK: `downloads/DayPilot.apk`.
 - [x] The deck's chapter about the phone shows the new app: 273 slides (version 1798532486-134f), new drawing “Okay DayPilot”.
+- [x] Slides and drawings for the timer and for the glass: 278 slides, 19 drawings.
 - [ ] Step 8 needs the owner's Firebase and Oracle accounts.
 
 The owner doesn't want a simplified version: good system design and AI system design, low cost, low latency. Read the docs before making claims.
@@ -74,5 +75,5 @@ With the owner:
 0. Hear what they think of the new app.
 1. Decide: should the app ask for a reason after Skip? (The time of a done or skipped task is free again: finished.)
 2. Install the app on a phone and go through the checklist in `app/README.md`.
-3. The owner chose their own PC first: `python server/setup_pc.py`, steps in `server/README.md`. Tested in Docker with a stand-in for Tailscale. Oracle comes later.
+3. The owner wants both: Oracle with Neon as the real one, their own PC as a test copy with its own data. PC: `python server/setup_pc.py`, steps in `server/README.md`. Tested in Docker with a stand-in for Tailscale.
 4. Answer the questions on the last slide.

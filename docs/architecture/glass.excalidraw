@@ -1,0 +1,1604 @@
+{
+ "type": "excalidraw",
+ "version": 2,
+ "source": "excalidraw-architecture skill",
+ "elements": [
+  {
+   "id": "glass.frame",
+   "type": "frame",
+   "x": 0,
+   "y": 0,
+   "width": 1640,
+   "height": 960,
+   "angle": 0,
+   "strokeColor": "#bbbbbb",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": null,
+   "roundness": null,
+   "seed": 596160542,
+   "version": 1,
+   "versionNonce": 2025640141,
+   "isDeleted": false,
+   "boundElements": null,
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   },
+   "name": "1 · The glass with its rainbow"
+  },
+  {
+   "id": "glass.title",
+   "type": "text",
+   "x": 40,
+   "y": 28,
+   "width": 512.7199999999999,
+   "height": 42.5,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "glass.frame",
+   "roundness": null,
+   "seed": 1028060349,
+   "version": 1,
+   "versionNonce": 753971496,
+   "isDeleted": false,
+   "boundElements": null,
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   },
+   "text": "The glass with its rainbow",
+   "originalText": "The glass with its rainbow",
+   "fontSize": 34,
+   "fontFamily": 1,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "containerId": null,
+   "lineHeight": 1.25,
+   "autoResize": true
+  },
+  {
+   "id": "glass.subtitle",
+   "type": "text",
+   "x": 40,
+   "y": 78,
+   "width": 751.68,
+   "height": 22.5,
+   "angle": 0,
+   "strokeColor": "#495057",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "glass.frame",
+   "roundness": null,
+   "seed": 457114733,
+   "version": 1,
+   "versionNonce": 1052319478,
+   "isDeleted": false,
+   "boundElements": null,
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   },
+   "text": "The slow part happens once. The quick part happens again while I scroll.",
+   "originalText": "The slow part happens once. The quick part happens again while I scroll.",
+   "fontSize": 18,
+   "fontFamily": 1,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "containerId": null,
+   "lineHeight": 1.25,
+   "autoResize": true
+  },
+  {
+   "id": "glass.z1",
+   "type": "rectangle",
+   "x": 30,
+   "y": 180,
+   "width": 1580,
+   "height": 230,
+   "angle": 0,
+   "strokeColor": "#2f9e44",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "dashed",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "glass.frame",
+   "roundness": {
+    "type": 3
+   },
+   "seed": 1100473189,
+   "version": 1,
+   "versionNonce": 1260861376,
+   "isDeleted": false,
+   "boundElements": [],
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   }
+  },
+  {
+   "id": "glass.z1:title",
+   "type": "text",
+   "x": 44,
+   "y": 142,
+   "width": 275.5,
+   "height": 31.25,
+   "angle": 0,
+   "strokeColor": "#2f9e44",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "glass.frame",
+   "roundness": null,
+   "seed": 1424606392,
+   "version": 1,
+   "versionNonce": 1382310150,
+   "isDeleted": false,
+   "boundElements": null,
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   },
+   "text": "Once for each photo",
+   "originalText": "Once for each photo",
+   "fontSize": 25,
+   "fontFamily": 1,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "containerId": null,
+   "lineHeight": 1.25,
+   "autoResize": true
+  },
+  {
+   "id": "glass.photo",
+   "type": "rectangle",
+   "x": 60,
+   "y": 225,
+   "width": 380,
+   "height": 135,
+   "angle": 0,
+   "strokeColor": "#495057",
+   "backgroundColor": "#e9ecef",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "glass.frame",
+   "roundness": {
+    "type": 3
+   },
+   "seed": 46598346,
+   "version": 1,
+   "versionNonce": 326188416,
+   "isDeleted": false,
+   "boundElements": [
+    {
+     "type": "text",
+     "id": "glass.photo:label"
+    },
+    {
+     "type": "arrow",
+     "id": "glass._1"
+    }
+   ],
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   }
+  },
+  {
+   "id": "glass.photo:label",
+   "type": "text",
+   "x": 134.0,
+   "y": 261.25,
+   "width": 231.99999999999997,
+   "height": 62.5,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "glass.frame",
+   "roundness": null,
+   "seed": 407301333,
+   "version": 1,
+   "versionNonce": 703625678,
+   "isDeleted": false,
+   "boundElements": null,
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   },
+   "text": "The photo\nfills the screen",
+   "originalText": "The photo\nfills the screen",
+   "fontSize": 25,
+   "fontFamily": 1,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "containerId": "glass.photo",
+   "lineHeight": 1.25,
+   "autoResize": true
+  },
+  {
+   "id": "glass.blur",
+   "type": "rectangle",
+   "x": 630,
+   "y": 225,
+   "width": 380,
+   "height": 135,
+   "angle": 0,
+   "strokeColor": "#2f9e44",
+   "backgroundColor": "#b2f2bb",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "glass.frame",
+   "roundness": {
+    "type": 3
+   },
+   "seed": 1690374458,
+   "version": 1,
+   "versionNonce": 1095202965,
+   "isDeleted": false,
+   "boundElements": [
+    {
+     "type": "text",
+     "id": "glass.blur:label"
+    },
+    {
+     "type": "arrow",
+     "id": "glass._1"
+    },
+    {
+     "type": "arrow",
+     "id": "glass._2"
+    }
+   ],
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   }
+  },
+  {
+   "id": "glass.blur:label",
+   "type": "text",
+   "x": 682.25,
+   "y": 261.25,
+   "width": 275.5,
+   "height": 62.5,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "glass.frame",
+   "roundness": null,
+   "seed": 595337302,
+   "version": 1,
+   "versionNonce": 2019877461,
+   "isDeleted": false,
+   "boundElements": null,
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   },
+   "text": "blurOnce()\nmakes it soft: slow",
+   "originalText": "blurOnce()\nmakes it soft: slow",
+   "fontSize": 25,
+   "fontFamily": 1,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "containerId": "glass.blur",
+   "lineHeight": 1.25,
+   "autoResize": true
+  },
+  {
+   "id": "glass.keep",
+   "type": "rectangle",
+   "x": 1200,
+   "y": 225,
+   "width": 380,
+   "height": 135,
+   "angle": 0,
+   "strokeColor": "#2f9e44",
+   "backgroundColor": "#b2f2bb",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "glass.frame",
+   "roundness": {
+    "type": 3
+   },
+   "seed": 852760131,
+   "version": 1,
+   "versionNonce": 1674353617,
+   "isDeleted": false,
+   "boundElements": [
+    {
+     "type": "text",
+     "id": "glass.keep:label"
+    },
+    {
+     "type": "arrow",
+     "id": "glass._2"
+    },
+    {
+     "type": "arrow",
+     "id": "glass._9"
+    }
+   ],
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   }
+  },
+  {
+   "id": "glass.keep:label",
+   "type": "text",
+   "x": 1288.5,
+   "y": 261.25,
+   "width": 203.0,
+   "height": 62.5,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "glass.frame",
+   "roundness": null,
+   "seed": 418291144,
+   "version": 1,
+   "versionNonce": 780554355,
+   "isDeleted": false,
+   "boundElements": null,
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   },
+   "text": "The soft photo\nis kept",
+   "originalText": "The soft photo\nis kept",
+   "fontSize": 25,
+   "fontFamily": 1,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "containerId": "glass.keep",
+   "lineHeight": 1.25,
+   "autoResize": true
+  },
+  {
+   "id": "glass._1",
+   "type": "arrow",
+   "x": 440.0,
+   "y": 292.5,
+   "width": 190.0,
+   "height": 0.0,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "glass.frame",
+   "roundness": {
+    "type": 2
+   },
+   "seed": 694432645,
+   "version": 1,
+   "versionNonce": 566061215,
+   "isDeleted": false,
+   "boundElements": [],
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   },
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     190.0,
+     0.0
+    ]
+   ],
+   "lastCommittedPoint": null,
+   "startBinding": {
+    "elementId": "glass.photo",
+    "focus": 0,
+    "gap": 6
+   },
+   "endBinding": {
+    "elementId": "glass.blur",
+    "focus": 0,
+    "gap": 6
+   },
+   "startArrowhead": null,
+   "endArrowhead": "arrow"
+  },
+  {
+   "id": "glass._2",
+   "type": "arrow",
+   "x": 1010.0,
+   "y": 292.5,
+   "width": 190.0,
+   "height": 0.0,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "glass.frame",
+   "roundness": {
+    "type": 2
+   },
+   "seed": 812474938,
+   "version": 1,
+   "versionNonce": 1392357266,
+   "isDeleted": false,
+   "boundElements": [],
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   },
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     190.0,
+     0.0
+    ]
+   ],
+   "lastCommittedPoint": null,
+   "startBinding": {
+    "elementId": "glass.blur",
+    "focus": 0,
+    "gap": 6
+   },
+   "endBinding": {
+    "elementId": "glass.keep",
+    "focus": 0,
+    "gap": 6
+   },
+   "startArrowhead": null,
+   "endArrowhead": "arrow"
+  },
+  {
+   "id": "glass.z2",
+   "type": "rectangle",
+   "x": 30,
+   "y": 530,
+   "width": 1580,
+   "height": 310,
+   "angle": 0,
+   "strokeColor": "#e67700",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "dashed",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "glass.frame",
+   "roundness": {
+    "type": 3
+   },
+   "seed": 1486795488,
+   "version": 1,
+   "versionNonce": 1817633822,
+   "isDeleted": false,
+   "boundElements": [],
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   }
+  },
+  {
+   "id": "glass.z2:title",
+   "type": "text",
+   "x": 44,
+   "y": 492,
+   "width": 638.0,
+   "height": 31.25,
+   "angle": 0,
+   "strokeColor": "#e67700",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "glass.frame",
+   "roundness": null,
+   "seed": 1694621227,
+   "version": 1,
+   "versionNonce": 1124930348,
+   "isDeleted": false,
+   "boundElements": null,
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   },
+   "text": "For each dot of a card, on the graphics chip",
+   "originalText": "For each dot of a card, on the graphics chip",
+   "fontSize": 25,
+   "fontFamily": 1,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "containerId": null,
+   "lineHeight": 1.25,
+   "autoResize": true
+  },
+  {
+   "id": "glass.dot",
+   "type": "rectangle",
+   "x": 60,
+   "y": 618,
+   "width": 300,
+   "height": 135,
+   "angle": 0,
+   "strokeColor": "#e67700",
+   "backgroundColor": "#ffec99",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "glass.frame",
+   "roundness": {
+    "type": 3
+   },
+   "seed": 2104792748,
+   "version": 1,
+   "versionNonce": 1848647348,
+   "isDeleted": false,
+   "boundElements": [
+    {
+     "type": "text",
+     "id": "glass.dot:label"
+    },
+    {
+     "type": "arrow",
+     "id": "glass._3"
+    },
+    {
+     "type": "arrow",
+     "id": "glass._4"
+    },
+    {
+     "type": "arrow",
+     "id": "glass._5"
+    }
+   ],
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   }
+  },
+  {
+   "id": "glass.dot:label",
+   "type": "text",
+   "x": 57.75,
+   "y": 638.625,
+   "width": 304.5,
+   "height": 93.75,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "glass.frame",
+   "roundness": null,
+   "seed": 1663440366,
+   "version": 1,
+   "versionNonce": 906664321,
+   "isDeleted": false,
+   "boundElements": null,
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   },
+   "text": "Where is this dot?\nmiddle: look straight\nedge: look aside",
+   "originalText": "Where is this dot?\nmiddle: look straight\nedge: look aside",
+   "fontSize": 25,
+   "fontFamily": 1,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "containerId": "glass.dot",
+   "lineHeight": 1.25,
+   "autoResize": true
+  },
+  {
+   "id": "glass.red",
+   "type": "rectangle",
+   "x": 560,
+   "y": 565,
+   "width": 420,
+   "height": 70,
+   "angle": 0,
+   "strokeColor": "#c92a2a",
+   "backgroundColor": "#ffc9c9",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "glass.frame",
+   "roundness": {
+    "type": 3
+   },
+   "seed": 42447239,
+   "version": 1,
+   "versionNonce": 297130667,
+   "isDeleted": false,
+   "boundElements": [
+    {
+     "type": "text",
+     "id": "glass.red:label"
+    },
+    {
+     "type": "arrow",
+     "id": "glass._3"
+    },
+    {
+     "type": "arrow",
+     "id": "glass._6"
+    },
+    {
+     "type": "arrow",
+     "id": "glass._9"
+    }
+   ],
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   }
+  },
+  {
+   "id": "glass.red:label",
+   "type": "text",
+   "x": 632.25,
+   "y": 584.375,
+   "width": 275.5,
+   "height": 31.25,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "glass.frame",
+   "roundness": null,
+   "seed": 1256369681,
+   "version": 1,
+   "versionNonce": 204653173,
+   "isDeleted": false,
+   "boundElements": null,
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   },
+   "text": "Red looks far aside",
+   "originalText": "Red looks far aside",
+   "fontSize": 25,
+   "fontFamily": 1,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "containerId": "glass.red",
+   "lineHeight": 1.25,
+   "autoResize": true
+  },
+  {
+   "id": "glass.green",
+   "type": "rectangle",
+   "x": 560,
+   "y": 651,
+   "width": 420,
+   "height": 70,
+   "angle": 0,
+   "strokeColor": "#2f9e44",
+   "backgroundColor": "#b2f2bb",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "glass.frame",
+   "roundness": {
+    "type": 3
+   },
+   "seed": 1189765874,
+   "version": 1,
+   "versionNonce": 1885910171,
+   "isDeleted": false,
+   "boundElements": [
+    {
+     "type": "text",
+     "id": "glass.green:label"
+    },
+    {
+     "type": "arrow",
+     "id": "glass._4"
+    },
+    {
+     "type": "arrow",
+     "id": "glass._7"
+    }
+   ],
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   }
+  },
+  {
+   "id": "glass.green:label",
+   "type": "text",
+   "x": 625.0,
+   "y": 670.375,
+   "width": 290.0,
+   "height": 31.25,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "glass.frame",
+   "roundness": null,
+   "seed": 743414819,
+   "version": 1,
+   "versionNonce": 908936433,
+   "isDeleted": false,
+   "boundElements": null,
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   },
+   "text": "Green looks less far",
+   "originalText": "Green looks less far",
+   "fontSize": 25,
+   "fontFamily": 1,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "containerId": "glass.green",
+   "lineHeight": 1.25,
+   "autoResize": true
+  },
+  {
+   "id": "glass.blue",
+   "type": "rectangle",
+   "x": 560,
+   "y": 737,
+   "width": 420,
+   "height": 70,
+   "angle": 0,
+   "strokeColor": "#1971c2",
+   "backgroundColor": "#a5d8ff",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "glass.frame",
+   "roundness": {
+    "type": 3
+   },
+   "seed": 1729271040,
+   "version": 1,
+   "versionNonce": 1367479039,
+   "isDeleted": false,
+   "boundElements": [
+    {
+     "type": "text",
+     "id": "glass.blue:label"
+    },
+    {
+     "type": "arrow",
+     "id": "glass._5"
+    },
+    {
+     "type": "arrow",
+     "id": "glass._8"
+    }
+   ],
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   }
+  },
+  {
+   "id": "glass.blue:label",
+   "type": "text",
+   "x": 625.0,
+   "y": 756.375,
+   "width": 290.0,
+   "height": 31.25,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "glass.frame",
+   "roundness": null,
+   "seed": 17138199,
+   "version": 1,
+   "versionNonce": 119967387,
+   "isDeleted": false,
+   "boundElements": null,
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   },
+   "text": "Blue looks least far",
+   "originalText": "Blue looks least far",
+   "fontSize": 25,
+   "fontFamily": 1,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "containerId": "glass.blue",
+   "lineHeight": 1.25,
+   "autoResize": true
+  },
+  {
+   "id": "glass.mix",
+   "type": "rectangle",
+   "x": 1200,
+   "y": 618,
+   "width": 380,
+   "height": 135,
+   "angle": 0,
+   "strokeColor": "#a61e4d",
+   "backgroundColor": "#fcc2d7",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "glass.frame",
+   "roundness": {
+    "type": 3
+   },
+   "seed": 759776906,
+   "version": 1,
+   "versionNonce": 1023471042,
+   "isDeleted": false,
+   "boundElements": [
+    {
+     "type": "text",
+     "id": "glass.mix:label"
+    },
+    {
+     "type": "arrow",
+     "id": "glass._6"
+    },
+    {
+     "type": "arrow",
+     "id": "glass._7"
+    },
+    {
+     "type": "arrow",
+     "id": "glass._8"
+    }
+   ],
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   }
+  },
+  {
+   "id": "glass.mix:label",
+   "type": "text",
+   "x": 1245.0,
+   "y": 654.25,
+   "width": 290.0,
+   "height": 62.5,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "glass.frame",
+   "roundness": null,
+   "seed": 1313521735,
+   "version": 1,
+   "versionNonce": 604717551,
+   "isDeleted": false,
+   "boundElements": null,
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   },
+   "text": "The three together\nare the dot's colour",
+   "originalText": "The three together\nare the dot's colour",
+   "fontSize": 25,
+   "fontFamily": 1,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "containerId": "glass.mix",
+   "lineHeight": 1.25,
+   "autoResize": true
+  },
+  {
+   "id": "glass._3",
+   "type": "arrow",
+   "x": 360.0,
+   "y": 662.5982142857143,
+   "width": 200.0,
+   "height": 30.535714285714334,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "glass.frame",
+   "roundness": {
+    "type": 2
+   },
+   "seed": 1198150320,
+   "version": 1,
+   "versionNonce": 1944601293,
+   "isDeleted": false,
+   "boundElements": [],
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   },
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     200.0,
+     -30.535714285714334
+    ]
+   ],
+   "lastCommittedPoint": null,
+   "startBinding": {
+    "elementId": "glass.dot",
+    "focus": 0,
+    "gap": 6
+   },
+   "endBinding": {
+    "elementId": "glass.red",
+    "focus": 0,
+    "gap": 6
+   },
+   "startArrowhead": null,
+   "endArrowhead": "arrow"
+  },
+  {
+   "id": "glass._4",
+   "type": "arrow",
+   "x": 360.0,
+   "y": 685.6339285714286,
+   "width": 200.0,
+   "height": 0.1785714285714448,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "glass.frame",
+   "roundness": {
+    "type": 2
+   },
+   "seed": 1494140686,
+   "version": 1,
+   "versionNonce": 1869050208,
+   "isDeleted": false,
+   "boundElements": [],
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   },
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     200.0,
+     0.1785714285714448
+    ]
+   ],
+   "lastCommittedPoint": null,
+   "startBinding": {
+    "elementId": "glass.dot",
+    "focus": 0,
+    "gap": 6
+   },
+   "endBinding": {
+    "elementId": "glass.green",
+    "focus": 0,
+    "gap": 6
+   },
+   "startArrowhead": null,
+   "endArrowhead": "arrow"
+  },
+  {
+   "id": "glass._5",
+   "type": "arrow",
+   "x": 360.0,
+   "y": 708.6696428571429,
+   "width": 200.0,
+   "height": 30.89285714285711,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "glass.frame",
+   "roundness": {
+    "type": 2
+   },
+   "seed": 772405148,
+   "version": 1,
+   "versionNonce": 1111868736,
+   "isDeleted": false,
+   "boundElements": [],
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   },
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     200.0,
+     30.89285714285711
+    ]
+   ],
+   "lastCommittedPoint": null,
+   "startBinding": {
+    "elementId": "glass.dot",
+    "focus": 0,
+    "gap": 6
+   },
+   "endBinding": {
+    "elementId": "glass.blue",
+    "focus": 0,
+    "gap": 6
+   },
+   "startArrowhead": null,
+   "endArrowhead": "arrow"
+  },
+  {
+   "id": "glass._6",
+   "type": "arrow",
+   "x": 980.0,
+   "y": 628.9596774193549,
+   "width": 220.0,
+   "height": 30.338709677419274,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "glass.frame",
+   "roundness": {
+    "type": 2
+   },
+   "seed": 922789409,
+   "version": 1,
+   "versionNonce": 17074916,
+   "isDeleted": false,
+   "boundElements": [],
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   },
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     220.0,
+     30.338709677419274
+    ]
+   ],
+   "lastCommittedPoint": null,
+   "startBinding": {
+    "elementId": "glass.red",
+    "focus": 0,
+    "gap": 6
+   },
+   "endBinding": {
+    "elementId": "glass.mix",
+    "focus": 0,
+    "gap": 6
+   },
+   "startArrowhead": null,
+   "endArrowhead": "arrow"
+  },
+  {
+   "id": "glass._7",
+   "type": "arrow",
+   "x": 980.0,
+   "y": 685.8306451612904,
+   "width": 220.0,
+   "height": 0.1774193548387757,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "glass.frame",
+   "roundness": {
+    "type": 2
+   },
+   "seed": 1074239159,
+   "version": 1,
+   "versionNonce": 1077223166,
+   "isDeleted": false,
+   "boundElements": [],
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   },
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     220.0,
+     -0.1774193548387757
+    ]
+   ],
+   "lastCommittedPoint": null,
+   "startBinding": {
+    "elementId": "glass.green",
+    "focus": 0,
+    "gap": 6
+   },
+   "endBinding": {
+    "elementId": "glass.mix",
+    "focus": 0,
+    "gap": 6
+   },
+   "startArrowhead": null,
+   "endArrowhead": "arrow"
+  },
+  {
+   "id": "glass._8",
+   "type": "arrow",
+   "x": 980.0,
+   "y": 742.7016129032259,
+   "width": 220.0,
+   "height": 30.693548387096826,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "glass.frame",
+   "roundness": {
+    "type": 2
+   },
+   "seed": 1354271529,
+   "version": 1,
+   "versionNonce": 889966109,
+   "isDeleted": false,
+   "boundElements": [],
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   },
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     220.0,
+     -30.693548387096826
+    ]
+   ],
+   "lastCommittedPoint": null,
+   "startBinding": {
+    "elementId": "glass.blue",
+    "focus": 0,
+    "gap": 6
+   },
+   "endBinding": {
+    "elementId": "glass.mix",
+    "focus": 0,
+    "gap": 6
+   },
+   "startArrowhead": null,
+   "endArrowhead": "arrow"
+  },
+  {
+   "id": "glass._9",
+   "type": "arrow",
+   "x": 1390,
+   "y": 360,
+   "width": 620,
+   "height": 205,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "glass.frame",
+   "roundness": null,
+   "seed": 666876851,
+   "version": 1,
+   "versionNonce": 373170657,
+   "isDeleted": false,
+   "boundElements": [
+    {
+     "type": "text",
+     "id": "glass._9:label"
+    }
+   ],
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   },
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     110
+    ],
+    [
+     -620,
+     110
+    ],
+    [
+     -620,
+     205
+    ]
+   ],
+   "lastCommittedPoint": null,
+   "startBinding": {
+    "elementId": "glass.keep",
+    "focus": 0,
+    "gap": 6
+   },
+   "endBinding": {
+    "elementId": "glass.red",
+    "focus": 0,
+    "gap": 6
+   },
+   "startArrowhead": null,
+   "endArrowhead": "arrow"
+  },
+  {
+   "id": "glass._9:label",
+   "type": "text",
+   "x": 885.12,
+   "y": 455.0,
+   "width": 389.76,
+   "height": 30.0,
+   "angle": 0,
+   "strokeColor": "#495057",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "glass.frame",
+   "roundness": null,
+   "seed": 1929498211,
+   "version": 1,
+   "versionNonce": 621585589,
+   "isDeleted": false,
+   "boundElements": null,
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   },
+   "text": "all three look at this photo",
+   "originalText": "all three look at this photo",
+   "fontSize": 24,
+   "fontFamily": 1,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "containerId": "glass._9",
+   "lineHeight": 1.25,
+   "autoResize": true
+  },
+  {
+   "id": "glass._10",
+   "type": "text",
+   "x": 30,
+   "y": 885,
+   "width": 1350.24,
+   "height": 30.0,
+   "angle": 0,
+   "strokeColor": "#495057",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "glass.frame",
+   "roundness": null,
+   "seed": 12806538,
+   "version": 1,
+   "versionNonce": 89645760,
+   "isDeleted": false,
+   "boundElements": null,
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   },
+   "text": "In the middle all three look at the same place, so there is no rainbow and the photo stays clear.",
+   "originalText": "In the middle all three look at the same place, so there is no rainbow and the photo stays clear.",
+   "fontSize": 24,
+   "fontFamily": 1,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "containerId": null,
+   "lineHeight": 1.25,
+   "autoResize": true
+  },
+  {
+   "id": "glass.tag:A20:10",
+   "type": "rectangle",
+   "x": 1514,
+   "y": 599,
+   "width": 58,
+   "height": 34,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "#1e1e1e",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "strokeStyle": "solid",
+   "roughness": 0,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "glass.frame",
+   "roundness": {
+    "type": 3
+   },
+   "seed": 2049647887,
+   "version": 1,
+   "versionNonce": 1462633321,
+   "isDeleted": false,
+   "boundElements": [
+    {
+     "type": "text",
+     "id": "glass.tag:A20:10:label"
+    }
+   ],
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true,
+    "tag": "A20"
+   }
+  },
+  {
+   "id": "glass.tag:A20:10:label",
+   "type": "text",
+   "x": 1525.675,
+   "y": 602.875,
+   "width": 34.650000000000006,
+   "height": 26.25,
+   "angle": 0,
+   "strokeColor": "#ffffff",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "glass.frame",
+   "roundness": null,
+   "seed": 645484304,
+   "version": 1,
+   "versionNonce": 223422828,
+   "isDeleted": false,
+   "boundElements": null,
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   },
+   "text": "A20",
+   "originalText": "A20",
+   "fontSize": 21,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "containerId": "glass.tag:A20:10",
+   "lineHeight": 1.25,
+   "autoResize": true
+  }
+ ],
+ "appState": {
+  "viewBackgroundColor": "#ffffff",
+  "gridSize": null
+ },
+ "files": {}
+}

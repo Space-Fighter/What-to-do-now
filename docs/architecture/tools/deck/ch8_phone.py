@@ -121,6 +121,18 @@ params("p-react", "The functions: useState() and useEffect()", "**React’s hook
        "This timer only moves the green “now” frame while I look at the screen. It has nothing to do with the alarm.")
 file_slide("f-today")
 code_slide("A11")
+slide("timer", "Idea: a timer that corrects itself", dia({
+    "a": (0, 60, 480, 130, "**The end of the task**\n10:00:00", "orange"), "b": (624, 60, 480, 130, "**The time now**\n09:35:55", "blue"), "c": (1248, 60, 480, 130, "**What I see**\n24:05", "green")},
+    [("a", "r", "b", "l", "minus"), ("b", "r", "c", "l", "is")],
+    [(0, 270, 820, "**The sum, in seconds since midnight:** 10 × 3600 = 36,000. And 9 × 3600 + 35 × 60 + 55 = 34,555. The difference is 1445 seconds, which is 24 minutes and 5 seconds."),
+     (908, 270, 820, "**The tempting way** is to start at 25:00 and take away 1 each second. But JavaScript stops while the app is closed, and each tick can come a little late. Then the timer is wrong."),
+     (0, 500, 820, "**Our way:** each second we ask the phone’s clock again and do the whole sum. If the app slept for ten minutes, the next tick is right again."),
+     (908, 500, 820, "**If the plan moves,** the end of the task changes in the database. The screen gets the new tasks, so the timer follows without any extra code."),
+     (0, 710, 1728, "**The timer never rings.** It is only a picture. The alarm is kept by the phone itself, as the next slide shows.")]),
+    "Calculate from the source each time, and don’t count along. Then a mistake can’t grow.")
+slide("d-timer", "The timer and the alarm are two clocks", picture("timer", 96, 130, 1728, 880, "The plan in the database feeds the timer on the screen and, separately, the alarm clock of the phone"),
+      "Top: only while I look. Bottom: always, also with the app closed.", "More about the lower part: [[handover|who keeps the time while the app is closed]].")
+code_slide("A21")
 file_slide("f-tabs")
 code_slide("A12")
 
@@ -241,6 +253,8 @@ slide("chroma", "Idea: how glass bends light, and why there is a rainbow", dia({
      (0, 710, 820, "**Why not like the website?** It uses an SVG filter of the browser. An app has no browser, so the sums are the same but written again for the chip."),
      (908, 710, 820, "**What is slow?** Blurring. So each photo is blurred once and kept, and while I scroll only the quick bending is done again.")]),
     "Do the expensive part once and keep the result. This is the same idea as a cache on a server.")
+slide("d-glass", "The glass on one page", picture("glass", 96, 130, 1728, 880, "The photo is blurred once and kept. For each dot of a card, red, green and blue look at different places of it"),
+      "Top: once. Bottom: again and again, on the graphics chip.", "Click the tag to see the code.")
 params("p-shader", "The function: Skia.RuntimeEffect.Make()", "**The library:** React Native Skia. Skia is the drawing engine that Chrome and Android use too.",
        "const BEND = Skia.RuntimeEffect.Make(`half4 main(float2 at) { ... }`);\n<Shader source={BEND} uniforms={{ box, round_, scale, chroma, soften }}>\n  <ImageShader image={photo} tx=\"clamp\" ty=\"clamp\" />\n</Shader>",
        [["the text in Make(...)", "The program. main() gets the place of one dot and gives back its colour.", "Code in Skia’s own small language, which looks like C."],

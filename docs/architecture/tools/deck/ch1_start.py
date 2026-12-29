@@ -23,7 +23,7 @@ slide("how-to-read", "How to read this deck", cards([
     ("Then the file", "A file card says what the file is for, which tables it uses, which files it works with, and what each function does.", "yellow"),
     ("Then the function", "Next comes the library function that the file depends on. Every parameter is explained: what it does, and what it takes.", "blue"),
     ("Then the code", "The important lines, with yellow numbers. Each number is explained beside the code.", "orange"),
-    ("Code slides have numbers", "**S1 to S24** are the server, **A1 to A20** are the app. You can say “let’s talk about S7” and I know what you mean. The same tags are on the drawings, and you can click them.", "teal"),
+    ("Code slides have numbers", "**S1 to S24** are the server, **A1 to A21** are the app. You can say “let’s talk about S7” and I know what you mean. The same tags are on the drawings, and you can click them.", "teal"),
     ("The code is real", "The lines on the code slides are copied from the project’s files by a program. The server is tested. The ringing hasn’t been tried on a real phone yet.", "coral")]),
     "Read the first three chapters in order. After that you can jump around using the tags.")
 slide("problem", "The problem: a plan in a chat can’t wake me up", dia({

@@ -494,3 +494,15 @@ C("A20", AP + "src/Glass.tsx", "The glass, calculated on the graphics chip", ("e
    ("chroma)).b", "Blue: up to 26. The three colours drift apart, and that is the rainbow."),
    ("<Shader", "Gives the program its numbers: where the card is, and how strongly it bends."),
    ("<ImageShader", "The photo that the program looks at. It was blurred before, only once.")])
+
+C("A21", AP + "src/app/(tabs)/index.tsx", "The large timer", ("index.tsx", "Hero()", "countdown() in time.ts"),
+  [("function Hero(", "if (!shown) return null"), ("{countdown(now", "{countdown(now"), ("<Text style={[{ fontFamily: font.strong, fontSize: 22", "left, until")],
+  [("function Hero", "Gets today's tasks. When the plan changes, it gets the new ones and the timer jumps to the right time."),
+   ("const [now", "State: the time now. It belongs to Hero alone, so a change draws only the timer again."),
+   ("setInterval", "Every 1000 milliseconds: ask the phone's clock and draw again."),
+   ("clearInterval", "Stops the ticking when the timer leaves the screen."),
+   ("const current", "The task that is running now, if there is one."),
+   ("const next", "Otherwise the next one that has no answer yet."),
+   ("return null", "Nothing left today: draw no timer."),
+   ("{countdown", "Until the end of this task, or until the start of the next one."),
+   ("left, until", "Says which of the two it is.")])

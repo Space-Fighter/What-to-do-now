@@ -555,3 +555,60 @@ with frame:
     S.tags("srv", "A14 A16")
     S.tags("say", "A15")
 S.save(OUT)
+
+# ------------------------------------------------------------------ 14
+S, frame, OUT = board("timer", "The timer and the alarm", 1640, 960,
+                      "Both start from the same plan, but they are two different clocks.")
+with frame:
+    S.box("db", 60, 440, 290, 150, "database.ts\nLeetCode\n09:00 to 10:00", "orange", size=B)
+
+    S.zone("z1", 440, 180, 1170, 270, "The timer: only while I look at the screen", "blue")
+    S.box("tick", 480, 235, 300, 135, "setInterval()\nevery second:\nwhat time is it?", "blue", size=B)
+    S.box("sum", 870, 235, 300, 135, "countdown()\n10:00 minus\nthe time now", "yellow", size=B)
+    S.box("show", 1260, 235, 310, 135, "Hero() draws it\n24:05", "blue", size=B)
+    S.arrow("tick", "sum", "")
+    S.arrow("sum", "show", "")
+    S.arrow("db", "tick", "", via=[(205, 302)])
+
+    S.zone("z2", 440, 570, 1170, 270, "The alarm: always, also with the app closed", "pink")
+    S.box("set", 480, 625, 300, 135, "alarms.ts\n\"ring at 09:00\"", "blue", size=B)
+    S.box("phone", 870, 625, 300, 135, "The phone's own\nalarm clock waits", "gray", size=B)
+    S.box("ring", 1260, 625, 310, 135, "It rings\nuntil I answer", "pink", size=B)
+    S.arrow("set", "phone", "")
+    S.arrow("phone", "ring", "")
+    S.arrow("db", "set", "", via=[(205, 692)])
+    S.text(30, 885, "If the timer stops, the alarm still rings. If the plan changes, both follow the new times.", F, color=MUTED)
+    S.tags("db", "A1")
+    S.tags("show", "A21")
+    S.tags("set", "A5")
+    S.tags("phone", "A6 A8")
+    S.tags("ring", "A7")
+S.save(OUT)
+
+# ------------------------------------------------------------------ 15
+S, frame, OUT = board("glass", "The glass with its rainbow", 1640, 960,
+                      "The slow part happens once. The quick part happens again while I scroll.")
+with frame:
+    S.zone("z1", 30, 180, 1580, 230, "Once for each photo", "green")
+    S.box("photo", 60, 225, 380, 135, "The photo\nfills the screen", "gray", size=B)
+    S.box("blur", 630, 225, 380, 135, "blurOnce()\nmakes it soft: slow", "green", size=B)
+    S.box("keep", 1200, 225, 380, 135, "The soft photo\nis kept", "green", size=B)
+    S.arrow("photo", "blur", "")
+    S.arrow("blur", "keep", "")
+
+    S.zone("z2", 30, 530, 1580, 310, "For each dot of a card, on the graphics chip", "yellow")
+    S.box("dot", 60, 618, 300, 135, "Where is this dot?\nmiddle: look straight\nedge: look aside", "yellow", size=B)
+    S.box("red", 560, 565, 420, 70, "Red looks far aside", "red", size=B)
+    S.box("green", 560, 651, 420, 70, "Green looks less far", "green", size=B)
+    S.box("blue", 560, 737, 420, 70, "Blue looks least far", "blue", size=B)
+    S.box("mix", 1200, 618, 380, 135, "The three together\nare the dot's colour", "pink", size=B)
+    S.arrow("dot", "red", "")
+    S.arrow("dot", "green", "")
+    S.arrow("dot", "blue", "")
+    S.arrow("red", "mix", "")
+    S.arrow("green", "mix", "")
+    S.arrow("blue", "mix", "")
+    S.arrow("keep", "red", "all three look at this photo", size=F, via=[(1390, 470), (770, 470)])
+    S.text(30, 885, "In the middle all three look at the same place, so there is no rainbow and the photo stays clear.", F, color=MUTED)
+    S.tags("mix", "A20")
+S.save(OUT)
