@@ -44,12 +44,19 @@ Deck: https://claude.ai/artifact/FyaEFEiDGT3XJu2rwMRS2n
 ## Can't be done here
 
 - Compiling the Swift code (needs Apple's tools), ringing on a real phone, and running on the Oracle machine.
+- [x] Second round: read all the code again, tested server and app together in the emulator, and fixed what turned up:
+  - a sync could fail with "database is locked" (3 of 8 times; 0 of 16 after the fix)
+  - if Android had closed the app, it didn't open on the alarm screen
+  - a sync, an answer to an old alarm, or a broken voice could silence a ringing alarm
+  - Stop before unlocking let the alarm ring again; Connect said "Connected" without an address
+- [x] Pushed to GitHub, branch `main-qs4tsk`.
+- [ ] The Swift changes from the second round are not compiled (needs Apple's tools).
 
 ## Next step
 
-Working on: 1) code review and fixes, 2) more emulator alarm cases, 3) server and app together, 4) unclear slides. After that, with the owner:
+With the owner:
 
-1. Connect the Claude GitHub App to the repository, and push `main-qs4tsk`.
+1. Decide: may a new plan use the time of a task that was already done or skipped? Today it is refused.
 2. Install the app on a phone and go through the checklist in `app/README.md`.
 3. Put the server on Oracle: `server/README.md`.
 4. Answer the questions on the last slide.
