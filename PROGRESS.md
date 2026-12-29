@@ -55,7 +55,7 @@ Deck: https://claude.ai/artifact/FyaEFEiDGT3XJu2rwMRS2n
 
 With the owner:
 
-1. Decide: may a new plan use the time of a task that was already done or skipped? Today it is refused.
+1. Decide: should the app ask for a reason after Skip? (The time of a done or skipped task is free again: finished.)
 2. Install the app on a phone and go through the checklist in `app/README.md`.
 3. Put the server on Oracle: `server/README.md`.
 4. Answer the questions on the last slide.

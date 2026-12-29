@@ -41,6 +41,16 @@ def check_overlap(blocks):
                         f"{before.start:%H:%M} {before.title}")
 
 
+def check_free(open_blocks, answered):
+    """A finished or skipped task gives its time back. Only its start time stays its own."""
+    check_overlap(open_blocks)
+    taken = {b.start: b for b in answered}
+    for b in open_blocks:
+        if b.start in taken:
+            raise PlanError(f"{b.start:%H:%M} is the start of {taken[b.start].title}, which is "
+                            "already answered. Start at least one minute later.")
+
+
 async def local_now(session: AsyncSession, user_id):
     user = await session.get_one(User, user_id)
     return datetime.now(ZoneInfo(user.timezone))
@@ -102,7 +112,7 @@ async def save_schedule(session: AsyncSession, user_id, day: date, blocks: list[
     answered = [b for b in plan.blocks if b.status]
     kept = {(b.start, b.title) for b in answered}
     new = [b for b in blocks if (b.start, b.title) not in kept]
-    check_overlap(answered + new)
+    check_free(new, answered)
 
     starts = {b.start for b in answered + new}
     for start, block in old.items():
@@ -149,7 +159,11 @@ async def change_block(session: AsyncSession, user_id, block_id: UUID, changes: 
             as_json(block) | changes.model_dump(exclude_unset=True, mode="json"))
     except ValidationError as e:
         raise PlanError(e.errors()[0]["msg"]) from e
-    check_overlap([checked, *(b for b in plan.blocks if b is not block)])
+    others = [b for b in plan.blocks if b is not block]
+    answered = [b for b in others if b.status]
+    still_open = [b for b in others if not b.status]
+    (answered if block.status else still_open).append(checked)
+    check_free(still_open, answered)
 
     change(block, checked.model_dump())
 

@@ -14,7 +14,7 @@ const NAMES: Record<string, string> = {
 };
 
 function isHappeningNow(b: Block, now: string) {
-  return b.start <= now && now < b.end;
+  return !b.status && b.start <= now && now < b.end;
 }
 
 function BlockCard({ block, isNow }: { block: Block; isNow: boolean }) {

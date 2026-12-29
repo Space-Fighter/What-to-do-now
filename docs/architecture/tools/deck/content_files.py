@@ -38,7 +38,7 @@ F("f-main", "server/src/main.py", "File: main.py", "server", "It is the front do
    ["refused(), bad_data()", "Turn errors into one clear format for the caller."], ["lifespan()", "Runs once at the start and once at the end of the program."]], ["S5"])
 F("f-planner", "server/src/planner.py", "File: planner.py", "server", "It holds all the rules. Both doors use these functions, so Claude and the phone always follow the same rules.",
   "All except the keys: schedules, blocks, progress_log, notes and users.", "tools.py and main.py call it. It uses models.py for the tables.", "No, but each endpoint ends here.",
-  [["find_overlap(), check_overlap()", "Find two tasks at the same time and explain it in words."], ["starts_soon()", "Warns when a new task starts in the next 20 minutes."],
+  [["find_overlap(), check_overlap()", "Find two tasks at the same time and explain it in words."], ["check_free()", "The same, but the time of a done or skipped task counts as free."], ["starts_soon()", "Warns when a new task starts in the next 20 minutes."],
    ["read_schedule()", "One day, the newest notes, and when the phone last synced."], ["save_schedule()", "Replaces a day, but keeps answered tasks."], ["change_block()", "Changes one task."],
    ["hide_block()", "Hides one task."], ["read_progress()", "What I finished between two dates."], ["save_note()", "Stores a note."],
    ["read_sync(), read_history()", "The two answers for the phone."], ["save_answer()", "Stores a press, and ignores copies."]], ["S6", "S7", "S8"])

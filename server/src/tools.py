@@ -31,7 +31,8 @@ async def set_schedule(
     blocks: Annotated[list[BlockIn], Field(max_length=40)],
 ) -> dict:
     """Replace the plan for one day. Call get_schedule first.
-    Blocks already answered are kept. Times are HH:MM and must
+    Blocks already done or skipped are kept, but their time is free
+    again: a new task may use it from now on. Times are HH:MM and must
     not overlap. Split a task that passes midnight into two days."""
     async with Session.begin() as session:
         return await planner.save_schedule(
@@ -65,6 +66,6 @@ async def get_progress(
 @mcp.tool()
 async def add_note(text: Annotated[str, Field(min_length=1, max_length=1000)]) -> dict:
     """Remember something about me that matters for later plans,
-    such as being ill. get_schedule returns the newest five."""
+    such as being ill, or why I skipped a task. get_schedule returns the newest five."""
     async with Session.begin() as session:
         return await planner.save_note(session, current_user.get(), text)

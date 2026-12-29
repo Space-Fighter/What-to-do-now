@@ -87,7 +87,7 @@
   "door": "claude",
   "does": "Saves a whole day. It stores the day in schedules and each task in blocks.",
   "caller": "Claude, after it has worked out a plan with me.",
-  "tables": "It writes to schedules and blocks. It reads progress_log, so finished tasks are kept.",
+  "tables": "It writes to schedules and blocks. It reads progress_log, so finished and skipped tasks are kept. Their time is free again for a new task.",
   "path": [
    "The tool in src/tools.py receives the plan.",
    "BlockIn in src/schemas.py checks its shape.",

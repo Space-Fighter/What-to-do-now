@@ -131,7 +131,15 @@ def test_same_press_twice_counts_once_and_finished_work_is_kept(world):
     tool(http, me["agent"], "set_schedule", date=DAY, blocks=[{**STRIVER, "start": "11:30"}, REST])
     now = blocks(http, me)
     assert now["LeetCode"]["id"] == leet and now["LeetCode"]["status"] == "done"
-    assert "overlaps" in tool(http, me["agent"], "set_schedule", date=DAY, blocks=[{**STRIVER, "start": "10:00"}])
+
+    # Its time is free again, so a new task may use it. Only the same start time is refused.
+    assert "already answered" in tool(http, me["agent"], "set_schedule", date=DAY, blocks=[{**STRIVER, "start": "09:00"}])
+    assert "version" in tool(http, me["agent"], "set_schedule", date=DAY, blocks=[{**STRIVER, "start": "09:40"}, REST])
+    now = blocks(http, me)
+    assert now["LeetCode"]["status"] == "done" and now["Striver"]["start"] == "09:40"
+    moved = tool(http, me["agent"], "update_block", id=now["Striver"]["id"], fields={"start": "09:20"})
+    assert moved["start"] == "09:20"
+    assert "already answered" in tool(http, me["agent"], "update_block", id=moved["id"], fields={"start": "09:00"})
 
     rows = tool(http, me["agent"], "get_progress", **{"from": DAY, "to": DAY})
     assert [(r["title"], r["status"], r["snoozed"]) for r in rows] == [

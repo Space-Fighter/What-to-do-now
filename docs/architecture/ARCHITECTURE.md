@@ -37,7 +37,7 @@ It has two doors: `/mcp` for Claude and `/v1` for the phone. Both use the same f
 | Tool for Claude | What it does |
 |---|---|
 | `get_schedule` | Reads one day, the newest five notes, and when the phone last synced |
-| `set_schedule` | Replaces a day. Tasks that I already answered are kept |
+| `set_schedule` | Replaces a day. Tasks that I already did or skipped are kept, and their time is free again |
 | `update_block` | Changes one task |
 | `delete_block` | Hides one task. The row stays, so its history survives |
 | `get_progress` | Lists what I finished, skipped or snoozed, for at most 92 days |

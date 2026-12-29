@@ -81,7 +81,7 @@ C("S7", SV + "src/planner.py", "Saving a whole day", ("the tool set_schedule", "
   [("insert(Schedule)", "Adds a row for the day..."),
    ("on_conflict_do_update", "...or, if the day exists, raises its version. This also locks the day."),
    ("answered = ", "Tasks I already answered are never changed."),
-   ("check_overlap", "Old answered tasks and new tasks together must not clash."),
+   ("check_free", "New tasks must not clash. A done or skipped task gives its time back, so I can use it for something else."),
    ("block.deleted_at", "A task that is gone from the plan is hidden, not erased."),
    ("change(old", "Same start time: change the old row, so it keeps its id."),
    ("session.add", "A new task: a new row.")])
