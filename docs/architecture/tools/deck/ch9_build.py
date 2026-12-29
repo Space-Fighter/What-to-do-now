@@ -36,7 +36,7 @@ slide("render", "Putting the server on Render", cols(
         sec("What Render reads", "The file render.yaml. It says: build this Dockerfile, use the free plan, put it in Singapore, ask for two secrets and make up two others. After each push that changes the server, Render builds it again.", "blue"),
         sec("What we measured", "In a container with the same limits, it starts in 36 seconds and needs 306 MB of the 512 MB during a chat.", "green")),
     col(684, sec("Infrastructure as code", "Clicking settings together works once. In a file, the setup can be read, checked and repeated. This is the idea behind render.yaml, and also behind compose.yaml.", "teal", first=True),
-        sec("Why one container for two programs?", "The free plan gives one container that never pays. The rule “one program per container” is good, but here it would cost money. So we keep the more important rule: two users, and separate secrets.", "coral"),
+        sec("Why one container for two programs?", "The free 750 hours a month are enough for one container that always runs, not for two. The rule “one program per container” is good, but here it would cost money. So we keep the more important rule: two users, and separate secrets.", "coral"),
         sec("Not tested yet", "It ran in Docker with Render’s limits, not at Render itself.", "coral"))),
     "The guide with moving pictures: docs/setup/online.md on GitHub, or Settings, Server in the app.")
 file_slide("f-render")

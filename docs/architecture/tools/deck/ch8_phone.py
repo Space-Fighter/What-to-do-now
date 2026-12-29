@@ -302,5 +302,6 @@ slide("deep-link", "Idea: a link that opens an app", dia({
     "Payment and sign-in links work the same way.")
 slide("d-connect", "Connecting the phone on one page", picture("connect-phone", 96, 130, 1728, 880, "From the key on my PC over the QR code to the connected phone"),
       "The key goes from screen to camera, and never through a log.", "Click a tag to see the code.")
+code_slide("S25")
 file_slide("f-connect")
 code_slide("A22")
