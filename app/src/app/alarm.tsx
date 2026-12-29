@@ -39,7 +39,8 @@ export default function AlarmScreen() {
       if (!isTest) await answer(id, action);
     }
     if (isTest) testWasAnswered();
-    router.replace('/');
+    if (isTest && router.canGoBack()) router.back();  // to the welcome or to Settings
+    else router.replace('/');
     leaveIfLocked().catch(() => {});
   }
 

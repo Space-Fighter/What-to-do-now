@@ -152,8 +152,9 @@ function Ring({ next, back }: PageProps) {
   const [state, setState] = useState<'ready' | 'worked' | 'silent'>(() => (takeTestAnswer() ? 'worked' : 'ready'));
 
   useEffect(() => {
-    const timer = setInterval(() => setNow(Date.now()), 500);
-    const app = AppState.addEventListener('change', () => { if (takeTestAnswer()) setState('worked'); });
+    const look = () => { setNow(Date.now()); if (takeTestAnswer()) setState('worked'); };
+    const timer = setInterval(look, 500);
+    const app = AppState.addEventListener('change', look);
     return () => { clearInterval(timer); app.remove(); };
   }, []);
 
