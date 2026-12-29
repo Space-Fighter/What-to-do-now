@@ -38,7 +38,6 @@ Deck: https://claude.ai/artifact/FyaEFEiDGT3XJu2rwMRS2n
 - [x] Full Android build works (APK for arm64 phones, 33 MB, saved in the scratchpad as `DayPilot.apk`; steps: `gradlew assembleRelease` with JDK 17, Android SDK 37, NDK 27.1).
 - [x] Emulator (Android 14): the test alarm rang on time with the screen off, on the alarm volume, and kept ringing. That image has no real lock screen, voice engine or drawing, so those need a phone.
 - [x] Emulator: Done stops it, it rings when the app is closed, and it rings after a restart.
-- [ ] Push. It was refused because the Claude GitHub App isn't connected to the repository.
 - [x] Reminders and the scheduled task cancelled, test Postgres and emulator stopped.
 
 ## Can't be done here
