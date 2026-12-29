@@ -69,6 +69,16 @@ Review and plan: [docs/architecture/PLAN-V2.md](docs/architecture/PLAN-V2.md). F
 
 The owner doesn't want a simplified version: good system design and AI system design, low cost, low latency. Read the docs before making claims.
 
+## Now (29/30 Dec, the owner sleeps; work on without waiting)
+
+Three things: Render's free plan as an always-on test server, the owner's own domain on their PC, and onboarding with GIFs.
+
+- [ ] `render/` + `render.yaml`: server and Claude Code in one free container (512 MB, 0.1 CPU). Test it in Docker with these limits.
+- [ ] `/connect` page with a QR code, and the app's `connect` screen.
+- [ ] `server/compose.domain.yaml` + `setup_pc.py`: own domain through a Cloudflare Tunnel.
+- [ ] App: `welcome` (onboarding) and `setup` (guides with GIFs, drawn by `docs/setup/gifs/`).
+- [ ] Guides in `docs/setup/`, new APK, slides for all of this.
+
 ## Next step
 
 With the owner:

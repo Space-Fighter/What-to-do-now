@@ -1,20 +1,24 @@
 """The front door. /mcp is for Claude, /v1 is for the phone."""
 import asyncio
+import io
 import json
+import os
 import time
 from contextlib import asynccontextmanager
+from pathlib import Path
 from typing import Annotated
 from uuid import UUID
 from uuid import uuid4
 
+import segno
 from fastapi import FastAPI, Header, HTTPException, Query, Request, Response
 from fastapi.exceptions import RequestValidationError
-from fastapi.responses import JSONResponse, StreamingResponse
+from fastapi.responses import FileResponse, JSONResponse, RedirectResponse, StreamingResponse
 from pydantic import Field
 from sqlalchemy import text
 
 from src import chat, memory, planner
-from src.auth import require_token
+from src.auth import connect_link, require_token
 from src.db import Session, engine
 from src.limits import Limit
 from src.logs import log, note, request_id
@@ -40,6 +44,10 @@ app = FastAPI(title="DayGoof", lifespan=lifespan)
 # For callers without a key too, so nobody can try out keys quickly.
 by_address = Limit(per_minute=300, burst=150)
 chats = Limit(per_minute=10, burst=10)
+
+# Render and Cloudflare write the caller's real address in a header of their own.
+ADDRESS_HEADER = os.environ.get("ADDRESS_HEADER", "")
+CONNECT_PAGE = Path(__file__).with_name("connect.html")
 
 
 def error(status, code, message):
@@ -80,7 +88,8 @@ async def watch(request: Request, call_next):
     number = uuid4().hex[:12]
     request_id.set(number)
     began = time.perf_counter()
-    address = request.client.host if request.client else "unknown"
+    address = request.headers.get(ADDRESS_HEADER) if ADDRESS_HEADER else None
+    address = address or (request.client.host if request.client else "unknown")
     try:
         if by_address.take(address):
             reply = await call_next(request)
@@ -111,6 +120,31 @@ async def ready():
         log.exception("database not reached")
         return error(503, "not_ready", "The database can't be reached")
     return {"ok": True}
+
+
+@app.get("/", include_in_schema=False)
+async def start_page():
+    return RedirectResponse("/connect")
+
+
+@app.get("/connect", include_in_schema=False)
+async def connect_page():
+    """A page that hands the address and the key to the app. The key never leaves the browser in a
+    link: it stands behind the #, and browsers don't send that part."""
+    return FileResponse(CONNECT_PAGE, headers={
+        "Cache-Control": "no-store", "Referrer-Policy": "no-referrer", "X-Frame-Options": "DENY",
+        "Content-Security-Policy": "default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; "
+                                   "img-src blob:; connect-src 'self'; base-uri 'none'; form-action 'none'"})
+
+
+@app.get("/v1/connect-code")
+async def connect_code(request: Request, authorization: Annotated[str | None, Header()] = None):
+    """The QR code for the phone, as a picture. Only for somebody who already has the key."""
+    await require_token(authorization, "device")
+    key = authorization.removeprefix("Bearer ")
+    picture = io.BytesIO()
+    segno.make(connect_link(str(request.base_url), key), micro=False).save(picture, kind="svg", scale=8, border=3, light="#fff")
+    return Response(picture.getvalue(), media_type="image/svg+xml", headers={"Cache-Control": "no-store"})
 
 
 @app.get("/v1/sync")

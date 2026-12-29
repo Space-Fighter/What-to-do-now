@@ -14,7 +14,7 @@ from zoneinfo import ZoneInfo
 from conftest import URL
 from sqlalchemy import event
 
-from src import auth, limits, logs, memory, planner
+from src import auth, limits, logs, main, memory, planner
 from src.db import engine
 from src.schemas import BlockIn
 
@@ -513,3 +513,46 @@ def test_ready_checks_the_database_and_logs_hold_no_secrets(world):
 def test_migrations_match_the_models(world):
     """Fails if someone changes models.py and forgets the migration."""
     subprocess.run([sys.executable, "-m", "alembic", "check"], check=True, cwd=Path(__file__).parents[1])
+
+
+def test_the_connect_page_and_its_code(world):
+    http, me, _ = world
+    assert http.get("/", follow_redirects=False).headers["location"] == "/connect"
+    page = http.get("/connect")
+    assert page.status_code == 200 and "script-src" in page.headers["content-security-policy"]
+    assert http.get("/v1/connect-code").status_code == 401
+    assert http.get("/v1/connect-code", headers={"Authorization": f"Bearer {me['agent']}"}).status_code == 401
+    code = http.get("/v1/connect-code", headers={"Authorization": f"Bearer {me['device']}"})
+    assert code.headers["content-type"] == "image/svg+xml" and code.headers["cache-control"] == "no-store"
+    assert auth.connect_link("https://a.example/", "a+b/c=") == "https://a.example/connect#a%2Bb%2Fc%3D"
+
+
+def test_first_start_makes_and_replaces_keys(world):
+    http, _, _ = world
+
+    def start(device):
+        env = os.environ | {"OWNER_NAME": "Render", "OWNER_TIMEZONE": "Asia/Kolkata",
+                            "DEVICE_KEY": device, "AGENT_KEY": "agent" * 8}
+        return subprocess.run([sys.executable, "-m", "scripts.first_start"], env=env, capture_output=True, text=True,
+                              cwd=Path(__file__).parents[1])
+
+    def status(device):
+        auth.checked.clear()
+        return http.get(f"/v1/sync?from={DAY}", headers={"Authorization": f"Bearer {device}"}).status_code
+
+    old, new = "old" * 12, "new" * 12
+    assert start(old).returncode == 0 and start(old).returncode == 0  # a second start changes nothing
+    assert status(old) == 200
+    assert start(new).returncode == 0
+    assert (status(old), status(new)) == (401, 200)
+    assert start("short").returncode != 0
+
+
+def test_the_callers_address_can_come_from_a_header(world, monkeypatch):
+    http, _, _ = world
+    seen = []
+    monkeypatch.setattr(main, "ADDRESS_HEADER", "cf-connecting-ip")
+    monkeypatch.setattr(main.by_address, "take", lambda address: seen.append(address) or True)
+    http.get("/health", headers={"CF-Connecting-IP": "203.0.113.7"})
+    http.get("/health")
+    assert seen == ["203.0.113.7", "testclient"]

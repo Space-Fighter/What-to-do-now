@@ -1,0 +1,15 @@
+# Adds my own domain to the version on my PC. setup_pc.py switches it on.
+services:
+  server:
+    environment:
+      ADDRESS_HEADER: cf-connecting-ip
+
+  # Calls Cloudflare from here, so my router needs no open port and my home address stays hidden.
+  tunnel:
+    image: cloudflare/cloudflared:2026.12.2
+    command: tunnel --no-autoupdate run
+    environment:
+      TUNNEL_TOKEN: ${TUNNEL_TOKEN}
+    networks: [front]
+    depends_on: [server]
+    restart: unless-stopped

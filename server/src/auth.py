@@ -1,6 +1,7 @@
 """Who is calling?"""
 import hashlib
 import time
+from urllib.parse import quote
 from uuid import UUID
 
 from fastapi import HTTPException
@@ -20,6 +21,11 @@ by_key = Limit(per_minute=120, burst=60)
 
 def scramble(token: str) -> str:
     return hashlib.sha256(token.encode()).hexdigest()
+
+
+def connect_link(address: str, key: str) -> str:
+    """What the QR code says: the server's own page, with the key behind the #."""
+    return f"{address.rstrip('/')}/connect#{quote(key, safe='')}"
 
 
 async def require_token(header: str | None, kind: str) -> UUID:

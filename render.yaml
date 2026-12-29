@@ -1,0 +1,29 @@
+# Render reads this file and builds everything: https://render.com/deploy?repo=https://github.com/Space-Fighter/What-to-do-now/tree/main-qs4tsk
+services:
+  - type: web
+    name: daygoof
+    runtime: docker
+    plan: free
+    region: singapore          # the closest one to India
+    dockerfilePath: ./render/Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    buildFilter:               # changes in the app or the slides don't start a new build
+      paths: [server/**, runner/**, render/**, render.yaml]
+    envVars:
+      # Render asks me for the first two.
+      - key: DATABASE_URL
+        sync: false
+      - key: CLAUDE_CODE_OAUTH_TOKEN
+        sync: false
+      - key: OWNER_NAME
+        value: Me
+      - key: OWNER_TIMEZONE
+        value: Asia/Kolkata
+      # Render makes these two up. DEVICE_KEY connects the phone.
+      - key: DEVICE_KEY
+        generateValue: true
+      - key: AGENT_KEY
+        generateValue: true
+      - key: ADDRESS_HEADER
+        value: cf-connecting-ip

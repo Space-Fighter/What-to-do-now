@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Connect DayGoof</title>
+<style>
+  :root { color-scheme: dark; --ink: #f4f7f7; --soft: #a9bcc1; --go: #1fbf8f }
+  * { box-sizing: border-box }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px 16px;
+         background: #0f2a35; color: var(--ink); font: 16px/1.5 system-ui, sans-serif }
+  main { width: 100%; max-width: 400px; text-align: center }
+  svg.face { width: 104px; height: 104px }
+  h1 { font-size: 26px; line-height: 1.25; margin: 12px 0 6px }
+  p { margin: 0 0 20px; color: var(--soft) }
+  .big { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 54px; border: 0; border-radius: 27px;
+         background: #fff; color: #111; font: 700 17px system-ui, sans-serif; text-decoration: none; cursor: pointer }
+  .big:focus-visible, input:focus-visible, a:focus-visible { outline: 3px solid var(--go); outline-offset: 2px }
+  label { display: block; text-align: left; margin-bottom: 6px; font-weight: 600 }
+  input { width: 100%; height: 52px; margin-bottom: 12px; padding: 0 14px; border: 1px solid #47636d; border-radius: 12px;
+          background: #0a1f28; color: var(--ink); font: 16px ui-monospace, monospace }
+  img { width: 260px; height: 260px; border-radius: 16px; background: #fff }
+  a { color: var(--ink) }
+  .small { font-size: 14px; margin: 18px 0 0 }
+  [hidden] { display: none !important }
+  #problem { color: #ffb4a6; margin: 12px 0 0 }
+</style>
+<main>
+  <svg class="face" viewBox="0 0 100 100" aria-hidden="true">
+    <circle cx="26" cy="20" r="13" fill="#f58a1f"/><circle cx="74" cy="20" r="13" fill="#f58a1f"/>
+    <circle cx="50" cy="54" r="38" fill="#ffd23f"/>
+    <circle cx="37" cy="46" r="12" fill="#fff"/><circle cx="64" cy="45" r="9" fill="#fff"/>
+    <circle cx="40" cy="48" r="5" fill="#17212b"/><circle cx="62" cy="43" r="4" fill="#17212b"/>
+    <path d="M30 65q20 20 41-2q-3 22-20 22t-21-20z" fill="#6b1f2a"/><path d="M45 78q8-7 14 0q-1 13-7 13t-7-13z" fill="#ff7d8a"/>
+  </svg>
+
+  <section id="open" hidden>
+    <h1>Connect this phone</h1>
+    <p>DayGoof opens and connects itself. You don’t have to type anything.</p>
+    <a class="big" id="link" href="#">Open DayGoof</a>
+    <p class="small">Nothing happens? Install the app first, then tap again.<br>
+      <a href="https://github.com/Space-Fighter/What-to-do-now/raw/main-qs4tsk/downloads/DayGoof.apk">Get DayGoof for Android</a></p>
+  </section>
+
+  <form id="ask" hidden>
+    <h1>Your server is running</h1>
+    <p>Paste your device key to connect a phone.</p>
+    <label for="key">Device key</label>
+    <input id="key" type="password" autocomplete="off" spellcheck="false" required>
+    <button class="big">Show the code</button>
+    <p id="problem" role="alert" hidden></p>
+  </form>
+
+  <section id="code" hidden>
+    <h1>Scan this with your phone</h1>
+    <p>Open the camera and point it at the code. Keep the code to yourself: it opens your plan.</p>
+    <img id="picture" alt="QR code that connects a phone">
+    <p class="small"><a id="here" href="#">I’m already on my phone</a></p>
+  </section>
+</main>
+<script>
+  const at = id => document.getElementById(id);
+  const show = id => { for (const s of ['open', 'ask', 'code']) at(s).hidden = s !== id; };
+
+  // The app takes over from here. On Android the link names our app, so no other app can catch the key.
+  function openWith(key) {
+    const rest = `connect?url=${encodeURIComponent(location.origin)}&key=${encodeURIComponent(key)}`;
+    at('link').href = /Android/i.test(navigator.userAgent)
+      ? `intent://${rest}#Intent;scheme=daygoof;package=app.daygoof;end` : `daygoof://${rest}`;
+    show('open');
+  }
+
+  let key = '';
+  try { key = decodeURIComponent(location.hash.slice(1)); } catch { /* not a key */ }
+  history.replaceState(null, '', '/connect');  // so the key doesn't stay in the address bar
+  if (key) openWith(key); else show('ask');
+
+  at('ask').onsubmit = async e => {
+    e.preventDefault();
+    key = at('key').value.trim();
+    at('problem').hidden = true;
+    const say = text => { at('problem').textContent = text; at('problem').hidden = false; };
+    try {
+      const reply = await fetch('/v1/connect-code', { headers: { Authorization: `Bearer ${key}` } });
+      if (reply.status === 401) return say('This key isn’t right. Copy the DEVICE key, not the agent key.');
+      if (!reply.ok) return say(`The server said ${reply.status}. Try again in a minute.`);
+      at('picture').src = URL.createObjectURL(await reply.blob());
+      show('code');
+    } catch { say('The server didn’t answer. Try again.'); }
+  };
+  at('here').onclick = e => { e.preventDefault(); openWith(key); };
+</script>
+</html>

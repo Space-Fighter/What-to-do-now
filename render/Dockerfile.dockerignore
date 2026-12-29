@@ -1,0 +1,9 @@
+# Only these folders go into the build.
+*
+!server
+!runner
+!render
+**/.env
+**/tests
+**/evals
+**/__pycache__

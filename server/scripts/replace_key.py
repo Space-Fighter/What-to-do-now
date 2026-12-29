@@ -1,6 +1,8 @@
 """Makes a new key and prints it once. The old keys of that kind stop working within a minute.
 
-    python -m scripts.replace_key "Sam" device
+    python -m scripts.replace_key "Sam" device https://daygoof.example.org
+
+With the server's address, a device key comes with the code that connects the phone.
 """
 import asyncio
 import secrets
@@ -8,6 +10,7 @@ import sys
 
 from sqlalchemy import func, select, update
 
+from scripts.create_tokens import show_device_key
 from src.auth import scramble
 from src.db import Session, engine
 from src.models import ApiToken, User
@@ -27,6 +30,10 @@ async def replace_key(name, kind):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 3:
+    if len(sys.argv) not in (3, 4):
         sys.exit(__doc__)
-    print("The new key:", asyncio.run(replace_key(sys.argv[1], sys.argv[2])))
+    key = asyncio.run(replace_key(*sys.argv[1:3]))
+    if sys.argv[2] == "device":
+        show_device_key(key, *sys.argv[3:])
+    else:
+        print("The new key:", key)

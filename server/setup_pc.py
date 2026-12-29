@@ -1,8 +1,10 @@
 """Sets up the DayGoof server on my own PC: Windows, Mac or Linux.
 
-    python setup_pc.py "Sam" Asia/Kolkata
+    python setup_pc.py "Sam" Asia/Kolkata               my phone reaches it through Tailscale
+    python setup_pc.py "Sam" Asia/Kolkata daygoof.com   it gets my own domain, through Cloudflare
 
-Needs Docker Desktop and Tailscale, both running. Safe to run again: it keeps my data and my keys.
+Needs Docker Desktop, running, and either Tailscale or a domain at Cloudflare.
+Safe to run again: it keeps my data and my keys.
 """
 import getpass
 import json
@@ -18,6 +20,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ENV = HERE / ".env"
 PORT = 8000
+FILES = "compose.yaml;compose.pc.yaml"
 # Where Tailscale is when the terminal doesn't know the command.
 TAILSCALE = [r"C:\Program Files\Tailscale\tailscale.exe", "/Applications/Tailscale.app/Contents/MacOS/Tailscale"]
 
@@ -46,6 +49,33 @@ def ask_for_claude_key():
     return key
 
 
+def ask_for_tunnel_key(domain):
+    print(f"""
+{domain} needs a tunnel from Cloudflare to this PC. In dash.cloudflare.com:
+  1. Networking, Tunnels, Create a tunnel. Name it daygoof.
+  2. Choose Docker. In the command that it shows, copy only the long text after --token.
+  3. In the tunnel, add a published application: hostname {domain}, service http://server:8000""")
+    key = "".join(getpass.getpass("Paste the long text here. It stays invisible: ").split())
+    if not key.startswith("eyJ"):
+        sys.exit("That isn't a tunnel key. It is the long text that starts with eyJ. Nothing was changed.")
+    return key
+
+
+def set_value(settings, name, value):
+    """Changes one line of the settings, or adds it."""
+    lines = [line for line in settings.splitlines() if not line.startswith(f"{name}=")]
+    return "\n".join([*lines, f"{name}={value}"]) + "\n"
+
+
+def use_domain(domain):
+    """Writes down the domain and the tunnel's key. Without a domain, the tunnel is off."""
+    settings = ENV.read_text(encoding="utf-8")
+    if domain and f"DOMAIN={domain}\n" not in settings:
+        settings = set_value(set_value(settings, "TUNNEL_TOKEN", ask_for_tunnel_key(domain)), "DOMAIN", domain)
+    files = f"{FILES};compose.domain.yaml" if domain else FILES
+    ENV.write_text(set_value(settings, "COMPOSE_FILE", files), encoding="utf-8")
+
+
 def write_settings():
     """Creates .env with random passwords. Later it only fills in a missing Claude key."""
     if ENV.exists():
@@ -60,7 +90,7 @@ def write_settings():
     # Opened this way, so that other users of this PC can't read it (on Mac and Linux).
     with open(os.open(ENV, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600), "w", encoding="utf-8") as file:
         file.write("COMPOSE_PATH_SEPARATOR=;\n"
-                   "COMPOSE_FILE=compose.yaml;compose.pc.yaml\n"
+                   f"COMPOSE_FILE={FILES}\n"
                    f"DB_PASSWORD={secrets.token_hex(24)}\n"
                    f"RUNNER_KEY={secrets.token_hex(24)}\n"
                    f"CLAUDE_CODE_OAUTH_TOKEN={key}\n"
@@ -90,17 +120,18 @@ def wait_until_ready():
     sys.exit("\nThe server doesn't answer. Run 'docker compose logs server' and show it to Claude.")
 
 
-def make_keys(name, timezone):
-    """Makes my two keys, but only the first time."""
+def make_keys(name, timezone, address):
+    """Makes my two keys, but only the first time, and shows the code that connects the phone."""
     users = ask("docker", "compose", "exec", "-T", "db", "psql", "-U", "daygoof", "-tAc", "select count(*) from users")
     if users is None:
         sys.exit("\nThe database doesn't answer. Run 'docker compose logs db' and show it to Claude.")
     if users != "0":
-        print("\nMy keys already exist. If I lost the device key, this makes a new one:"
-              f'  docker compose exec server python -m scripts.replace_key "{name}" device')
+        print(f"\nMy keys already exist. To connect a phone, open {address} on this PC and paste the device key."
+              "\nIf I lost it, this makes a new one:"
+              f'  docker compose exec server python -m scripts.replace_key "{name}" device {address}')
         return
     print("\nThese keys are shown only once. Keep them secret, also in screenshots.")
-    must("docker", "compose", "exec", "-T", "server", "python", "-m", "scripts.create_tokens", name, timezone)
+    must("docker", "compose", "exec", "-T", "server", "python", "-m", "scripts.create_tokens", name, timezone, address)
 
 
 def open_for_phone():
@@ -115,21 +146,41 @@ def open_for_phone():
     return "https://" + status["Self"]["DNSName"].rstrip(".")
 
 
+def check_domain(domain):
+    """Asks the server through the internet, the way my phone will."""
+    address = f"https://{domain}"
+    print(f"\nChecking {address}")
+    for _ in range(30):
+        try:
+            with urllib.request.urlopen(f"{address}/ready", timeout=5) as reply:
+                if reply.status == 200:
+                    return address
+        except OSError:
+            pass
+        time.sleep(2)
+    sys.exit(f"\nThe server runs, but {address} doesn't reach it yet. In Cloudflare, look at the tunnel:"
+             f"\n  - Is it healthy? If not, run 'docker compose logs tunnel'. A wrong key shows there."
+             f"\n  - Does it have the published application {domain} with the service http://server:8000 ?"
+             "\nA new domain can take a few minutes. Then run me again.")
+
+
 def main():
-    if len(sys.argv) != 3:
+    if len(sys.argv) not in (3, 4):
         sys.exit(__doc__)
+    name, timezone = sys.argv[1:3]
+    domain = sys.argv[3].lower().removeprefix("https://").strip("/") if len(sys.argv) == 4 else ""
     if not shutil.which("docker") or ask("docker", "info") is None:
         sys.exit("Docker isn't running. Install Docker Desktop, open it, wait until it says it is running, and run me again.")
     write_settings()
+    use_domain(domain)
     print("\nBuilding and starting. The first time takes several minutes.")
-    must("docker", "compose", "up", "-d", "--build")
+    must("docker", "compose", "up", "-d", "--build", "--remove-orphans")
     must("docker", "compose", "exec", "-T", "server", "alembic", "upgrade", "head")
     wait_until_ready()
-    make_keys(sys.argv[1], sys.argv[2])
     chat = check_claude()
-    address = open_for_phone()
-    print(f"\nDone. {chat}\nIn the app, open Settings, then Server, and enter:"
-          f"\n  Server address: {address}\n  Device key: the one shown when it was made")
+    address = check_domain(domain) if domain else open_for_phone()
+    make_keys(name, timezone, address)
+    print(f"\nDone. {chat}\nMy server's address: {address}")
 
 
 if __name__ == "__main__":
