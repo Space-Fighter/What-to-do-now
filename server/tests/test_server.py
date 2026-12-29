@@ -1,8 +1,4 @@
-"""Runs the whole server against a real, empty Postgres.
-
-TEST_DATABASE_URL must name a throwaway database: every table in it is dropped.
-"""
-import asyncio
+"""The server from outside: /mcp as Claude uses it, and /v1 as the phone uses it."""
 import io
 import json
 import os
@@ -15,44 +11,17 @@ from datetime import date, datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-import pytest
-from fastapi.testclient import TestClient
+from conftest import URL
 from sqlalchemy import event
 
-URL = os.environ.get("TEST_DATABASE_URL")
-if not URL:
-    pytest.skip("set TEST_DATABASE_URL to a throwaway database", allow_module_level=True)
-os.environ["DATABASE_URL"] = URL
-
-from scripts.create_tokens import create_tokens  # noqa: E402
-from src import auth, limits, logs, main, memory, planner  # noqa: E402
-from src.db import engine  # noqa: E402
-from src.schemas import BlockIn  # noqa: E402
+from src import auth, limits, logs, memory, planner
+from src.db import engine
+from src.schemas import BlockIn
 
 DAY = "2030-01-15"
 LEET = {"start": "09:00", "end": "10:30", "title": "LeetCode", "category": "leetcode"}
 STRIVER = {"start": "11:00", "end": "12:00", "title": "Striver", "category": "striver_dsa"}
 REST = {"start": "12:00", "end": "12:30", "title": "Lunch", "category": "break"}
-
-
-@pytest.fixture(scope="module")
-def world():
-    def psql(*args):
-        subprocess.run(["psql", URL, "-qv", "ON_ERROR_STOP=1", *args], check=True, capture_output=True)
-    psql("-c", "drop schema public cascade; create schema public")
-    subprocess.run([sys.executable, "-m", "alembic", "upgrade", "head"], check=True, cwd=Path(__file__).parents[1])
-    me = asyncio.run(create_tokens("Sam", "Asia/Kolkata"))
-    other = asyncio.run(create_tokens("Someone else", "Europe/Paris"))
-    # The real address, because the MCP library may refuse hosts it doesn't know.
-    with TestClient(main.app, base_url="https://daypilot.example.org") as http:
-        yield http, me, other
-
-
-@pytest.fixture(autouse=True)
-def full_buckets():
-    """The tests are faster than any person, so each one starts with full buckets."""
-    auth.by_key.buckets.clear()
-    main.by_address.buckets.clear()
 
 
 def rpc(http, key, method, params=None):

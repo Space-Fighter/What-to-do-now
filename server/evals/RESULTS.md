@@ -6,13 +6,10 @@
 
 | Quick model, planning model | Right plan | Half of the quick answers under | 95% under | Output tokens |
 |---|---|---|---|---|
-| Haiku low, Sonnet low | **62 of 63** (held out: 19 of 19) | 2.2 s | 4.5 s | 345 |
+| **Haiku low, Sonnet low** (used) | **63 of 63** (held out: 19 of 19) | 2.2 s | 4.8 s | 358 |
+| Haiku medium, Sonnet medium | 62 of 63 (held out: 19 of 19) | 2.3 s | 5.5 s | 399 |
 
-Before that, with a bug in `add_tasks`, low and medium effort were compared on the same 62 cases: 56 right with low, 53 with medium, and medium needed 23% more output tokens. So low is used.
-
-The one wrong case was a dentist appointment in the middle of another task. The assistant made that task 15 minutes shorter and said so. The check now accepts that, because its rule is "nothing may get lost silently".
-
-One run for each setting, on a cloud computer, not on Oracle. The answers differ a little from run to run.
+More effort is not better here, only slower. One run for each setting, on a cloud computer, not on Oracle. The answers differ a little from run to run, so 63 of 63 doesn't mean that it is never wrong. An earlier run of the used setting had 62 right.
 
 ### What the evals changed
 

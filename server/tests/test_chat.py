@@ -8,9 +8,9 @@ from datetime import datetime
 from zoneinfo import ZoneInfo
 
 import pytest
-from test_server import blocks, full_buckets, new_user, phone, plan, rpc, tool, world  # noqa: F401
+from test_server import blocks, new_user, phone, plan, rpc, tool
 
-from src import chat, gateway, main
+from src import chat, gateway
 
 
 
@@ -41,7 +41,6 @@ class Actor:
 def claude(world, monkeypatch):
     actor = Actor(world[0])
     monkeypatch.setattr(gateway, "run", actor.run)
-    main.chats.buckets.clear()
     return actor
 
 
