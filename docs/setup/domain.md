@@ -22,7 +22,7 @@ On GitHub, press Code, then Download ZIP. Unpack the file.
 
 ## 3. Get your Claude key
 
-In a terminal, run the command below and sign in. Copy the key that starts with sk-ant-oat01.
+With Claude Code installed, run the command below in a terminal and sign in. Copy the key that starts with sk-ant-oat01.
 
     claude setup-token
 

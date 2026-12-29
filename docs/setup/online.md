@@ -6,7 +6,7 @@ The pictures are simplified drawings, so the real pages can look a little differ
 
 ## 1. Get your Claude key
 
-On your PC, open a terminal, run the command below and sign in. Copy the key that starts with sk-ant-oat01.
+On your PC, with Claude Code installed, run the command below in a terminal and sign in. Copy the key that starts with sk-ant-oat01.
 
     claude setup-token
 

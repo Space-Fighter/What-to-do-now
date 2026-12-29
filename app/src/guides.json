@@ -5,7 +5,7 @@
     "short": "Free and always on. Your PC can be off.",
     "page": "https://github.com/Space-Fighter/What-to-do-now/blob/main-qs4tsk/docs/setup/online.md",
     "steps": [
-      { "gif": "claude-key", "title": "Get your Claude key", "text": "On your PC, open a terminal, run the command below and sign in. Copy the key that starts with sk-ant-oat01.", "copy": "claude setup-token" },
+      { "gif": "claude-key", "title": "Get your Claude key", "text": "On your PC, with Claude Code installed, run the command below in a terminal and sign in. Copy the key that starts with sk-ant-oat01.", "copy": "claude setup-token" },
       { "gif": "neon", "title": "Make a free database", "text": "Sign in to Neon, make a project called daygoof in Singapore, press Connect and copy the connection string.", "link": "https://console.neon.tech" },
       { "gif": "render-deploy", "title": "Start the server", "text": "Open this link and sign in to Render with GitHub. Paste the connection string and the Claude key, then press Deploy. The first start takes several minutes.", "link": "https://render.com/deploy?repo=https://github.com/Space-Fighter/What-to-do-now/tree/main-qs4tsk" },
       { "gif": "device-key", "title": "Show the code", "text": "In Render, open Environment and copy DEVICE_KEY. Then open your server’s address, paste the key and press Show the code." },
@@ -20,7 +20,7 @@
       { "gif": "docker", "title": "Install Docker Desktop", "text": "It runs the server on your PC. Install it, open it and wait until it says Engine running.", "link": "https://www.docker.com/products/docker-desktop/" },
       { "gif": "tailscale", "title": "Connect PC and phone", "text": "Install Tailscale on both and sign in with the same account. Only your own devices can then reach the PC.", "link": "https://tailscale.com/download" },
       { "gif": "download-code", "title": "Download DayGoof", "text": "On GitHub, press Code, then Download ZIP. Unpack the file.", "link": "https://github.com/Space-Fighter/What-to-do-now/tree/main-qs4tsk" },
-      { "gif": "claude-key", "title": "Get your Claude key", "text": "In a terminal, run the command below and sign in. Copy the key that starts with sk-ant-oat01.", "copy": "claude setup-token" },
+      { "gif": "claude-key", "title": "Get your Claude key", "text": "With Claude Code installed, run the command below in a terminal and sign in. Copy the key that starts with sk-ant-oat01.", "copy": "claude setup-token" },
       { "gif": "run-setup", "title": "Start the server", "text": "Open a terminal in the folder server and run the command below, with your name. It needs Python. Paste the Claude key when it asks.", "copy": "python setup_pc.py \"Sam\" Asia/Kolkata" },
       { "gif": "scan-code", "title": "Scan the code with this phone", "text": "The PC shows a code at the end. Open the camera, point it at the code and tap the link.", "scan": true }
     ]
@@ -32,7 +32,7 @@
     "steps": [
       { "gif": "docker", "title": "Install Docker Desktop", "text": "It runs the server on your PC. Install it, open it and wait until it says Engine running.", "link": "https://www.docker.com/products/docker-desktop/" },
       { "gif": "download-code", "title": "Download DayGoof", "text": "On GitHub, press Code, then Download ZIP. Unpack the file.", "link": "https://github.com/Space-Fighter/What-to-do-now/tree/main-qs4tsk" },
-      { "gif": "claude-key", "title": "Get your Claude key", "text": "In a terminal, run the command below and sign in. Copy the key that starts with sk-ant-oat01.", "copy": "claude setup-token" },
+      { "gif": "claude-key", "title": "Get your Claude key", "text": "With Claude Code installed, run the command below in a terminal and sign in. Copy the key that starts with sk-ant-oat01.", "copy": "claude setup-token" },
       { "gif": "tunnel", "title": "Make a tunnel", "text": "In Cloudflare, open Networking, then Tunnels, and create a tunnel called daygoof. Choose Docker and copy only the long text after --token. Your domain must be at Cloudflare.", "link": "https://dash.cloudflare.com" },
       { "gif": "hostname", "title": "Give it your domain", "text": "In the tunnel, add a published application. The hostname is your domain, and the service is the text below.", "copy": "http://server:8000" },
       { "gif": "run-setup", "title": "Start the server", "text": "Open a terminal in the folder server and run the command below, with your name and your domain. It needs Python. Paste the two keys when it asks.", "copy": "python setup_pc.py \"Sam\" Asia/Kolkata daygoof.com" },
