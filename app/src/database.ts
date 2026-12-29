@@ -12,7 +12,13 @@ export type Day = { day: string; total: number; done: number; percent_done: numb
 const db = SQLite.openDatabaseSync('daypilot.db',
   { enableChangeListener: true });
 
+// The screens read while a sync writes. WAL allows both at once.
+// Two writers still take turns: each waits up to 5 seconds for the other.
+const WAIT = 'pragma busy_timeout = 5000';
+
 db.execSync(`
+  pragma journal_mode = wal;
+  ${WAIT};
   create table if not exists blocks (
     id text primary key, day text, start text, "end" text,
     title text, category text, notes text, status text);
@@ -35,6 +41,7 @@ export const upcoming = () =>
 
 export async function replaceAll(blocks: Block[]) {
   await db.withExclusiveTransactionAsync(async (tx) => {
+    await tx.execAsync(WAIT);
     await tx.runAsync('delete from blocks');
     for (const b of blocks) {
       await tx.runAsync(
@@ -70,6 +77,7 @@ export const pastDays = () =>
 
 export async function replaceDays(days: Day[]) {
   await db.withExclusiveTransactionAsync(async (tx) => {
+    await tx.execAsync(WAIT);
     await tx.runAsync('delete from days');
     for (const d of days) {
       await tx.runAsync('insert into days values (?, ?, ?, ?)',

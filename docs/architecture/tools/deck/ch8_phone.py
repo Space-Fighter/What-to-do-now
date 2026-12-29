@@ -22,7 +22,8 @@ params("p-sqlite", "The library: expo-sqlite, a database inside the app", "**Wha
         ["getAllAsync<Type>(sql, ...values)", "Asks a question and gives back all rows.", "SQL with a ? for each value, then the values in the same order."],
         ["getFirstAsync", "The same, but only the first row, or null.", "As above."],
         ["runAsync(sql, ...values)", "Changes something and gives back no rows.", "As above."],
-        ["withExclusiveTransactionAsync(fn)", "All or nothing, as on the server.", "A function that receives tx. Use tx inside it, not db."]])
+        ["withExclusiveTransactionAsync(fn)", "All or nothing, as on the server.", "A function that receives tx. Use tx inside it, not db."],
+        ["pragma journal_mode = wal", "Lets the screens read while a sync writes. Without it, SQLite says “database is locked”.", "A fixed line, run once when the app starts."]])
 code_slide("A1")
 
 file_slide("f-api")

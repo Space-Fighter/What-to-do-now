@@ -109,6 +109,7 @@ C("S9", SV + "src/tools.py", "A tool that Claude can use", ("Claude", "tools.py"
 C("A1", AP + "src/database.ts", "The phone's own copy", ("sync.ts and the screens", "database.ts", "SQLite on the phone"),
   [("export async function replaceAll", "^}"), ("function useLive", "addDatabaseChangeListener")],
   [("withExclusiveTransaction", "All or nothing, as on the server."),
+   ("execAsync(WAIT)", "If someone else is writing, wait up to 5 seconds. Without this, the sync gave up with “database is locked”."),
    ("delete from blocks", "Throws the old copy away..."),
    ("insert into blocks", "...and writes the new one. Each ? is filled in safely."),
    ("useState", "The answer that the screen shows."),
