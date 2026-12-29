@@ -51,6 +51,17 @@ Deck: https://claude.ai/artifact/FyaEFEiDGT3XJu2rwMRS2n
 - [x] Pushed to GitHub, branch `main-qs4tsk`.
 - [ ] The Swift changes from the second round are not compiled (needs Apple's tools).
 
+## Version 2 (current)
+
+Review and plan: [docs/architecture/PLAN-V2.md](docs/architecture/PLAN-V2.md). Follow the order in its section 8.
+
+- [x] Architecture reviewed, plan written, speed of the main idea measured.
+- [x] Skill `project-deep-dive`: the owner's rules for slides and diagrams.
+- [x] Look of the prototype approved: https://claude.ai/artifact/58abZ5BBrvZzUvGzirqCDy
+- [ ] Steps 1 to 9 of the plan.
+
+The owner doesn't want a simplified version: good system design and AI system design, low cost, low latency. Read the docs before making claims.
+
 ## Next step
 
 With the owner:

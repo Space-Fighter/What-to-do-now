@@ -1,5 +1,7 @@
 # DayPilot: architecture
 
+Version 2, with the assistant inside the app, is planned in [PLAN-V2.md](PLAN-V2.md).
+
 This is the short written version. The slides explain the same things slowly, with every column, function and parameter.
 
 ## 1. The idea
