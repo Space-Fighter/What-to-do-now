@@ -9,7 +9,6 @@ def eye(x,y,r,px,py,p):
     # white eye, one dark pupil that looks its own way
     return f'<circle cx="{x}" cy="{y}" r="{r}" fill="#fff"/><circle cx="{x+px}" cy="{y+py}" r="{p}" fill="{D}"/>'
 G=f'''<g transform="rotate(-9 512 512)">
-<g stroke="{D}" stroke-width="26" stroke-linecap="round"><line x1="512" y1="232" x2="512" y2="176"/></g><circle cx="512" cy="160" r="30" fill="{D}"/>
 <g transform="rotate(-36 512 540)"><path d="M400 214a112 104 0 0 1 224 0z" fill="{O}"/><rect x="497" y="205" width="30" height="50" fill="{D}"/></g>
 <g transform="rotate(36 512 540)"><path d="M400 214a112 104 0 0 1 224 0z" fill="{O}"/><rect x="497" y="205" width="30" height="50" fill="{D}"/></g>
 <path d="M250 640Q170 640 150 700" stroke="{Y}" stroke-width="66" fill="none" stroke-linecap="round"/><path d="M774 640Q860 640 880 560" stroke="{Y}" stroke-width="66" fill="none" stroke-linecap="round"/>
