@@ -150,9 +150,11 @@ def check_domain(domain):
     """Asks the server through the internet, the way my phone will."""
     address = f"https://{domain}"
     print(f"\nChecking {address}")
+    # Cloudflare refuses Python's own name.
+    question = urllib.request.Request(f"{address}/ready", headers={"User-Agent": "daygoof-setup"})
     for _ in range(30):
         try:
-            with urllib.request.urlopen(f"{address}/ready", timeout=5) as reply:
+            with urllib.request.urlopen(question, timeout=5) as reply:
                 if reply.status == 200:
                     return address
         except OSError:

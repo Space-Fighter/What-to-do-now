@@ -49,8 +49,10 @@ def ping():
     address = os.environ.get("RENDER_EXTERNAL_URL")
     if not address or os.environ.get("STAY_AWAKE", "yes") != "yes":
         return
+    # Render sits behind Cloudflare, and that refuses Python's own name.
+    visit = urllib.request.Request(f"{address}/health", headers={"User-Agent": "daygoof-ping"})
     try:
-        urllib.request.urlopen(f"{address}/health", timeout=30).close()
+        urllib.request.urlopen(visit, timeout=30).close()
     except OSError as e:
         print(f"start: ping failed: {e}", flush=True)
 
