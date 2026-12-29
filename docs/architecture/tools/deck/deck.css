@@ -44,4 +44,3 @@ h2 { position:absolute; left:96px; top:56px; width:1728px; font-family:'IBM Plex
 .strip p { box-sizing:border-box; border-radius:12px; padding:9px 20px; font-size:26px; line-height:1.2; background:#22252b; color:#b4bcc7; }
 .strip .here { background:#ffd84d; color:#111111; font-weight:700; }
 .strip .to { background:transparent; color:#ffd84d; padding:9px 14px; font-weight:700; }
-.voice { position:absolute; left:1834px; top:20px; width:72px; height:72px; object-fit:contain; border-radius:16px; }
