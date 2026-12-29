@@ -1,4 +1,4 @@
-"""The six tools Claude can see. The text in quotes under each name is what Claude reads."""
+"""The nine tools Claude can see. The text in quotes under each name is what Claude reads."""
 from contextvars import ContextVar
 from typing import Annotated, Literal
 from uuid import UUID
@@ -8,7 +8,7 @@ from pydantic import Field
 
 from src import planner
 from src.db import Session
-from src.schemas import BlockChanges, BlockIn, Day
+from src.schemas import BlockChanges, BlockIn, Day, Time
 
 mcp = MCPServer("daypilot")
 
@@ -53,6 +53,35 @@ async def delete_block(id: UUID) -> dict:
     """Take one task out of the plan."""
     async with Session.begin() as session:
         return await planner.hide_block(session, current_user.get(), id)
+
+
+@mcp.tool()
+async def shift_tasks(
+    minutes: Annotated[int, Field(ge=-720, le=720)],
+    date: Day | Literal["today"] = "today",
+    starting_from: Time | None = None,
+) -> dict:
+    """Move open tasks later, or earlier with a negative number. The server
+    does the sums. Without starting_from, it moves every open task of the day
+    that isn't over yet. Use this when I am late, or want everything moved."""
+    async with Session.begin() as session:
+        return await planner.shift_blocks(
+            session, current_user.get(), None if date == "today" else date,
+            minutes, starting_from)
+
+
+@mcp.tool()
+async def swap_tasks(one: UUID, other: UUID) -> dict:
+    """Let two open tasks of one day change places. Each keeps its length."""
+    async with Session.begin() as session:
+        return await planner.swap_blocks(session, current_user.get(), one, other)
+
+
+@mcp.tool()
+async def undo_last_change() -> dict:
+    """Take back the last change to the plan. Call it again to go back further."""
+    async with Session.begin() as session:
+        return await planner.undo_change(session, current_user.get())
 
 
 @mcp.tool()

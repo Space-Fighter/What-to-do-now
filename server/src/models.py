@@ -4,6 +4,7 @@ from typing import Annotated
 from uuid import UUID, uuid4
 
 from sqlalchemy import CheckConstraint, DateTime, ForeignKey, Index, UniqueConstraint, func, text
+from sqlalchemy.dialects.postgresql import JSONB, ExcludeConstraint
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship
 
 RandomId = Annotated[UUID, mapped_column(primary_key=True, default=uuid4)]
@@ -54,8 +55,10 @@ class Block(Base):
     __table_args__ = (
         CheckConstraint("end_time > start_time", name="end_after_start"),
         # Finds a day's tasks fast, and allows one visible task per start time.
-        Index("blocks_by_schedule", "schedule_id", "start_time",
-              unique=True, postgresql_where=text("deleted_at is null")),
+        # Deferred: checked at the end of a change, so two tasks can swap places.
+        ExcludeConstraint(("schedule_id", "="), ("start_time", "="), using="btree",
+                          where=text("deleted_at is null"), name="blocks_by_schedule",
+                          deferrable=True, initially="DEFERRED"),
     )
 
     id: Mapped[RandomId]
@@ -74,6 +77,20 @@ class Block(Base):
         """The newest Done or Skip. None means: not answered yet."""
         final = [p for p in self.presses if p.action != "snooze"]
         return max(final, key=lambda p: p.at).action if final else None
+
+
+class PlanChange(Base):
+    """How a day looked before a change, so the change can be undone."""
+    __tablename__ = "plan_changes"
+    __table_args__ = (Index("changes_by_user", "user_id", "made_at"),)
+
+    id: Mapped[RandomId]
+    user_id: Mapped[UserId]
+    schedule_id: Mapped[UUID] = mapped_column(ForeignKey("schedules.id"))
+    what: Mapped[str]
+    before: Mapped[list] = mapped_column(JSONB)
+    made_at: Mapped[datetime] = mapped_column(server_default=func.now())
+    undone_at: Mapped[datetime | None]
 
 
 class ProgressLog(Base):

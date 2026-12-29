@@ -108,10 +108,11 @@ def test_each_key_opens_only_its_own_door(world):
     assert http.post("/mcp/", json={}).status_code in (401, 404)
 
 
-def test_claude_sees_six_tools(world):
+def test_claude_sees_nine_tools(world):
     http, me, _ = world
     tools = {t["name"]: t for t in rpc(http, me["agent"], "tools/list").json()["result"]["tools"]}
-    assert set(tools) == {"get_schedule", "set_schedule", "update_block", "delete_block", "get_progress", "add_note"}
+    assert set(tools) == {"get_schedule", "set_schedule", "update_block", "delete_block", "get_progress", "add_note",
+                          "shift_tasks", "swap_tasks", "undo_last_change"}
     assert set(tools["get_progress"]["inputSchema"]["properties"]) == {"from", "to"}
 
 
@@ -247,6 +248,76 @@ def test_the_second_of_two_agents_must_read_again(world):
     assert tool(http, me["agent"], "get_schedule", date="2030-03-02")["version"] == 0
 
 
+def times(http, me, day):
+    return {t: (b["start"], b["end"]) for t, b in blocks(http, me, day).items()}
+
+
+def test_shift_moves_only_open_tasks(world):
+    http, me, _ = world
+    day = "2030-04-01"
+    use = lambda name, **a: tool(http, me["agent"], name, **a)
+    plan(http, me["agent"], day, [LEET, {**STRIVER, "start": "10:30", "end": "12:00"}, REST])
+    press(http, me["device"], blocks(http, me, day)["LeetCode"]["id"], "done")
+    ids = {t: b["id"] for t, b in blocks(http, me, day).items()}
+
+    # Striver moves onto the old place of Lunch, while Lunch moves on.
+    moved = use("shift_tasks", date=day, minutes=90)["moved"]
+    assert moved == [{"title": "Striver", "was": "10:30", "start": "12:00", "end": "13:30"},
+                     {"title": "Lunch", "was": "12:00", "start": "13:30", "end": "14:00"}]
+    assert times(http, me, day)["LeetCode"] == ("09:00", "10:30")
+    assert {t: b["id"] for t, b in blocks(http, me, day).items()} == ids  # the alarms stay the same ones
+
+    use("shift_tasks", date=day, minutes=15, starting_from="13:00")
+    assert times(http, me, day)["Striver"] == ("12:00", "13:30") and times(http, me, day)["Lunch"][0] == "13:45"
+    assert "overlaps" in use("shift_tasks", date=day, minutes=-30, starting_from="13:00")
+    assert "leave the day" in use("shift_tasks", date=day, minutes=700)
+    assert "no open task" in use("shift_tasks", date="2030-04-02", minutes=5)
+    assert times(http, me, day)["Lunch"][0] == "13:45"
+
+
+def test_swap_keeps_each_length(world):
+    http, me, _ = world
+    day = "2030-04-03"
+    plan(http, me["agent"], day, [LEET, STRIVER, REST])
+    ids = {t: b["id"] for t, b in blocks(http, me, day).items()}
+    tool(http, me["agent"], "swap_tasks", one=ids["Striver"], other=ids["LeetCode"])
+    assert times(http, me, day) == {"Striver": ("09:00", "10:00"), "LeetCode": ("10:30", "12:00"), "Lunch": ("12:00", "12:30")}
+    # Same length: each takes exactly the other's start time.
+    plan(http, me["agent"], day, [{**LEET, "end": "10:00"}, STRIVER])
+    ids = {t: b["id"] for t, b in blocks(http, me, day).items()}
+    tool(http, me["agent"], "swap_tasks", one=ids["LeetCode"], other=ids["Striver"])
+    assert times(http, me, day) == {"Striver": ("09:00", "10:00"), "LeetCode": ("11:00", "12:00")}
+    press(http, me["device"], ids["Striver"], "skip")
+    assert "can't be moved" in tool(http, me["agent"], "swap_tasks", one=ids["LeetCode"], other=ids["Striver"])
+
+
+def test_undo_goes_back_step_by_step(world):
+    http, _, _ = world
+    me = new_user()
+    day = "2030-04-05"
+    use = lambda name, **a: tool(http, me["agent"], name, **a)
+    assert "nothing to undo" in use("undo_last_change")
+    plan(http, me["agent"], day, [LEET, STRIVER])
+    first = blocks(http, me, day)
+    use("shift_tasks", date=day, minutes=30)
+    use("delete_block", id=first["Striver"]["id"])
+    plan(http, me["agent"], day, [REST])
+    assert set(blocks(http, me, day)) == {"Lunch"}
+
+    assert use("undo_last_change")["undone"] == "a new plan for the day"
+    assert set(blocks(http, me, day)) == {"LeetCode"}
+    assert use("undo_last_change")["undone"] == "taking out Striver"
+    assert use("undo_last_change")["undone"] == "moving tasks by 30 minutes"
+    assert blocks(http, me, day) == first  # ids too
+
+    # What I did in the meantime isn't undone.
+    use("shift_tasks", date=day, minutes=30)
+    press(http, me["device"], first["LeetCode"]["id"], "done")
+    use("undo_last_change")
+    assert times(http, me, day) == {"LeetCode": ("09:30", "11:00"), "Striver": ("11:00", "12:00")}
+    assert blocks(http, me, day)["LeetCode"]["status"] == "done"
+
+
 def test_an_answer_reaches_a_second_phone(world):
     http, me, _ = world
     day = "2030-03-05"
@@ -274,6 +345,12 @@ def test_reading_a_day_costs_three_queries(world):
     finally:
         event.remove(engine.sync_engine, "before_cursor_execute", listen)
     assert len(seen) == 3, seen
+
+
+def new_user():
+    lines = subprocess.run([sys.executable, "-m", "scripts.create_tokens", "New", "Asia/Kolkata"], check=True,
+                           capture_output=True, text=True, cwd=Path(__file__).parents[1]).stdout.splitlines()
+    return {"agent": lines[0].split()[-1], "device": lines[1].split()[-1]}
 
 
 def script(name, *words):

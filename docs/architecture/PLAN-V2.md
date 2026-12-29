@@ -127,7 +127,7 @@ The right method for each kind of data:
 ## 8. Order of work
 
 1. **Done.** Foundations: S2, S3, S4, S6, S7, S8, S10, and tests in GitHub Actions. Traces from S8 come with step 3.
-2. Better tools: `shift_tasks`, `swap_tasks`, `undo_last_change`.
+2. **Done.** Better tools: `shift_tasks`, `swap_tasks`, `undo_last_change`.
 3. Eval set and traces, before the assistant is tuned.
 4. The assistant and `POST /v1/chat`.
 5. Facts, commitments, conversation.
