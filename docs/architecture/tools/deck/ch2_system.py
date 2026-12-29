@@ -3,9 +3,9 @@ from core import *
 chapter(1, "ch-system", "System design", "System design means choosing the parts of a program, deciding what each part does, and planning what happens when something breaks. This chapter does that for DayPilot.")
 
 slide("sd-questions", "Five questions that design any system", cards([
-    ("1. Who uses it?", "Me, through two programs: Claude (to plan) and my phone (to be reminded). So the server needs two doors.", "green"),
-    ("2. What must it remember?", "Plans, the buttons I press, and notes about my situation. So we need a database.", "blue"),
-    ("3. Where does each thing run?", "Thinking runs in Claude. Rules and storage run on my server. Ringing runs on my phone.", "yellow"),
+    ("1. Who uses it?", "Me, through two programs: an AI (to plan) and my phone (to be reminded and to talk). So the server needs two doors.", "green"),
+    ("2. What must it remember?", "Plans, the buttons I press, our chat, and what it knows about me. So we need a database.", "blue"),
+    ("3. Where does each thing run?", "Thinking runs in Claude’s models. Rules and storage run on my server. Ringing runs on my phone.", "yellow"),
     ("4. What if a part fails?", "The internet will fail sometimes. So the phone keeps its own copy and can ring without anyone’s help.", "coral"),
     ("5. What if it grows?", "One user today, maybe thousands later. So the server keeps nothing in its own memory, and we can add more copies of it.", "orange"),
     ("The answer to all five", "Those answers are the design. Every file in this project exists because of one of them.", "teal")]),
@@ -21,7 +21,7 @@ slide("client-server", "Client, server, database: like a restaurant", dia({
     [(0, 490, 520, "**A client** is a program that asks. In a restaurant it is the customer. It never walks into the kitchen."),
      (604, 490, 520, "**A server** is a program that waits for requests and answers them. It is the waiter: it checks the order and says no to a bad one."),
      (1208, 490, 520, "**A database** is a program that stores data safely. It is the kitchen store: only the staff may enter."),
-     (0, 720, 1728, "**An API is the menu:** the exact list of things a client may ask for. **An endpoint is one line on that menu**, such as GET /v1/sync. Our API has four addresses, and one of them, /mcp, has six tools behind it.")]),
+     (0, 720, 1728, "**An API is the menu:** the exact list of things a client may ask for. **An endpoint is one line on that menu**, such as GET /v1/sync. Our API has seven addresses for the phone, and one for the AI, /mcp, with 17 tools behind it.")]),
     "Clients never touch the database directly. That way every rule is checked in one place, the server.")
 
 
@@ -30,16 +30,16 @@ def board(sid, name, title, foot, notes):
 
 
 board("d-system-overview", "system-overview", "DayPilot: the whole system", "Follow 1 to 7. Dashed arrow: sent in the background and retried. Click a tag to see its code.",
-      "I talk to Claude. Claude saves the plan on my server. My phone copies it, rings, speaks, and reports what I did.")
+      "I talk to Claude, in its own app or inside DayPilot. The plan lands on my server. My phone copies it, rings, speaks, and reports what I did.")
 
 slide("walk", "The seven steps, one by one", '<div class="cols">' + table([("Step", 100, "yellow"), ("What happens", 830, ""), ("What travels", 798, "")], [
-    ["1", "I tell Claude about my day in the chat.", "My words: “college until 1, then LeetCode”"],
+    ["1", "I tell Claude about my day in its own app.", "My words: “college until 1, then LeetCode”"],
     ["2", "Claude works out a plan and calls the set_schedule tool on my server.", "The date and a list of tasks with start and end times"],
     ["3", "My phone asks the server if the plan changed, and copies it. This is called syncing.", "The version number the phone has, then the new tasks"],
     ["4", "At 09:00 the phone wakes up by itself. It rings, then speaks the task.", "Nothing. This works without internet"],
     ["5", "I press Done, Snooze or Skip.", "One button press, saved on the phone first"],
     ["6", "The phone sends the press to the server, which stores it in progress_log.", "The task’s id, which button, and the time"],
-    ["7", "I ask Claude “how did today go?” It calls get_progress and plans tomorrow better.", "A list of tasks, each with done, skip or no answer"]], 1728) + "</div>",
+    ["7", "Or I talk inside DayPilot. The server asks a Claude model through the runner, which uses the same tools.", "My message, then the answer word by word"]], 1728) + "</div>",
     "Compare each row with the same number on the diagram before this slide.", "Compare each row with the same number on the [[d-system-overview|overview diagram]].")
 
 slide("stateless", "Principle 1: a stateless server", dia({
@@ -51,7 +51,7 @@ slide("stateless", "Principle 1: a stateless server", dia({
     [(0, 520, 820, "**State** is anything a program remembers. A **stateless** server remembers nothing between two requests. It reads what it needs from the database, answers, and forgets."),
      (908, 520, 820, "**Why it matters:** any copy can answer any request. If 1,000 people arrive, we start more copies. If one copy crashes, nothing is lost."),
      (0, 730, 820, "**What would go wrong otherwise:** if copy 1 kept my plan in its own memory, copy 2 would tell my phone that I have no plan."),
-     (908, 730, 820, "**In our code:** the plan is read from the database for every request. We run one copy now. More copies would need no change in the code.")]),
+     (908, 730, 820, "**In our code:** the plan is always read from the database. Three small things are kept in memory: the [[turn-key|one-message keys]], the [[bucket|request limits]] and good keys for 60 seconds. Several copies would share them in Redis.")]),
     "This is called horizontal scaling: adding more machines instead of buying a bigger one.")
 
 slide("local-first", "Principle 2: local first", dia({
@@ -65,15 +65,16 @@ slide("local-first", "Principle 2: local first", dia({
      (908, 730, 820, "**In our code:** [[A1|database.ts]] is the copy, and [[A3|sync.ts]] keeps it up to date.")]),
     "Two copies that disagree for a short time and then match again is called eventual consistency.")
 
-board("d-mcp-server", "mcp-server", "Inside the server", "Every request is checked first (red box). Both doors then use the same rules (green box).",
-      "Two doors, one set of rules. The left side shows who calls, the middle is our code, the right side is storage.")
+board("d-mcp-server", "mcp-server", "Inside the server", "Every request is checked first (red box). Both doors then use the same rules (green boxes).",
+      "Two doors, one set of rules. The left side shows who calls, the middle is our code, the right side is storage and the AI.")
 board("d-phone-app", "phone-app", "Inside the phone app", "Left: what I see. Middle: the copy of my plan. Right: the ringing, which works without internet.",
       "The three groups only meet at the database in the middle. That keeps the alarm independent of the screens and of the internet.")
 
 slide("failures", "What if something breaks?", '<div class="cols">' + table([("What breaks", 470, "coral"), ("What I notice", 560, ""), ("How it recovers", 698, "")], [
     ["No internet", "“Last synced 2 hours ago”. Alarms ring as normal.", "The phone tries again by itself, waiting longer each time."],
     ["The server sends an error", "The same as no internet.", "My button presses stay on the phone until the server confirms them."],
-    ["Claude sends a bad plan", "Nothing. The old plan is untouched.", "The server says what is wrong, and Claude corrects it."],
+    ["The AI can’t be reached, or my plan has no room left", "The assistant says so. Alarms ring as normal.", "Short commands such as “skip” still work, because they need no AI."],
+    ["The AI sends a bad plan", "Nothing. The old plan is untouched.", "The server says what is wrong, and the AI corrects it."],
     ["The phone restarts", "Nothing.", "Android: BootReceiver sets every alarm again. iPhone: the system keeps them."],
     ["The voice fails", "The ringtone keeps playing, and the task is on the screen.", "The alarm never depends on the voice."],
     ["I force-stop the app on Android", "**No alarms ring.** Android cancels them, and no app can prevent it.", "Opening the app sets them again."],
@@ -82,9 +83,9 @@ slide("failures", "What if something breaks?", '<div class="cols">' + table([("W
 
 slide("growth", "What changes when it grows", '<div class="cols">' + table([("Users", 260, "yellow"), ("What becomes a problem", 640, ""), ("What we change", 828, "")], [
     ["1 (now)", "Nothing. One user sends a few requests an hour.", "Nothing."],
-    ["About 10", "Making a secret key by hand for each person. Waiting for the next sync.", "Sign-in with a normal login page (OAuth), and a push message that tells the phone to sync now."],
-    ["Thousands", "One database answers every question, and progress_log becomes very long.", "Extra read-only copies of the database, and progress_log split by month."]], 1728) + "</div>"
-    + f'<div class="cols" style="top:700px"><div class="panel" style="width:1728px">{p("**What doesn’t change:** the files, the tools and the tables. The server is stateless, each table that needs an owner stores user_id, and the phone only downloads changes. Those three choices cost little now and save a rewrite later.")}</div></div>',
+    ["About 10", "My subscription is only for me. And I make each secret key by hand.", "A paid API key for the AI: only gateway.py changes. A normal login page (OAuth), and a push message that tells the phone to sync now."],
+    ["Thousands", "One database answers every question, and progress_log becomes very long. One server program holds the one-message keys.", "Extra read-only copies of the database, progress_log split by month, and the keys in Redis, so several servers can share them."]], 1728) + "</div>"
+    + f'<div class="cols" style="top:700px"><div class="panel" style="width:1728px">{p("**What doesn’t change:** the files, the tools and the tables. The plan lives only in the database, each table that needs an owner stores user_id, and the phone only downloads changes. Those three choices cost little now and save a rewrite later.")}</div></div>',
     "Designing for thousands on day one would be a waste. Knowing what would change is enough.")
 
 slide("choices", "What we chose, and what it costs", '<div class="cols">' + table([("We chose", 400, "green"), ("Instead of", 360, ""), ("Because", 500, ""), ("The cost", 468, "")], [
@@ -94,5 +95,7 @@ slide("choices", "What we chose, and what it costs", '<div class="cols">' + tabl
     ["Oracle’s free machine", "Render’s free server", "It is always on. Render’s free server falls asleep.", "You look after the machine yourself"],
     ["Neon Postgres", "A database on the same machine", "The plan survives if Oracle stops the machine.", "The first question after a pause is slow, because Neon wakes up"],
     ["Secret keys", "A login page (OAuth)", "I am the only user, and it is about 30 lines of code.", "Awkward for many users"],
+    ["My Claude subscription for the AI", "A paid API key", "It is already paid for. Claude Code may use it for my own work.", "Only for me, and it shares the limits of my plan"],
+    ["pgvector in our Postgres", "A separate vector database", "One place for all data. Deleting a text can’t be forgotten in the other one.", "Slower with millions of pieces"],
     ["The phone’s own voice", "A paid voice service", "It is free, private, and works offline.", "It sounds as good as the voices installed"]], 1728) + "</div>",
     "Every choice has a cost. If someone can’t name the cost of a choice, they haven’t finished thinking about it.")

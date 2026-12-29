@@ -41,6 +41,26 @@ params("p-hashlib", "The function: hashlib.sha256()", "**What it is:** the hash 
         ["hexdigest()", "Writes the fingerprint as letters and digits, so we can store it as text.", "Nothing. It gives back 64 characters."]],
        "**Why 64 characters?** One byte is 8 bits and becomes two characters, so 32 bytes become 64.")
 code_slide("S3")
+slide("key-cache", "Idea: a cache, so we don’t ask twice", dia({
+    "r": (0, 60, 340, 120, "**Request**\nwith my key", "blue"), "c": (560, 60, 440, 120, "**checked**\nright in the last 60 seconds?", "green"), "a": (1300, 0, 428, 100, "**yes:** go on at once", "teal"), "d": (1300, 160, 428, 100, "**no:** ask api_tokens", "orange")},
+    [("r", "r", "c", "l", ""), ("c", "r:0.3", "a", "l", "", {"route": "elbow"}), ("c", "r:0.7", "d", "l", "", {"route": "elbow"})],
+    [(0, 340, 820, "**A cache** keeps an answer for a short time, because the same question will come again soon. Here the question is: whose key is this?"),
+     (908, 340, 820, "**What it saves:** one trip to the database for almost every request. One chat message makes several requests, so this adds up."),
+     (0, 560, 820, "**What it costs:** the answer may be old. If I switch a key off, it still works for up to 60 seconds."),
+     (908, 560, 820, "**How to choose the time:** ask how bad an old answer is. For a lost phone, one minute is acceptable. For a bank, it might not be."),
+     (0, 780, 1728, "**The hard part of every cache** is to know when an answer is out of date. We chose the simplest rule: it expires by itself.")]),
+    "Caches are everywhere: in the browser, in the processor, and in the AI’s prompt cache.")
+slide("bucket", "Idea: a token bucket limits requests", dia({
+    "drip": (0, 40, 420, 110, "**Refill**\n10 new ones each minute", "blue"), "b": (640, 40, 440, 110, "**The bucket**\nholds at most 10", "green"), "ok": (1300, 0, 428, 90, "one left: **allowed**", "teal"), "no": (1300, 120, 428, 90, "empty: **status 429**", "coral")},
+    [("drip", "r", "b", "l", ""), ("b", "r:0.3", "ok", "l", "", {"route": "elbow"}), ("b", "r:0.7", "no", "l", "", {"route": "elbow"})],
+    [(0, 280, 820, "**The danger:** a mistake in the app could send a thousand messages in a minute and use up my whole Claude plan. Or a stranger could try out keys."),
+     (908, 280, 820, "**The idea:** every caller has a bucket with some requests in it. Each request takes one out. New ones drip in steadily, until the bucket is full."),
+     (0, 490, 820, "**The maths for the chat:** the bucket holds 10 and gets 10 each minute, so one every 6 seconds. I send 10 messages at once: fine. The 11th is refused. After 6 seconds, one more is allowed."),
+     (908, 490, 820, "**Why not simply “10 per minute”?** Then somebody could send 10 at 08:59:59 and 10 more at 09:00:00. The bucket has no such edge."),
+     (0, 740, 1728, "**Our three limits:** 300 a minute for each internet address, 120 a minute for each key, and 10 chat messages a minute for each person.")]),
+    "We don’t need a timer for the refill. We work out how much has dripped in when the next request comes.")
+file_slide("f-limits")
+code_slide("S22")
 
 slide("py-async", "Idea: one server, many visitors at once", dia({
     "a1": (0, 60, 260, 80, "A: check key", "blue"), "a2": (640, 60, 260, 80, "A: answer", "blue"), "b1": (280, 60, 340, 80, "B: check key", "teal"), "b2": (920, 60, 340, 80, "B: answer", "teal"),
@@ -51,7 +71,7 @@ slide("py-async", "Idea: one server, many visitors at once", dia({
      (908, 340, 820, "**async def** marks a function that may pause. **await** is the place where it pauses: “wake me when the answer is here”. Meanwhile the program serves someone else."),
      (0, 550, 820, "**Like a waiter:** they don't stand in the kitchen until your food is ready. They take the next table's order."),
      (908, 550, 820, "**The rule:** never do slow work without await in such a function, because then everyone waits. That is why we use the async version of SQLAlchemy."),
-     (0, 750, 1728, "**The app uses the same two words**, async and await, for the same reason. [[ch-alarm|Chapter 6]] looks at it closely.")]),
+     (0, 750, 1728, "**The app uses the same two words**, async and await, for the same reason. [[ch-alarm|Chapter 8]] looks at it closely.")]),
     "This is called concurrency: many things are in progress, although only one runs at any moment.")
 
 slide("pooling", "Idea: a pool of open connections", dia({
@@ -114,21 +134,32 @@ slide("transaction", "Idea: a transaction, all or nothing", dia({
      (0, 700, 820, "**Two agents at once:** the first one to change the day’s row locks it, and the second waits. They take turns and never mix. A test of ours checks this."),
      (908, 700, 820, "**The usual example** is a bank transfer: taking money from one account and adding it to another must never happen only halfway.")]),
     "Databases promise four things, known as ACID: atomic, consistent, isolated and durable. This slide shows the first and the third.")
+slide("optimistic", "Idea: optimistic locking", dia({
+    "a": (0, 40, 400, 110, "**Claude’s app**\nreads version 7", "yellow"), "b": (0, 330, 400, 110, "**Chat in DayPilot**\nreads version 7 too", "blue"),
+    "a2": (664, 40, 440, 110, "saves, “I read 7”", "green"), "b2": (664, 330, 440, 110, "saves, “I read 7”", "coral"),
+    "d1": (1328, 40, 400, 110, "**7 is right**\nnow it is version 8", "teal"), "d2": (1328, 330, 400, 110, "**It is 8 already**\nnothing is saved", "coral")},
+    [("a", "r", "a2", "l", ""), ("a2", "r", "d1", "l", ""), ("b", "r", "b2", "l", ""), ("b2", "r", "d2", "l", "a moment later")],
+    [(0, 500, 820, "**The danger is called a lost update.** Two programs read the same day, and both write it back. The second one would erase what the first one changed, and nobody would notice."),
+     (908, 500, 820, "**The solution:** whoever saves must say which version they read. If it isn’t the newest one any more, nothing is saved, and they have to read again."),
+     (0, 730, 820, "**Why “optimistic”?** We don’t lock the day while the AI is thinking, because that could take a minute. We hope that nobody else changes it, and check at the end."),
+     (908, 730, 820, "**In our code:** this is `expected_version` in the set_schedule tool. The database checks it in the same step in which it saves. See [[S7|S7]].")]),
+    "The other way is pessimistic locking: lock first, and let everybody else wait.")
 params("p-upsert", "The function: insert().on_conflict_do_update()", "**What it does:** “add this row; if it already exists, change it instead”. People call this an **upsert**: update + insert.",
-       'insert(Schedule).values(user_id=user_id, day=day)\n    .on_conflict_do_update(index_elements=["user_id", "day"],\n                           set_={"version": Schedule.version + 1})\n    .returning(Schedule)',
+       'insert(Schedule).values(user_id=user_id, day=day)\n    .on_conflict_do_update(index_elements=["user_id", "day"],\n                           set_={"version": Schedule.version + 1},\n                           where=Schedule.version == expected_version)\n    .returning(Schedule)',
        [["values(...)", "The new row.", "Column names with their values."],
         ["index_elements", "Which columns decide that a row “already exists”. The table must have a unique rule for them.", "A list of column names. Here: one plan per person and day."],
         ["set_", "What to change if it exists.", "Column names with new values. `Schedule.version + 1` is worked out inside the database."],
+        ["where", "Change it only if this is true. Here: only if the AI has read the newest version.", "A comparison."],
         ["returning(...)", "Gives back the row that was written, so we don’t have to ask again.", "A class or some columns."],
         ["on_conflict_do_nothing", "The other version: if it exists, leave it alone. We use it for button presses.", "index_elements, as above."]])
 code_slide("S7")
 slide("n-plus-one", "Idea: the N+1 problem", dia({
     "q1": (0, 60, 330, 80, "get the days", "blue"), "q2": (350, 60, 150, 80, "day 1", "coral"), "q3": (515, 60, 150, 80, "day 2", "coral"), "q4": (680, 60, 150, 80, "day 3", "coral"), "q5": (845, 60, 150, 80, "...", "coral"),
-    "s1": (0, 260, 330, 80, "get the days", "blue"), "s2": (350, 260, 480, 80, "all their tasks at once", "green"), "s3": (845, 260, 480, 80, "all their presses at once", "green")},
-    [], [(0, 0, 1200, "**Careless:** one question for the list, then one more for each day", "coral"), (0, 200, 1200, "**selectinload:** always three questions, for 7 days or for 90", "green"),
+    "s1": (0, 260, 330, 80, "get the days", "blue"), "s2": (350, 260, 645, 80, "all their tasks and presses at once", "green")},
+    [], [(0, 0, 1200, "**Careless:** one question for the list, then one more for each day", "coral"), (0, 200, 1200, "**selectinload:** always two questions, for 7 days or for 90", "green"),
          (0, 400, 820, "**What happens:** you load 90 days, and then a loop looks at `day.blocks`. SQLAlchemy would have to fetch the tasks of each day separately. That is 1 + 90 questions."),
-         (908, 400, 820, "**Why it is bad:** each question travels to Neon and back. If a trip takes 20 ms, 91 trips take almost 2 seconds. Three trips take 0.06 seconds."),
-         (0, 640, 820, "**The fix:** say in advance what you will need. `selectinload(Schedule.blocks)` fetches the tasks of all days in one question."),
+         (908, 400, 820, "**Why it is bad:** each question travels to Neon and back. If a trip takes 20 ms, 91 trips take almost 2 seconds. Two trips take 0.04 seconds."),
+         (0, 640, 820, "**The fix:** say in advance what you will need. `selectinload(Schedule.blocks)` fetches the tasks of all days in one question, and `joinedload(Block.presses)` brings their presses along."),
          (908, 640, 820, "**A helpful detail:** in async code SQLAlchemy refuses to fetch secretly. It raises an error instead, so we notice the mistake at once."),
          (0, 820, 1728, "It is a very common speed problem in programs that use an ORM.")]),
     "The 20 ms is an example, to show the size of the difference.")
@@ -140,10 +171,20 @@ params("p-select", "The function: select()", "**What it does:** builds a questio
         ["options(...)", "What else to load at the same time.", "selectinload(...) with a relationship."],
         ["session.scalars / scalar", "Sends the question. scalars gives many results, scalar gives one, or None.", "The question."]])
 code_slide("S8")
+slide("undo", "Idea: undo with a copy of the day", dia({
+    "a": (0, 60, 400, 130, "**Before**\nLeetCode 13:00\nGym 17:00", "orange"), "c": (0, 330, 400, 110, "**plan_changes**\na copy of all tasks", "green"), "b": (900, 60, 400, 130, "**After**\nLeetCode 13:30\nGym 17:30", "orange"), "u": (900, 330, 400, 110, "“undo”", "blue")},
+    [("a", "r", "b", "l", "move everything by 30 minutes"), ("a", "b", "c", "t", "copy first"), ("u", "l", "c", "r", "put the copy back")],
+    [(0, 500, 820, "**An AI will sometimes misunderstand me.** That is only bad if it can’t be repaired. So before each change, the server writes down how the day looked."),
+     (908, 500, 820, "**Why a copy, and not the opposite change?** The opposite of “move by 30” is easy. The opposite of “plan my day new” isn’t. A copy works for every change."),
+     (0, 700, 820, "**One message, several changes:** the copies carry the id of my message. So one “undo” takes back everything that this message did."),
+     (908, 700, 820, "**What stays:** a Done that I pressed in the meantime. Undo changes the plan, not what really happened.")]),
+    "A day has at most a few dozen tasks, so a copy is small.")
+code_slide("S10")
+code_slide("S11")
 
 file_slide("f-tools")
-params("p-tool", "The decorator: @mcp.tool()", "**The library:** the official MCP SDK. It turns a normal Python function into a tool for Claude. This is our side of the [[agent-loop|agent loop]].",
-       '@mcp.tool()\nasync def add_note(text: Annotated[str, Field(max_length=1000)]) -> dict:\n    """Remember something about me that matters for later plans."""',
+params("p-tool", "The decorator: @mcp.tool()", "**The library:** the official MCP SDK. It turns a normal Python function into a tool for an AI. This is our side of the [[agent-loop|agent loop]].",
+       '@mcp.tool()\nasync def add_note(text: Annotated[str, Field(max_length=1000)]) -> dict:\n    """Remember something about me that may matter for later plans."""',
        [["the function’s name", "The name Claude writes when it wants this tool.", "Short and clear: add_note."],
         ["the inputs", "Become the schema that Claude receives. What Claude sends is checked against it.", "Names with types, and rules in Field(...)."],
         ["the text in “\"\"\"”", "Tells Claude what the tool does and when to use it. Claude decides from this text.", "One to three clear sentences."],
@@ -156,6 +197,6 @@ params("p-http", "The function: streamable_http_app()", "**What it does:** speak
         ["json_response", "Answer with one piece of JSON instead of a stream of pieces. Our answers are short.", "True or False."],
         ["host", "Which addresses may reach it. The library is strict by default and only accepts the own computer.", "“0.0.0.0” means: from everywhere. Caddy and our key guard the door."],
         ["app.mount(path, app)", "Puts one program inside another.", "“/”: everything that FastAPI doesn’t answer goes to the MCP part."]],
-       "**Whose plan is it?** Claude never says who I am. The key says it. main.py finds the user and stores the id in current_user, and the tools read it from there.")
+       "**Whose plan is it?** The AI never says who I am. The key says it. main.py finds the user and stores the id in current_user, and the tools read it from there.")
 code_slide("S9")
 file_slide("f-tokens")

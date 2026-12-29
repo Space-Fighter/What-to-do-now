@@ -1,6 +1,6 @@
 from kinds import *
 
-chapter(7, "ch-phone", "The phone app, file by file", "How the app keeps its own copy, sets the alarms, speaks, and remembers what I pressed. Ideas first, then functions, then code.")
+chapter(9, "ch-phone", "The phone app, file by file", "How the app keeps its own copy, sets the alarms, speaks, and remembers what I pressed. Ideas first, then functions, then code.")
 
 slide("ts-basics", "TypeScript for someone who knows Python", '<div class="cols">' + table([("In Python", 620, "mono"), ("In TypeScript", 640, "mono"), ("What it means", 468, "")], [
     ['title = "LeetCode"', "const title = 'LeetCode';", "A name for a value. const: it stays the same"],

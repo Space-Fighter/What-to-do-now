@@ -7,48 +7,88 @@ def F(sid, name, title, side, what, tables, works, api, functions, code):
 
 
 F("f-models", "server/src/models.py", "File: models.py", "server",
-  "It describes our six database tables as Python classes. One class is one table. Everything else in the server uses these classes and never writes table names as text.",
-  "All six. This file defines them.", "Alembic compares it with the real database and writes the migration. planner.py and auth.py use the classes.", "No. It only describes how data is stored.",
-  [["User", "The person: name and timezone."], ["ApiToken", "A scrambled secret key, and whose it is."], ["Schedule", "One day's plan, with its version number. Its `blocks` list gives the visible tasks in order."],
-   ["Block", "One task: times, title, category, notes."], ["Block.status", "Looks at the presses and returns the newest Done or Skip, or None when I haven't answered."],
-   ["ProgressLog", "One button press."], ["Note", "One thing I told Claude."]], ["S1"])
+  "It describes our twelve database tables as Python classes. One class is one table. Everything else in the server uses these classes and never writes table names as text.",
+  "All twelve. This file defines them.", "Alembic compares it with the real database and writes the migration. planner.py, memory.py, chat.py and auth.py use the classes.", "No. It only describes how data is stored.",
+  [["User, ApiToken", "The person, and the scrambled secret keys that belong to them."], ["Schedule", "One day's plan, with its version number. Its `blocks` list gives the visible tasks in order."],
+   ["Block", "One task: times, title, category, notes, and whether it is pinned."], ["Block.status", "Looks at the presses and returns the newest Done or Skip, or None when I haven't answered."],
+   ["ProgressLog", "One button press."], ["PlanChange", "How a day looked before a change, so the change can be undone."], ["Fact, Commitment", "An everyday fact about me, and a time of the week that I can't move."],
+   ["Document, Chunk", "A longer text, and one piece of it that search can find."], ["Message, Trace", "One message of the chat, and what the assistant did for it."]], ["S1"])
 F("f-migrations", "server/migrations/", "Folder: migrations", "server",
   "It changes the real database when models.py changes. Each file in versions/ is one step, and the database remembers which steps it has done.",
-  "It creates all six. It also adds one small table of its own, alembic_version, which holds the number of the last step.", "models.py says what the tables should look like. db.py gives the connection.", "No. You run it by hand with one command.",
-  [["alembic.ini", "The settings: where the folder is."], ["env.py", "Alembic starts here. It connects to the database and hands over our classes."],
-   ["versions/0001_init.py", "The first step. Alembic wrote it by comparing models.py with an empty database."], ["upgrade()", "Goes one step forward: creates the tables and indexes."],
-   ["downgrade()", "Goes one step back: removes them again."]], [])
+  "It creates all twelve. It also adds one small table of its own, alembic_version, which holds the number of the last step.", "models.py says what the tables should look like. db.py gives the connection.", "No. You run it by hand with one command.",
+  [["alembic.ini, env.py", "The settings, and the start: it connects to the database and hands over our classes."],
+   ["versions/0001_init.py", "The first six tables."], ["versions/0002_key_expiry.py", "Adds expires_at, so a key stops working after a year."], ["versions/0003_undo.py", "Adds plan_changes for undo."],
+   ["versions/0004_memory.py", "Adds the memory tables. It moves my old notes into documents and then removes the old notes table, so nothing is lost."], ["versions/0005_chat.py", "Adds messages and traces."],
+   ["upgrade()", "Goes one step forward."], ["downgrade()", "Goes one step back."]], [])
 F("f-schemas", "server/src/schemas.py", "File: schemas.py", "server",
   "It describes what may come in and what goes out. Wrong data is refused here, before it reaches our rules or the database.",
   "None. It never touches the database.", "tools.py and main.py use the classes for their inputs. planner.py uses BlockOut for the answers.", "No, but it decides what every endpoint accepts.",
-  [["Time", "Outside it is the text 09:00. Inside our program it is a real time that can be compared."], ["Category", "The seven allowed words, such as leetcode."],
-   ["BlockIn", "A task that Claude sends."], ["BlockChanges", "The same fields, but each may be missing. Used to change one task."],
-   ["BlockOut", "A task that we send out. It has no deleted_at, because that is nobody else's business."], ["Answer", "One button press from the phone."]], ["S2"])
+  [["PlanError", "Our own error for a broken rule. The AI may read its words."], ["Time", "Outside it is the text 09:00. Inside our program it is a real time that can be compared."], ["Category", "The seven allowed words, such as leetcode."],
+   ["BlockIn", "A task that the AI sends."], ["BlockChanges", "The same fields, but each may be missing. Used to change one task."],
+   ["BlockOut", "A task that we send out. It has no deleted_at, because that is nobody else's business."], ["CommitmentIn", "A time of each week, such as a class."], ["ChatIn", "One message to the assistant, with the id that the phone made."], ["Answer", "One button press from the phone."]], ["S2"])
 F("f-auth", "server/src/auth.py", "File: auth.py", "server", "It answers one question: who is calling? Without a good key, nothing else runs.",
-  "api_tokens. It looks for the key and writes the time into last_used_at.", "main.py calls it for every request. create_tokens.py uses scramble() too.", "No. It guards the endpoints.",
-  [["scramble()", "Turns a secret key into its fingerprint."], ["require_token()", "Finds the key, checks that it is for this door, and returns the id of its owner. Otherwise the caller gets status 401."]], ["S3"])
+  "api_tokens. It looks for the key and writes the time into last_used_at, at most once a minute for each key.", "main.py calls it for every request. create_tokens.py uses scramble() too. limits.py counts the requests.", "No. It guards the endpoints.",
+  [["scramble()", "Turns a secret key into its fingerprint."], ["require_token()", "Returns the id of the key's owner. A key that was right a moment ago isn't looked up again. A wrong key gets status 401, too many requests get 429."],
+   ["look_up()", "Finds the key in the table. It must be for this door, not switched off and not expired."], ["checked", "The keys that were right in the last 60 seconds. The price: a key that I switch off still works for up to a minute."]], ["S3"])
 F("f-db", "server/src/db.py", "File: db.py", "server", "It makes the connection to Postgres and shares it with the whole server.",
-  "None directly.", "It reads the secret address from the environment. auth.py, tools.py and main.py open sessions with it.", "No.",
+  "None directly.", "It reads the secret address from the environment. auth.py, tools.py, memory.py, chat.py and main.py open sessions with it.", "No.",
   [["make_engine()", "Prepares the address and creates the engine, which holds the pool of connections."], ["engine", "The one engine of this program."],
    ["Session", "Makes a new session. Each request opens its own."]], ["S4"])
 F("f-main", "server/src/main.py", "File: main.py", "server", "It is the front door. It connects addresses to functions, checks the key and sends the answer.",
-  "None directly. planner.py does that.", "auth.py checks the key, planner.py does the work, tools.py is behind /mcp.", "Yes: /mcp for Claude, three /v1 endpoints for the phone, and /health for us.",
-  [["guard_claude_door()", "Runs before every request. For /mcp it checks Claude's key and remembers whose plan it is."], ["sync()", "GET /v1/sync: gives seven days, or 304 if nothing changed."],
-   ["progress()", "POST /v1/progress: stores my button presses."], ["history()", "GET /v1/history: one line per past day."], ["health()", "GET /health: says ok, so we can check that the server is alive."],
-   ["refused(), bad_data()", "Turn errors into one clear format for the caller."], ["lifespan()", "Runs once at the start and once at the end of the program."]], ["S5"])
-F("f-planner", "server/src/planner.py", "File: planner.py", "server", "It holds all the rules. Both doors use these functions, so Claude and the phone always follow the same rules.",
-  "All except the keys: schedules, blocks, progress_log, notes and users.", "tools.py and main.py call it. It uses models.py for the tables.", "No, but each endpoint ends here.",
-  [["find_overlap(), check_overlap()", "Find two tasks at the same time and explain it in words."], ["check_free()", "The same, but the time of a done or skipped task counts as free."], ["starts_soon()", "Warns when a new task starts in the next 20 minutes."],
-   ["read_schedule()", "One day, the newest notes, and when the phone last synced."], ["save_schedule()", "Replaces a day, but keeps answered tasks."], ["change_block()", "Changes one task."],
-   ["hide_block()", "Hides one task."], ["read_progress()", "What I finished between two dates."], ["save_note()", "Stores a note."],
-   ["read_sync(), read_history()", "The two answers for the phone."], ["save_answer()", "Stores a press, and ignores copies."]], ["S6", "S7", "S8"])
-F("f-tools", "server/src/tools.py", "File: tools.py", "server", "It lists the six actions that Claude may use, with a description of each.",
-  "None directly. planner.py does that.", "The MCP library reads this file. Each tool calls one function in planner.py.", "Yes, it is what stands behind /mcp.",
-  [["mcp", "The MCP server object that collects our tools."], ["current_user", "Whose plan is it? main.py fills this in for each request."], ["get_schedule", "Read one day."], ["set_schedule", "Save one day."],
-   ["update_block, delete_block", "Change or remove one task."], ["get_progress", "What did I finish?"], ["add_note", "Remember something about me."]], ["S9"])
-F("f-tokens", "server/scripts/create_tokens.py", "File: create_tokens.py", "server", "I run it once. It adds me as a user and shows my two secret keys: one for Claude, one for my phone.",
-  "It adds one row to users and two rows to api_tokens.", "It uses scramble() from auth.py and the session from db.py.", "No. I start it myself in a terminal.",
-  [["create_tokens()", "Checks the timezone, makes two long random keys, and stores only their fingerprints. The real keys are printed once and never saved."]], [])
+  "None directly. planner.py, memory.py and chat.py do that.", "auth.py checks the key, limits.py counts, logs.py writes down what happened, tools.py is behind /mcp.", "Yes: /mcp for the AI, seven /v1 endpoints for the phone, and /health and /ready for us.",
+  [["watch()", "Runs around every request. It gives it a number, limits it, measures it and writes one line about it."], ["guard_claude_door()", "For /mcp only. It accepts Claude's key, or a key for one chat message."],
+   ["sync(), progress(), history()", "The plan for the phone, my button presses, and the past days."], ["talk()", "POST /v1/chat: passes the assistant's answer on, bit by bit."], ["old_messages()", "GET /v1/chat: the chat so far."],
+   ["everything_remembered(), forget()", "Show the memory, and remove something from it."], ["health(), ready()", "Does the program run? Does it also reach the database?"],
+   ["refused(), bad_data()", "Turn errors into one clear format for the caller."], ["lifespan()", "Starts the memory worker with the program, and stops it at the end."]], ["S5"])
+F("f-limits", "server/src/limits.py and logs.py", "Files: limits.py and logs.py", "server", "limits.py stops a caller who sends too many requests. logs.py writes one line for each event, so we can find out later what happened.",
+  "None. The buckets are kept in memory, the lines go to Docker's log.", "main.py uses both. auth.py limits each key.", "No.",
+  [["Limit.take()", "Uses up one request. It returns False when the caller has none left."], ["Limit.forget_full()", "Throws away what we don't need to remember."],
+   ["request_id", "The number of the current request. It is in every line, and the caller gets it too."], ["AsJson", "Writes a line as JSON, so a program can search it."], ["note()", "Writes one line. Keys, titles and messages never go in here, because logs are read by more people than databases."]], ["S22"])
+F("f-planner", "server/src/planner.py", "File: planner.py", "server", "It holds all the rules of the plan. Both doors use these functions, so the AI and the phone always follow the same rules.",
+  "schedules, blocks, progress_log and plan_changes. It also reads users, api_tokens and documents.", "tools.py, chat.py and main.py call it. It asks memory.py for my fixed times.", "No, but each endpoint for the plan ends here.",
+  [["find_overlap(), check_overlap(), check_free()", "Find two tasks at the same time. The time of an answered task counts as free."], ["clock(), local_now()", "The time where I live. Tests can stop this clock."],
+   ["read_schedule()", "One day, with everything that matters for planning it."], ["save_schedule(), add_blocks()", "Replace a day, or add tasks to it."], ["change_block(), hide_block()", "Change or hide one task."],
+   ["shift_blocks(), swap_blocks(), move()", "Work out new times and check the whole day."], ["remember(), undo_change(), put_back()", "Keep a copy of a day, and put it back."], ["ask_before_removing()", "Makes the AI ask me before a big removal."],
+   ["taken_times(), read_progress()", "What can't move, and what I finished."], ["read_sync(), read_history()", "The two answers for the phone."], ["save_answer()", "Stores a press, and ignores copies."]], ["S6", "S7", "S8"])
+F("f-tools", "server/src/tools.py", "File: tools.py", "server", "It lists the seventeen actions that an AI may use, with a description of each.",
+  "None directly. planner.py and memory.py do that.", "The MCP library reads this file. Each tool calls one function in planner.py or memory.py.", "Yes, it is what stands behind /mcp.",
+  [["mcp", "The MCP server object that collects our tools."], ["current_user", "Whose plan is it? main.py fills this in for each request."], ["get_schedule, get_progress, get_fixed_times", "Read the plan, what I finished, and what can't move."],
+   ["set_schedule, add_tasks, update_block, delete_block", "Build a day, or change single tasks."], ["shift_tasks, swap_tasks", "Move tasks. The server does the sums."], ["answer_task", "Marks a task as done or skipped."], ["undo_last_change", "Takes back the last change."],
+   ["remember_fact, add_note, add_fixed_times, save_document", "Save something into the four kinds of memory."], ["search_memory, forget", "Find something in the memory, or remove it."]], ["S9"])
+F("f-tokens", "server/scripts/", "Files: create_tokens.py and replace_key.py", "server", "I run the first one once. It adds me as a user and shows my two secret keys: one for Claude, one for my phone. The second one makes a new key when an old one is lost.",
+  "The first adds one row to users and two rows to api_tokens. The second adds a new key and switches the old one off.", "It uses scramble() from auth.py and the session from db.py.", "No. I start it myself in a terminal.",
+  [["create_tokens()", "Checks the timezone, makes two long random keys, and stores only their fingerprints. The real keys are printed once and never saved."], ["replace_key.py", "Makes a new key for Claude or for the phone, and fills in revoked_at for the old one. The old key stops working within a minute."]], [])
+
+F("f-chat", "server/src/chat.py", "File: chat.py", "server", "It is the assistant inside the app. It takes my message, finds the cheapest way to carry it out, and streams the answer.",
+  "It writes messages and traces, and reads plan_changes. planner.py and memory.py read the rest.", "main.py calls it. It uses planner.py, memory.py, turn.py for the one-message key, and gateway.py for the AI.", "It stands behind POST /v1/chat and GET /v1/chat.",
+  [["SYSTEM", "The rules for the AI. They never change, so they can be cached."], ["plain()", "Makes a sentence simple: small letters, no commas, no “please”."], ["shortcut()", "Carries out commands with only one meaning, such as “undo”, without any AI."], ["open_today()", "The tasks of today that are still open."],
+   ["choose()", "Picks the model: quick or planning."], ["build_prompt()", "Collects what the AI must know for this message."], ["answer()", "One message from start to end."], ["ask_claude()", "Runs the agent loop and passes its events on."],
+   ["talk()", "Makes sure that a message is carried out once, and streams what happens."], ["read_chat()", "The newest messages for the screen."]], ["S16", "S17", "S18"])
+F("f-turn", "server/src/turn.py", "File: turn.py", "server", "A “turn” is one message of the chat while it is being worked on. This file knows whose message it is, and makes a key that only works for this message.",
+  "None. It lives in memory for a few seconds.", "chat.py makes the turn and the key. main.py checks the key at /mcp. planner.py asks the turn whether I said yes.", "No.",
+  [["Turn", "The facts of one message: whose it is, whether I confirmed something, whether the plan changed, and which tasks were removed."], ["current_turn", "The turn of this request. None means that Claude's own app is calling."],
+   ["issue_pass()", "Makes a random key that starts with turn_ and works for a short time."], ["turn_of()", "Finds the turn that belongs to a key, if the time isn't over."], ["end_pass()", "Destroys the key as soon as the answer is there."]], ["S12"])
+F("f-gateway", "server/src/gateway.py", "File: gateway.py", "server", "It is the only file that knows how to reach an AI model. If I use another model one day, I change this file and nothing else.",
+  "None.", "chat.py calls it. It talks to the runner over the network.", "No, but it calls the runner's POST /run.",
+  [["Job", "What we order: model, rules, prompt, key, and the limits for rounds and seconds."], ["Result", "The answer, the number of rounds and the tokens used."], ["ModelDown, LimitReached", "Two errors of our own: the AI can't be reached, or my subscription has no room left for now."],
+   ["run()", "Sends the job and gives back events while the AI works."], ["read()", "Translates one line of Claude Code into one of our events, and ignores everything else."]], ["S19"])
+F("f-runner", "runner/app.py", "File: runner/app.py", "server", "It is a small program of its own. It holds my Claude sign-in and runs Claude Code, which does the agent loop.",
+  "None. It doesn't even know the address of the database.", "Only gateway.py calls it. Claude Code inside it calls our tools at /mcp.", "Yes: POST /run and GET /health, but only our server can reach them.",
+  [["MCP", "Tells Claude Code where our tools are, and which key to use."], ["Job", "Checks the order: a known form of model name, at most 30 rounds and 300 seconds."], ["run()", "Checks the runner key and answers with a stream."],
+   ["lines()", "Starts Claude Code, gives it the prompt, passes its lines on, and stops it in the end."], ["wanted()", "Keeps only two kinds of lines: a small step, and the result."], ["error()", "Writes our own line if something went wrong."]], ["S20"])
+F("f-memory", "server/src/memory.py", "File: memory.py", "server", "It holds what DayPilot knows about me: facts, fixed times, and texts that can be searched.",
+  "facts, commitments, documents and chunks.", "tools.py, chat.py and planner.py call it. It uses embed.py to turn texts into numbers.", "No, but GET and DELETE /v1/memory and nine tools use it.",
+  [["read_facts(), save_fact()", "The everyday facts, at most 20."], ["fixed_times_between(), falls_on(), check_fixed()", "Find the fixed times of a day, and refuse tasks that overlap them."], ["split()", "Cuts a text into pieces of about 120 words."],
+   ["save_text()", "Saves a text and its pieces."], ["fill_embeddings()", "Adds the numbers to pieces that have none."], ["Worker", "Runs that in the background. It sleeps until wake() is called."], ["search()", "Finds the best pieces, by meaning and by words."],
+   ["read_all(), forget()", "Show everything, and remove something."]], ["S13", "S23", "S14", "S15"])
+F("f-embed", "server/src/embed.py", "File: embed.py", "server", "It turns a text into 384 numbers that stand for its meaning. The model runs on our own machine, so it costs nothing and my notes stay private.",
+  "None.", "memory.py calls it. It reads the model file all-MiniLM-L6-v2, which is about 90 MB and is packed into our Docker image.", "No.",
+  [["SIZE = 384", "How many numbers this model gives. The column in the database has the same size."], ["MOST_TOKENS = 256", "The model reads only so much. That is why our pieces have about 120 words."], ["model()", "Loads the model once. `@cache` remembers it for the next time."],
+   ["embed()", "Takes several texts and returns one list of 384 numbers for each."]], ["S21"])
+F("f-evals", "server/evals/", "Folder: evals", "server", "It measures how good the assistant and the search are. Without it, I would only have a feeling.",
+  "All of them, but in a database of their own that is emptied before each run.", "It starts our real server and the real runner, and sends real sentences.", "No. I start it by hand after I change the prompt, a tool or the model.",
+  [["cases.py", "63 cases: what I say, and a small check of how the plan must look afterwards."], ["run.py", "Asks the real AI all of them, and prints how many plans are right and how long it took."], ["prepare()", "Makes the same person with the same day for each case."], ["ask()", "Sends the sentences and checks the plan."],
+   ["standing_clock()", "Stops the time at a Tuesday, 12:00, so “tomorrow” always means the same day."], ["search_cases.py", "40 questions about 20 notes and 5 texts, each with the right piece."], ["search.py", "Measures the search. It needs no AI, so it also runs in GitHub's tests."], ["RESULTS.md", "The numbers of every important run."]], ["S24"])
 
 F("f-database", "app/src/database.ts", "File: database.ts", "phone", "It keeps my plan on the phone, so the app works without internet.",
   "The three phone tables: blocks, outbox and days.", "sync.ts writes the plan. The screens and the alarms read it.", "No.",

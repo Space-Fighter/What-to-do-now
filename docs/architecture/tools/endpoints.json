@@ -25,7 +25,7 @@
   "door": "phone",
   "does": "Receives the buttons I pressed and stores them in the progress_log table.",
   "caller": "sendAnswers() in api.ts, as soon as there is internet after I press a button.",
-  "tables": "It adds rows to progress_log. It reads blocks and schedules to make sure the task is mine.",
+  "tables": "It adds rows to progress_log. It reads blocks and schedules to make sure the task is mine. Done and Skip also raise version in schedules.",
   "path": [
    "src/main.py receives the list of presses.",
    "Answer in src/schemas.py checks each one.",
@@ -63,43 +63,148 @@
   "src": "src/planner.py"
  },
  {
+  "name": "POST /v1/chat",
+  "door": "phone",
+  "does": "Takes one message to the assistant and answers with a stream: what it is doing, then the words of the answer, then the end.",
+  "caller": "The Talk screen, once the new app screens are built. Until then I test it with a small program.",
+  "tables": "It adds two rows to messages (mine and the answer) and one to traces. The tools it uses change schedules, blocks and the memory tables.",
+  "path": [
+   "require_token() checks the device key, and a limit allows 10 messages a minute.",
+   "talk() in src/chat.py saves the message and starts the work.",
+   "answer() in the same file finds the answer.",
+   "src/main.py passes each event on at once."
+  ],
+  "send": "{ \"id\": \"91be5f...\",\n  \"text\": \"Move everything by 30 minutes\" }",
+  "back": "data: {\"type\": \"working\", \"tool\": \"shift_tasks\"}\ndata: {\"type\": \"text\", \"text\": \"Done. LeetCode\"}\ndata: {\"type\": \"done\", \"text\": \"...\", \"changed\": true}\n\n409  I am still working on this message   429  too many",
+  "says": "Each event goes out as soon as it happens. The word data: at the start and the empty line at the end are the rules of [[sse|server-sent events]].",
+  "tag": "S17",
+  "take": [
+   "    async def stream():",
+   "{json.dumps(event)}"
+  ],
+  "src": "src/main.py"
+ },
+ {
+  "name": "GET /v1/chat",
+  "door": "phone",
+  "does": "Gives the newest messages of the chat, the oldest of them first.",
+  "caller": "The Talk screen, when it opens.",
+  "tables": "It reads messages. It changes nothing.",
+  "path": [
+   "src/main.py receives the request.",
+   "require_token() checks the device key.",
+   "read_chat() in src/chat.py reads the messages."
+  ],
+  "send": "GET /v1/chat?limit=50\nAuthorization: Bearer <device key>",
+  "back": "[ { \"id\": \"91be5f...\", \"role\": \"me\",\n    \"text\": \"Move everything by 30 minutes\",\n    \"changed\": false, \"needs_yes\": false,\n    \"at\": \"2026-12-28T14:05:00+05:30\" } ]",
+  "says": "It asks for the newest 50, because a limit needs the newest first. Then it turns the list around, because people read a chat from top to bottom.",
+  "tag": "S17",
+  "take": [
+   "        select(Message).where(Message.user_id == user_id)",
+   ".limit(limit))"
+  ],
+  "src": "src/chat.py"
+ },
+ {
+  "name": "GET /v1/memory",
+  "door": "phone",
+  "does": "Shows everything that DayPilot remembers about me, so I can check it.",
+  "caller": "The Memory screen, once the new app screens are built.",
+  "tables": "It reads facts, commitments and documents. It changes nothing.",
+  "path": [
+   "src/main.py receives the request.",
+   "require_token() checks the device key.",
+   "read_all() in src/memory.py collects the three kinds."
+  ],
+  "send": "GET /v1/memory\nAuthorization: Bearer <device key>",
+  "back": "{ \"facts\": [ { \"id\": \"5ac210...\",\n    \"fact\": \"I can't focus after lunch\" } ],\n  \"fixed_times\": [ { \"title\": \"DBMS lab\", \"weekday\": 4,\n    \"start\": \"14:00\", \"end\": \"16:00\" } ],\n  \"texts\": [ { \"kind\": \"file\", \"title\": \"DBMS syllabus\" } ] }",
+  "says": "One answer with all three kinds of memory. A person must be able to see what an AI remembers about them, and to correct it.",
+  "tag": "S13",
+  "take": [
+   "    return {\n        \"facts\": await read_facts(session, user_id),\n        \"fixed_times\": [fixed",
+   "        \"texts\":"
+  ],
+  "src": "src/memory.py"
+ },
+ {
+  "name": "DELETE /v1/memory/{id}",
+  "door": "phone",
+  "does": "Makes DayPilot forget one fact, one fixed time or one text.",
+  "caller": "The Memory screen, when I press the delete button.",
+  "tables": "It fills in replaced_at in facts, or deleted_at in commitments or documents.",
+  "path": [
+   "src/main.py receives the id from the address.",
+   "require_token() checks the device key.",
+   "forget() in src/memory.py finds the row and hides it."
+  ],
+  "send": "DELETE /v1/memory/5ac210...\nAuthorization: Bearer <device key>",
+  "back": "200  { \"forgotten\": \"5ac210...\" }\n404  There is no such memory.",
+  "says": "I send only an id. The server tries the three tables one after the other until it finds the row. The forget tool uses the same function.",
+  "tag": "S13",
+  "take": [
+   "    for table, column in",
+   "(Document, \"deleted_at\")"
+  ],
+  "src": "src/memory.py"
+ },
+ {
   "name": "get_schedule",
   "door": "claude",
-  "does": "Lets Claude read one day's plan, before it changes anything.",
-  "caller": "Claude, when I ask about my day, and before every change it makes.",
-  "tables": "It reads schedules, blocks, progress_log and notes, and last_used_at from api_tokens.",
+  "does": "Reads one day and everything that matters for planning it.",
+  "caller": "The AI, before every change. Inside the app the server loads today's plan in advance, so the AI doesn't have to ask for it.",
+  "tables": "It reads schedules, blocks, progress_log, commitments, facts and documents, and last_used_at from api_tokens.",
   "path": [
-   "The tool in src/tools.py receives the date.",
+   "The tool in src/tools.py receives the data.",
    "read_schedule() in src/planner.py reads the day."
   ],
-  "send": "{ \"date\": \"2026-12-28\" }",
-  "back": "{ \"version\": 8, \"phone_last_seen\": \"14:05\",\n  \"blocks\": [ { \"id\": \"a88d17...\", \"start\": \"09:00\",\n    \"title\": \"Two array problems\", \"status\": \"done\" } ],\n  \"notes\": [ \"I have a fever today\" ] }",
-  "says": "It sorts the notes by time, newest first, and takes five. Claude gets the plan and my situation in one answer, so it doesn't have to ask twice.",
+  "send": "{ \"date\": \"2026-12-28\" }   or   { \"date\": \"today\" }",
+  "back": "{ \"now\": \"2026-12-28 14:05\", \"version\": 8,\n  \"blocks\": [ { \"id\": \"a88d17...\", \"start\": \"09:00\",\n    \"title\": \"Two array problems\", \"status\": \"done\" } ],\n  \"fixed_times\": [ ... ], \"facts\": [ ... ],\n  \"notes\": [ \"I have a fever today\" ] }",
+  "says": "It asks for my timezone, my newest five notes and the last visit of my phone in one question. Three questions would mean three trips to the database.",
   "tag": "S9",
   "take": [
-   "    notes = await session.scalars(",
-   ".limit(5))"
+   "    timezone, notes, seen = (",
+   "        .where(User.id"
   ],
   "src": "src/planner.py"
  },
  {
   "name": "set_schedule",
   "door": "claude",
-  "does": "Saves a whole day. It stores the day in schedules and each task in blocks.",
-  "caller": "Claude, after it has worked out a plan with me.",
-  "tables": "It writes to schedules and blocks. It reads progress_log, so finished and skipped tasks are kept. Their time is free again for a new task.",
+  "does": "Saves a whole day, but only if nobody changed that day since the AI read it.",
+  "caller": "The AI, for a new or a completely rebuilt day.",
+  "tables": "It writes to schedules, blocks and plan_changes. It reads progress_log and commitments, so finished tasks are kept and fixed times stay free.",
   "path": [
    "The tool in src/tools.py receives the plan.",
    "BlockIn in src/schemas.py checks its shape.",
    "save_schedule() in src/planner.py saves it."
   ],
-  "send": "{ \"date\": \"2026-12-28\", \"blocks\": [\n  { \"start\": \"09:00\", \"end\": \"10:30\",\n    \"title\": \"Two array problems\",\n    \"category\": \"leetcode\" } ] }",
-  "back": "{ \"date\": \"2026-12-28\", \"version\": 8 }\n\nor: \"10:00 Striver overlaps 09:00 LeetCode\"",
-  "says": "If this day already has a row, don't add a second one: raise its version instead. That higher number is how the phone finds out that the plan changed.",
+  "send": "{ \"date\": \"2026-12-28\", \"expected_version\": 7,\n  \"blocks\": [ { \"start\": \"09:00\", \"end\": \"10:30\",\n    \"title\": \"Two array problems\",\n    \"category\": \"leetcode\" } ] }",
+  "back": "{ \"date\": \"2026-12-28\", \"version\": 8 }\n\nor: \"10:00 Striver overlaps 09:00 LeetCode\"\nor: \"This day was changed after you read it...\"",
+  "says": "If the day exists, its version goes up by one, but only when it is still the version that the AI has read. See [[optimistic|the idea]].",
   "tag": "S7",
   "take": [
    ".on_conflict_do_update(",
-   "set_={"
+   "where=Schedule.version"
+  ],
+  "src": "src/planner.py"
+ },
+ {
+  "name": "add_tasks",
+  "door": "claude",
+  "does": "Adds tasks to a day and leaves the other tasks alone.",
+  "caller": "The AI, when I say \"add gym at 7\".",
+  "tables": "It writes to schedules, blocks and plan_changes. It reads commitments.",
+  "path": [
+   "The tool in src/tools.py receives the data.",
+   "add_blocks() in src/planner.py checks and adds them."
+  ],
+  "send": "{ \"date\": \"today\", \"tasks\": [ { \"start\": \"19:00\",\n    \"end\": \"20:00\", \"title\": \"Gym\",\n    \"category\": \"other\", \"pinned\": false } ] }",
+  "back": "{ \"added\": [ { \"id\": \"f04b77...\",\n    \"title\": \"Gym\", \"start\": \"19:00\" } ] }",
+  "says": "It makes one row for each task and adds them all. Without this tool, the AI would have to repeat the whole day in set_schedule, which is slower and could lose a task.",
+  "tag": "S9",
+  "take": [
+   "    rows = [Block(",
+   "    await session.flush()"
   ],
   "src": "src/planner.py"
  },
@@ -107,8 +212,8 @@
   "name": "update_block",
   "door": "claude",
   "does": "Changes one task, for example moving LeetCode from 09:00 to 09:30.",
-  "caller": "Claude, for small changes that don't need a whole new plan.",
-  "tables": "It changes one row in blocks and raises version in schedules.",
+  "caller": "The AI, for a change to a single task.",
+  "tables": "It changes one row in blocks, raises version in schedules, and adds a copy of the day to plan_changes.",
   "path": [
    "The tool in src/tools.py receives the task's id and the new values.",
    "change_block() in src/planner.py checks and saves them."
@@ -127,8 +232,8 @@
   "name": "delete_block",
   "door": "claude",
   "does": "Takes one task out of the plan. The row stays in the blocks table, but it is hidden.",
-  "caller": "Claude, when I say something like \"drop the contest today\".",
-  "tables": "It fills in deleted_at in blocks and raises version in schedules.",
+  "caller": "The AI, when I say something like \"drop the contest today\".",
+  "tables": "It fills in deleted_at in blocks, raises version in schedules, and adds a copy of the day to plan_changes.",
   "path": [
    "The tool in src/tools.py receives the task's id.",
    "hide_block() in src/planner.py hides the task."
@@ -138,8 +243,88 @@
   "says": "It doesn't erase the row. It writes the time of removal into deleted_at, and every list skips such rows. At the next sync the phone removes the alarm.",
   "tag": "S9",
   "take": [
-   "    _, block = await open_day_of",
+   "    block.deleted_at = func.now()\n    return",
    "return {\"deleted\""
+  ],
+  "src": "src/planner.py"
+ },
+ {
+  "name": "answer_task",
+  "door": "claude",
+  "does": "Marks a task as done or skipped, as if I had pressed the button.",
+  "caller": "The AI, when I say \"I finished LeetCode\".",
+  "tables": "It adds a row to progress_log and raises version in schedules.",
+  "path": [
+   "The tool in src/tools.py receives the data.",
+   "save_answer() in src/planner.py stores it, the same function that the phone's button uses."
+  ],
+  "send": "{ \"id\": \"a88d17...\", \"answer\": \"done\" }",
+  "back": "{ \"id\": \"a88d17...\", \"status\": \"done\" }",
+  "says": "The server makes the id of the press here, because no phone did it. After that, it is the same as a button press.",
+  "tag": "S9",
+  "take": [
+   "        await planner.save_answer(",
+   "action=answer, at=now"
+  ],
+  "src": "src/tools.py"
+ },
+ {
+  "name": "shift_tasks",
+  "door": "claude",
+  "does": "Moves the open tasks of a day later or earlier.",
+  "caller": "The AI, when I am late and want everything moved.",
+  "tables": "It changes rows in blocks, raises version in schedules, and adds a copy to plan_changes. It reads commitments.",
+  "path": [
+   "The tool in src/tools.py receives the data.",
+   "shift_blocks() in src/planner.py works out the new times."
+  ],
+  "send": "{ \"minutes\": 30, \"date\": \"today\",\n  \"starting_from\": \"13:00\" }",
+  "back": "{ \"date\": \"2026-12-28\", \"moved\": [\n  { \"title\": \"LeetCode\", \"was\": \"13:00\",\n    \"start\": \"13:30\", \"end\": \"14:30\" } ] }",
+  "says": "The server does the sums, not the AI. An AI can miscalculate, and it would need many more words to write every new time.",
+  "tag": "S11",
+  "take": [
+   "    places = {b: (later(b.start, minutes)",
+   "    places = {b: (later(b.start, minutes)"
+  ],
+  "src": "src/planner.py"
+ },
+ {
+  "name": "swap_tasks",
+  "door": "claude",
+  "does": "Lets two tasks change places.",
+  "caller": "The AI, when I say \"swap LeetCode and Striver\".",
+  "tables": "It changes rows in blocks, raises version in schedules, and adds a copy to plan_changes.",
+  "path": [
+   "The tool in src/tools.py receives the data.",
+   "swap_blocks() in src/planner.py works out the new times."
+  ],
+  "send": "{ \"one\": \"a88d17...\", \"other\": \"b1f3c0...\" }",
+  "back": "{ \"date\": \"2026-12-28\", \"moved\": [\n  { \"title\": \"Striver\", \"was\": \"14:30\",\n    \"start\": \"13:00\", \"end\": \"14:30\" }, ... ] }",
+  "says": "The second task begins where the first one began. The first one ends where the second one ended. So each task keeps its length, and the tasks between them move a little.",
+  "tag": "S11",
+  "take": [
+   "    places = {second:",
+   "              first:"
+  ],
+  "src": "src/planner.py"
+ },
+ {
+  "name": "undo_last_change",
+  "door": "claude",
+  "does": "Takes back the last change of the plan.",
+  "caller": "The AI, when I say \"no, put it back\". The word \"undo\" alone doesn't even need the AI.",
+  "tables": "It reads plan_changes and fills in undone_at. It changes blocks and raises version in schedules.",
+  "path": [
+   "The tool in src/tools.py receives the data.",
+   "undo_change() in src/planner.py puts the old copy back."
+  ],
+  "send": "{ }",
+  "back": "{ \"dates\": [\"2026-12-28\"],\n  \"undone\": \"moving tasks by 30 minutes\" }",
+  "says": "The changes come from new to old. For each day, the oldest copy wins, because it was made before my message changed anything.",
+  "tag": "S10",
+  "take": [
+   "    oldest = {",
+   "    days = "
   ],
   "src": "src/planner.py"
  },
@@ -147,7 +332,7 @@
   "name": "get_progress",
   "door": "claude",
   "does": "Tells Claude what I finished, skipped or ignored between two dates.",
-  "caller": "Claude, when I ask \"how did today go?\", or before it plans tomorrow.",
+  "caller": "The AI, when I ask \"how did today go?\", or before it plans tomorrow.",
   "tables": "It reads schedules, blocks and progress_log. It changes nothing.",
   "path": [
    "The tool in src/tools.py receives two dates.",
@@ -164,23 +349,165 @@
   "src": "src/models.py"
  },
  {
-  "name": "add_note",
+  "name": "get_fixed_times",
   "door": "claude",
-  "does": "Stores something I said in the notes table, so a later chat can use it.",
-  "caller": "Claude, when I mention something that matters for planning, such as being ill.",
-  "tables": "It adds one row to notes.",
+  "does": "Tells the AI which times can't move, for several days at once.",
+  "caller": "The AI, before it plans a week.",
+  "tables": "It reads commitments, schedules and blocks. It changes nothing.",
   "path": [
-   "The tool in src/tools.py receives the text.",
-   "save_note() in src/planner.py saves it."
+   "The tool in src/tools.py receives the data.",
+   "taken_times() in src/planner.py collects them."
   ],
-  "send": "{ \"text\": \"I have a fever today\" }",
-  "back": "{ \"saved\": true }",
-  "says": "It makes a Note object and adds it to the session. The database fills in the time. Words in a note are sent separately from the command, so they can never run as a command.",
-  "tag": "S9",
+  "send": "{ \"first_day\": \"2027-01-04\", \"last_day\": \"2027-01-10\" }",
+  "back": "{ \"2027-01-07\": [ { \"title\": \"DBMS lab\",\n    \"start\": \"14:00\", \"end\": \"16:00\" } ] }",
+  "says": "It takes the weekly times and adds the pinned tasks, such as an exam. One call replaces seven calls of get_schedule, so planning a week is much faster.",
+  "tag": "S13",
   "take": [
-   "async def save_note",
-   "return {\"saved\""
+   "    taken = {",
+   "    taken = {"
   ],
   "src": "src/planner.py"
+ },
+ {
+  "name": "add_fixed_times",
+  "door": "claude",
+  "does": "Saves times of each week that I can't move, such as my classes.",
+  "caller": "The AI, after I sent a timetable and confirmed what it read.",
+  "tables": "It adds rows to commitments.",
+  "path": [
+   "The tool in src/tools.py receives the data.",
+   "save_commitments() in src/memory.py saves them."
+  ],
+  "send": "{ \"times\": [ { \"title\": \"DBMS lab\", \"weekday\": 4,\n    \"start\": \"14:00\", \"end\": \"16:00\",\n    \"last_day\": \"2027-05-28\" } ] }",
+  "back": "[ { \"id\": \"b3390e...\", \"title\": \"DBMS lab\" } ]",
+  "says": "It makes one row for each time. From now on, the server refuses every task that overlaps one of them.",
+  "tag": "S13",
+  "take": [
+   "    rows = [Commitment(",
+   "    session.add_all(rows)"
+  ],
+  "src": "src/memory.py"
+ },
+ {
+  "name": "remember_fact",
+  "door": "claude",
+  "does": "Saves an everyday fact about me, which every later prompt will contain.",
+  "caller": "The AI, when I say \"I can't focus after lunch\".",
+  "tables": "It adds a row to facts. If the fact replaces an old one, it fills in replaced_at there.",
+  "path": [
+   "The tool in src/tools.py receives the data.",
+   "save_fact() in src/memory.py saves it."
+  ],
+  "send": "{ \"text\": \"I can't focus after 2 PM\",\n  \"replaces\": \"5ac210...\" }",
+  "back": "{ \"id\": \"77e0b4...\",\n  \"fact\": \"I can't focus after 2 PM\" }",
+  "says": "There may be only 20 facts, because all of them are in every prompt. If the list is full, the AI has to replace one or use add_note instead.",
+  "tag": "S13",
+  "take": [
+   "    if len(await read_facts(",
+   "or save this with add_note"
+  ],
+  "src": "src/memory.py"
+ },
+ {
+  "name": "add_note",
+  "door": "claude",
+  "does": "Saves something I said that may matter later, but not every day.",
+  "caller": "The AI, when I mention something such as being ill.",
+  "tables": "It adds one row to documents and one or more to chunks.",
+  "path": [
+   "The tool in src/tools.py receives the data.",
+   "save_text() in src/memory.py saves it and cuts it into pieces."
+  ],
+  "send": "{ \"text\": \"I have a fever today\" }",
+  "back": "{ \"id\": \"41cc9d...\" }",
+  "says": "It saves the text and then wakes the background worker. The worker adds the numbers for the search, so the answer doesn't have to wait for them.",
+  "tag": "S14",
+  "take": [
+   "        saved = await memory.save_text(session, current_user.get(), \"note\"",
+   "    memory.worker.wake()"
+  ],
+  "src": "src/tools.py"
+ },
+ {
+  "name": "save_document",
+  "door": "claude",
+  "does": "Keeps a longer text that I sent, such as a syllabus.",
+  "caller": "The AI, when I paste a long text that will matter again.",
+  "tables": "It adds one row to documents and one row to chunks for each piece of about 120 words.",
+  "path": [
+   "The tool in src/tools.py receives the data.",
+   "save_text() in src/memory.py saves it and cuts it into pieces."
+  ],
+  "send": "{ \"title\": \"DBMS syllabus\",\n  \"text\": \"Unit 1: the relational model...\",\n  \"last_day\": \"2027-05-28\" }",
+  "back": "{ \"id\": \"41cc9d...\" }",
+  "says": "One document row holds the whole text. Then split() cuts it, and every piece becomes a row that search can find.",
+  "tag": "S14",
+  "take": [
+   "    session.add_all(Chunk(",
+   "enumerate(split(body))"
+  ],
+  "src": "src/memory.py"
+ },
+ {
+  "name": "search_memory",
+  "door": "claude",
+  "does": "Finds the pieces of my notes and texts that fit a question.",
+  "caller": "The AI, when it needs something that isn't in its prompt yet.",
+  "tables": "It reads chunks and documents. It changes nothing.",
+  "path": [
+   "The tool in src/tools.py receives the data.",
+   "search() in src/memory.py searches by meaning and by words."
+  ],
+  "send": "{ \"question\": \"Which topics are in unit 3?\" }",
+  "back": "[ { \"text\": \"Unit 3: functional dependencies...\",\n    \"from\": \"DBMS syllabus\",\n    \"saved\": \"2026-12-28\", \"id\": \"41cc9d...\" } ]",
+  "says": "Every piece gets points from both searches, and the pieces with the most points win. See [[rrf|how the points work]].",
+  "tag": "S15",
+  "take": [
+   "        for place, chunk_id in",
+   "            points[chunk_id]"
+  ],
+  "src": "src/memory.py"
+ },
+ {
+  "name": "forget",
+  "door": "claude",
+  "does": "Forgets one fact, fixed time, note or text.",
+  "caller": "The AI, when I say \"forget that\".",
+  "tables": "It fills in replaced_at in facts, or deleted_at in commitments or documents.",
+  "path": [
+   "The tool in src/tools.py receives the data.",
+   "forget() in src/memory.py finds the row and hides it."
+  ],
+  "send": "{ \"id\": \"5ac210...\" }",
+  "back": "{ \"forgotten\": \"5ac210...\" }",
+  "says": "It writes the time into the column that hides the row. The condition with user_id makes sure that nobody can forget another person's things.",
+  "tag": "S13",
+  "take": [
+   "            .where(table.id == thing",
+   "returning(table.id)"
+  ],
+  "src": "src/memory.py"
+ },
+ {
+  "name": "POST /run",
+  "door": "runner",
+  "does": "Runs the agent loop once, with my own Claude subscription, and sends back each step as it happens.",
+  "caller": "Only our own server, through run() in src/gateway.py. The internet can't reach it.",
+  "tables": "None. The runner has no address of the database. The AI reaches the plan only through /mcp.",
+  "path": [
+   "runner/app.py checks the runner key.",
+   "lines() starts Claude Code with the prompt.",
+   "Claude Code runs the agent loop and calls our tools at /mcp.",
+   "The server reads each line as it arrives."
+  ],
+  "send": "{ \"model\": \"haiku\", \"effort\": \"low\", \"max_steps\": 8,\n  \"seconds\": 45, \"system\": \"You are DayPilot...\",\n  \"prompt\": \"<context>...\", \"key\": \"turn_...\" }",
+  "back": "{\"type\": \"stream_event\", ...}\n{\"type\": \"result\", \"result\": \"Done. LeetCode...\", ...}\n\n401  wrong runner key",
+  "says": "It compares the keys with a function that always takes the same time. So nobody can guess a key letter by letter by measuring how long a refusal takes.",
+  "tag": "S20",
+  "take": [
+   "    if not hmac.compare_digest(",
+   "raise HTTPException(401)"
+  ],
+  "src": "../runner/app.py"
  }
 ]

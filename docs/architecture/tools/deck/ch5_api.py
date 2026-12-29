@@ -6,20 +6,37 @@ slide("http", "What a request and a reply look like", cols(
     col(836, sec("The request (from the phone)", [], "blue", first=True), code([(1, "GET /v1/sync?from=2026-12-28"), (2, "Authorization: Bearer 8sK2..."), (3, 'If-None-Match: "2026-12-28:7"')], 836),
         sec("What the numbers mean", ["**The method and the address.** GET means “give me”, POST means “take this”. After the ? come small details, here the first day.", "**A header** with my secret key. Headers are extra facts about the request.", "**Another header:** “I already have version 7”."], "yellow", numbered=True)),
     col(836, sec("The reply (from the server)", [], "teal", first=True), code([(1, "200 OK"), (2, 'ETag: "2026-12-28:8"'), (3, '{ "days": [ { "day": "2026-12-28", ... } ] }')], 836),
-        sec("What the numbers mean", ["**The status code** says how it went. We use 200 (fine), 304 (nothing changed), 400 (bad data), 401 (I don’t know you) and 500 (my mistake).", "**A header** with the new version.", "**The body:** the data itself, written as JSON. JSON is text with names and values, which every language can read."], "yellow", numbered=True))),
+        sec("What the numbers mean", ["**The status code** says how it went. We use 200 (fine), 304 (nothing changed), 400 (bad data), 401 (I don’t know you), 409 (already working on it), 429 (too many) and 500 (my mistake).", "**A header** with the new version.", "**The body:** the data itself, written as JSON. JSON is text with names and values, which every language can read."], "yellow", numbered=True))),
     "HTTP is the name of this format. Your browser uses it for every page you open.")
 
-slide("api-map", "All endpoints on one page", '<div class="cols">' + table([("Endpoint", 370, "teal"), ("Who uses it", 210, ""), ("What it does", 620, ""), ("Tables it changes", 528, "")], [
-    ["GET /v1/sync", "Phone", "[[e-get-sync|Gives]] the next seven days, if they changed", "None"],
-    ["POST /v1/progress", "Phone", "[[e-post-progress|Stores]] the buttons I pressed", "progress_log"],
-    ["GET /v1/history", "Phone", "[[e-get-history|Counts]] the finished tasks of past days", "None"],
-    ["/mcp  get_schedule", "Claude", "[[e-get_schedule|Reads]] one day and my notes", "None"],
-    ["/mcp  set_schedule", "Claude", "[[e-set_schedule|Saves]] a whole day", "schedules, blocks"],
-    ["/mcp  update_block", "Claude", "[[e-update_block|Changes]] one task", "blocks, schedules"],
-    ["/mcp  delete_block", "Claude", "[[e-delete_block|Takes]] one task out of the plan", "blocks, schedules"],
-    ["/mcp  get_progress", "Claude", "[[e-get_progress|Lists]] what I finished", "None"],
-    ["/mcp  add_note", "Claude", "[[e-add_note|Stores]] something I said", "notes"]], 1728) + "</div>",
-    "Every request also updates last_used_at in api_tokens, because the key check does that.", "Every request also updates last_used_at in api_tokens, during the key check.")
+W = [("Endpoint", 400, "teal"), ("What it does", 750, ""), ("Tables it changes", 578, "")]
+slide("api-map", "All endpoints for the phone, and the runner’s own", '<div class="cols">' + table(W, [
+    ["GET /v1/sync", "[[e-get-sync|Gives]] the next seven days, if they changed", "None"],
+    ["POST /v1/progress", "[[e-post-progress|Stores]] the buttons I pressed", "progress_log, schedules"],
+    ["GET /v1/history", "[[e-get-history|Counts]] the finished tasks of past days", "None"],
+    ["POST /v1/chat", "[[e-post-chat|Takes]] a message to the assistant and streams the answer", "messages, traces, and what the tools change"],
+    ["GET /v1/chat", "[[e-get-chat|Gives]] the newest messages", "None"],
+    ["GET /v1/memory", "[[e-get-memory|Shows]] what DayPilot remembers about me", "None"],
+    ["DELETE /v1/memory/{id}", "[[e-delete-memory|Forgets]] one of these things", "facts, commitments or documents"],
+    ["POST /run", "[[e-post-run|Runs]] the agent loop. It belongs to the runner, and only our server can reach it", "None"],
+    ["GET /health", "Says that the program runs. It needs no key", "None"],
+    ["GET /ready", "Says that the program also reaches the database. It needs no key", "None"]], 1728) + "</div>",
+    "The app uses the first three today. The chat and memory endpoints are ready and tested, and the new app screens will use them.",
+    "The app uses the first three today. The others are ready for the new screens.")
+slide("tool-map", "All 17 tools behind /mcp", '<div class="cols">' + table([("Tool", 400, "teal")] + W[1:], [
+    ["get_schedule", "[[e-get_schedule|Reads]] one day with everything that matters", "None"],
+    ["set_schedule", "[[e-set_schedule|Saves]] a whole day", "schedules, blocks, plan_changes"],
+    ["add_tasks", "[[e-add_tasks|Adds]] tasks to a day", "schedules, blocks, plan_changes"],
+    ["update_block, delete_block", "[[e-update_block|Change]] or [[e-delete_block|remove]] one task", "schedules, blocks, plan_changes"],
+    ["shift_tasks, swap_tasks", "[[e-shift_tasks|Move]] all open tasks, or [[e-swap_tasks|swap]] two", "schedules, blocks, plan_changes"],
+    ["undo_last_change", "[[e-undo_last_change|Takes back]] the last change", "schedules, blocks, plan_changes"],
+    ["answer_task", "[[e-answer_task|Marks]] a task as done or skipped", "progress_log, schedules"],
+    ["get_progress, get_fixed_times", "[[e-get_progress|List]] what I finished, and [[e-get_fixed_times|what can’t move]]", "None"],
+    ["remember_fact, add_fixed_times", "[[e-remember_fact|Save]] an everyday fact, or [[e-add_fixed_times|times]] I can’t move", "facts, commitments"],
+    ["add_note, save_document", "[[e-add_note|Save]] something I said, or [[e-save_document|a longer text]]", "documents, chunks"],
+    ["search_memory, forget", "[[e-search_memory|Find]] something in my texts, or [[e-forget|forget]] it", "None, or what is forgotten"]], 1728) + "</div>",
+    "All tools share one address, /mcp. The AI names the tool it wants.",
+    "Claude’s own app and the assistant inside DayPilot use the same tools.")
 
 slide("etag", "Idea: don’t send what I already have", dia({
     "p1": (0, 40, 400, 110, "**Phone**\n“I have version 7”", "blue"), "s1": (1000, 40, 480, 110, "**Server**\nthe newest is 7", "teal"),

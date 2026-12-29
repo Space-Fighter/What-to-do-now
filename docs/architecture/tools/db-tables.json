@@ -9,8 +9,8 @@
   "purpose": "It stores who the people are. Every plan, key and note has to belong to somebody, and this is the table they point to.",
   "links": [
    [
-    "schedules, api_tokens, notes, progress_log",
-    "Each of these stores a user's id in its user_id column, so we always know whose row it is."
+    "every other table",
+    "Each table with a user_id column stores this row's id there, so we always know whose row it is."
    ]
   ],
   "columns": [
@@ -36,7 +36,7 @@
   "points": [
    "The row is added once, during setup, by create_tokens() in scripts/create_tokens.py.",
    "read_schedule() in src/planner.py reads timezone when Claude asks for \"today\".",
-   "Nothing in the app changes this table in version 1."
+   "Nothing in the app changes this table yet."
   ]
  },
  {
@@ -75,7 +75,7 @@
    [
     "last_used_at",
     "date and time",
-    "The last time this key was used. For my phone's key, this tells Claude when the phone last contacted the server.",
+    "The last time the server looked this key up, which is at most once a minute. For my phone's key, this tells Claude when the phone last contacted the server.",
     "28 Dec, 14:05"
    ],
    [
@@ -83,11 +83,17 @@
     "date and time",
     "The moment I switched this key off, for example after losing my phone. While this is empty, the key still works.",
     "(empty)"
+   ],
+   [
+    "expires_at",
+    "date and time",
+    "The moment this key stops working by itself, one year after it was made. A forgotten key can't stay dangerous forever.",
+    "28 Dec 2027"
    ]
   ],
   "points": [
    "create_tokens() in scripts/create_tokens.py adds two rows: one key for Claude and one for my phone.",
-   "require_token() in src/auth.py looks here on every request, before anything else runs. It also updates last_used_at."
+   "require_token() in src/auth.py looks here when a key arrives. It remembers a good key for 60 seconds, so most requests don't need this question."
   ]
  },
  {
@@ -107,6 +113,10 @@
    [
     "blocks",
     "Each task stores this row's id in schedule_id. One day has many tasks, so tasks need their own table."
+   ],
+   [
+    "plan_changes",
+    "Each saved copy of a day stores this row's id, so undo knows which day to put back."
    ]
   ],
   "columns": [
@@ -136,8 +146,8 @@
    ]
   ],
   "points": [
-   "When Claude calls the set_schedule tool, save_schedule() in src/planner.py adds the row, or raises version by 1.",
-   "change_block() and hide_block() in the same file also raise version.",
+   "When Claude calls the set_schedule tool, save_schedule() in src/planner.py adds the row, or raises version by 1 if Claude read the newest version.",
+   "Every other function that changes a task raises version too, and so does pressing Done or Skip.",
    "When the phone calls GET /v1/sync, read_sync() reads version to see if anything is new."
   ]
  },
@@ -204,6 +214,12 @@
     "Try sliding window"
    ],
    [
+    "pinned",
+    "yes or no",
+    "Whether this is an appointment, such as an exam. It rings like every task, but \"move everything by 30 minutes\" leaves it where it is.",
+    "no"
+   ],
+   [
     "deleted_at",
     "date and time",
     "The moment this task was taken out of the plan. While this is empty, the task is still in the plan.",
@@ -211,8 +227,8 @@
    ]
   ],
   "points": [
-   "The set_schedule tool adds rows here through save_schedule() in src/planner.py.",
-   "update_block and delete_block use change_block() and hide_block() in the same file.",
+   "set_schedule and add_tasks add rows here through save_schedule() and add_blocks() in src/planner.py.",
+   "The tools that change, move, swap or remove tasks change these rows. None of them erases a row.",
    "The phone copies these rows with GET /v1/sync. replaceAll() in database.ts saves them on the phone."
   ]
  },
@@ -268,54 +284,517 @@
   ],
   "points": [
    "finishWith() in alarm.tsx runs when I press a button. sendAnswers() in api.ts sends it to POST /v1/progress.",
-   "save_answer() in src/planner.py adds the row.",
+   "save_answer() in src/planner.py adds the row. The answer_task tool uses the same function, when I tell the assistant that I finished something.",
    "read_progress() in the same file reads it when Claude calls get_progress.",
    "Rows are only added. Nothing edits or removes them."
   ]
  },
  {
-  "name": "notes",
+  "name": "plan_changes",
   "color": "orange",
   "tags": [
-   "S9"
+   "S10"
   ],
-  "about": "One row for each thing I told Claude about my situation.",
-  "purpose": "It is Claude's memory between chats. A new chat knows nothing about yesterday, so useful facts are written down here.",
+  "about": "One row for each change of a day, with a copy of how the day looked before.",
+  "purpose": "It makes undo possible. Without it, a wrong change by the AI would be final, because the old times would be overwritten.",
   "links": [
    [
+    "schedules",
+    "schedule_id says which day was changed."
+   ],
+   [
     "users",
-    "user_id says who the note is about. A note is about me, not one task, so it has no link to blocks."
+    "user_id says whose change it was."
+   ],
+   [
+    "messages",
+    "message_id says which chat message asked for it. One message can make several changes, and undo takes back all of them."
    ]
+  ],
+  "points": [
+   "remember() in src/planner.py adds a row just before every change.",
+   "undo_change() in the same file reads the newest rows and puts the day back.",
+   "A row is never removed. Undo only fills in undone_at."
   ],
   "columns": [
    [
     "id",
     "random id",
-    "The permanent name of this note.",
-    "41cc9d..."
+    "The permanent name of this change.",
+    "d07a31..."
    ],
    [
     "user_id",
     "id of a user",
-    "The person who said it.",
+    "The person this row belongs to. Every question to the database checks it, so nobody can see another person's rows.",
+    "7f3a9c..."
+   ],
+   [
+    "schedule_id",
+    "id of a schedule",
+    "The day that was changed. It holds the id of one row in the schedules table.",
+    "c21e04..."
+   ],
+   [
+    "what",
+    "text",
+    "What the change was, in words. The assistant uses it to say what it took back.",
+    "adding Gym"
+   ],
+   [
+    "before",
+    "JSON",
+    "A copy of all tasks of that day, as they were just before the change. JSON is a text format for lists and names with values.",
+    "[{\"title\": ...}]"
+   ],
+   [
+    "made_at",
+    "date and time",
+    "The moment of the change. Undo takes the newest one.",
+    "28 Dec, 14:05"
+   ],
+   [
+    "message_id",
+    "id of a message",
+    "The chat message that asked for the change. It is empty when Claude's own app made the change.",
+    "91be5f..."
+   ],
+   [
+    "undone_at",
+    "date and time",
+    "The moment this change was taken back. While this is empty, the change can still be undone.",
+    "(empty)"
+   ]
+  ]
+ },
+ {
+  "name": "facts",
+  "color": "orange",
+  "tags": [
+   "S13"
+  ],
+  "about": "One row for each everyday fact about me, such as \"I can't focus after lunch\".",
+  "purpose": "It is the quick memory. All current facts are in every prompt, so the assistant never has to search for them. That is why there may be only 20.",
+  "links": [
+   [
+    "users",
+    "user_id says who the fact is about."
+   ]
+  ],
+  "points": [
+   "The remember_fact tool adds a row through save_fact() in src/memory.py.",
+   "read_facts() in the same file reads them all, for get_schedule and for every chat message.",
+   "When a fact changes, the old row gets a replaced_at and a new row is added. The forget tool also fills in replaced_at."
+  ],
+  "columns": [
+   [
+    "id",
+    "random id",
+    "The permanent name of this fact. Claude uses it to say which fact a new one replaces.",
+    "5ac210..."
+   ],
+   [
+    "user_id",
+    "id of a user",
+    "The person this row belongs to. Every question to the database checks it, so nobody can see another person's rows.",
     "7f3a9c..."
    ],
    [
     "body",
     "text",
-    "What I said. Claude reads the newest five notes before it makes a plan.",
-    "I have a fever today"
+    "The fact itself, in at most 200 letters.",
+    "No focus after 2 PM"
    ],
    [
     "created_at",
     "date and time",
-    "The moment the note was saved. It is used to find the newest ones.",
+    "The moment I said it.",
     "28 Dec, 08:10"
+   ],
+   [
+    "replaced_at",
+    "date and time",
+    "The moment this fact stopped being true, or I asked to forget it. While this is empty, the fact is used.",
+    "(empty)"
+   ]
+  ]
+ },
+ {
+  "name": "commitments",
+  "color": "orange",
+  "tags": [
+   "S13"
+  ],
+  "about": "One row for each time of the week that I can't move, such as a class.",
+  "purpose": "It protects my fixed times. The server refuses every task that overlaps one, so the AI can't plan over a class. These times don't ring.",
+  "links": [
+   [
+    "users",
+    "user_id says whose fixed time it is."
    ]
   ],
   "points": [
-   "When Claude calls the add_note tool, save_note() in src/planner.py adds the row.",
-   "read_schedule() in the same file reads the newest five and sends them back to Claude with the day's plan."
+   "The add_fixed_times tool adds rows through save_commitments() in src/memory.py.",
+   "fixed_times() in the same file works out which ones fall on a day.",
+   "check_fixed() compares them with the tasks before anything is saved."
+  ],
+  "columns": [
+   [
+    "id",
+    "random id",
+    "The permanent name of this fixed time.",
+    "b3390e..."
+   ],
+   [
+    "user_id",
+    "id of a user",
+    "The person this row belongs to. Every question to the database checks it, so nobody can see another person's rows.",
+    "7f3a9c..."
+   ],
+   [
+    "title",
+    "text",
+    "What it is. A task with the same name is not a clash, because it is this fixed time itself.",
+    "DBMS lab"
+   ],
+   [
+    "weekday",
+    "number",
+    "The day of the week it happens on. 1 is Monday and 7 is Sunday.",
+    "4"
+   ],
+   [
+    "start_time",
+    "clock time",
+    "When it begins.",
+    "14:00"
+   ],
+   [
+    "end_time",
+    "clock time",
+    "When it ends. It must be later than start_time.",
+    "16:00"
+   ],
+   [
+    "first_day",
+    "date",
+    "The first date it counts from. Empty means that it counts already.",
+    "2027-01-04"
+   ],
+   [
+    "last_day",
+    "date",
+    "The last date it counts, such as the end of the semester. Empty means that it has no end.",
+    "2027-05-28"
+   ],
+   [
+    "deleted_at",
+    "date and time",
+    "The moment I asked to forget it. While this is empty, it counts.",
+    "(empty)"
+   ]
+  ]
+ },
+ {
+  "name": "documents",
+  "color": "orange",
+  "tags": [
+   "S14"
+  ],
+  "about": "One row for each longer text I sent, and for each note about me.",
+  "purpose": "It is the long memory. It keeps the whole text, so nothing is lost, even if we later cut it into pieces in another way.",
+  "links": [
+   [
+    "users",
+    "user_id says whose text it is."
+   ],
+   [
+    "chunks",
+    "Each piece of the text stores this row's id in document_id."
+   ]
+  ],
+  "points": [
+   "The save_document and add_note tools add a row through save_text() in src/memory.py.",
+   "read_schedule() in src/planner.py reads the newest five notes.",
+   "The forget tool fills in deleted_at. Then search doesn't find its pieces any more."
+  ],
+  "columns": [
+   [
+    "id",
+    "random id",
+    "The permanent name of this text.",
+    "41cc9d..."
+   ],
+   [
+    "user_id",
+    "id of a user",
+    "The person this row belongs to. Every question to the database checks it, so nobody can see another person's rows.",
+    "7f3a9c..."
+   ],
+   [
+    "kind",
+    "text",
+    "What sort of text it is. The word \"note\" means one thing I said. The word \"file\" means a longer text, such as a syllabus.",
+    "file"
+   ],
+   [
+    "title",
+    "text",
+    "The name of the text. Notes don't need one, so it can be empty.",
+    "DBMS syllabus"
+   ],
+   [
+    "body",
+    "text",
+    "The whole text, exactly as I sent it.",
+    "Unit 1: tables..."
+   ],
+   [
+    "last_day",
+    "date",
+    "The last day this text is true, for example the end of the semester. After it, search leaves the text out.",
+    "2027-05-28"
+   ],
+   [
+    "created_at",
+    "date and time",
+    "The moment it was saved. It is used to find the newest notes.",
+    "28 Dec, 08:10"
+   ],
+   [
+    "deleted_at",
+    "date and time",
+    "The moment I asked to forget it. While this is empty, it can be found.",
+    "(empty)"
+   ]
+  ]
+ },
+ {
+  "name": "chunks",
+  "color": "orange",
+  "tags": [
+   "S14",
+   "S15"
+  ],
+  "about": "One row for each piece of a text. A piece has about 120 words.",
+  "purpose": "It is what the search looks through. A whole syllabus is too long to put into a prompt, so we search its pieces and send only the few that matter.",
+  "links": [
+   [
+    "documents",
+    "document_id says which text the piece comes from."
+   ],
+   [
+    "users",
+    "user_id is repeated here, so that the search can limit itself to my rows without a detour."
+   ]
+  ],
+  "points": [
+   "save_text() in src/memory.py cuts a text and adds the rows, still without numbers.",
+   "fill_embeddings() in the same file adds the numbers a moment later, in the background.",
+   "search() reads both the numbers and the words."
+  ],
+  "columns": [
+   [
+    "id",
+    "random id",
+    "The permanent name of this piece.",
+    "e8120c..."
+   ],
+   [
+    "document_id",
+    "id of a document",
+    "The text this piece was cut from. It holds the id of one row in the documents table.",
+    "41cc9d..."
+   ],
+   [
+    "user_id",
+    "id of a user",
+    "The person this row belongs to. Every question to the database checks it, so nobody can see another person's rows.",
+    "7f3a9c..."
+   ],
+   [
+    "position",
+    "number",
+    "Which piece of the text this is, counted from 0.",
+    "2"
+   ],
+   [
+    "body",
+    "text",
+    "The words of this piece.",
+    "Unit 3: keys..."
+   ],
+   [
+    "embedding",
+    "384 numbers",
+    "The meaning of the piece, written as a list of 384 numbers. Texts with a similar meaning have similar numbers. While this is empty, the piece still waits for them.",
+    "[0.02, -0.07, ...]"
+   ],
+   [
+    "words",
+    "search words",
+    "The words of the piece in their basic form, such as \"depend\" for \"dependencies\". Postgres fills this in by itself, and the search by words uses it.",
+    "'depend':4 ..."
+   ]
+  ]
+ },
+ {
+  "name": "messages",
+  "color": "orange",
+  "tags": [
+   "S17"
+  ],
+  "about": "One row for each message of the chat inside the app, mine and the assistant's.",
+  "purpose": "It keeps the conversation. The assistant reads the last eight, so it understands \"the other one\". It also makes sure that a message sent twice is carried out once.",
+  "links": [
+   [
+    "users",
+    "user_id says whose chat it is."
+   ],
+   [
+    "messages",
+    "reply_to points to another row of the same table: the message that this one answers."
+   ]
+  ],
+  "points": [
+   "talk() in src/chat.py adds my message before any work begins.",
+   "answer() in the same file adds the assistant's message at the end.",
+   "GET /v1/chat reads the newest ones for the Talk screen."
+  ],
+  "columns": [
+   [
+    "id",
+    "random id",
+    "The permanent name of this message. For my messages, the phone makes it, so the server recognises a copy.",
+    "91be5f..."
+   ],
+   [
+    "user_id",
+    "id of a user",
+    "The person this row belongs to. Every question to the database checks it, so nobody can see another person's rows.",
+    "7f3a9c..."
+   ],
+   [
+    "role",
+    "text",
+    "Who wrote it. The word \"me\" means me, and \"assistant\" means the answer.",
+    "me"
+   ],
+   [
+    "body",
+    "text",
+    "What was written.",
+    "Move LeetCode"
+   ],
+   [
+    "reply_to",
+    "id of a message",
+    "For an answer: the message it answers. No two answers may have the same one, so a message can't be answered twice. It is empty for my messages.",
+    "91be5f..."
+   ],
+   [
+    "needs_yes",
+    "yes or no",
+    "Whether this answer asks me to confirm a big removal. Only then does \"yes\" in my next message count as permission.",
+    "no"
+   ],
+   [
+    "changed",
+    "yes or no",
+    "Whether the plan was changed. The phone then syncs at once and shows an Undo button.",
+    "yes"
+   ],
+   [
+    "at",
+    "date and time",
+    "The moment it was written.",
+    "28 Dec, 14:05"
+   ]
+  ]
+ },
+ {
+  "name": "traces",
+  "color": "orange",
+  "tags": [
+   "S16"
+  ],
+  "about": "One row for each chat message, with what the assistant did for it.",
+  "purpose": "It answers \"why was this slow?\" and \"why did it do that?\". Without it, we would have to guess, because an AI doesn't do the same thing every time.",
+  "links": [
+   [
+    "messages",
+    "message_id says which message it is about. There is exactly one trace for each of my messages."
+   ],
+   [
+    "users",
+    "user_id says whose message it was."
+   ]
+  ],
+  "points": [
+   "answer() in src/chat.py adds the row together with the answer.",
+   "The evals read these rows to work out the speed and the number of tokens."
+  ],
+  "columns": [
+   [
+    "message_id",
+    "id of a message",
+    "The message this trace is about. It is also the primary key of this table.",
+    "91be5f..."
+   ],
+   [
+    "user_id",
+    "id of a user",
+    "The person this row belongs to. Every question to the database checks it, so nobody can see another person's rows.",
+    "7f3a9c..."
+   ],
+   [
+    "route",
+    "text",
+    "Which way the message took: shortcut (no AI), quick (small model) or planning (larger model).",
+    "quick"
+   ],
+   [
+    "model",
+    "text",
+    "The AI model that was used. It is empty for a shortcut.",
+    "haiku"
+   ],
+   [
+    "steps",
+    "number",
+    "How many rounds the agent loop made.",
+    "2"
+   ],
+   [
+    "tools",
+    "JSON",
+    "The tools it used, in order.",
+    "[\"shift_tasks\"]"
+   ],
+   [
+    "tokens",
+    "JSON",
+    "How much text went in, how much of it was cached, and how much came out. Tokens are pieces of words.",
+    "{\"out\": 358, ...}"
+   ],
+   [
+    "ms",
+    "JSON",
+    "How long each part took, in thousandths of a second.",
+    "{\"total\": 2100}"
+   ],
+   [
+    "error",
+    "text",
+    "What went wrong, if anything did.",
+    "(empty)"
+   ],
+   [
+    "at",
+    "date and time",
+    "The moment the answer was finished.",
+    "28 Dec, 14:05"
+   ]
   ]
  }
 ]

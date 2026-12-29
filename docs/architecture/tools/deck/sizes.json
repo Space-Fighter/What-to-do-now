@@ -1,10 +1,23 @@
 {
+"stateless": 24,
 "context": 26,
-"t-blocks": 26,
+"t-api_tokens": 26,
+"t-schedules": 26,
+"t-blocks": 24,
+"t-progress_log": 26,
+"t-plan_changes": 26,
+"t-commitments": 26,
+"t-messages": 26,
+"t-traces": 26,
+"p-upsert": 26,
 "n-plus-one": 26,
+"claude-code": 26,
+"confirm": 26,
+"p-faiss": 26,
+"worker": 26,
 "handover": 26,
 "bridge": 26,
 "A6": 26,
-"A9": 26,
-"A10": 26
+"A10": 26,
+"libraries": 26
 }

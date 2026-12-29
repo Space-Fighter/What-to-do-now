@@ -1,6 +1,6 @@
 from kinds import *
 
-chapter(3, "ch-db", "The database", "Where everything is remembered: what a table is, how our six tables connect, what every column means, and why we chose them.")
+chapter(3, "ch-db", "The database", "Where everything is remembered: what a table is, how our twelve tables connect, what every column means, and why we chose them.")
 
 slide("db-basics", "What is a table?", '<div class="cols">' + f'<div class="col" style="width:1728px">{p("A database is a set of tables. A table looks like a sheet in Excel, but with strict rules. This is a small piece of our **blocks** table:")}<div style="height:10px"></div>'
       + table([("id", 230, "mono"), ("schedule_id", 280, "mono"), ("start_time", 280, "mono"), ("title", 560, ""), ("category", 378, "mono")],
@@ -11,13 +11,20 @@ slide("db-basics", "What is a table?", '<div class="cols">' + f'<div class="col"
                      (0, 700, 1728, "**SQL** is the language for talking to a database: insert adds rows, select reads them, update changes them. Our database program is called Postgres.")], top=230),
       "One-to-many is the most common link: one day has many tasks, so each task stores the id of its day.")
 
-slide("db-map", "How our six tables connect", picture("db-map", 96, 134, 1728, 420, "The six tables and the arrows between them") + dia({}, (), [
-    (0, 440, 820, "**users to schedules:** a person has many days. Each day stores the person’s id."),
-    (908, 440, 820, "**schedules to blocks:** a day has many tasks. Each task stores the day’s id."),
-    (0, 580, 820, "**blocks to progress_log:** a task can have many presses, such as snooze, snooze, done."),
-    (908, 580, 820, "**users to api_tokens and notes:** a person has several keys and many notes."),
-    (0, 720, 1728, "**Why not one big table?** Then every task would repeat my name, my timezone and the date. If one copy changed and another didn’t, we wouldn’t know which is right. Storing each fact once is called **normalisation**.")]),
-    "Read each arrow as a sentence: one of the left has many of the right.", "The next six slides explain every column of every table.")
+slide("db-map", "How our twelve tables connect", picture("db-map", 96, 134, 1728, 850, "The twelve tables and the arrows between them"),
+    "Read each arrow as a sentence: one person has many schedules. The table at the arrow’s tip stores the id of the row it belongs to.",
+    "Read an arrow as a sentence: “One person has many schedules.” The table at its tip stores the id of the other one.")
+slide("db-links", "The arrows in words", dia({}, (), [
+    (0, 20, 820, "**users to schedules:** a person has many days. Each day stores the person’s id."),
+    (908, 20, 820, "**schedules to blocks:** a day has many tasks. Each task stores the day’s id."),
+    (0, 170, 820, "**blocks to progress_log:** a task can have many presses, such as snooze, snooze, done."),
+    (908, 170, 820, "**schedules to plan_changes:** each change of a day leaves a copy of how it looked before."),
+    (0, 320, 820, "**messages to plan_changes:** one chat message can make several changes. Undo takes all of them back."),
+    (908, 320, 820, "**messages to traces:** each of my messages has one trace, which says what the assistant did."),
+    (0, 470, 820, "**documents to chunks:** a long text is cut into many pieces, and each piece stores the id of its text."),
+    (908, 470, 820, "**facts and commitments** stand alone. They belong only to a person."),
+    (0, 660, 1728, "**Why not one big table?** Then every task would repeat my name, my timezone and the date. If one copy changed and another didn’t, we wouldn’t know which is right. Storing each fact once is called **normalisation**.")]),
+    "Storing each fact once is the main rule of a good table design.", "The next twelve slides explain every column of every table.")
 
 for i, t in enumerate(TABLES, 1):
     table_slide(t, i)
@@ -40,12 +47,13 @@ slide("index", "Idea: an index finds a row without reading them all", dia({
      (0, 680, 820, "**The maths:** halving 1,000,000 again and again reaches 1 after about 20 steps, because 2²⁰ ≈ 1,000,000. We write this as O(log n), against O(n)."),
      (908, 680, 820, "**The cost:** the index takes space, and every insert must also update it. So we only index columns that we search by.")]),
     "Postgres uses a B-tree: the same idea, but each step splits into hundreds of parts instead of two, so it needs even fewer steps.",
-    "Our index is called blocks_by_schedule. [[S1|See it in the code]].")
+    "The index for tasks is called blocks_by_schedule. [[S1|See it in the code]].")
 
 for n, title, rows in [
     (1, "Why these columns? Part 1: plans", ["**In the code:** save_schedule() raises version, and read_sync() compares it. See [[S7|S7]] and [[S5|S5]].", "**In the code:** the phone turns 09:00 into an exact moment when it sets the alarm. See [[A6|A6]].", "**In the code:** save_schedule() fills in deleted_at instead of erasing. See [[S7|S7]]."]),
     (2, "Why these columns? Part 2: progress", ["**In the code:** answer() makes the id, and save_answer() ignores copies. See [[A3|A3]] and [[S8|S8]].", "**In the code:** the property Block.status picks the newest Done or Skip from all presses. See [[S8|S8]].", "**In the code:** streak() counts it from the list of days each time. See [[A12|A12]]."]),
-    (3, "Why these columns? Part 3: safety and growth", ["**In the code:** require_token() scrambles the key before it looks it up. See [[S3|S3]].", "**In the code:** Category in src/schemas.py is the fixed list. See [[S2|S2]].", "**In the code:** the queries that read my plan also check user_id. See [[S8|S8]]."])]:
+    (3, "Why these columns? Part 3: safety and growth", ["**In the code:** require_token() scrambles the key before it looks it up. See [[S3|S3]].", "**In the code:** Category in src/schemas.py is the fixed list. See [[S2|S2]].", "**In the code:** the queries that read my plan also check user_id. See [[S8|S8]]."]),
+    (4, "Why these columns? Part 4: the assistant", ["**In the code:** remember() copies the day, and undo_change() puts it back. See [[S10|S10]].", "**In the code:** talk() looks for an answer that is already there. See [[S17|S17]].", "**In the code:** search() compares the numbers and checks user_id in one question. See [[S15|S15]]."])]:
     slide(f"why-{n}", title, picture(f"why-{n}", 96, 134, 1728, 520, title) + "".join(
         f'<p class="t" style="position:absolute; left:{96+x}px; top:690px; width:500px">{rich(r)}</p>' for x, r in zip((20, 600, 1180), rows)),
         "Each card says what we chose, why, and what would go wrong without it.")
@@ -64,8 +72,8 @@ slide("orm", "Idea: an ORM turns rows into objects", dia({
     [("r", "r", "o", "l", "", {"head": "both"}), ("o", "r", "p", "l", "", {"head": "both"})],
     [(0, 240, 820, "**The problem:** a database speaks SQL and gives back rows. Python wants objects. Without help, you copy each value by hand, in both directions."),
      (908, 240, 820, "**An ORM** (object-relational mapper) does the copying. One class describes one table, and one object is one row. SQLAlchemy is the best-known ORM for Python.")]) +
-    '<div class="cols" style="top:600px">' + col(836, sec("In Python we write", [], "teal", first=True), code('select(Note.body)\n    .where(Note.user_id == user_id)\n    .order_by(Note.created_at.desc())\n    .limit(5)', 836)) +
-    col(836, sec("SQLAlchemy sends", [], "orange", first=True), code('select body from notes\nwhere user_id = $1\norder by created_at desc\nlimit 5', 836)) + '</div>' + dia({}, (), [(0, 690, 1728, "The two look alike on purpose. **You still need to understand SQL**, because it is what really runs.")]),
+    '<div class="cols" style="top:600px">' + col(836, sec("In Python we write", [], "teal", first=True), code('select(Fact.body)\n    .where(Fact.user_id == user_id)\n    .order_by(Fact.created_at.desc())\n    .limit(5)', 836)) +
+    col(836, sec("SQLAlchemy sends", [], "orange", first=True), code('select body from facts\nwhere user_id = $1\norder by created_at desc\nlimit 5', 836)) + '</div>' + dia({}, (), [(0, 690, 1728, "The two look alike on purpose. **You still need to understand SQL**, because it is what really runs.")]),
     "$1 is a place for a value. It is sent separately, so a value can never run as a command. That prevents SQL injection.")
 file_slide("f-models")
 params("p-column", "The functions: Mapped and mapped_column()", "**What they do:** `Mapped[...]` says what kind of value a column holds. `mapped_column(...)` adds details, when there are any.",

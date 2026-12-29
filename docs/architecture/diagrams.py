@@ -28,36 +28,41 @@ def board(name, title, w, h, subtitle):
 
 # ------------------------------------------------------------------ 1
 S, frame, OUT = board("system-overview", "DayPilot: system overview", 1640, 960,
-                      "I talk to Claude. Claude writes the plan to my server. My phone copies it, rings, speaks and reports back.")
+                      "I talk to Claude, in its own app or inside DayPilot. The plan lands on my server. My phone copies it and rings.")
 with frame:
-    S.box("me", 30, 285, 170, 130, "Me", "gray", shape="ellipse", size=30)
-    S.box("claude", 350, 265, 260, 170, "Claude chat\nall the AI\nis here", "yellow", size=28)
+    S.box("me", 30, 250, 170, 130, "Me", "gray", shape="ellipse", size=30)
+    S.box("claude", 300, 225, 280, 180, "Claude's own app\nor claude.ai", "yellow", size=B)
+    S.box("runner", 300, 610, 280, 180, "Runner\nClaude Code, with my\nsubscription", "yellow", size=B)
 
-    S.zone("srv", 770, 180, 340, 620, "My server (Oracle)", "cyan")
-    S.box("mcp", 795, 210, 290, 130, "/mcp\n6 tools for Claude", "cyan", size=B)
-    S.cylinder("pg", 795, 410, 290, 170, "Postgres (Neon)\nplan · presses\nnotes", "orange", size=B)
-    S.box("rest", 795, 650, 290, 130, "/v1\nfor the phone", "cyan", size=B)
+    S.zone("srv", 770, 180, 340, 640, "My server (Oracle)", "cyan")
+    S.box("mcp", 795, 210, 290, 130, "/mcp\n17 tools for the AI", "cyan", size=B)
+    S.cylinder("pg", 795, 410, 290, 190, "Postgres (Neon)\nplan · presses\nmemory · chat", "orange", size=B)
+    S.box("rest", 795, 665, 290, 130, "/v1\nfor the phone", "cyan", size=B)
 
-    S.zone("app", 1270, 180, 340, 620, "My phone", "blue")
-    S.box("btn", 1295, 210, 290, 130, "Done · Snooze\n· Skip", "pink", size=B)
-    S.box("alarm", 1295, 425, 290, 140, "Rings loudly,\nthen speaks\nthe task", "red", size=B)
-    S.box("cache", 1295, 650, 290, 130, "Its own copy\nof the plan", "orange", size=B)
+    S.zone("app", 1270, 180, 340, 640, "My phone", "blue")
+    S.box("btn", 1295, 210, 290, 130, "Done · Snooze\n· Skip · Talk", "pink", size=B)
+    S.box("alarm", 1295, 430, 290, 140, "Rings loudly,\nthen speaks\nthe task", "red", size=B)
+    S.box("cache", 1295, 665, 290, 130, "Its own copy\nof the plan", "orange", size=B)
 
-    S.arrow("me", "claude", "1. my day", size=F)
-    S.arrow("claude", "mcp", "", via=[(690, 350), (690, 275)])
-    S.text(645, 232, "2. plan", F, color=MUTED)
+    S.arrow("me", "claude", "1", size=F)
+    S.arrow("claude", "mcp", "", via=[(690, 315), (690, 275)])
+    S.text(600, 232, "2. plan", F, color=MUTED)
     S.arrow("mcp", "pg", "", both=True)
     S.arrow("pg", "rest", "", both=True)
-    S.arrow("rest", "cache", "3. sync", size=F, via=[(1190, 740)])
+    S.arrow("rest", "cache", "3. sync", size=F, via=[(1190, 755)])
     S.arrow("cache", "alarm", "4. on time", size=F)
     S.arrow("alarm", "btn", "5. I answer", size=F)
-    S.arrow("btn", "rest", "6. send", style="dashed", size=F, via=[(1190, 275), (1190, 690)])
-    S.text(30, 510, "7. \"How did today go?\"\n    Claude reads the\n    presses from step 6.", 28)
-    S.text(30, 700, "There is no AI on my phone or\non my server. Claude does the\nthinking, my code follows rules.", F, color=MUTED)
-    S.text(30, 860, "Dashed arrow = sent in the background, and tried again until it arrives.", F, color=MUTED)
+    S.arrow("btn", "rest", "6. send", style="dashed", size=F, via=[(1190, 275), (1190, 700)])
+    S.arrow("rest", "runner", "7. chat", size=F, via=[(690, 755)])
+    S.arrow("runner", "mcp", "", via=[(690, 650), (690, 300)])
+    S.text(550, 500, "uses the\nsame tools", F, color=MUTED)
+    S.text(30, 455, "Two ways to talk:\nboth change the\nsame plan.", 28)
+    S.text(30, 850, "The AI only suggests. The rules on my server decide. The alarm needs neither the AI nor the internet.\n"
+           "Dashed arrow = sent in the background, and tried again until it arrives.", F, color=MUTED)
     S.tags("mcp", "S9")
-    S.tags("rest", "S5")
+    S.tags("rest", "S5 S17")
     S.tags("pg:top", "S1")
+    S.tags("runner", "S20")
     S.tags("btn", "A10")
     S.tags("alarm", "A7 A8")
     S.tags("cache", "A1")
@@ -66,30 +71,40 @@ S.save(OUT)
 
 # ------------------------------------------------------------------ 2
 S, frame, OUT = board("mcp-server", "The server", 1640, 960,
-                      "One small Python program with two doors: /mcp for Claude, /v1 for the phone. Both use the same rules.")
+                      "One small Python program with two doors: /mcp for the AI, /v1 for the phone. Both use the same rules.")
 with frame:
     S.box("claude", 30, 230, 220, 120, "Claude", "yellow", size=28)
     S.box("phone", 30, 690, 220, 120, "My phone", "blue", size=28)
-    S.zone("w", 440, 180, 820, 680, "FastAPI program, run by Uvicorn", "cyan")
-    S.box("auth", 470, 410, 210, 220, "auth.py\nwho is\ncalling?\nno key: 401", "red", size=B)
-    S.box("tools", 790, 215, 440, 160, "/mcp   tools.py\nsix tools for Claude", "cyan", size=B)
-    S.box("core", 790, 445, 440, 150, "planner.py\nthe rules", "green", size=B)
-    S.box("rest", 790, 670, 440, 160, "/v1   main.py\nsync · progress · history", "cyan", size=B)
-    S.box("orm", 1350, 230, 260, 180, "SQLAlchemy\nturns rows into\nPython objects", "orange", size=B)
-    S.cylinder("pg", 1350, 530, 260, 200, "Postgres\n6 tables", "orange", size=28)
-    S.arrow("claude", "auth", "agent key", size=F, via=[(345, 290), (345, 470)])
-    S.arrow("phone", "auth", "device key", size=F, via=[(345, 750), (345, 570)])
-    S.arrow("auth", "tools", "", via=[(735, 470), (735, 295)])
-    S.arrow("auth", "rest", "", via=[(735, 570), (735, 750)])
-    S.arrow("tools", "core", "")
+    S.zone("w", 400, 180, 870, 680, "FastAPI program, run by Uvicorn", "cyan")
+    S.box("auth", 430, 410, 210, 220, "auth.py\nwho is\ncalling?\nno key: 401", "red", size=B)
+    S.box("tools", 730, 215, 510, 130, "/mcp   tools.py\nseventeen tools for the AI", "cyan", size=B)
+    S.box("core", 730, 415, 240, 150, "planner.py\nrules of\nthe plan", "green", size=B)
+    S.box("mem", 1000, 415, 240, 150, "memory.py\nwhat it knows\nabout me", "green", size=B)
+    S.box("rest", 730, 640, 240, 190, "/v1   main.py\nsync, presses,\nhistory", "cyan", size=B)
+    S.box("chat", 1000, 640, 240, 190, "chat.py\nthe assistant\nin the app", "yellow", size=B)
+    S.box("orm", 1350, 230, 260, 160, "SQLAlchemy\nturns rows into\nPython objects", "orange", size=B)
+    S.cylinder("pg", 1350, 480, 260, 170, "Postgres\n12 tables", "orange", size=28)
+    S.box("run", 1350, 715, 260, 130, "Runner\nClaude Code", "yellow", size=B)
+    S.arrow("claude", "auth", "agent key", size=F, via=[(330, 290), (330, 470)])
+    S.arrow("phone", "auth", "device key", size=F, via=[(330, 750), (330, 570)])
+    S.arrow("auth", "tools", "", via=[(685, 470), (685, 280)])
+    S.arrow("auth", "rest", "", via=[(685, 570), (685, 735)])
+    S.arrow("tools", "core", "", via=[(850, 380)])
+    S.arrow("tools", "mem", "", via=[(1120, 380)])
     S.arrow("rest", "core", "")
-    S.arrow("core", "orm", "", via=[(1305, 520), (1305, 320)])
+    S.arrow("rest", "chat", "")
+    S.arrow("chat", "mem", "")
+    S.arrow("chat", "run", "")
+    S.arrow("mem", "orm", "", via=[(1310, 490), (1310, 310)])
     S.arrow("orm", "pg", "", both=True)
-    S.text(30, 885, "schemas.py checks everything that comes in. The program remembers nothing between two requests.", F, color=MUTED)
+    S.text(30, 880, "schemas.py checks everything that comes in. chat.py uses planner.py too. The runner comes back in through /mcp.", F, color=MUTED)
     S.tags("auth", "S3")
     S.tags("tools", "S9")
     S.tags("rest", "S5 S2")
-    S.tags("core", "S6 S7 S8")
+    S.tags("chat", "S16")
+    S.tags("run", "S20")
+    S.tags("core", "S6 S7")
+    S.tags("mem", "S13 S15")
     S.tags("orm", "S4")
     S.tags("pg:top", "S1")
 S.save(OUT)
@@ -289,52 +304,65 @@ S.save(OUT)
 
 # ------------------------------------------------------------------ 10
 S, frame, OUT = board("hosting", "Where the server runs", 1640, 960,
-                      "A computer at Oracle that is always on. Docker keeps two programs running on it. The database lives at Neon.")
+                      "A computer at Oracle that is always on. Docker keeps three programs running on it. The database lives at Neon.")
 with frame:
-    S.box("cl", 30, 250, 250, 120, "Claude", "yellow", size=28)
-    S.box("ph", 30, 560, 250, 120, "My phone", "blue", size=28)
-    S.zone("o", 470, 180, 740, 600, "Oracle machine (Linux)", "gray")
-    S.zone("d", 500, 250, 680, 500, "Docker", "cyan")
-    S.box("ca", 530, 370, 270, 200, "Caddy\nopens the locked\ndoor (HTTPS)", "green", size=B)
-    S.box("ap", 890, 370, 260, 200, "DayPilot\nour Python\nserver", "cyan", size=B)
-    S.cylinder("pg", 1370, 360, 240, 220, "Neon\nPostgres", "orange", size=28)
-    S.arrow("cl", "ca", "HTTPS", size=F, via=[(385, 310), (385, 430)])
-    S.arrow("ph", "ca", "HTTPS", size=F, via=[(385, 620), (385, 510)])
+    S.box("cl", 30, 260, 250, 120, "Claude", "yellow", size=28)
+    S.box("ph", 30, 510, 250, 120, "My phone", "blue", size=28)
+    S.zone("o", 470, 180, 760, 650, "Oracle machine (Linux)", "gray")
+    S.zone("d", 500, 235, 700, 570, "Docker", "cyan")
+    S.box("ca", 530, 340, 270, 200, "Caddy\nopens the locked\ndoor (HTTPS)", "green", size=B)
+    S.box("ap", 900, 340, 270, 200, "DayPilot\nour Python\nserver", "cyan", size=B)
+    S.box("ru", 900, 620, 270, 160, "Runner\nholds my Claude\nsign-in", "yellow", size=B)
+    S.cylinder("pg", 1370, 330, 240, 220, "Neon\nPostgres", "orange", size=28)
+    S.box("an", 1370, 635, 240, 130, "Claude models\nat Anthropic", "yellow", size=B)
+    S.arrow("cl", "ca", "HTTPS", size=F, via=[(385, 320), (385, 400)])
+    S.arrow("ph", "ca", "HTTPS", size=F, via=[(385, 570), (385, 480)])
     S.arrow("ca", "ap", "")
     S.arrow("ap", "pg", "", both=True)
-    S.text(530, 620, "If a program crashes, Docker starts it again.", F, color=MUTED)
-    S.text(30, 830, "Why the database is somewhere else: Oracle may stop a free machine that does almost nothing.\n"
+    S.arrow("ap", "ru", "", both=True)
+    S.arrow("ru", "an", "", both=True)
+    S.text(530, 640, "The runner has no open\ndoor to the internet, no\ndatabase address, and\nfiles that can't change.", F, color=MUTED)
+    S.text(30, 850, "Why the database is somewhere else: Oracle may stop a free machine that does almost nothing.\n"
            "My plan must survive that. The machine can be built again in minutes, the plan can't.", F, color=MUTED)
+    S.tags("ap", "S5")
+    S.tags("ru", "S20")
 S.save(OUT)
 
 
 # ------------------------------------------------------------------ 11
 # The words for every table live in tools/db-tables.json, which the deck reads too.
 TABLES = json.loads((Path(__file__).parent / "tools" / "db-tables.json").read_text(encoding="utf-8"))
-S, frame, OUT = board("data-model", "Database: every table and every column", 1640, 3010,
-                      "First how the tables connect, then what each column holds, with an example value.")
+S, frame, OUT = board("data-model", "Database: how the tables connect, and the plan", 1640, 3805,
+                      "First how all tables connect, then every column of the six tables for the plan, with an example value.")
 with frame:
-    S.box("m1", 40, 170, 250, 110, "users\na person", "gray", size=B)
-    S.box("m2", 480, 170, 250, 110, "schedules\na day's plan", "orange", size=B)
-    S.box("m3", 920, 170, 250, 110, "blocks\na task", "orange", size=B)
-    S.box("m4", 1350, 170, 250, 110, "progress_log\na press", "orange", size=B)
-    S.box("m5", 40, 390, 250, 110, "api_tokens\na secret key", "red", size=B)
-    S.box("m6", 480, 390, 250, 110, "notes\nwhat I said", "orange", size=B)
-    S.arrow("m1", "m2", "has many", size=F)
-    S.arrow("m2", "m3", "has many", size=F)
-    S.arrow("m3", "m4", "has many", size=F)
-    S.arrow("m1", "m5", "has many", size=F)
-    S.arrow("m1", "m6", "", via=[(312, 225), (312, 445)])
-    S.text(920, 380, "Read an arrow as a sentence:\n\"One person has many schedules.\"\nThe table at the arrow's tip stores the id\nof the row it belongs to.", F, color=MUTED)
-    y = 580
-    for t in TABLES:
+    cells = [("users", "a person", "gray", 40, 170), ("schedules", "a day's plan", "orange", 480, 170), ("blocks", "a task", "orange", 920, 170),
+             ("progress_log", "a press", "orange", 1350, 170), ("api_tokens", "a secret key", "red", 40, 390), ("plan_changes", "a copy for undo", "orange", 480, 390),
+             ("messages", "a chat message", "orange", 920, 390), ("traces", "what the AI did", "orange", 1350, 390), ("facts", "an everyday fact", "orange", 40, 660),
+             ("commitments", "a fixed time", "orange", 480, 660), ("documents", "a longer text", "orange", 920, 660), ("chunks", "a piece of it", "orange", 1350, 660)]
+    for name, words, color, x, y in cells:
+        S.box("m-" + name, x, y, 250, 110, f"{name}\n{words}", color, size=B)
+    S.zone("mz", 30, 610, 1580, 185, "What DayPilot remembers about me", "green")
+    for one, many, words in [("users", "schedules", "has many"), ("schedules", "blocks", "has many"), ("blocks", "progress_log", "has many"), ("users", "api_tokens", "has many"),
+                             ("schedules", "plan_changes", "has many"), ("messages", "plan_changes", "makes"), ("messages", "traces", "has one"), ("documents", "chunks", "has many")]:
+        S.arrow("m-" + one, "m-" + many, words, size=F)
+    S.text(40, 525, "Every table except users also belongs to a person: directly with user_id, or through its day (blocks).", F, color=MUTED)
+    y = 880
+    for t in TABLES[:6]:
+        y = S.explained_table(t["name"], 40, y, 1560, t["name"], t["about"], t["columns"], t["color"]) + 60
+S.save(OUT)
+
+S, frame, OUT = board("data-model-memory", "Database: memory and chat", 1640, 3591,
+                      "Every column of the six tables for what DayPilot remembers and what we say to each other.")
+with frame:
+    y = 150
+    for t in TABLES[6:]:
         y = S.explained_table(t["name"], 40, y, 1560, t["name"], t["about"], t["columns"], t["color"]) + 60
 S.save(OUT)
 
 
 # ------------------------------------------------------------------ 12
-S, frame, OUT = board("data-model-why", "Why the database looks like this", 1640, 1600,
-                      "Nine choices behind the columns. Each card says what we chose, why, and what would go wrong without it.")
+S, frame, OUT = board("data-model-why", "Why the database looks like this", 1640, 2075,
+                      "Twelve choices behind the columns. Each card says what we chose, why, and what would go wrong without it.")
 with frame:
     cards = [
         ("1. Each day has a version number",
@@ -364,8 +392,118 @@ with frame:
         ("9. Rows know which person they belong to",
          "Only I use DayPilot now, but every plan\nalready says whose it is.\n\n"
          "Without it, adding a second person would\nmean changing every table and every\nquestion we ask the database.", "green"),
+        ("10. A copy is kept before each change",
+         "Before a day changes, all its tasks are\ncopied into one row of plan_changes.\n\n"
+         "Without it, a wrong change by the AI would\nbe final. We would have to guess what\nthe day looked like.", "orange"),
+        ("11. The phone names each chat message",
+         "The phone may send \"move everything by 30\nminutes\" twice when the internet is bad.\nThe id shows that it is the same message.\n\n"
+         "Without it, my day would move by an hour.", "orange"),
+        ("12. The numbers sit beside the text",
+         "Postgres can compare them itself, with the\nextension pgvector. So one question finds\npieces that fit and are mine.\n\n"
+         "With a second database, the two could\ndisagree about what I deleted.", "orange"),
     ]
     for i, (title, body, color) in enumerate(cards):
         body = "\n\n".join(textwrap.fill(p.replace("\n", " "), 34) for p in body.split("\n\n"))
         S.note(f"c{i}", 30 + i % 3 * 535, 150 + i // 3 * 475, 515, 445, f"{title}\n\n{body}", color, size=24)
+S.save(OUT)
+
+
+# ------------------------------------------------------------------ 13
+S, frame, OUT = board("assistant", "The assistant inside the app", 1640, 960,
+                      "One message takes the cheapest way that works. Only what really needs an AI reaches the AI.")
+with frame:
+    S.box("ph", 30, 215, 210, 120, "My phone\nPOST /v1/chat", "blue", size=B)
+    S.zone("sv", 330, 180, 790, 670, "My server", "cyan")
+    S.box("sc", 360, 215, 330, 120, "Shortcut?\n\"undo\", \"skip\": no AI", "green", size=B)
+    S.box("ro", 360, 395, 330, 120, "Router\nsmall or larger model", "green", size=B)
+    S.box("pr", 360, 575, 330, 150, "Prompt\nplan, facts, memories,\nlast messages", "green", size=B)
+    S.box("co", 780, 215, 310, 120, "planner.py, memory.py\nthe rules", "green", size=B)
+    S.box("mc", 780, 395, 310, 120, "/mcp\n17 tools", "cyan", size=B)
+    S.box("gw", 780, 575, 310, 150, "gateway.py\nthe only way\nto the AI", "cyan", size=B)
+    S.zone("rz", 1230, 180, 380, 670, "Runner", "yellow")
+    S.box("th", 1265, 215, 310, 120, "Think\nwith Haiku or Sonnet", "yellow", size=B)
+    S.box("ac", 1265, 395, 310, 120, "Act\nuse a tool", "yellow", size=B)
+    S.box("cc", 1265, 575, 310, 150, "Claude Code\nruns the agent loop", "yellow", size=B)
+    S.arrow("ph", "sc", "1", size=F)
+    S.arrow("sc", "ro", "2. not a shortcut", size=F)
+    S.arrow("ro", "pr", "3", size=F)
+    S.arrow("pr", "gw", "4", size=F)
+    S.arrow("gw", "cc", "5", size=F, both=True)
+    S.arrow("cc", "ac", "")
+    S.arrow("ac", "th", "", both=True)
+    S.arrow("ac", "mc", "6", size=F, both=True)
+    S.arrow("mc", "co", "", both=True)
+    S.text(360, 757, "7. The words come back through the gateway,\nand go to the phone at once.", F, color=MUTED)
+    S.text(1265, 757, "Signed in with my own\nClaude subscription.", F, color=MUTED)
+    S.text(30, 380, "\"Move\neverything\nby 30 minutes\"\n\ntakes 0.02 s,\nbecause it needs\nno AI.", F, color=MUTED)
+    S.text(30, 880, "The key for step 6 works only for this one message. When the answer is there, the key is destroyed.", F, color=MUTED)
+    S.tags("sc", "S16")
+    S.tags("ro", "S18")
+    S.tags("pr", "S18")
+    S.tags("gw", "S19")
+    S.tags("cc", "S20")
+    S.tags("mc", "S9")
+    S.tags("co", "S11 S12")
+S.save(OUT)
+
+
+# ------------------------------------------------------------------ 14
+S, frame, OUT = board("sequence-chat", "Sequence: I ask the assistant", 1640, 960,
+                      "\"Swap LeetCode and gym.\" Read from top to bottom. Solid = a request, dashed = the reply.")
+with frame:
+    x = {}
+    for key, left, label, color in [("ph", 30, "My phone", "blue"), ("sv", 470, "Server", "cyan"), ("ru", 950, "Runner", "yellow"), ("db", 1390, "Postgres", "orange")]:
+        x[key] = S.lifeline(key, left, 130, 220, 640, label, color)
+    S.message(x["ph"], x["sv"], 255, "1. message with its own id", size=F)
+    S.message(x["sv"], x["db"], 315, "2. save it, then load plan, facts and memories", size=F)
+    S.message(x["sv"], x["ru"], 375, "3. prompt, key for this message", size=F)
+    S.message(x["ru"], x["sv"], 435, "4. swap_tasks, through /mcp", size=F)
+    S.message(x["sv"], x["db"], 495, "5. check the rules, save", size=F)
+    S.message(x["sv"], x["ru"], 555, "6. the new times", style="dashed", size=F)
+    S.message(x["ru"], x["sv"], 615, "7. \"Done. Gym...\"", style="dashed", size=F)
+    S.message(x["sv"], x["ph"], 675, "8. each word, at once", style="dashed", size=F)
+    S.message(x["sv"], x["db"], 735, "9. save the answer and the trace", size=F)
+    S.message(x["sv"], x["ph"], 795, "10. done, plan changed", style="dashed", size=F)
+    S.text(30, 868, "Steps 4 to 6 are one round of the agent loop. After step 10 the phone syncs, so the alarms move too.\n"
+           "If the phone loses the connection after step 1, the server still finishes the work.", F, color=MUTED)
+S.save(OUT)
+
+
+# ------------------------------------------------------------------ 15
+S, frame, OUT = board("memory", "What DayPilot remembers, and how it finds it", 1640, 960,
+                      "Few things are always in the prompt. Everything else waits in the database until a search finds it (RAG).")
+with frame:
+    S.zone("z1", 30, 180, 1580, 170, "Always loaded: no search needed", "green")
+    S.box("fa", 60, 205, 480, 120, "facts, at most 20\n\"I can't focus after lunch\"", "orange", size=B)
+    S.box("fi", 580, 205, 480, 120, "commitments of that day\n\"DBMS lab, 14:00 to 16:00\"", "orange", size=B)
+    S.box("pr", 1330, 205, 250, 120, "The prompt", "yellow", size=28)
+    S.arrow("fi", "pr", "")
+    S.arrow("fa", "pr", "", via=[(300, 337), (1455, 337)])
+
+    S.zone("z2", 30, 400, 1580, 190, "Saving a longer text", "cyan")
+    S.box("t1", 60, 430, 260, 130, "My syllabus", "gray", size=B)
+    S.box("t2", 420, 430, 300, 130, "split()\npieces of about\n120 words", "green", size=B)
+    S.box("t3", 820, 430, 330, 130, "embed(), a moment later\n384 numbers\nfor each piece", "green", size=B)
+    S.cylinder("t4", 1310, 420, 270, 145, "chunks", "orange", size=28)
+    S.arrow("t1", "t2", "")
+    S.arrow("t2", "t3", "")
+    S.arrow("t3", "t4", "")
+
+    S.zone("z3", 30, 640, 1580, 220, "Asking: which pieces fit my message?", "blue")
+    S.box("q1", 60, 690, 260, 120, "My message", "gray", size=B)
+    S.box("q2", 420, 660, 300, 80, "by meaning", "green", size=B)
+    S.box("q3", 420, 765, 300, 80, "by words", "green", size=B)
+    S.box("q4", 820, 690, 330, 120, "join both rankings\n(RRF)", "green", size=B)
+    S.box("q5", 1310, 690, 270, 120, "the best 3 to 6\npieces", "yellow", size=B)
+    S.arrow("q1", "q2", "", via=[(370, 750), (370, 700)])
+    S.arrow("q1", "q3", "", via=[(370, 750), (370, 805)])
+    S.arrow("q2", "q4", "", via=[(770, 700), (770, 750)])
+    S.arrow("q3", "q4", "", via=[(770, 805), (770, 750)])
+    S.arrow("q4", "q5", "")
+    S.text(30, 885, "The pieces that were found go into the prompt too. The AI then answers with my own syllabus in front of it.", F, color=MUTED)
+    S.tags("fi", "S13")
+    S.tags("t2", "S23")
+    S.tags("t3", "S14 S21")
+    S.tags("q4", "S15")
+    S.tags("pr", "S18")
 S.save(OUT)

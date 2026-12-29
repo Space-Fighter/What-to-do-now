@@ -1,4 +1,6 @@
 """Slide kinds that repeat: code, file card, endpoint, table, and "each parameter explained"."""
+import re
+
 from core import *
 from content_code import CODE
 from content_files import FILES
@@ -18,15 +20,42 @@ def real_lines(file, takes):
         b = next((i for i in range(a, len(lines)) if (lines[i].startswith(last[1:]) if last[0] == "^" else last in lines[i])), None)
         assert b is not None, (file, last)
         piece = lines[a:b + 1]
-        drop = min(len(l) - len(l.lstrip()) for l in piece if l.strip())
-        out += ([""] if n else []) + [l[drop:].rstrip() for l in piece]
+        out += ([""] if n else []) + piece
         at = b + 1
+    drop = min(len(l) - len(l.lstrip()) for l in out if l.strip())  # the same for all pieces, so the indentation stays true
+    out = [l[drop:].rstrip() for l in out]
     return [l for i, l in enumerate(out) if l or out[i - 1]]
+
+
+def shorter(lines, most):
+    """Breaks lines that are too long for a slide, at a space or after a bracket outside of quotes if there is one."""
+    out = []
+    for line in lines:
+        pad = " " * (len(line) - len(line.lstrip()))
+        pad += "# " if line.lstrip().startswith("#") else "    "
+        while len(line) > most:
+            quote, good, spare = None, 0, 0
+            for i, ch in enumerate(line[:most]):
+                if quote:
+                    quote = None if ch == quote and line[i - 1] != "\\" else quote
+                elif ch in "\"'":
+                    quote = ch
+                if i > len(pad) and ch == " ":
+                    spare = i + 1
+                    if not quote:
+                        good = i + 1
+                elif i > len(pad) and ch in "([{" and not quote:
+                    good = max(good, i + 1) if good < most * 0.6 else good
+            cut = good if good > most * 0.45 else spare or most
+            out.append(line[:cut].rstrip())
+            line = pad + line[cut:]
+        out.append(line)
+    return out
 
 
 def load_code():
     for k in CODE.values():
-        rows, at = [[None, l] for l in real_lines(k["file"], k["take"])], 0
+        rows, at = [[None, l] for l in shorter(real_lines(k["file"], k["take"]), 84 if k["file"].endswith("alarm.tsx") else 78)], 0
         for n, mark in enumerate(k["marks"], 1):
             at = next((i for i in range(at, len(rows)) if mark in rows[i][1] and rows[i][0] is None), None)
             assert at is not None, (k["tag"], mark)
@@ -41,7 +70,7 @@ TABLES = data("db-tables.json")
 
 
 def eid(name):
-    return "e-" + name.replace("GET /v1/", "get-").replace("POST /v1/", "post-")
+    return "e-" + re.sub(r"/\{.*", "", name).replace("/v1/", "/").replace(" /", "-").replace("GET", "get").replace("POST", "post").replace("DELETE", "delete")
 
 
 def code_slide(tag):
@@ -63,18 +92,21 @@ def file_slide(sid):
     left = col(600, sec("What is it for?", f["for"], color, first=True), sec("Which tables does it use?", f["tables"], color),
                sec("Which files does it work with?", f["with"], color), sec("Is it an API?", f["api"], color))
     right = table([("Function or part", 400, color), ("What it does", 672, "")], f["functions"], 1072)
-    foot = "The code, line by line: " + "   ".join(f"[[{c}|{c}. {KEY[c]['title']}]]" for c in f["code"]) if f["code"] else f"The file: `{f['file']}`"
+    names = [f"[[{c}|{c}. {KEY[c]['title']}]]" for c in f["code"]]
+    if sum(len(KEY[c]["title"]) + 8 for c in f["code"]) > 95:  # too long for one line
+        names = [f"[[{c}|{c}]]" for c in f["code"]]
+    foot = "The code, line by line: " + "   ".join(names) if f["code"] else f"The file: `{f['file']}`"
     slide(sid, f["title"], cols(left, f'<div class="col" style="width:1072px">{right}</div>'), f["for"], foot)
 
 
 def endpoint_slide(name):
     e = ENDPOINTS[name]
-    color = "blue" if e["door"] == "phone" else "yellow"
+    color = {"phone": "blue", "claude": "yellow", "runner": "teal"}[e["door"]]
     left = col(640, sec("What does it do?", e["does"], color, first=True), sec("Who calls it, and when?", e["caller"], color),
                sec("Which tables does it use?", e["tables"], color), sec("The path through our files", e["path"], color, numbered=True))
     right = col(1036, sec("What is sent", [], color, first=True), code(e["send"], 1036), sec("What comes back", [], color), code(e["back"], 1036),
-                sec("The important code", [], color), code("\n".join(real_lines("server/" + e["src"], [e["take"]])), 1036), p(e["says"]))
-    who = "Endpoint for the phone: " if e["door"] == "phone" else "Tool for Claude: "
+                sec("The important code", [], color), code("\n".join(shorter(real_lines("server/" + e["src"], [e["take"]]), 67)), 1036), p(e["says"]))
+    who = {"phone": "Endpoint for the phone: ", "claude": "Tool for Claude: ", "runner": "Endpoint of the runner: "}[e["door"]]
     slide(eid(name), who + name, cols(left, right), e["does"], f"See the code: [[{e['tag']}|{e['tag']}. {KEY[e['tag']]['title']}]]")
 
 
@@ -84,7 +116,7 @@ def table_slide(t, i):
                sec("How does data get in and out?", t["points"], color, bullets=True))
     right = table([("Column", 210, color), ("What it holds, and what it is for", 610, ""), ("Example", 236, "mono")], [[c[0], c[2], c[3]] for c in t["columns"]], 1056)
     slide("t-" + t["name"], f"Table {i}: {t['name']}", cols(left, f'<div class="col" style="width:1056px">{right}</div>'), t["about"],
-          "See the code: " + "  ".join(f"[[{g}|{g}. {KEY[g]['title']}]]" for g in t["tags"]) + "   or   [[db-map|all tables on one diagram]]")
+          "See the code: " + "  ".join(f"[[{g}|{g}. {KEY[g]['title']}]]" for g in t["tags"]) + "   or   [[db-map|all tables]]")
 
 
 def params(sid, title, intro, source, rows, after="", foot="", notes=""):

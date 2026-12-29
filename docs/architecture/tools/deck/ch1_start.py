@@ -23,7 +23,7 @@ slide("how-to-read", "How to read this deck", cards([
     ("Then the file", "A file card says what the file is for, which tables it uses, which files it works with, and what each function does.", "yellow"),
     ("Then the function", "Next comes the library function that the file depends on. Every parameter is explained: what it does, and what it takes.", "blue"),
     ("Then the code", "The important lines, with yellow numbers. Each number is explained beside the code.", "orange"),
-    ("Code slides have numbers", "**S1 to S9** are the server, **A1 to A13** are the app. You can say “let’s talk about S7” and I know what you mean. The same tags are on the drawings, and you can click them.", "teal"),
+    ("Code slides have numbers", "**S1 to S24** are the server, **A1 to A13** are the app. You can say “let’s talk about S7” and I know what you mean. The same tags are on the drawings, and you can click them.", "teal"),
     ("The code is real", "The lines on the code slides are copied from the project’s files by a program. The server is tested. The ringing hasn’t been tried on a real phone yet.", "coral")]),
     "Read the first three chapters in order. After that you can jump around using the tags.")
 slide("problem", "The problem: a plan in a chat can’t wake me up", dia({
@@ -41,8 +41,10 @@ slide("problem", "The problem: a plan in a chat can’t wake me up", dia({
 slide("stack", "The languages and libraries, before anything else", '<div class="cols">' + table([("Part", 300, "teal"), ("Language", 330, "yellow"), ("Libraries and services", 560, ""), ("Why this one", 538, "")], [
     ["Server", "Python", "FastAPI, Uvicorn, Pydantic, MCP SDK", "You are most comfortable in Python."],
     ["Database", "Python (SQL underneath)", "SQLAlchemy, Alembic, and Postgres at Neon", "Many companies use SQLAlchemy, and it teaches you to keep tables and API shapes apart."],
+    ["Assistant in the app", "Python", "Claude Code, run in a container of its own", "It uses the Claude subscription you already pay for. No API key."],
+    ["Search in my notes", "Python", "pgvector, ONNX Runtime, the model all-MiniLM-L6-v2", "It runs on our own machine, so it is free and private."],
     ["App", "TypeScript", "React Native and Expo", "One app for iPhone and Android."],
     ["Ringing on Android", "Kotlin (a little)", "Android’s own AlarmManager", "Only the phone’s own code can ring while the app is closed."],
     ["Ringing on iPhone", "Swift (a little)", "Apple’s own AlarmKit", "The same reason."],
-    ["Hosting", "Two small settings files", "Oracle’s free machine, Docker, Caddy", "It is always on and costs nothing."]], 1728) + "</div>" + dia({}, (), [(0, 740, 1728, "You don’t need to know any of these yet. Each one is explained before it is used.")]),
+    ["Hosting", "Small settings files", "Oracle’s free machine, Docker, Caddy", "It is always on and costs nothing."]], 1728) + "</div>" + dia({}, (), [(0, 800, 1728, "You don’t need to know any of these yet. Each one is explained before it is used.")]),
     "If a library ever changes, this slide changes too.", "All libraries with what they solve: [[libraries|the list in the last chapter]].")
