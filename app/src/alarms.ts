@@ -11,7 +11,7 @@ export const testBlock = (): Block => ({
 
 type Alarm = {
   id: string; day: string; time: string; title: string;
-  sentence: string; voice: string | null; rate: number;
+  sentence: string; voice: string | null; rate: number; sound: string;
 };
 
 // Written in Kotlin and Swift: see modules/daypilot-alarm.
@@ -22,9 +22,26 @@ const Native = requireNativeModule<{
   takeOpened(): Promise<string | null>;
   problems(): Promise<string[]>;
   fix(problem: string): Promise<void>;
+  playSound(sound: string): Promise<number>;
+  stopSound(): Promise<void>;
+  leaveIfLocked(): Promise<void>;
 }>('DayPilotAlarm');
 
 export const { stopRinging, takeOpened, problems, fix } = Native;
+
+/** Plays a sound once, for the list in Settings. Answers how long it takes, in milliseconds. */
+export const { playSound, stopSound } = Native;
+
+/** After an answer on the lock screen, the phone shows its lock screen again. */
+export const { leaveIfLocked } = Native;
+
+export const SOUNDS = [
+  { id: 'phone', name: 'My phone’s alarm sound' },
+  { id: 'tick', name: 'Tick tock clock' },
+  { id: 'bell', name: 'Bell tick tock' },
+  { id: 'gong', name: 'Long clock gong' },
+  { id: 'old', name: 'Old big clock' },
+];
 
 export const isAhead = (b: Block) =>
   `${b.day} ${b.start}` > `${today()} ${clock()}`;
@@ -35,10 +52,10 @@ export function sentenceFor(b: Block): string {
 }
 
 async function toAlarm(b: Block): Promise<Alarm> {
-  const { voice, rate } = await loadSettings();
+  const { voice, rate, sound } = await loadSettings();
   return {
     id: b.id, day: b.day, time: b.start, title: b.title,
-    sentence: sentenceFor(b), voice, rate,
+    sentence: sentenceFor(b), voice, rate, sound,
   };
 }
 

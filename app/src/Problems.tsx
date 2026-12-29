@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react';
 import { AppState, Linking, PermissionsAndroid, Platform, Text, View } from 'react-native';
 import { fix, problems } from './alarms';
-import { ChunkyButton } from './ChunkyButton';
-import { body, coral, heading } from './theme';
+import { Icon } from './Icon';
+import { font, useLook } from './look';
+import { BigButton, Card, quiet, words } from './parts';
 
 const WORDS: Record<string, string> = {
   notifications: 'DayPilot may not show alarms yet.',
@@ -13,6 +14,7 @@ const WORDS: Record<string, string> = {
 
 /** Red cards for anything that could stop an alarm. Nothing to fix, nothing shown. */
 export function Problems() {
+  const { colors } = useLook();
   const [list, setList] = useState<string[]>([]);
 
   useEffect(() => {
@@ -35,10 +37,15 @@ export function Problems() {
   }
 
   return list.map(problem => (
-    <View key={problem} style={{ borderWidth: 3, borderColor: coral.face, borderRadius: 18, padding: 16, gap: 14, marginBottom: 14 }}>
-      <Text style={{ fontFamily: heading, fontSize: 18, color: coral.edge }}>{WORDS[problem] ?? problem}</Text>
-      <Text style={{ fontFamily: body, fontSize: 15 }}>An alarm might not reach you until this is fixed.</Text>
-      <ChunkyButton text="Fix it" color={coral} onPress={() => repair(problem)} />
-    </View>
+    <Card key={problem} style={{ borderColor: '#ff6b57', borderWidth: 2 }}>
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+        <Icon name="warning" color={colors.text} />
+        <View style={{ flex: 1 }}>
+          <Text style={[words(colors), { fontFamily: font.strong }]}>{WORDS[problem] ?? problem}</Text>
+          <Text style={quiet(colors)}>An alarm might not reach you until this is fixed.</Text>
+        </View>
+      </View>
+      <BigButton text="Fix it" onPress={() => repair(problem)} />
+    </Card>
   ));
 }

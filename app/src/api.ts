@@ -1,3 +1,4 @@
+import { fetch as streamingFetch } from 'expo/fetch';
 import type { Answer, Block, Day } from './database';
 import { loadSettings } from './settings';
 
@@ -6,6 +7,8 @@ type Plan =
   | { kind: 'new'; etag: string; blocks: Block[] };
 
 export class BadKey extends Error {}
+/** The server understood, but said no. Its words are meant for me. */
+export class Refused extends Error {}
 
 async function ask(path: string, options: RequestInit = {}) {
   const { url, key } = await loadSettings();
@@ -49,4 +52,69 @@ export async function sendAnswers(answers: Answer[]): Promise<string[]> {
 
 export async function fetchHistory(): Promise<Day[]> {
   return (await ask('/v1/history?days=90')).json();
+}
+
+// ---- the assistant
+
+export type ChatEvent =
+  | { type: 'working'; tool: string }
+  | { type: 'text'; text: string }
+  | { type: 'restart' }
+  | { type: 'done'; text: string; needs_yes: boolean; changed: boolean }
+  | { type: 'failed'; text: string };
+
+export type OldMessage = {
+  id: string; role: 'me' | 'assistant'; text: string; changed: boolean; needs_yes: boolean; at: string;
+};
+
+/** Cuts a stream into events. A piece from the network can end in the middle of one. */
+export function readEvents(waiting: string): [events: ChatEvent[], rest: string] {
+  const parts = waiting.split('\n\n');
+  const rest = parts.pop() ?? '';
+  return [parts.filter(p => p.startsWith('data: ')).map(p => JSON.parse(p.slice(6))), rest];
+}
+
+/** Sends one message and reports everything that happens, until "done" or "failed". */
+export async function chat(id: string, text: string, onEvent: (e: ChatEvent) => void) {
+  const { url, key } = await loadSettings();
+  // Expo's fetch hands over the answer piece by piece. React Native's own waits for the end.
+  const reply = await streamingFetch(url + '/v1/chat', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${key}` },
+    body: JSON.stringify({ id, text }),
+    signal: AbortSignal.timeout(150_000),
+  });
+  if (reply.status === 401) throw new BadKey('Token not accepted');
+  if (!reply.ok) {
+    const answer = await reply.json().catch(() => null);
+    throw new Refused(answer?.error?.message ?? `Server said ${reply.status}`);
+  }
+  const reader = reply.body!.getReader();
+  const decoder = new TextDecoder();
+  let waiting = '';
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) return;
+    const [events, rest] = readEvents(waiting + decoder.decode(value, { stream: true }));
+    waiting = rest;
+    events.forEach(onEvent);
+  }
+}
+
+export async function fetchChat(): Promise<OldMessage[]> {
+  return (await ask('/v1/chat?limit=60')).json();
+}
+
+export type Memory = {
+  facts: { id: string; fact: string }[];
+  fixed_times: { id: string; title: string; weekday: number; start: string; end: string }[];
+  texts: { id: string; kind: string; title: string; begins: string }[];
+};
+
+export async function fetchMemory(): Promise<Memory> {
+  return (await ask('/v1/memory')).json();
+}
+
+export async function forget(id: string) {
+  await ask(`/v1/memory/${id}`, { method: 'DELETE' });
 }

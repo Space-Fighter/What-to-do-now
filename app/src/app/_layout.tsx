@@ -1,5 +1,7 @@
-import { Grandstander_800ExtraBold } from '@expo-google-fonts/grandstander';
-import { Lexend_400Regular, Lexend_600SemiBold } from '@expo-google-fonts/lexend';
+import { Poppins_400Regular } from '@expo-google-fonts/poppins/400Regular';
+import { Poppins_500Medium } from '@expo-google-fonts/poppins/500Medium';
+import { Poppins_600SemiBold } from '@expo-google-fonts/poppins/600SemiBold';
+import { Poppins_700Bold } from '@expo-google-fonts/poppins/700Bold';
 import { useFonts } from 'expo-font';
 import * as Notifications from 'expo-notifications';
 import { router, Stack, type Href } from 'expo-router';
@@ -9,7 +11,8 @@ import { AppState } from 'react-native';
 import { takeOpened } from '../alarms';
 import { startBackgroundSync } from '../background';
 import { sync } from '../sync';
-import { paper } from '../theme';
+import { useLook } from '../look';
+import { applyWake, takeWoken } from '../wake';
 
 // Older iPhones: also ring when the app is already open.
 Notifications.setNotificationHandler({
@@ -22,7 +25,9 @@ Notifications.setNotificationHandler({
 async function wakeUp() {
   sync().catch(() => {});
   const id = await takeOpened();  // is an alarm waiting for my answer?
-  if (id) router.push({ pathname: '/alarm', params: { id } });
+  if (id) return router.push({ pathname: '/alarm', params: { id } });
+  if (await takeWoken()) return router.push('/wake');
+  applyWake().catch(() => {});  // Android ends the listener after a restart
 }
 
 function openFrom(response: Notifications.NotificationResponse | null) {
@@ -34,8 +39,9 @@ function openFrom(response: Notifications.NotificationResponse | null) {
 }
 
 export default function App() {
+  const { mode } = useLook();
   const [ready] = useFonts({
-    Grandstander_800ExtraBold, Lexend_400Regular, Lexend_600SemiBold,
+    Poppins_400Regular, Poppins_500Medium, Poppins_600SemiBold, Poppins_700Bold,
   });
 
   useEffect(() => {
@@ -53,10 +59,11 @@ export default function App() {
   if (!ready) return null;
   return (
     <>
-      <StatusBar style="dark" />
-      <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: paper } }}>
+      <StatusBar style={mode === 'dark' ? 'light' : 'dark'} />
+      <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: '#1a2226' } }}>
         <Stack.Screen name="(tabs)" />
         <Stack.Screen name="alarm" dangerouslySingular options={{ gestureEnabled: false, animation: 'none' }} />
+        <Stack.Screen name="wake" dangerouslySingular options={{ animation: 'fade' }} />
       </Stack>
     </>
   );

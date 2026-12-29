@@ -1,92 +1,158 @@
-import type { Voice } from 'expo-speech';
-import { useEffect, useState } from 'react';
-import { ScrollView, Text, TextInput, View } from 'react-native';
-import { snooze, testBlock } from '../../alarms';
-import { ChunkyButton } from '../../ChunkyButton';
+import { useFocusEffect } from 'expo-router';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { Image, Platform, Pressable, ScrollView, Text, TextInput, View, type TextInputProps } from 'react-native';
+import { playSound, resetAlarms, snooze, SOUNDS, stopSound, testBlock } from '../../alarms';
+import { upcoming } from '../../database';
+import { accent, controls, font, PHOTOS, useLook } from '../../look';
+import { MemoryCard } from '../../MemoryCard';
+import { BigButton, Caption, Choices, Fold, PlayRow, quiet, toast, Toggle, words } from '../../parts';
 import { Screen } from '../../Screen';
-import { loadSettings, saveSettings, type Settings } from '../../settings';
+import { saveSettings, useSettings, type Settings } from '../../settings';
 import { sync } from '../../sync';
-import { body, coral, gray, leaf, line, sky, slate, strong, sun } from '../../theme';
-import { englishVoices, say } from '../../voice';
+import { hush, say, useVoices } from '../../voice';
+import { applyWake, canWake } from '../../wake';
 
-const SPEEDS = [0.8, 0.9, 1, 1.1, 1.2];
-const field = { fontFamily: body, fontSize: 17, borderWidth: 3, borderColor: line, borderRadius: 14, padding: 14, color: slate };
-const label = { fontFamily: strong, fontSize: 15, color: slate, marginTop: 20, marginBottom: 6 };
-const next = <T,>(list: T[], now: T) => list[(list.indexOf(now) + 1) % list.length];
+function Field({ label, ...input }: TextInputProps & { label: string }) {
+  const { colors } = useLook();
+  return (
+    <View style={{ marginTop: 10 }}>
+      <Text style={quiet(colors)}>{label}</Text>
+      <TextInput {...input} accessibilityLabel={label} autoCapitalize="none" autoCorrect={false} placeholderTextColor={colors.soft}
+        style={{ height: 48, marginTop: 4, paddingHorizontal: 12, borderWidth: 1, borderColor: colors.line, borderRadius: 10, backgroundColor: colors.row, fontFamily: font.normal, fontSize: 16, color: colors.text }} />
+    </View>
+  );
+}
+
+/** The alarms carry the sound and the voice with them, so they are set again after a change. */
+async function change(part: Partial<Settings>) {
+  await saveSettings(part);
+  await resetAlarms(await upcoming());
+}
 
 export default function SettingsScreen() {
-  const [settings, setSettings] = useState<Settings>();
-  const [voices, setVoices] = useState<Voice[]>([]);
-  const [news, setNews] = useState('');
+  const settings = useSettings();
+  const { colors, mode, theme, scene } = useLook();
+  const voices = useVoices();
+  const [playing, setPlaying] = useState('');
+  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const [server, setServer] = useState({ url: '', key: '' });
+  const [connecting, setConnecting] = useState(false);
 
-  useEffect(() => {
-    loadSettings().then(setSettings);
-    englishVoices().then(setVoices).catch(() => {});
+  useEffect(() => { setServer({ url: settings.url, key: settings.key }); }, [settings.url, settings.key]);
+
+  const quietNow = useCallback(() => {
+    clearTimeout(timer.current);
+    hush();
+    stopSound().catch(() => {});
+    setPlaying('');
   }, []);
-  if (!settings) return null;
+  useFocusEffect(useCallback(() => quietNow, [quietNow]));  // leaving the page ends the sound
 
-  async function change(part: Partial<Settings>) {
-    setSettings(s => ({ ...s!, ...part }));
-    await saveSettings(part);
+  async function hearSound(id: string) {
+    const again = playing === id;
+    quietNow();
+    if (again) return;
+    const length = await playSound(id);
+    if (!length) return toast('This sound can’t be played here.');
+    setPlaying(id);
+    timer.current = setTimeout(quietNow, length);
+  }
+
+  function hearVoice(id: string) {
+    const again = playing === id;
+    quietNow();
+    if (again) return;
+    setPlaying(id);
+    say('It’s nine o’clock. LeetCode. Until ten.', () => setPlaying(now => (now === id ? '' : now)), id);
   }
 
   async function connect() {
-    if (!settings?.url || !settings.key) return setNews('Fill in the address and the key first.');
-    setNews('Connecting...');
+    const url = server.url.trim().replace(/\/+$/, ''), key = server.key.trim();
+    if (!url || !key) return toast('Fill in the address and the key first.');
+    setConnecting(true);
     try {
-      await saveSettings({ etag: '' });
+      await saveSettings({ url, key, etag: '' });
       await sync();
-      setNews('Connected. Your plan is on this phone.');
+      toast('Connected. Your plan is on this phone.');
     } catch (e) {
-      setNews(e instanceof Error ? e.message : 'That didn’t work.');
+      toast(e instanceof Error ? e.message : 'That didn’t work.');
+    }
+    setConnecting(false);
+  }
+
+  async function setWake(part: Partial<Settings>) {
+    await saveSettings(part);
+    if (!(await applyWake(true))) {
+      await saveSettings({ wake: false });
+      toast('Please allow the microphone first.');
     }
   }
 
   async function testAlarm() {
+    quietNow();
     await snooze(testBlock(), 1);
-    setNews('Lock your phone now. It rings in one minute.');
+    toast('Lock your phone now. It rings in one minute.');
   }
 
-  const voice = voices.find(v => v.identifier === settings.voice) ?? voices[0];
+  const voice = voices.find(v => v.id === settings.voice);
+  const sounds = SOUNDS.filter(s => Platform.OS === 'android' || s.id !== 'phone');
 
   return (
-    <Screen title="Settings">
-      <ScrollView keyboardShouldPersistTaps="handled">
-        <Text style={label}>Server address</Text>
-        <TextInput
-          value={settings.url}
-          onChangeText={url => change({ url: url.trim().replace(/\/+$/, '') })}
-          placeholder="https://your-name.duckdns.org"
-          autoCapitalize="none" autoCorrect={false} keyboardType="url"
-          style={field}
-        />
-        <Text style={label}>Device key</Text>
-        <TextInput
-          value={settings.key}
-          onChangeText={key => change({ key: key.trim() })}
-          autoCapitalize="none" autoCorrect={false} secureTextEntry
-          style={field}
-        />
-        <View style={{ height: 18 }} />
-        <ChunkyButton text="Connect" color={leaf} onPress={connect} />
-        <Text style={{ fontFamily: body, fontSize: 16, color: news.startsWith('Server') || news.startsWith('Token') ? coral.edge : gray, marginTop: 10 }}>{news}</Text>
+    <Screen title="Settings" note="Tap a card to open it">
+      <Fold title="Alarm sound" icon="bell" note={SOUNDS.find(s => s.id === settings.sound)?.name ?? ''} open>
+        {Platform.OS === 'ios' && (
+          <Choices all={['phone']} now={settings.sound} name={() => 'The iPhone’s own alarm sound'} onChoose={sound => change({ sound })} />
+        )}
+        {sounds.map(s => (
+          <PlayRow key={s.id} name={s.name} chosen={s.id === settings.sound} playing={playing === s.id}
+            onChoose={() => change({ sound: s.id })} onPlay={() => hearSound(s.id)} />
+        ))}
+      </Fold>
 
-        <Text style={label}>Voice: {voice?.name ?? 'the phone’s own'}</Text>
-        <View style={{ gap: 16, paddingTop: 5 }}>
-          {voices.length > 1 && (
-            <ChunkyButton text="Next voice" color={sky} onPress={async () => {
-              await change({ voice: next(voices, voice)!.identifier });
-              say('Hello! I will wake you up for your next task.');
-            }} />
-          )}
-          <ChunkyButton text={`Speed ${settings.rate}`} color={sky} onPress={async () => {
-            await change({ rate: next(SPEEDS, settings.rate)! });
-            say('This is how fast I speak.');
-          }} />
-          <ChunkyButton text="Ring a test alarm" color={sun} onPress={testAlarm} />
-        </View>
-        <View style={{ height: 40 }} />
-      </ScrollView>
+      <Fold title="Voice" icon="mic" note={`${voice?.name ?? 'Your phone’s voice'}, speed ${settings.rate}`}>
+        <ScrollView nestedScrollEnabled style={{ maxHeight: 318 }}>
+          {voices.map(v => (
+            <PlayRow key={v.id} name={v.name} chosen={v.id === settings.voice} playing={playing === v.id}
+              onChoose={() => change({ voice: v.id })} onPlay={() => hearVoice(v.id)} />
+          ))}
+          {voices.length === 0 && <Text style={quiet(colors)}>No English voice found. Install one in the phone’s settings, under text-to-speech.</Text>}
+        </ScrollView>
+        <Caption>Speaking speed</Caption>
+        <Choices all={controls.speeds} now={settings.rate} onChoose={async rate => { quietNow(); await change({ rate }); say('This is how fast I speak.'); }} />
+      </Fold>
+
+      <Fold title="Okay DayPilot" icon="lock" note={!canWake ? 'Not possible on iPhone' : !settings.wake ? 'Off' : settings.wakeCharging ? 'On while charging' : 'On, also when the phone is locked'}>
+        {canWake ? <>
+          <Toggle text="Listen for “Okay DayPilot”" on={settings.wake} onChange={wake => setWake({ wake })} />
+          {settings.wake && <Toggle text="Only while charging" on={settings.wakeCharging} onChange={wakeCharging => setWake({ wakeCharging })} />}
+          <Text style={quiet(colors)}>The phone itself listens for these two words. Nothing is sent before it hears them. Android shows a small microphone sign, and it uses some battery. After a restart, open DayPilot once. Anybody near the phone can speak to it.</Text>
+        </> : <Text style={quiet(colors)}>Apple doesn’t let other apps listen for their own words.</Text>}
+      </Fold>
+
+      <Fold title="Look" icon="moon" note={`${mode === 'dark' ? 'Dark' : 'Light'}, ${controls.scenes.find(s => s.id === scene)?.name}`}>
+        <Choices all={['system', 'light', 'dark']} now={theme} name={t => t[0].toUpperCase() + t.slice(1)}
+          onChoose={t => saveSettings({ theme: t as Settings['theme'] })} />
+        <Caption>Background</Caption>
+        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 10, paddingTop: 8 }}>
+          {controls.scenes.map(s => (
+            <Pressable key={s.id} onPress={() => saveSettings({ scene: { ...settings.scene, [mode]: s.id } })}
+              accessibilityRole="radio" accessibilityState={{ checked: s.id === scene }} style={{ width: 84 }}>
+              <Image source={PHOTOS[s.id]} style={{ width: 84, height: 112, borderRadius: 12, borderWidth: 3, borderColor: s.id === scene ? accent : colors.line }} />
+              <Text style={[words(colors, 13), { lineHeight: 17, textAlign: 'center', marginTop: 5 }]}>{s.name}</Text>
+            </Pressable>
+          ))}
+        </ScrollView>
+      </Fold>
+
+      <MemoryCard connected={!!settings.url} />
+
+      <Fold title="Server" icon="server" note={!settings.url ? 'Not connected yet' : settings.needsNewKey ? 'Key not accepted' : settings.lastSync ? 'Connected' : 'Not synced yet'}>
+        <Field label="Server address" value={server.url} onChangeText={url => setServer(s => ({ ...s, url }))} placeholder="https://your-name.duckdns.org" keyboardType="url" />
+        <Field label="Device key" value={server.key} onChangeText={key => setServer(s => ({ ...s, key }))} secureTextEntry />
+        <BigButton text={connecting ? 'Connecting…' : 'Connect'} onPress={connect} />
+      </Fold>
+
+      <BigButton text="Ring a test alarm" icon="alarm" onPress={testAlarm} />
     </Screen>
   );
 }

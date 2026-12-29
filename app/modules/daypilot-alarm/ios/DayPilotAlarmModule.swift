@@ -1,3 +1,4 @@
+import AVFoundation
 import ExpoModulesCore
 import UIKit
 import UserNotifications
@@ -11,6 +12,7 @@ struct AlarmRecord: Record {
   @Field var sentence: String = ""
   @Field var voice: String?
   @Field var rate: Double = 1
+  @Field var sound: String = "phone"
 
   /// 2026-12-28 and 09:00 become one exact moment in the phone's time zone.
   var date: Date? {
@@ -36,6 +38,8 @@ public class DayPilotAlarmModule: Module {
     return RepeatingRing()
   }()
 
+  private var preview: AVAudioPlayer?
+
   public func definition() -> ModuleDefinition {
     Name("DayPilotAlarm")
 
@@ -55,6 +59,22 @@ public class DayPilotAlarmModule: Module {
       UserDefaults.standard.removeObject(forKey: openedKey)
       return id
     }
+
+    /// Plays one sound for the list in Settings. Answers how long it takes, in milliseconds.
+    AsyncFunction("playSound") { (sound: String) -> Int in
+      guard let file = Bundle.main.url(forResource: "\(sound)_short", withExtension: "wav"),
+            let player = try? AVAudioPlayer(contentsOf: file) else { return 0 }
+      try? AVAudioSession.sharedInstance().setCategory(.playback)
+      player.play()
+      self.preview = player
+      return Int(player.duration * 1000)
+    }
+    AsyncFunction("stopSound") { () in
+      self.preview?.stop()
+      self.preview = nil
+    }
+    // An iPhone app can't open over the lock screen, so there is nothing to leave.
+    AsyncFunction("leaveIfLocked") { () in }
 
     /// What could stop an alarm from ringing? An empty list is good.
     AsyncFunction("problems") { () async -> [String] in

@@ -1,0 +1,36 @@
+plugins {
+  id 'com.android.library'
+  id 'expo-module-gradle-plugin'
+}
+
+group = 'app.daypilot.wake'
+version = '1.0.0'
+
+// sherpa-onnx (open source, Apache 2.0) isn't in a public package index. It comes from its GitHub releases.
+rootProject.allprojects {
+  repositories {
+    exclusiveContent {
+      forRepository {
+        ivy {
+          url 'https://github.com/k2-fsa/sherpa-onnx/releases/download'
+          patternLayout { artifact 'v[revision]/[module]-[revision].[ext]' }
+          metadataSources { artifact() }
+        }
+      }
+      filter { includeGroup 'k2-fsa' }
+    }
+  }
+}
+
+android {
+  namespace "app.daypilot.wake"
+  defaultConfig {
+    versionCode 1
+    versionName "1.0.0"
+  }
+}
+
+dependencies {
+  implementation 'androidx.core:core-ktx:1.13.1'
+  implementation 'k2-fsa:sherpa-onnx:1.13.4@aar'
+}

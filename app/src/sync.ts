@@ -5,6 +5,7 @@ import {
   addToOutbox, removeFromOutbox, replaceAll, replaceDays,
   setStatus, upcoming, waiting,
 } from './database';
+import { isSample } from './sample';
 import { loadSettings, saveSettings } from './settings';
 import { today } from './time';
 
@@ -53,6 +54,7 @@ async function showAnswer(blockId: string, action: string) {
 }
 
 export async function answer(blockId: string, action: string) {
+  if (isSample(blockId)) return showAnswer(blockId, action);
   await addToOutbox({
     id: randomUUID(), block_id: blockId, action,
     at: new Date().toISOString(),

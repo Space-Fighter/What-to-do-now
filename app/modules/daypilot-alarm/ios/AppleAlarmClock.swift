@@ -73,7 +73,7 @@ final class AppleAlarmClock: AlarmClock {
         attributes: look,
         stopIntent: OpenAlarm(blockId: alarm.id),
         secondaryIntent: OpenAlarm(blockId: alarm.id),
-        sound: .default))
+        sound: alarm.sound == "phone" ? .default : .named("\(alarm.sound).wav")))
   }
 
   private func cancel(_ id: String) {

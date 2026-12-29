@@ -1,87 +1,117 @@
 import { useEffect, useState } from 'react';
-import { FlatList, Text, View } from 'react-native';
+import { AppState, Pressable, Text, View } from 'react-native';
 import { useBlocks, type Block } from '../../database';
+import { Icon } from '../../Icon';
+import { accent, controls, font, halo, useLook } from '../../look';
+import { BigButton, Card, quiet, toast, words } from '../../parts';
 import { Problems } from '../../Problems';
+import { isSample, startSampleDay } from '../../sample';
 import { Screen } from '../../Screen';
-import { loadSettings, type Settings } from '../../settings';
+import { useSettings } from '../../settings';
 import { sync } from '../../sync';
-import { body, coral, gray, leaf, line, sky, slate, strong } from '../../theme';
-import { clock, today, when } from '../../time';
+import { clock, countdown, today, when } from '../../time';
 
 const NAMES: Record<string, string> = {
   github_project: 'GitHub project', leetcode: 'LeetCode', contest: 'Contest',
   striver_dsa: 'Striver DSA', college: 'College', break: 'Break', other: 'Other',
 };
 
-function isHappeningNow(b: Block, now: string) {
-  return !b.status && b.start <= now && now < b.end;
+const isNow = (b: Block, now: string) => !b.status && b.start <= now && now < b.end;
+
+/** The large timer: how long the task of this moment still lasts, or when the next one starts. */
+function Hero({ blocks }: { blocks: Block[] }) {
+  const { colors, mode } = useLook();
+  const [now, setNow] = useState(new Date());
+  useEffect(() => {
+    const timer = setInterval(() => setNow(new Date()), 1000);
+    return () => clearInterval(timer);
+  }, []);
+
+  const time = clock(now);
+  const current = blocks.find(b => isNow(b, time));
+  const next = blocks.find(b => !b.status && b.start > time);
+  const shown = current ?? next;
+  if (!shown) return null;
+  const shade = halo(mode);
+  return (
+    <View style={{ alignItems: 'center', paddingTop: 14, paddingBottom: 26 }}>
+      <Text adjustsFontSizeToFit numberOfLines={1} maxFontSizeMultiplier={1}
+        style={[{ fontFamily: font.bold, fontSize: controls.shape.timerSize, lineHeight: controls.shape.timerSize * 1.2, letterSpacing: -1.5, color: colors.text, fontVariant: ['tabular-nums'] }, shade]}>
+        {countdown(now, current ? current.end : shown.start)}
+      </Text>
+      <Text style={[{ fontFamily: font.strong, fontSize: 22, textAlign: 'center', color: colors.text }, shade]}>{shown.title}</Text>
+      <Text style={[words(colors), { color: colors.soft }, shade]}>{current ? `left, until ${current.end}` : `starts at ${shown.start}`}</Text>
+    </View>
+  );
 }
 
-function BlockCard({ block, isNow }: { block: Block; isNow: boolean }) {
-  const color = isNow ? sky.face : line;
+function Task({ block, now }: { block: Block; now: boolean }) {
+  const { colors } = useLook();
   return (
-    <View style={{ flexDirection: 'row', gap: 14, borderWidth: 3, borderBottomWidth: 7, borderColor: color,
-                   borderRadius: 18, padding: 14, marginBottom: 12, opacity: block.status ? 0.65 : 1 }}>
-      <View style={{ width: 56 }}>
-        <Text style={{ fontFamily: strong, fontSize: 18, color: slate }}>{block.start}</Text>
-        <Text style={{ fontFamily: body, fontSize: 14, color: gray }}>{block.end}</Text>
+    <Card style={[{ flexDirection: 'row', alignItems: 'center', gap: 12 }, now && { borderColor: accent, borderWidth: 2 }]}>
+      <View style={{ width: 52, opacity: block.status ? 0.65 : 1 }}>
+        <Text style={[words(colors, 16), { fontFamily: font.strong, lineHeight: 21 }]}>{block.start}</Text>
+        <Text style={quiet(colors)}>{block.end}</Text>
       </View>
-      <View style={{ flex: 1 }}>
-        <Text style={{ fontFamily: strong, fontSize: 18, color: slate }}>{block.title}</Text>
-        <Text style={{ fontFamily: body, fontSize: 14, color: gray }}>{NAMES[block.category]}{isNow ? '  ·  now' : ''}</Text>
-        {block.notes && <Text style={{ fontFamily: body, fontSize: 15, color: slate }}>{block.notes}</Text>}
+      <View style={{ flex: 1, opacity: block.status ? 0.65 : 1 }}>
+        <Text style={[words(colors), { fontFamily: font.strong }]}>{block.title}</Text>
+        <Text style={quiet(colors)}>{block.notes ?? NAMES[block.category]}</Text>
       </View>
-      {block.status && (
-        <Text style={{ fontFamily: strong, fontSize: 15, color: block.status === 'done' ? leaf.edge : coral.edge }}>
-          {block.status === 'done' ? '✓ Done' : 'Skipped'}
-        </Text>
+      {(block.status || now) && (
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
+          {block.status === 'done' && <Icon name="check" size={16} color={colors.text} />}
+          <Text style={[words(colors, 13), { fontFamily: font.strong }]}>{block.status === 'done' ? 'Done' : block.status ? 'Skipped' : 'Now'}</Text>
+        </View>
       )}
-    </View>
+    </Card>
   );
 }
 
 export default function TodayScreen() {
   const [now, setNow] = useState(new Date());
   const blocks = useBlocks(today(now));
+  const settings = useSettings();
+  const { colors } = useLook();
   const [refreshing, setRefreshing] = useState(false);
-  const [settings, setSettings] = useState<Settings>();
 
-  useEffect(() => { loadSettings().then(setSettings); }, [blocks, now]);
   useEffect(() => {
-    const timer = setInterval(() => setNow(new Date()), 20_000);
-    return () => clearInterval(timer);
+    const timer = setInterval(() => setNow(new Date()), 10_000);
+    const state = AppState.addEventListener('change', () => setNow(new Date()));
+    return () => { clearInterval(timer); state.remove(); };
   }, []);
 
   async function refresh() {
     setRefreshing(true);
-    try { await sync(); } catch { /* the saved plan stays */ }
-    setSettings(await loadSettings());
+    await sync().catch(() => toast('No connection. Your saved plan stays.'));
     setRefreshing(false);
   }
 
-  const news = !settings ? ''
-    : !settings.url ? 'Add your server address in Settings.'
+  const sample = blocks.some(b => isSample(b.id));
+  const note = sample ? 'A sample day, only on this phone'
+    : !settings.url ? 'Not connected yet'
     : settings.needsNewKey ? 'Key not accepted. Paste a new one in Settings.'
     : settings.lastSync ? `Last synced ${when(settings.lastSync)}` : 'Not synced yet. Pull down.';
 
   return (
-    <Screen title="Today">
-      <FlatList
-        data={blocks}
-        keyExtractor={b => b.id}
-        renderItem={({ item }) =>
-          <BlockCard block={item} isNow={isHappeningNow(item, clock(now))} />}
-        refreshing={refreshing}
-        onRefresh={refresh}
-        ListHeaderComponent={<>
-          <Problems />
-          <Text style={{ fontFamily: body, fontSize: 15, color: gray, marginBottom: 14 }}>{news}</Text>
-        </>}
-        ListEmptyComponent={
-          <Text style={{ fontFamily: body, fontSize: 18, color: slate }}>
-            No plan for today. Tell Claude about your day.
-          </Text>}
-      />
+    <Screen title="Today" note={note} refreshing={refreshing} onRefresh={refresh}>
+      <Problems />
+      <Hero blocks={blocks} />
+      {blocks.map(b => <Task key={b.id} block={b} now={isNow(b, clock(now))} />)}
+      {blocks.length === 0 && (
+        <Card>
+          <Text style={[words(colors, 17), { fontFamily: font.strong }]}>No plan for today</Text>
+          <Text style={[words(colors), { color: colors.soft }]}>
+            {settings.url ? 'Open Talk and tell DayPilot about your day.'
+              : 'Connect your server in Settings, or try the app with a sample day first. A sample task rings about two minutes later.'}
+          </Text>
+          {!settings.url && <BigButton text="Try a sample day" icon="alarm" onPress={startSampleDay} />}
+        </Card>
+      )}
+      {sample && !settings.url && (
+        <Pressable onPress={startSampleDay} accessibilityRole="button" style={{ minHeight: 48, alignItems: 'center', justifyContent: 'center' }}>
+          <Text style={[words(colors, 14), { fontFamily: font.strong }]}>Start the sample day again</Text>
+        </Pressable>
+      )}
     </Screen>
   );
 }

@@ -1,6 +1,7 @@
 package app.daypilot.alarm
 
 import android.app.AlarmManager
+import android.app.KeyguardManager
 import android.app.NotificationManager
 import android.content.Context
 import android.content.Intent
@@ -23,8 +24,9 @@ class AlarmRecord : Record {
   @Field val sentence: String = ""
   @Field val voice: String? = null
   @Field val rate: Double = 1.0
+  @Field val sound: String = PHONE_SOUND
 
-  fun toAlarm() = Alarm(id, day, time, title, sentence, voice, rate.toFloat())
+  fun toAlarm() = Alarm(id, day, time, title, sentence, voice, rate.toFloat(), sound)
 }
 
 /** The bridge: these are the functions that TypeScript can call. */
@@ -49,6 +51,17 @@ class DayPilotAlarmModule : Module() {
     }
     // If Android had closed the app, it forgets which screen the alarm asked for. So we ask the service.
     AsyncFunction("takeOpened") { -> AlarmService.ringing }
+
+    AsyncFunction("playSound") { sound: String -> Preview.play(context, sound) }
+    AsyncFunction("stopSound") { -> Preview.stop() }
+
+    // The app may open over the lock screen. After an answer it goes away again.
+    AsyncFunction("leaveIfLocked") { ->
+      if (context.getSystemService(KeyguardManager::class.java).isKeyguardLocked) {
+        appContext.currentActivity?.let { screen -> screen.runOnUiThread { screen.moveTaskToBack(true) } }
+      }
+      Unit
+    }
 
     /** What could stop an alarm from ringing? An empty list is good. */
     AsyncFunction("problems") { -> problems() }

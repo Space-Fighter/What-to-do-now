@@ -1,0 +1,43 @@
+{
+  "_readme": [
+    "Every look setting of DayPilot is here. Change a value, save, and build the app again.",
+    "liquidGlass: how the glass bends the picture behind it. panel = cards, tight = buttons, bottomBar = the bar at the bottom.",
+    "  scale     - how strongly the edges bend. -60 is subtle, -180 is dramatic.",
+    "  chroma    - the rainbow colours at the edges. 0 turns them off.",
+    "  mapBlur   - small = a hard edge, large = a soft dome.",
+    "  blur      - how blurred the picture behind the glass is, in pixels. A small number shows the rainbow edges better.",
+    "  saturate  - how strong its colours are. 1 = unchanged.",
+    "dark and light: the colours of each mode. tintTop and tintBottom colour the glass, wash covers the photo, bar colours the bottom bar.",
+    "shape: corner sizes in pixels. scenes: the photos, from assets/scenes."
+  ],
+  "theme": "system",
+  "accent": "#10b981",
+  "shape": { "cardRadius": 16, "rowRadius": 12, "cardGap": 10, "timerSize": 84 },
+  "liquidGlass": {
+    "panel": { "scale": -108, "chroma": 28, "mapBlur": 13, "blur": 1.6, "saturate": 1.4 },
+    "tight": { "scale": -80, "chroma": 20, "mapBlur": 10, "blur": 2, "saturate": 1.5 },
+    "bottomBar": { "scale": -70, "chroma": 20, "mapBlur": 12, "blur": 3, "saturate": 1.2 }
+  },
+  "dark": {
+    "text": "#ffffff", "soft": "rgba(255,255,255,0.66)",
+    "tintTop": "rgba(255,255,255,0.10)", "tintBottom": "rgba(0,0,0,0.30)",
+    "highlight": "rgba(255,255,255,0.35)", "rim": "rgba(255,255,255,0.12)", "shadow": "rgba(0,0,0,0.45)",
+    "row": "rgba(255,255,255,0.06)", "line": "rgba(255,255,255,0.14)", "wash": "rgba(0,0,0,0.12)", "bar": "rgba(12,18,22,0.62)",
+    "scene": "desert"
+  },
+  "light": {
+    "text": "#111511", "soft": "rgba(17,21,17,0.78)",
+    "tintTop": "rgba(255,255,255,0.70)", "tintBottom": "rgba(255,255,255,0.56)",
+    "highlight": "rgba(255,255,255,0.95)", "rim": "rgba(255,255,255,0.55)", "shadow": "rgba(20,40,20,0.18)",
+    "row": "rgba(255,255,255,0.40)", "line": "rgba(17,21,17,0.14)", "wash": "rgba(255,255,255,0.45)", "bar": "rgba(255,255,255,0.72)",
+    "scene": "alps"
+  },
+  "scenes": [
+    { "id": "desert", "name": "Desert Sunset" },
+    { "id": "alps", "name": "Alps Drive" },
+    { "id": "forest", "name": "Autumn Road" },
+    { "id": "tunnel", "name": "Tunnel Run" },
+    { "id": "pass", "name": "Mountain Pass" }
+  ],
+  "speeds": [0.8, 0.9, 1, 1.1, 1.2]
+}

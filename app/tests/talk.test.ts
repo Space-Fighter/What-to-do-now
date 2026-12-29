@@ -1,0 +1,73 @@
+import { beforeEach, expect, test, vi } from 'vitest';
+import type { ChatEvent } from '../src/api';
+
+const spoken: { text: string; onDone: () => void }[] = [];
+let events: ChatEvent[] = [];
+let url = 'https://x';
+
+vi.mock('expo-crypto', () => ({ randomUUID: () => `id-${Math.random()}` }));
+vi.mock('expo/fetch', () => ({ fetch: vi.fn() }));
+vi.mock('expo-speech', () => ({ stop: vi.fn(), speak: (text: string, o: { onDone: () => void }) => { spoken.push({ text, ...o }); } }));
+vi.mock('../src/settings', () => ({ loadSettings: async () => ({ url, voice: null, rate: 1 }) }));
+vi.mock('../src/sync', () => ({ sync: async () => {} }));
+vi.mock('../src/database', () => ({ blocksOf: async () => [] }));
+vi.mock('../src/api', async original => ({
+  ...(await original<object>()),
+  chat: async (_id: string, _text: string, tell: (e: ChatEvent) => void) => events.forEach(tell),
+}));
+
+const { readEvents } = await import('../src/api');
+const { ask, moves } = await import('../src/assistant');
+const { nameVoices, sentences } = await import('../src/voice');
+beforeEach(() => { spoken.length = 0; events = []; url = 'https://x'; });
+
+test('an event that arrives in two pieces is read once', () => {
+  const [first, rest] = readEvents('data: {"type":"text","text":"Hi"}\n\ndata: {"type":"te');
+  expect(first).toEqual([{ type: 'text', text: 'Hi' }]);
+  expect(readEvents(rest + 'xt","text":"!"}\n\n')).toEqual([[{ type: 'text', text: '!' }], '']);
+});
+
+test('only complete sentences are spoken early', () => {
+  expect(sentences('Done. LeetCode moves to 14:30. And th')).toEqual([['Done.', 'LeetCode moves to 14:30.'], 'And th']);
+});
+
+test('the answer is spoken while it is written, and then I can speak again', async () => {
+  events = [
+    { type: 'text', text: 'Done. All mo' }, { type: 'text', text: 'ved.' },
+    { type: 'done', text: 'Done. All moved.', needs_yes: false, changed: true },
+  ];
+  const again = vi.fn();
+  const reply = await ask('I am late', { aloud: true, onSpoken: again });
+  expect(reply).toMatchObject({ text: 'Done. All moved.', changed: true, ok: true });
+  await vi.waitFor(() => expect(spoken.map(s => s.text)).toEqual(['Done.', 'All moved.']));
+  spoken[0].onDone();
+  expect(again).not.toHaveBeenCalled();
+  spoken[1].onDone();
+  expect(again).toHaveBeenCalledOnce();
+});
+
+test('without a server it says what to do', async () => {
+  url = '';
+  expect(await ask('Hello')).toMatchObject({ ok: false, text: 'I need your server for this. Add its address in Settings.' });
+});
+
+test('the lock screen shows only what moved', () => {
+  const block = (id: string, start: string, end: string) =>
+    ({ id, day: 'd', start, end, title: id, category: 'other', notes: null, status: null });
+  expect(moves(
+    [block('a', '09:00', '10:00'), block('b', '10:00', '11:00'), block('c', '12:00', '13:00')],
+    [block('a', '09:00', '10:00'), block('b', '10:30', '11:30'), block('c', '12:00', '14:00'), block('d', '15:00', '16:00')],
+  )).toEqual([
+    { title: 'b', before: '10:00', after: '10:30' },
+    { title: 'c ends', before: '13:00', after: '14:00' },
+    { title: 'd', before: '', after: '15:00' },
+  ]);
+});
+
+test('voices get readable names, the best first', () => {
+  const voice = (identifier: string, language: string, quality: string, name = identifier) => ({ identifier, language, quality, name });
+  expect(nameVoices([
+    voice('en-us-x-iol-local', 'en-US', 'Default'), voice('en-us-x-tpf-local', 'en-US', 'Enhanced'),
+    voice('Daniel-id', 'en-GB', 'Default', 'Daniel'), voice('Anna-id', 'de-DE', 'Default', 'Anna'),
+  ] as never).map(v => v.name)).toEqual(['Daniel, British', 'American 1', 'American 2']);
+});

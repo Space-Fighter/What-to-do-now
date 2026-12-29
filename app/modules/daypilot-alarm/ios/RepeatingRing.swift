@@ -8,7 +8,6 @@ final class RepeatingRing: AlarmClock {
   private let center = UNUserNotificationCenter.current()
   // An iPhone keeps at most 64 waiting notifications, and each alarm needs 5.
   private let mostAlarms = 12
-  private let ring = "daypilot_ring.wav", shortRing = "daypilot_ring_short.wav"
 
   func askPermission() async -> Bool {
     (try? await center.requestAuthorization(options: [.alert, .sound])) ?? false
@@ -44,6 +43,9 @@ final class RepeatingRing: AlarmClock {
   }
 
   private func set(_ kind: String, _ alarm: AlarmRecord, at date: Date) async throws {
+    // Apple gives apps no access to the phone's own alarm sound, so "phone" means our ring here.
+    let name = alarm.sound == "phone" ? "daypilot_ring" : alarm.sound
+    let ring = "\(name).wav", shortRing = "\(name)_short.wav"
     let words = await spoken(alarm) ?? shortRing
     let sounds: [(after: Double, file: String)] =
       [(0, shortRing), (9, words), (20, ring), (50, words), (61, ring)]

@@ -11,7 +11,6 @@ import android.content.pm.ServiceInfo
 import android.media.AudioAttributes
 import android.media.AudioManager
 import android.media.MediaPlayer
-import android.media.RingtoneManager
 import android.net.Uri
 import android.os.Build
 import android.os.Handler
@@ -64,7 +63,7 @@ class AlarmService : Service() {
     quiet()  // if an older alarm is still ringing, this one takes over
     ringing = alarm.id
     raiseVolumeIfMuted()
-    player = ring()
+    player = ring(alarm.sound)
     vibrate()
     prepareVoice(alarm)
     return START_REDELIVER_INTENT
@@ -80,12 +79,9 @@ class AlarmService : Service() {
 
   // ---------------------------------------------------------- the sound
 
-  /** My own alarm tone. If it can't be played, the ring inside the app. */
-  private fun ring(): MediaPlayer? {
-    val mine = RingtoneManager.getActualDefaultRingtoneUri(this, RingtoneManager.TYPE_ALARM)
-    val ours = Uri.parse("android.resource://$packageName/${R.raw.daypilot_ring}")
-    return listOfNotNull(mine, ours).firstNotNullOfOrNull(::play)
-  }
+  /** The sound I chose. If it can't be played, the ring inside the app. */
+  private fun ring(sound: String): MediaPlayer? =
+    listOfNotNull(soundUri(this, sound), soundUri(this, "")).firstNotNullOfOrNull(::play)
 
   private fun play(sound: Uri): MediaPlayer? {
     val player = MediaPlayer()

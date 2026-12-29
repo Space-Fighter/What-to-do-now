@@ -3,8 +3,9 @@
     "name": "DayPilot",
     "slug": "daypilot",
     "scheme": "daypilot",
-    "version": "1.0.0",
+    "version": "2.0.0",
     "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
     "icon": "./assets/icon.png",
     "ios": {
       "bundleIdentifier": "app.daypilot",
@@ -15,11 +16,17 @@
     },
     "android": {
       "package": "app.daypilot",
+      "versionCode": 2,
       "adaptiveIcon": { "foregroundImage": "./assets/icon.png", "backgroundColor": "#4cb944" }
     },
     "plugins": [
       "expo-router", "expo-sqlite", "expo-secure-store", "expo-font",
-      "expo-background-task", "expo-notifications", "./plugins/alarm-screen"
+      "expo-background-task", "expo-notifications",
+      ["expo-speech-recognition", {
+        "microphonePermission": "DayPilot listens when you press the microphone.",
+        "speechRecognitionPermission": "DayPilot turns what you say into text."
+      }],
+      "./plugins/alarm-screen", "./plugins/smaller-app"
     ]
   }
 }
