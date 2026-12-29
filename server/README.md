@@ -17,6 +17,17 @@ The evals ask the real Claude 63 things and check the plan afterwards. They use 
     EVAL_DATABASE_URL=postgresql://localhost/daypilot_eval python -m evals.run
     EVAL_DATABASE_URL=postgresql://localhost/daypilot_eval python -m evals.search   # needs no Claude
 
+## Run it on my own PC
+
+Free, and nothing is open to the internet. The app reaches the server only while the PC is on and awake. Alarms ring anyway, because the phone has its own copy of the plan.
+
+1. Install [Docker Desktop](https://www.docker.com/products/docker-desktop/) and open it.
+2. Install [Tailscale](https://tailscale.com/download) on the PC **and** on the phone, and sign in with the same account on both. It connects only my own devices, and gives the PC an `https` address. Android refuses anything else.
+3. In this folder: `python setup_pc.py "Sam" Asia/Kolkata`. It asks for the key that `claude setup-token` prints, and then does the rest.
+4. In the app: Settings, Server. Enter the address and the device key that it shows.
+
+After changing the code, run it again. My plan is in the Docker volume `db_data`: `docker compose down` keeps it, **`docker compose down -v` deletes it**. To close the address: `tailscale serve reset`.
+
 ## Run it on the Oracle machine
 
 Not tried yet: these steps are the plan.

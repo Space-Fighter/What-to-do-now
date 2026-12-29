@@ -1,0 +1,35 @@
+# Changes compose.yaml so that everything runs on my own PC. setup_pc.py switches it on.
+services:
+  server:
+    environment:
+      DATABASE_URL: postgresql://daypilot:${DB_PASSWORD}@db:5432/daypilot
+    # Only this PC reaches the port. Tailscale passes my phone's requests on to it.
+    ports: ["127.0.0.1:8000:8000"]
+    networks: [front, inside, data]
+    depends_on:
+      db: {condition: service_healthy}
+
+  # Takes the place of Neon. Only the server is in its network, so the runner can't reach it.
+  db:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_USER: daypilot
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    networks: [data]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "daypilot"]
+      interval: 2s
+      retries: 30
+    restart: unless-stopped
+
+  # Not needed here: Tailscale does the https.
+  caddy:
+    profiles: [oracle]
+
+networks:
+  data:
+
+volumes:
+  db_data:

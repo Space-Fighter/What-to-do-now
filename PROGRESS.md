@@ -74,5 +74,5 @@ With the owner:
 0. Hear what they think of the new app.
 1. Decide: should the app ask for a reason after Skip? (The time of a done or skipped task is free again: finished.)
 2. Install the app on a phone and go through the checklist in `app/README.md`.
-3. Put the server on Oracle: `server/README.md`.
+3. The owner chose their own PC first: `python server/setup_pc.py`, steps in `server/README.md`. Tested in Docker with a stand-in for Tailscale. Oracle comes later.
 4. Answer the questions on the last slide.

@@ -3,7 +3,7 @@ from kinds import *
 chapter(10, "ch-build", "Running it", "What is finished, how the server gets onto the internet, how the app gets onto your phone, how we test, and what you need to decide.")
 
 slide("order", "What is finished, and what comes next", '<div class="cols">' + table([("Step", 440, "yellow"), ("Where we are", 700, ""), ("What is still missing", 588, "")], [
-    ["1. The server", "Written. 48 tests pass, with a real Postgres and a real MCP client. They also run on GitHub after each change.", "It hasn’t run on the Oracle machine yet."],
+    ["1. The server", "Written. 48 tests pass, with a real Postgres and a real MCP client. They also run on GitHub after each change. The whole server starts in Docker.", "It hasn’t run on your PC or on the Oracle machine yet."],
     ["2. The assistant and its memory", "Written. With the real Claude, 63 of 63 test cases gave the right plan. The search finds the right piece in 95 of 100 cases.", "A try from the app on your phone. The speed on the Oracle machine."],
     ["3. The app’s screens and sync", "Written: the glass design, Talk, and “Okay DayPilot”. 18 tests pass. It runs in an Android 14 emulator, and the finished app is on GitHub.", "Your phone and your voice. The iPhone version."],
     ["4. The ring on Android (Kotlin)", "It rang in an Android 14 emulator: screen off, app closed, no internet, two alarms close together, and after a restart.", "The voice and the locked screen need a real phone."],
@@ -20,6 +20,14 @@ slide("hosting-words", "Oracle, Docker, Caddy, HTTPS: what each one does", cards
     ("Caddy", "Stands in front of our server. It gets the certificate for HTTPS by itself and passes each request on. This is called a **reverse proxy**.", "green"),
     ("A name", "A certificate needs a name, not only a number. DuckDNS gives you one for free, such as your-name.duckdns.org.", "yellow")]),
     "Only Caddy can be reached from outside. The server and the runner are hidden behind it.")
+slide("pc", "Trying the server on your own PC first", cols(
+    col(1000, code([(1, "git clone <your repository>"), (None, "cd What-to-do-now/server"), (2, 'python setup_pc.py "Sam" Asia/Kolkata'), (None, ""), (3, "docker compose logs server"), (4, "docker compose down"), (5, "tailscale serve reset")], 1000),
+        sec("Before you start", "Install Docker Desktop on the PC. Install Tailscale on the PC and on the phone, and sign in with the same account on both.", "coral"),
+        sec("What is different from Oracle", "The database runs on the PC too, in a container of its own. Tailscale takes the place of Caddy and DuckDNS.", "blue")),
+    col(684, sec("What the numbers mean", ["Copies the project to the PC.", "Does everything: passwords, containers, tables, my two keys, and the address for the app.", "Shows what the server did.", "Stops it. My plan stays.", "Closes the address."], "yellow", first=True, numbered=True),
+        sec("What is Tailscale?", "A private network between my own devices. It gives the PC an address with HTTPS, and nobody else can open it. Android needs HTTPS.", "teal"),
+        sec("The limit", "The chat works only while the PC is on and awake. Alarms ring anyway, from the phone’s own copy.", "coral"))),
+    "The whole setup ran in Docker on a test machine, with a pretend Tailscale.")
 slide("deploy", "Putting the server on the internet", cols(
     col(1080, code([(1, "git clone <your repository>"), (None, "cd What-to-do-now/server"), (2, "cp .env.example .env"), (None, "nano .env"), (None, ""), (3, "docker compose up -d --build"), (4, "docker compose exec server alembic upgrade head"), (5, "docker compose exec server \\"), (None, '  python -m scripts.create_tokens "Sam" Asia/Kolkata'), (None, ""), (6, "curl https://your-name.duckdns.org/ready")], 1080),
         sec("Before you start", "You need free accounts at Oracle, Neon and DuckDNS, and Docker on the Oracle machine. Ports 80 and 443 must be open, in Oracle’s settings and on the machine itself.", "coral")),

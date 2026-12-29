@@ -7,6 +7,8 @@ import secrets
 import sys
 from zoneinfo import ZoneInfo
 
+import segno
+
 from src.auth import scramble
 from src.db import Session, engine
 from src.models import ApiToken, User
@@ -29,5 +31,7 @@ if __name__ == "__main__":
     if len(sys.argv) != 3:
         sys.exit(__doc__)
     keys = asyncio.run(create_tokens(sys.argv[1], sys.argv[2]))
+    print("Scan this with the phone's camera to copy the device key:")
+    segno.make(keys["device"], micro=False).terminal()
     print("For Claude   (agent key): ", keys["agent"])
     print("For my phone (device key):", keys["device"])

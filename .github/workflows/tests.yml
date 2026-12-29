@@ -45,6 +45,17 @@ jobs:
           docker run --rm --read-only --tmpfs /tmp --tmpfs /home/runner:uid=1000,gid=1000 runner claude --version
           cd server && cp .env.example .env && docker compose config --quiet
           docker run --rm -e DOMAIN=localhost -v "$PWD/Caddyfile:/etc/caddy/Caddyfile:ro" caddy:2 caddy validate --config /etc/caddy/Caddyfile
+      - name: Start everything as on my own PC
+        working-directory: server
+        env:
+          COMPOSE_FILE: compose.yaml:compose.pc.yaml
+          DB_PASSWORD: test
+          RUNNER_KEY: test
+        run: |
+          rm .env && docker compose up -d --build
+          docker compose exec -T server alembic upgrade head
+          docker compose exec -T server python -m scripts.create_tokens Test Asia/Kolkata > /dev/null
+          curl -fsS --retry 10 --retry-delay 1 --retry-all-errors http://127.0.0.1:8000/ready
 
   app:
     runs-on: ubuntu-latest
