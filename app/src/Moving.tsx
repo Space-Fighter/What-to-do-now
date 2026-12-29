@@ -29,8 +29,8 @@ export function Moving({ name, says }: { name: string; says: string }) {
   const [round, setRound] = useState(0);
   return (
     <Pressable onPress={() => setRound(round + 1)} accessibilityRole="image" accessibilityLabel={`${says} Tap to play again.`}>
-      <View style={{ borderRadius: 14, overflow: 'hidden', backgroundColor: '#123A4A' }}>
-        <Image key={`${name}${round}`} source={MOVING[name]} resizeMode="cover" fadeDuration={0} style={{ width: '100%', height: undefined, aspectRatio: 480 / 340 }} />
+      <View style={{ width: '100%', aspectRatio: 480 / 340, borderRadius: 14, overflow: 'hidden', backgroundColor: '#123A4A' }}>
+        <Image key={`${name}${round}`} source={MOVING[name]} resizeMode="cover" fadeDuration={0} style={{ position: 'absolute', width: '100%', height: '100%' }} />
       </View>
       <Text style={[quiet(colors), { textAlign: 'center', marginTop: 6 }]}>Tap the picture to see it again</Text>
     </Pressable>

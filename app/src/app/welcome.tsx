@@ -123,7 +123,7 @@ function Allow({ next, back }: PageProps) {
   const problem = open[0];
   if (!problem) return (
     <Step {...bar(2)} title={list.length ? 'Almost everything is ready' : 'Your phone is ready'} onBack={back}
-      note={list.length ? 'What you left out is on Today, as a red card.' : 'Nothing can stop your alarms now.'} main={{ text: 'Next', onPress: next }}>
+      note={list.length ? 'What you left out is on Today, as a red card.' : 'Everything DayGoof needs is allowed.'} main={{ text: 'Next', onPress: next }}>
       <Big icon={list.length ? 'alarm' : 'check'} text={list.length ? 'Some alarms may stay silent' : 'All set'} />
     </Step>
   );
