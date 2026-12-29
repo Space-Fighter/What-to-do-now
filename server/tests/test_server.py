@@ -445,7 +445,7 @@ def test_reading_a_day_costs_five_queries(world):
 def new_user():
     lines = subprocess.run([sys.executable, "-m", "scripts.create_tokens", "New", "Asia/Kolkata"], check=True,
                            capture_output=True, text=True, cwd=Path(__file__).parents[1]).stdout.splitlines()
-    return {"agent": lines[-2].split()[-1], "device": lines[-1].split()[-1]}
+    return {kind: next(line for line in lines if f"({kind} key)" in line).split()[-1] for kind in ("agent", "device")}
 
 
 def not_embedded():

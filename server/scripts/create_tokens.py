@@ -34,6 +34,7 @@ def show_device_key(key, address=None):
     print("Scan this with the phone's camera to connect the app:" if address
           else "Scan this with the phone's camera to copy the device key:")
     segno.make(connect_link(address, key) if address else key, micro=False).terminal(compact=True)
+    print()  # the code ends without a new line
     print("For my phone (device key):", key)
 
 
