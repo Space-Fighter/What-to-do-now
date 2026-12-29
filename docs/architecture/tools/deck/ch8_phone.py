@@ -134,6 +134,6 @@ slide("look", "How the app looks", "".join(
                    (0, 610, 1728, "**Today** shows the tasks, with a blue frame around the current one. **History** shows my streak and one bar per day. **Settings** holds the server address, the key, the voice and the speed, with a button that rings a test alarm.")]),
     "The style is inspired by Duolingo: thick shapes, bright flat colours and friendly round letters.")
 slide("look-screens", "The four screens", photo("app-screens", 96, 140, 1728, 800, "Today, History, Settings and the alarm screen of the app"),
-      "The tasks are made up. The app hasn’t run on a phone yet, so small things may look different there.", "Drawn from the real app code in a browser, with made-up tasks.")
+      "The tasks are made up. The app hasn’t run on a real phone yet, so small things may look different there.", "Drawn from the real app code in a browser, with made-up tasks.")
 file_slide("f-button")
 code_slide("A13")

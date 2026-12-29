@@ -47,8 +47,8 @@ class DayPilotAlarmModule : Module() {
       if (AlarmService.ringing == id) context.stopService(Intent(context, AlarmService::class.java))
       Unit
     }
-    // On Android the notification itself opens the alarm screen.
-    AsyncFunction("takeOpened") { -> null as String? }
+    // If Android had closed the app, it forgets which screen the alarm asked for. So we ask the service.
+    AsyncFunction("takeOpened") { -> AlarmService.ringing }
 
     /** What could stop an alarm from ringing? An empty list is good. */
     AsyncFunction("problems") { -> problems() }

@@ -150,7 +150,7 @@ C("A5", AP + "src/alarms.ts", "From task to alarm", ("sync.ts", "alarms.ts", "Ko
    ("setAll(", "Replaces all planned alarms."),
    ("snooze(", "Rings one alarm again later."),
    ("stopRinging", "Silence."),
-   ("takeOpened", "Which alarm opened the app? (iPhone)"),
+   ("takeOpened", "Is an alarm waiting for my answer? Then the app opens on the alarm screen."),
    ("problems()", "What could stop an alarm? The Today screen shows it in red."),
    ("filter(isAhead)", "Only tasks that haven't started yet."),
    ("Native.setAll", "From here on, the phone keeps the time.")])

@@ -60,7 +60,7 @@ slide("bridge", "Idea: a native module, the bridge to the phone", dia({
      (0, 570, 820, "**A native module** is a small library that we write ourselves: one list of functions in TypeScript, and the same list in Kotlin and in Swift."),
      (908, 570, 820, "**Each call gives back a promise**, because the answer comes from the other side a little later. So we write await here as well."),
      (0, 780, 1728, "**A consequence:** the ready-made test app “Expo Go” doesn’t contain our Kotlin and Swift. We build our own app instead, and Expo can do that in the cloud, so you don’t need a Mac.")]),
-    "Kotlin and Swift are about a tenth of the project. Everything else is shared.")
+    "Kotlin and Swift are about a third of the code. The rest works on both phones, or runs on the server.")
 slide("d-alarm-android", "The ring on Android", picture("alarm-android", 96, 130, 1728, 880, "Android wakes the receiver, the service rings, speaks, vibrates and opens the alarm screen"),
       "Everything in red is our own Kotlin code. It rings until I answer.", "Click a tag to see its code.")
 slide("service", "Idea: a foreground service, work that may not be stopped", dia({

@@ -21,7 +21,7 @@ Notifications.setNotificationHandler({
 
 async function wakeUp() {
   sync().catch(() => {});
-  const id = await takeOpened();  // did an iPhone alarm open the app?
+  const id = await takeOpened();  // is an alarm waiting for my answer?
   if (id) router.push({ pathname: '/alarm', params: { id } });
 }
 
@@ -56,7 +56,7 @@ export default function App() {
       <StatusBar style="dark" />
       <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: paper } }}>
         <Stack.Screen name="(tabs)" />
-        <Stack.Screen name="alarm" options={{ gestureEnabled: false, animation: 'none' }} />
+        <Stack.Screen name="alarm" dangerouslySingular options={{ gestureEnabled: false, animation: 'none' }} />
       </Stack>
     </>
   );
