@@ -26,7 +26,7 @@
         "microphonePermission": "DayPilot listens when you press the microphone.",
         "speechRecognitionPermission": "DayPilot turns what you say into text."
       }],
-      "./plugins/alarm-screen", "./plugins/smaller-app"
+      "./plugins/alarm-screen", "./plugins/smaller-app", "./plugins/steady-app"
     ]
   }
 }

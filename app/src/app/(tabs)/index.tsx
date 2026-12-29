@@ -69,7 +69,8 @@ function Task({ block, now }: { block: Block; now: boolean }) {
 
 export default function TodayScreen() {
   const [now, setNow] = useState(new Date());
-  const blocks = useBlocks(today(now));
+  const loaded = useBlocks(today(now));
+  const blocks = loaded ?? [];
   const settings = useSettings();
   const { colors } = useLook();
   const [refreshing, setRefreshing] = useState(false);
@@ -97,7 +98,7 @@ export default function TodayScreen() {
       <Problems />
       <Hero blocks={blocks} />
       {blocks.map(b => <Task key={b.id} block={b} now={isNow(b, clock(now))} />)}
-      {blocks.length === 0 && (
+      {loaded?.length === 0 && (
         <Card>
           <Text style={[words(colors, 17), { fontFamily: font.strong }]}>No plan for today</Text>
           <Text style={[words(colors), { color: colors.soft }]}>

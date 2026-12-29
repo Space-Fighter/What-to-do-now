@@ -66,6 +66,7 @@ class AlarmService : Service() {
     player = ring(alarm.sound)
     vibrate()
     prepareVoice(alarm)
+    showIfAppIsOpen(alarm)
     return START_REDELIVER_INTENT
   }
 
@@ -183,6 +184,15 @@ class AlarmService : Service() {
     ServiceCompat.startForeground(this, NOTIFICATION_ID, notification(alarm), type)
   }
 
+  private fun screen(alarm: Alarm?) = PendingIntent.getActivity(
+    this, 1, alarmScreen(this, alarm?.id),
+    PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
+
+  /** While I look at DayPilot, it goes to the alarm at once. Over other apps, Android only allows the notification. */
+  private fun showIfAppIsOpen(alarm: Alarm) {
+    try { screen(alarm).send() } catch (e: PendingIntent.CanceledException) { /* the notification is there */ }
+  }
+
   private fun notification(alarm: Alarm?): Notification {
     if (Build.VERSION.SDK_INT >= 26) {
       val channel = NotificationChannel(CHANNEL, "Alarms", NotificationManager.IMPORTANCE_HIGH)
@@ -190,9 +200,7 @@ class AlarmService : Service() {
       channel.lockscreenVisibility = Notification.VISIBILITY_PUBLIC
       getSystemService(NotificationManager::class.java).createNotificationChannel(channel)
     }
-    val open = PendingIntent.getActivity(
-      this, 1, alarmScreen(this, alarm?.id),
-      PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
+    val open = screen(alarm)
     val notification = NotificationCompat.Builder(this, CHANNEL)
       .setSmallIcon(android.R.drawable.ic_lock_idle_alarm)
       .setContentTitle(alarm?.title ?: "DayPilot")

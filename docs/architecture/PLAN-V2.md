@@ -132,7 +132,7 @@ The right method for each kind of data:
 4. **Done.** The assistant and `POST /v1/chat`.
 5. **Done.** Facts, commitments, conversation. The evals also led to pinned tasks: an exam rings like a task, but nothing moves it.
 6. **Done.** RAG. There is no jobs table: a chunk without an embedding is the job.
-7. App, **only when the owner says so**: the approved design, the Talk screen, voice, "Okay DayPilot", dark mode, sound and voice lists, `frontend-controls.json`.
+7. **Done.** App: the approved design, the Talk screen, voice, "Okay DayPilot", dark mode, sound and voice lists, `frontend-controls.json`.
 8. Push, backup and restore. These need my Firebase and Oracle accounts.
 9. **Done for steps 1 to 6.** Slides and Excalidraw diagrams for all of it, with the skill `project-explainer`. They are updated after each step.
 

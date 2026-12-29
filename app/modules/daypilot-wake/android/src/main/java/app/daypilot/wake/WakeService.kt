@@ -53,6 +53,11 @@ class WakeService : Service() {
 
     fun takeWoken(): Boolean = woken.also { woken = false }
 
+    /** The Talk screen needs the microphone. */
+    fun pause() {
+      running?.let { it.main.post { it.makeRoom() } }
+    }
+
     fun resume() {
       running?.let { it.main.post { it.talkIsOver() } }
     }
@@ -114,11 +119,16 @@ class WakeService : Service() {
 
   private fun heard() {
     if (talking) return
-    talking = true
     woken = true
-    update()
+    makeRoom()
     showAssistant()
-    // If the app never says that the talk is over, listen again anyway.
+  }
+
+  /** Lets go of the microphone. If the app never says that the talk is over, it listens again anyway. */
+  private fun makeRoom() {
+    talking = true
+    update()
+    main.removeCallbacksAndMessages(null)
     main.postDelayed({ talkIsOver() }, LONGEST_TALK)
   }
 

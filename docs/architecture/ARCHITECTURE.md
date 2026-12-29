@@ -100,6 +100,11 @@ Twelve tables: `users`, `api_tokens`, `schedules`, `blocks`, `progress_log`, `pl
 - **Sync:** send my presses, fetch the plan, reset the alarms, always in this order. It runs when I open the app, when I pull down, after a press, and now and then in the background.
 - **The background job may be late**, on iPhone often until the night. That is fine for a copy of the plan. The alarm never depends on it.
 
+- **Talk:** I type or speak. The phone turns my speech into text, sends the text to `/v1/chat`, and reads the answer aloud sentence by sentence while it is still being written. A message that didn't arrive keeps its id, so trying again never does a thing twice.
+- **"Okay DayPilot" (Android):** a small speech model on the phone (sherpa-onnx, 5 MB) listens for these two words. The sound never leaves the phone. Then the assistant opens over the lock screen. It is off until I switch it on. iPhones don't allow it.
+- **Liquid glass:** a shader (a small program for the graphics chip) bends the photo behind each card. Red, green and blue bend by different amounts, which gives the rainbow edges. The blurred photo is made once and kept, so scrolling stays cheap. The colours and strengths are in `app/frontend-controls.json`.
+- **Sample day:** without a server, the app can fill in a day of its own, to try the screens and the alarm.
+
 ![Changing the plan](sequence-plan-update.png)
 
 ![Waiting without freezing](async-js.png)
@@ -112,7 +117,7 @@ The app hands each alarm to the phone's own system beforehand. JavaScript isn't 
 
 ![Android](alarm-android.png)
 
-**Android:** `setAlarmClock` wakes `AlarmReceiver`, which starts `AlarmService`. The service loops my alarm tone on the alarm volume, vibrates, speaks after 6 seconds and then every minute, and opens the alarm screen over the lock screen. It stops when I answer.
+**Android:** `setAlarmClock` wakes `AlarmReceiver`, which starts `AlarmService`. The service loops the sound I chose (or the phone's own alarm tone) on the alarm volume, vibrates, speaks after 6 seconds and then every minute, and opens the alarm screen over the lock screen. It stops when I answer.
 
 ![iPhone](alarm-iphone.png)
 
@@ -159,11 +164,12 @@ Caddy is the only part that can be reached from outside. It handles HTTPS and pa
 | Server and runner | 48 and 3 tests pass, with a real Postgres and a real MCP client. They run on GitHub after each change |
 | Assistant | 63 of 63 evals give the right plan with the real Claude (an earlier run: 62). Half of the quick answers take under 2.2 seconds, 95 of 100 under 4.8 seconds, on a cloud computer |
 | Search | The right piece is among the first five for 95 of 100 questions |
-| App logic and sync | 9 tests pass, types are correct, the JavaScript builds for both phones |
+| App logic, sync and chat | 18 tests pass, types are correct |
+| "Okay DayPilot" | Tested with 60 computer voices: it heard 104 of 120 calls in a quiet room and 93 of 120 with noise. Similar sentences woke it once in 240 tries. Not tried with real voices or on a real phone |
 | Android ringing (Kotlin) | The app builds. In an Android 14 emulator it rang on time with the screen off, with the app closed, without internet, with two alarms close together and after a restart, and stopped on Done. A press made without a server arrived later. The voice and the lock screen need a real phone |
 | iPhone ringing (Swift) | Not compiled yet: this needs Apple's tools |
 | Real phones, all containers together, Oracle, Neon | Not tried yet |
 
 ## 11. Left out for now
 
-The new app screens with the chat, a login page, push messages, and several users. Without push, the phone learns about a changed plan at the next sync. If a new task starts within 20 minutes, Claude tells me to open the app.
+A login page, push messages, and several users. "Okay DayPilot" doesn't check whose voice it is, so anybody near the phone can speak to it while it is on. Without push, the phone learns about a changed plan at the next sync. If a new task starts within 20 minutes, Claude tells me to open the app.

@@ -24,6 +24,7 @@ class DayPilotWakeModule : Module() {
       context.stopService(Intent(context, WakeService::class.java))
       Unit
     }
+    AsyncFunction("pause") { -> WakeService.pause() }
     AsyncFunction("resume") { -> WakeService.resume() }
     AsyncFunction("takeWoken") { -> WakeService.takeWoken() }
   }

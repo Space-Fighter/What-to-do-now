@@ -11,6 +11,7 @@ import { Pulse } from '../../Pulse';
 import { barTop, Title } from '../../Screen';
 import { useEars } from '../../ears';
 import { hush } from '../../voice';
+import { listenAgain, pauseWake } from '../../wake';
 
 const IDEAS = ['I’m late, move everything by 30 minutes', 'What’s next?', 'Plan my evening', 'I can’t focus after lunch'];
 
@@ -60,8 +61,22 @@ export default function TalkScreen() {
   useEffect(() => {
     if (!startNow) return;
     router.setParams({ listen: undefined });
-    ears.listen();
+    listen();
   }, [startNow]);
+
+  // "Okay DayPilot" and this screen can't use the microphone at the same time.
+  const used = useRef(false);
+  async function listen() {
+    hush();
+    used.current = true;
+    await pauseWake().catch(() => {});
+    ears.listen();
+  }
+  useEffect(() => {
+    if (ears.hearing || !used.current) return;
+    used.current = false;
+    listenAgain().catch(() => {});
+  }, [ears.hearing]);
 
   function send(words: string) {
     if (!words.trim() || busy) return;
@@ -107,7 +122,7 @@ export default function TalkScreen() {
             </Pressable>
           ) : (
             <Pulse on={ears.hearing}>
-              <Pressable onPress={() => { hush(); ears.listen(); }} disabled={busy} accessibilityRole="button" accessibilityLabel={ears.hearing ? 'Stop listening' : 'Speak'}
+              <Pressable onPress={listen} disabled={busy} accessibilityRole="button" accessibilityLabel={ears.hearing ? 'Stop listening' : 'Speak'}
                 style={{ width: 46, height: 46, borderRadius: 23, alignItems: 'center', justifyContent: 'center', backgroundColor: accent, opacity: busy ? 0.5 : 1 }}>
                 <Icon name="mic" color={onAccent} />
               </Pressable>

@@ -105,7 +105,7 @@ function useLive<T>(ask: () => Promise<T>, first: T, key: string): T {
 }
 
 export const useBlocks = (day: string) =>
-  useLive(() => blocksOf(day), [] as Block[], day);
+  useLive(() => blocksOf(day), null as Block[] | null, day);  // null: still loading
 
 export const useBlock = (id: string) =>
   useLive(() => blockById(id), null as Block | null, id);

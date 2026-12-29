@@ -6,6 +6,7 @@ import { loadSettings } from './settings';
 const Native = requireOptionalNativeModule<{
   start(onlyCharging: boolean): Promise<void>;
   stop(): Promise<void>;
+  pause(): Promise<void>;
   resume(): Promise<void>;
   takeWoken(): Promise<boolean>;
 }>('DayPilotWake');
@@ -25,6 +26,9 @@ export async function applyWake(askMe = false): Promise<boolean> {
 
 /** Did "Okay DayPilot" just open the app? Answers yes once. */
 export const takeWoken = async () => (await Native?.takeWoken()) ?? false;
+
+/** Frees the microphone for a moment. */
+export const pauseWake = async () => { await Native?.pause(); };
 
 /** The conversation is over, so listen for the two words again. */
 export const listenAgain = async () => { await Native?.resume(); };

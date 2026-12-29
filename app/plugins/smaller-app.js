@@ -1,9 +1,13 @@
-// Packs the native libraries inside the APK, so the download is much smaller.
+// Makes the download smaller: packs the native libraries, and leaves out two that nobody uses.
 const { withGradleProperties } = require('expo/config-plugins');
 
+const SETTINGS = {
+  'expo.useLegacyPackaging': 'true',
+  'android.packagingOptions.excludes': '**/libsherpa-onnx-c-api.so,**/libsherpa-onnx-cxx-api.so',
+};
+
 module.exports = config => withGradleProperties(config, c => {
-  const key = 'expo.useLegacyPackaging';
-  c.modResults = c.modResults.filter(p => p.key !== key);
-  c.modResults.push({ type: 'property', key, value: 'true' });
+  c.modResults = c.modResults.filter(p => !(p.key in SETTINGS));
+  for (const [key, value] of Object.entries(SETTINGS)) c.modResults.push({ type: 'property', key, value });
   return c;
 });
