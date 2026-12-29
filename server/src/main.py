@@ -1,22 +1,26 @@
 """The front door. /mcp is for Claude, /v1 is for the phone."""
+import asyncio
+import json
 import time
 from contextlib import asynccontextmanager
 from typing import Annotated
+from uuid import UUID
 from uuid import uuid4
 
 from fastapi import FastAPI, Header, HTTPException, Query, Request, Response
 from fastapi.exceptions import RequestValidationError
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, StreamingResponse
 from pydantic import Field
 from sqlalchemy import text
 
-from src import planner
+from src import chat, memory, planner
 from src.auth import require_token
 from src.db import Session, engine
 from src.limits import Limit
 from src.logs import log, note, request_id
-from src.schemas import Answer, Day
+from src.schemas import Answer, ChatIn, Day, PlanError
 from src.tools import current_user, mcp
+from src.turn import current_turn, turn_of
 
 claude_door = mcp.streamable_http_app(
     stateless_http=True, json_response=True, host="0.0.0.0")
@@ -24,8 +28,10 @@ claude_door = mcp.streamable_http_app(
 
 @asynccontextmanager
 async def lifespan(app):
+    background = asyncio.create_task(memory.worker.run())
     async with mcp.session_manager.run():
         yield
+    background.cancel()
     await engine.dispose()
 
 
@@ -33,6 +39,7 @@ app = FastAPI(title="DayPilot", lifespan=lifespan)
 
 # For callers without a key too, so nobody can try out keys quickly.
 by_address = Limit(per_minute=300, burst=150)
+chats = Limit(per_minute=10, burst=10)
 
 
 def error(status, code, message):
@@ -54,12 +61,15 @@ async def bad_data(request, e):
 @app.middleware("http")
 async def guard_claude_door(request: Request, call_next):
     if request.url.path == "/mcp":
+        header = request.headers.get("Authorization")
+        if turn := turn_of((header or "").removeprefix("Bearer ")):
+            current_turn.set(turn)  # the app's own assistant, for one message
+            current_user.set(turn.user_id)
+            return await call_next(request)
         try:
-            user_id = await require_token(
-                request.headers.get("Authorization"), "agent")
+            current_user.set(await require_token(header, "agent"))
         except HTTPException as e:
             return await refused(request, e)
-        current_user.set(user_id)
     return await call_next(request)
 
 
@@ -138,6 +148,57 @@ async def history(
     user_id = await require_token(authorization, "device")
     async with Session.begin() as session:
         return await planner.read_history(session, user_id, days)
+
+
+@app.post("/v1/chat")
+async def talk(
+    message: ChatIn,
+    authorization: Annotated[str | None, Header()] = None,
+):
+    """Answers with a stream of events, one JSON object each, until "done" or "failed"."""
+    user_id = await require_token(authorization, "device")
+    if not chats.take(user_id):
+        raise HTTPException(429, "Too many messages. Try again in a minute")
+    events = chat.talk(user_id, message.id, message.text)
+    try:
+        first = await anext(events)
+    except PlanError as e:
+        raise HTTPException(409, str(e)) from e
+
+    async def stream():
+        yield f"data: {json.dumps(first)}\n\n"
+        async for event in events:
+            yield f"data: {json.dumps(event)}\n\n"
+
+    return StreamingResponse(stream(), media_type="text/event-stream",
+                             headers={"Cache-Control": "no-store"})
+
+
+@app.get("/v1/chat")
+async def old_messages(
+    limit: Annotated[int, Query(ge=1, le=200)] = 50,
+    authorization: Annotated[str | None, Header()] = None,
+):
+    user_id = await require_token(authorization, "device")
+    async with Session.begin() as session:
+        return await chat.read_chat(session, user_id, limit)
+
+
+@app.get("/v1/memory")
+async def everything_remembered(authorization: Annotated[str | None, Header()] = None):
+    user_id = await require_token(authorization, "device")
+    async with Session.begin() as session:
+        return await memory.read_all(session, user_id)
+
+
+@app.delete("/v1/memory/{thing}")
+async def forget(thing: UUID, authorization: Annotated[str | None, Header()] = None):
+    user_id = await require_token(authorization, "device")
+    try:
+        async with Session.begin() as session:
+            return await memory.forget(session, user_id, thing)
+    except PlanError as e:
+        raise HTTPException(404, str(e)) from e
 
 
 app.mount("/", claude_door)

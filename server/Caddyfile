@@ -2,5 +2,8 @@
 	request_body {
 		max_size 1MB
 	}
-	reverse_proxy server:8000
+	reverse_proxy server:8000 {
+		# Pass on each word of the assistant at once.
+		flush_interval -1
+	}
 }

@@ -8,6 +8,7 @@ import json
 import os
 import subprocess
 import sys
+import time
 import uuid
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timedelta
@@ -24,7 +25,7 @@ if not URL:
 os.environ["DATABASE_URL"] = URL
 
 from scripts.create_tokens import create_tokens  # noqa: E402
-from src import auth, limits, logs, main, planner  # noqa: E402
+from src import auth, limits, logs, main, memory, planner  # noqa: E402
 from src.db import engine  # noqa: E402
 from src.schemas import BlockIn  # noqa: E402
 
@@ -108,11 +109,12 @@ def test_each_key_opens_only_its_own_door(world):
     assert http.post("/mcp/", json={}).status_code in (401, 404)
 
 
-def test_claude_sees_nine_tools(world):
+def test_claude_sees_the_tools(world):
     http, me, _ = world
     tools = {t["name"]: t for t in rpc(http, me["agent"], "tools/list").json()["result"]["tools"]}
     assert set(tools) == {"get_schedule", "set_schedule", "update_block", "delete_block", "get_progress", "add_note",
-                          "shift_tasks", "swap_tasks", "undo_last_change"}
+                          "answer_task", "add_tasks", "shift_tasks", "swap_tasks", "undo_last_change", "remember_fact", "add_fixed_times",
+                          "get_fixed_times", "save_document", "search_memory", "forget"}
     assert set(tools["get_progress"]["inputSchema"]["properties"]) == {"from", "to"}
 
 
@@ -200,10 +202,128 @@ def test_nobody_reaches_another_persons_plan(world):
 def test_newest_five_notes(world):
     http, me, other = world
     for i in range(6):
-        tool(http, me["agent"], "add_note", text=f"note {i}'); drop table notes; --")
+        tool(http, me["agent"], "add_note", text=f"note {i}'); drop table documents; --")
     notes = tool(http, me["agent"], "get_schedule")["notes"]
     assert [n[:6] for n in notes] == [f"note {i}" for i in (5, 4, 3, 2, 1)]
     assert tool(http, other["agent"], "get_schedule")["notes"] == []
+
+
+def test_everyday_facts_are_few_and_can_be_replaced(world):
+    http, _, _ = world
+    me = new_user()
+    use = lambda name, **a: tool(http, me["agent"], name, **a)
+    old = use("remember_fact", text="I can't focus after lunch")
+    use("remember_fact", text="I sleep at 23:00")
+    use("remember_fact", text="I focus well after lunch now", replaces=old["id"])
+    assert [f["fact"] for f in use("get_schedule")["facts"]] == ["I sleep at 23:00", "I focus well after lunch now"]
+    assert "no such fact" in use("remember_fact", text="x", replaces=old["id"])
+    for i in range(18):
+        use("remember_fact", text=f"fact {i}")
+    assert "20 everyday facts" in use("remember_fact", text="one too many")
+
+
+def test_adding_leaves_the_other_tasks_alone(world):
+    http, _, _ = world
+    me = new_user()
+    add = lambda *tasks: tool(http, me["agent"], "add_tasks", date="2030-02-01", tasks=list(tasks))
+    assert [b["title"] for b in add(LEET)["added"]] == ["LeetCode"]  # the day didn't exist yet
+    before = blocks(http, me, "2030-02-01")
+    walk = {"start": "20:00", "end": "20:30", "title": "Walk", "category": "other"}
+    assert "overlaps" in add(walk, {**LEET, "title": "Clash"})  # all or nothing
+    assert blocks(http, me, "2030-02-01") == before
+    add(walk)
+    assert blocks(http, me, "2030-02-01")["LeetCode"] == before["LeetCode"]
+    tool(http, me["agent"], "undo_last_change")
+    assert blocks(http, me, "2030-02-01") == before
+
+
+def test_pinned_tasks_stay_where_they_are(world):
+    http, _, _ = world
+    me = new_user()
+    day, use = "2030-02-05", lambda name, **a: tool(http, me["agent"], name, **a)
+    plan(http, me["agent"], day, [LEET, REST])
+    dentist = {"start": "15:00", "end": "16:00", "title": "Dentist", "category": "other", "pinned": True}
+    use("add_tasks", date=day, tasks=[dentist])
+    assert use("get_fixed_times", first_day=day, last_day=day)[day][0]["title"] == "Dentist"
+    assert "Dentist" not in [m["title"] for m in use("shift_tasks", date=day, minutes=15)["moved"]]
+    version = use("get_schedule", date=day)["version"]
+    again = lambda *tasks: use("set_schedule", date=day, blocks=list(tasks), expected_version=version)
+    assert "is pinned" in again(LEET)
+    assert "version" in again(LEET, {**dentist, "pinned": False})  # forgetting the word doesn't unpin it
+    assert blocks(http, me, day)["Dentist"]["pinned"] is True
+
+
+def test_fixed_times_can_not_be_planned_over(world):
+    http, _, other = world
+    me = new_user()
+    use = lambda name, **a: tool(http, me["agent"], name, **a)
+    tuesday, week_later = "2030-01-15", "2030-01-22"
+    lab = {"title": "DBMS lab", "weekday": 2, "start": "14:00", "end": "16:00", "last_day": "2030-01-20"}
+    saved = use("add_fixed_times", times=[lab, {**lab, "title": "Class", "start": "10:00", "end": "11:00", "last_day": None, "first_day": week_later}])
+    assert [f["title"] for f in use("get_schedule", date=tuesday)["fixed_times"]] == ["DBMS lab"]
+    assert [f["title"] for f in use("get_schedule", date=week_later)["fixed_times"]] == ["Class"]  # the lab has ended
+
+    long = {**LEET, "start": "13:00", "end": "14:30"}
+    assert "overlaps the fixed time 14:00 to 16:00 DBMS lab" in plan(http, me["agent"], tuesday, [long])
+    own = {"start": "14:00", "end": "16:00", "title": "DBMS lab, unit 3", "category": "college"}
+    assert "version" in plan(http, me["agent"], tuesday, [{**long, "end": "13:30"}, own])
+
+    span = use("get_fixed_times", first_day="2030-01-14", last_day="2030-01-28")
+    assert {d: [f["title"] for f in found] for d, found in span.items()} == {tuesday: ["DBMS lab"], week_later: ["Class"]}
+    assert "at most 62 days" in use("get_fixed_times", first_day="2030-01-14", last_day="2031-01-14")
+
+    # Moving everything leaves the lab where it is, and doesn't push a task into it.
+    assert [m["title"] for m in use("shift_tasks", date=tuesday, minutes=30)["moved"]] == ["LeetCode"]
+    assert "overlaps" in use("shift_tasks", date=tuesday, minutes=30)
+    task = blocks(http, me, tuesday)["LeetCode"]["id"]
+    assert "overlaps" in use("update_block", id=task, fields={"start": "15:30", "end": "17:00"})
+    assert "no such memory" in tool(http, other["agent"], "forget", id=saved[0]["id"])
+    use("forget", id=saved[0]["id"])
+    assert use("get_schedule", date=tuesday)["fixed_times"] == []
+
+
+def test_search_finds_by_meaning_and_by_words(world):
+    http, _, other = world
+    me = new_user()
+    use = lambda name, **a: tool(http, me["agent"], name, **a)
+    use("add_note", text="My brain is slow in the early afternoon")
+    use("add_note", text="Skipped the gym because my knee hurts")
+    rules = use("save_document", title="Course handbook", text="Attendance below 75 percent means no exam.\n"
+                "Form ZX-81 must be signed for a leave of absence.\n" + "Other rules follow here. " * 60)
+    use("save_document", title="Last term", text="The knee clinic is open on Monday", last_day="2020-01-01")
+    wait_until(lambda: not_embedded() == 0)
+
+    find = lambda q: [r["text"] for r in use("search_memory", question=q)]
+    assert "slow in the early afternoon" in find("When am I tired after lunch?")[0]  # not one word in common
+    assert "ZX-81" in find("ZX-81")[0]
+    assert "knee" in find("injury")[0] and not any("clinic" in t for t in find("knee"))
+    assert tool(http, other["agent"], "search_memory", question="knee") == []
+    seen = http.get("/v1/memory", headers=phone(me["device"])).json()
+    assert [t["title"] for t in seen["texts"]] == ["Last term", "Course handbook", None, None]
+    gone = f"/v1/memory/{rules['id']}"
+    assert http.delete(gone, headers=phone(other["device"])).status_code == 404
+    assert http.delete(gone, headers=phone(me["device"])).status_code == 200
+    assert not any("ZX-81" in t for t in find("ZX-81"))
+
+
+def test_search_finds_enough():
+    """The search evals as a test: a change that makes the search worse fails here."""
+    run = subprocess.run([sys.executable, "-c", "import asyncio, json; from evals.search import measure; "
+                          "print(json.dumps(asyncio.run(measure())))"], capture_output=True, text=True, check=True,
+                         env=os.environ | {"PYTHONPATH": "."})
+    result = json.loads(run.stdout.splitlines()[-1])
+    assert result["both"]["recall@5"] >= 0.9 and result["both"]["mrr"] >= 0.75
+    assert result["both"]["recall@5"] > max(result["meaning"]["recall@5"], result["words"]["recall@5"])
+
+
+def test_long_texts_are_cut_between_lines():
+    lines = [f"line {i} " + "word " * 28 for i in range(12)]
+    pieces = memory.split("\n\n".join(lines))
+    assert all(len(p.split()) <= 120 for p in pieces) and len(pieces) > 3
+    for before, after in zip(pieces, pieces[1:]):
+        assert before.splitlines()[-1] == after.splitlines()[0]
+    assert [len(p.split()) for p in memory.split("w " * 300)] == [120, 120, 60]
+    assert memory.split(" \n ") == []
 
 
 def test_history_leaves_out_breaks(world):
@@ -282,6 +402,12 @@ def test_swap_keeps_each_length(world):
     ids = {t: b["id"] for t, b in blocks(http, me, day).items()}
     tool(http, me["agent"], "swap_tasks", one=ids["Striver"], other=ids["LeetCode"])
     assert times(http, me, day) == {"Striver": ("09:00", "10:00"), "LeetCode": ("10:30", "12:00"), "Lunch": ("12:00", "12:30")}
+    # The break between them makes room for the longer one.
+    plan(http, me["agent"], day, [{**LEET, "end": "10:00"}, {**REST, "start": "10:00", "end": "10:30"},
+                                  {**STRIVER, "start": "10:30", "end": "12:00"}])
+    ids = {t: b["id"] for t, b in blocks(http, me, day).items()}
+    tool(http, me["agent"], "swap_tasks", one=ids["LeetCode"], other=ids["Striver"])
+    assert times(http, me, day) == {"Striver": ("09:00", "10:30"), "Lunch": ("10:30", "11:00"), "LeetCode": ("11:00", "12:00")}
     # Same length: each takes exactly the other's start time.
     plan(http, me["agent"], day, [{**LEET, "end": "10:00"}, STRIVER])
     ids = {t: b["id"] for t, b in blocks(http, me, day).items()}
@@ -334,7 +460,7 @@ def test_an_answer_reaches_a_second_phone(world):
     assert ask(after.headers["etag"]).status_code == 304
 
 
-def test_reading_a_day_costs_three_queries(world):
+def test_reading_a_day_costs_five_queries(world):
     http, me, _ = world
     blocks(http, me)  # the key is remembered now
     seen = []
@@ -344,13 +470,25 @@ def test_reading_a_day_costs_three_queries(world):
         blocks(http, me)
     finally:
         event.remove(engine.sync_engine, "before_cursor_execute", listen)
-    assert len(seen) == 3, seen
+    assert len(seen) == 5, seen
 
 
 def new_user():
     lines = subprocess.run([sys.executable, "-m", "scripts.create_tokens", "New", "Asia/Kolkata"], check=True,
                            capture_output=True, text=True, cwd=Path(__file__).parents[1]).stdout.splitlines()
     return {"agent": lines[0].split()[-1], "device": lines[1].split()[-1]}
+
+
+def not_embedded():
+    return int(subprocess.run(["psql", URL, "-Atc", "select count(*) from chunks where embedding is null"],
+                              check=True, capture_output=True, text=True).stdout)
+
+
+def wait_until(true, seconds=20):
+    end = time.monotonic() + seconds
+    while not true():
+        assert time.monotonic() < end, "waited too long"
+        time.sleep(0.05)
 
 
 def script(name, *words):

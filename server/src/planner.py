@@ -3,25 +3,20 @@ from datetime import date, datetime, time, timedelta
 from uuid import UUID
 from zoneinfo import ZoneInfo
 
-from mcp.server.mcpserver.exceptions import ToolError
 from pydantic import ValidationError
-from sqlalchemy import func, select, update
+from sqlalchemy import event, func, select, update
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import joinedload, selectinload
 
-from src.models import ApiToken, Block, Note, PlanChange, ProgressLog, Schedule, User
-from src.schemas import Answer, BlockChanges, BlockIn, BlockOut
+from src import memory
+from src.models import ApiToken, Block, Document, PlanChange, ProgressLog, Schedule, User
+from src.schemas import Answer, BlockChanges, BlockIn, BlockOut, PlanError
+from src.turn import current_turn
 
 # Loads the tasks of all the days, together with their presses, in one extra query.
+BIG_REMOVAL = 3  # open tasks in one chat message
 WITH_BLOCKS = selectinload(Schedule.blocks).joinedload(Block.presses)
-
-
-class PlanError(ToolError):
-    """A broken rule, explained in words that Claude can act on.
-
-    It has to be a ToolError: the MCP library hides the text of any other error.
-    """
 
 
 # ------------------------------------------------------------ the rules
@@ -51,9 +46,14 @@ def check_free(open_blocks, answered):
                             "already answered. Start at least one minute later.")
 
 
+def clock(timezone: str) -> datetime:
+    """The time now, where I live. Tests replace this one function to stop the clock."""
+    return datetime.now(ZoneInfo(timezone))
+
+
 async def local_now(session: AsyncSession, user_id):
     user = await session.get_one(User, user_id)
-    return datetime.now(ZoneInfo(user.timezone))
+    return clock(user.timezone)
 
 
 def starts_soon(now: datetime, day: date, blocks):
@@ -72,9 +72,10 @@ def as_json(block):
 
 # ------------------------------------------------------------ for Claude
 async def read_schedule(session: AsyncSession, user_id, day: date | None = None):
-    newest = (select(Note.body)
-              .where(Note.user_id == user_id)
-              .order_by(Note.created_at.desc())
+    newest = (select(Document.body)
+              .where(Document.user_id == user_id, Document.kind == "note",
+                     Document.deleted_at.is_(None))
+              .order_by(Document.created_at.desc())
               .limit(5))
     seen = (select(func.max(ApiToken.last_used_at))
             .where(ApiToken.user_id == user_id, ApiToken.kind == "device"))
@@ -83,7 +84,7 @@ async def read_schedule(session: AsyncSession, user_id, day: date | None = None)
         select(User.timezone, func.array(newest.scalar_subquery()), seen.scalar_subquery())
         .where(User.id == user_id))).one()
 
-    now = datetime.now(ZoneInfo(timezone))
+    now = clock(timezone)
     day = day or now.date()
     plan = await session.scalar(
         select(Schedule)
@@ -96,6 +97,9 @@ async def read_schedule(session: AsyncSession, user_id, day: date | None = None)
         "version": plan.version if plan else 0,
         "phone_last_seen": f"{seen.astimezone(now.tzinfo):%Y-%m-%d %H:%M}" if seen else None,
         "blocks": [as_json(b) for b in plan.blocks] if plan else [],
+        "fixed_times": [memory.fixed_as_json(f)
+                        for f in await memory.fixed_times(session, user_id, day)],
+        "facts": await memory.read_facts(session, user_id),
         "notes": notes,
     }
 
@@ -122,15 +126,24 @@ async def save_schedule(session: AsyncSession, user_id, day: date, blocks: list[
     kept = {(b.start, b.title) for b in answered}
     new = [b for b in blocks if (b.start, b.title) not in kept]
     check_free(new, answered)
+    memory.check_fixed(new, await memory.fixed_times(session, user_id, day))
 
     starts = {b.start for b in answered + new}
-    for start, block in old.items():
-        if start not in starts:
-            block.deleted_at = func.now()
+    gone = [block for start, block in old.items() if start not in starts]
+    wanted = {(b.start, b.end, b.title) for b in new}
+    for b in plan.blocks:
+        if b.pinned and not b.status and (b.start, b.end, b.title) not in wanted:
+            raise PlanError(f"{b.start:%H:%M} {b.title} is pinned, so the new plan must keep it as it is. "
+                            "If I asked for that, use delete_block or update_block for it.")
+    titles = {b.title for b in new}
+    ask_before_removing([b for b in plan.blocks if not b.status and b.title not in titles])
+    for block in gone:
+        block.deleted_at = func.now()
 
     for b in new:
         if b.start in old:
-            change(old[b.start], b.model_dump())
+            keep = old[b.start].pinned and old[b.start].title == b.title
+            change(old[b.start], b.model_dump() | {"pinned": b.pinned or keep})
         else:
             session.add(Block(schedule_id=plan.id, **b.model_dump()))
 
@@ -174,6 +187,8 @@ async def change_block(session: AsyncSession, user_id, block_id: UUID, changes: 
     still_open = [b for b in others if not b.status]
     (answered if block.status else still_open).append(checked)
     check_free(still_open, answered)
+    if not block.status:
+        memory.check_fixed([checked], await memory.fixed_times(session, user_id, plan.day))
 
     change(block, checked.model_dump())
 
@@ -183,16 +198,62 @@ async def change_block(session: AsyncSession, user_id, block_id: UUID, changes: 
     return result
 
 
+async def add_blocks(session: AsyncSession, user_id, day: date, new: list[BlockIn]):
+    """Adds tasks to a day and leaves the others alone."""
+    plan = await session.scalar(
+        insert(Schedule)
+        .values(user_id=user_id, day=day)
+        .on_conflict_do_update(index_elements=["user_id", "day"], set_={"version": Schedule.version + 1})
+        .returning(Schedule)
+        .options(WITH_BLOCKS))
+    check_free([*(b for b in plan.blocks if not b.status), *new], [b for b in plan.blocks if b.status])
+    memory.check_fixed(new, await memory.fixed_times(session, user_id, day))
+    remember(session, plan, f"adding {', '.join(b.title for b in new)}")
+    rows = [Block(schedule_id=plan.id, **b.model_dump()) for b in new]
+    session.add_all(rows)
+    await session.flush()
+    result = {"added": [{"id": str(b.id), "title": b.title, "start": f"{b.start:%H:%M}"} for b in rows]}
+    if warning := starts_soon(await local_now(session, user_id), day, new):
+        result["warning"] = warning
+    return result
+
+
 async def hide_block(session: AsyncSession, user_id, block_id: UUID):
     plan, block = await open_day_of(session, user_id, block_id)
+    if not block.status:
+        ask_before_removing([block])
     remember(session, plan, f"taking out {block.title}")
     block.deleted_at = func.now()
     return {"deleted": str(block_id)}
 
 
+def ask_before_removing(tasks):
+    """In the app's chat, the server itself makes sure that I said yes before one message
+    removes three open tasks or more, all at once or one by one. When it has to ask,
+    chat.py takes back everything that the message changed."""
+    turn = current_turn.get()
+    if turn is None or turn.said_yes:
+        return
+    turn.removed += [b.title for b in tasks]
+    if tasks and len(turn.removed) >= BIG_REMOVAL:
+        turn.needs_yes = True
+        raise PlanError(f"This would remove {', '.join(turn.removed)}. Nothing is changed yet. "
+                        "Stop here, name them, and ask me whether I really want that.")
+
+
+def mark_changed(session: AsyncSession, turn):
+    """Tells the chat that the plan changed, but only once it is really saved."""
+    if turn:
+        event.listen(session.sync_session, "after_commit",
+                     lambda _: setattr(turn, "changed", True), once=True)
+
+
 def remember(session: AsyncSession, plan: Schedule, what: str):
     """Keeps a copy of the day, just before it changes."""
+    turn = current_turn.get()
+    mark_changed(session, turn)
     session.add(PlanChange(user_id=plan.user_id, schedule_id=plan.id, what=what,
+                           message_id=turn.message_id if turn else None,
                            before=[as_json(b) for b in plan.blocks]))
 
 
@@ -210,12 +271,13 @@ def length(block) -> int:
     return in_minutes(block.end) - in_minutes(block.start)
 
 
-def move(plan: Schedule, places: dict[Block, tuple[time, time]]):
+def move(plan: Schedule, places: dict[Block, tuple[time, time]], fixed):
     """Gives tasks new times, all at once. Checks the whole day first."""
     was = {b: f"{b.start:%H:%M}" for b in places}
     for block, (start, end) in places.items():
         block.start, block.end = start, end
     check_free([b for b in plan.blocks if not b.status], [b for b in plan.blocks if b.status])
+    memory.check_fixed(places, fixed)
     return [{"title": b.title, "was": was[b], "start": f"{b.start:%H:%M}", "end": f"{b.end:%H:%M}"}
             for b in sorted(places, key=lambda b: b.start)]
 
@@ -233,7 +295,9 @@ async def shift_blocks(session: AsyncSession, user_id, day: date | None, minutes
         .returning(Schedule)
         .options(WITH_BLOCKS)
         .execution_options(synchronize_session=False))
-    moving = [b for b in plan.blocks if not b.status
+    fixed = await memory.fixed_times(session, user_id, day)
+    moving = [b for b in plan.blocks if not b.status and not b.pinned
+              and not any(memory.is_same(b, f) for f in fixed)
               and (starting_from is None or b.start >= starting_from)
               and not (is_today and b.end <= now.time())] if plan else []
     if not moving:
@@ -243,14 +307,14 @@ async def shift_blocks(session: AsyncSession, user_id, day: date | None, minutes
     places = {b: (later(b.start, minutes), later(b.end, minutes)) for b in moving}
     if is_today and minutes < 0 and min(places.values())[0] < now.time():
         raise PlanError(f"It is already {now:%H:%M}, and a task would start before that.")
-    result = {"date": day.isoformat(), "moved": move(plan, places)}
+    result = {"date": day.isoformat(), "moved": move(plan, places, fixed)}
     if warning := starts_soon(now, day, moving):
         result["warning"] = warning
     return result
 
 
 async def swap_blocks(session: AsyncSession, user_id, one: UUID, other: UUID):
-    """Two tasks change places. Each keeps its length."""
+    """Two tasks change places. Each keeps its length, and the tasks between them make room."""
     if one == other:
         raise PlanError("Choose two different tasks.")
     plan, first = await open_day_of(session, user_id, one)
@@ -264,34 +328,56 @@ async def swap_blocks(session: AsyncSession, user_id, one: UUID, other: UUID):
 
     remember(session, plan, f"swapping {first.title} and {second.title}")
     begin, finish = first.start, second.end
-    moved = move(plan, {second: (begin, later(begin, length(second))),
-                        first: (later(finish, -length(first)), finish)})
+    places = {second: (begin, later(begin, length(second))),
+              first: (later(finish, -length(first)), finish)}
+    room = length(second) - length(first)
+    for b in plan.blocks:
+        if first.end <= b.start and b.end <= second.start and not b.status and not b.pinned:
+            places[b] = later(b.start, room), later(b.end, room)
+    moved = move(plan, places,
+                 await memory.fixed_times(session, user_id, plan.day))
     result = {"date": plan.day.isoformat(), "moved": moved}
     if warning := starts_soon(await local_now(session, user_id), plan.day, [first, second]):
         result["warning"] = warning
     return result
 
 
-async def undo_change(session: AsyncSession, user_id):
-    """Puts a day back as it was before the last change. Answers that I gave since then stay."""
+async def undo_change(session: AsyncSession, user_id, message_id: UUID | None = None):
+    """Takes back the last change, or the last of one chat message.
+    If one message made several changes, it takes back all of them."""
+    only = [PlanChange.message_id == message_id] if message_id else []
     last = await session.scalar(
         select(PlanChange)
-        .where(PlanChange.user_id == user_id, PlanChange.undone_at.is_(None))
+        .where(PlanChange.user_id == user_id, PlanChange.undone_at.is_(None), *only)
         .order_by(PlanChange.made_at.desc())
         .limit(1)
         .with_for_update())
     if last is None:
         raise PlanError("There is nothing to undo.")
-    last.undone_at = func.now()
+    changes = [last] if last.message_id is None else (await session.scalars(
+        select(PlanChange)
+        .where(PlanChange.user_id == user_id, PlanChange.message_id == last.message_id,
+               PlanChange.undone_at.is_(None))
+        .order_by(PlanChange.made_at.desc()))).all()
 
+    # From new to old, so for each day the oldest copy stays in the end.
+    oldest = {c.schedule_id: c.before for c in changes}
+    days = [await put_back(session, day_id, before) for day_id, before in oldest.items()]
+    for c in changes:
+        c.undone_at = func.now()
+    return {"dates": sorted(days), "undone": " and ".join(c.what for c in reversed(changes))}
+
+
+async def put_back(session: AsyncSession, day_id: UUID, copy: list[dict]) -> str:
+    """Makes a day look like the copy again. Answers that I gave since then stay."""
     plan = await session.scalar(
         update(Schedule)
-        .where(Schedule.id == last.schedule_id)
+        .where(Schedule.id == day_id)
         .values(version=Schedule.version + 1)
         .returning(Schedule)
         .options(WITH_BLOCKS)
         .execution_options(synchronize_session=False))
-    before = {UUID(b["id"]): BlockIn.model_validate(b) for b in last.before}
+    before = {UUID(b["id"]): BlockIn.model_validate(b) for b in copy}
     rows = await session.scalars(
         select(Block)
         .where(Block.id.in_([*before, *(b.id for b in plan.blocks)]))
@@ -306,7 +392,21 @@ async def undo_change(session: AsyncSession, user_id):
             change(block, reopened[block.id].model_dump())
         if not block.status:
             block.deleted_at = None if block.id in before else func.now()
-    return {"date": plan.day.isoformat(), "undone": last.what}
+    mark_changed(session, current_turn.get())
+    return plan.day.isoformat()
+
+
+async def taken_times(session: AsyncSession, user_id, first: date, last: date):
+    """What can't move on each day of a period: fixed times and pinned tasks."""
+    if not first <= last <= first + timedelta(days=62):
+        raise PlanError("Ask for at most 62 days, the first one first.")
+    fixed = await memory.fixed_times_between(session, user_id, first, last)
+    taken = {f"{d}": [memory.fixed_as_json(f) for f in found] for d, found in fixed.items()}
+    for plan in await days_between(session, user_id, first, last):
+        for b in plan.blocks:
+            if b.pinned:
+                taken.setdefault(f"{plan.day}", []).append(memory.fixed_as_json(b))
+    return taken
 
 
 async def days_between(session: AsyncSession, user_id, first: date, last: date):
@@ -330,11 +430,6 @@ async def read_progress(session: AsyncSession, user_id, first: date, last: date)
         "status": block.status or "no_answer",
         "snoozed": sum(p.action == "snooze" for p in block.presses),
     } for plan in plans for block in plan.blocks]
-
-
-async def save_note(session: AsyncSession, user_id, text: str):
-    session.add(Note(user_id=user_id, body=text))
-    return {"saved": True}
 
 
 # ------------------------------------------------------------ for the phone

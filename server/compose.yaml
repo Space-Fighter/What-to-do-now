@@ -2,7 +2,26 @@
 services:
   server:
     build: .
-    env_file: .env
+    environment:
+      DATABASE_URL: ${DATABASE_URL}
+      RUNNER_KEY: ${RUNNER_KEY}
+      RUNNER_URL: http://runner:9000
+    networks: [front, inside]
+    restart: unless-stopped
+
+  # Holds my Claude sign-in, and nothing else. No port is open, so only the server reaches it.
+  runner:
+    build: ../runner
+    environment:
+      CLAUDE_CODE_OAUTH_TOKEN: ${CLAUDE_CODE_OAUTH_TOKEN}
+      RUNNER_KEY: ${RUNNER_KEY}
+      MCP_URL: http://server:8000/mcp
+    networks: [inside]
+    read_only: true
+    tmpfs: ["/tmp", "/home/runner:uid=1000,gid=1000"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 4g
     restart: unless-stopped
 
   caddy:
@@ -13,7 +32,12 @@ services:
     volumes:
       - ./Caddyfile:/etc/caddy/Caddyfile:ro
       - caddy_data:/data
+    networks: [front]
     restart: unless-stopped
+
+networks:
+  front:
+  inside:
 
 volumes:
   caddy_data:

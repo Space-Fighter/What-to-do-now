@@ -3,8 +3,9 @@ from datetime import date, datetime, time
 from typing import Annotated
 from uuid import UUID, uuid4
 
-from sqlalchemy import CheckConstraint, DateTime, ForeignKey, Index, UniqueConstraint, func, text
-from sqlalchemy.dialects.postgresql import JSONB, ExcludeConstraint
+from pgvector.sqlalchemy import Vector
+from sqlalchemy import CheckConstraint, Computed, DateTime, ForeignKey, Index, UniqueConstraint, func, text
+from sqlalchemy.dialects.postgresql import JSONB, TSVECTOR, ExcludeConstraint
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship
 
 RandomId = Annotated[UUID, mapped_column(primary_key=True, default=uuid4)]
@@ -68,6 +69,7 @@ class Block(Base):
     title: Mapped[str]
     category: Mapped[str]
     notes: Mapped[str | None]
+    pinned: Mapped[bool] = mapped_column(server_default="false")  # an appointment: stays where it is
     deleted_at: Mapped[datetime | None]
 
     presses: Mapped[list["ProgressLog"]] = relationship(viewonly=True)
@@ -90,6 +92,7 @@ class PlanChange(Base):
     what: Mapped[str]
     before: Mapped[list] = mapped_column(JSONB)
     made_at: Mapped[datetime] = mapped_column(server_default=func.now())
+    message_id: Mapped[UUID | None]  # the chat message that asked for it
     undone_at: Mapped[datetime | None]
 
 
@@ -107,11 +110,104 @@ class ProgressLog(Base):
     at: Mapped[datetime]
 
 
-class Note(Base):
-    __tablename__ = "notes"
-    __table_args__ = (Index("notes_by_user", "user_id", "created_at"),)
+class Fact(Base):
+    """Something about me that matters every day. All of them are in every prompt."""
+    __tablename__ = "facts"
+    __table_args__ = (Index("facts_by_user", "user_id", "created_at"),)
 
     id: Mapped[RandomId]
     user_id: Mapped[UserId]
     body: Mapped[str]
     created_at: Mapped[datetime] = mapped_column(server_default=func.now())
+    replaced_at: Mapped[datetime | None]
+
+
+class Commitment(Base):
+    """A fixed time of each week, such as a class. It keeps the time free, but doesn't ring."""
+    __tablename__ = "commitments"
+    __table_args__ = (
+        CheckConstraint("end_time > start_time", name="fixed_end_after_start"),
+        CheckConstraint("weekday between 1 and 7", name="weekday_exists"),
+        Index("commitments_by_user", "user_id"),
+    )
+
+    id: Mapped[RandomId]
+    user_id: Mapped[UserId]
+    title: Mapped[str]
+    weekday: Mapped[int]  # 1 is Monday
+    start: Mapped[time] = mapped_column("start_time")
+    end: Mapped[time] = mapped_column("end_time")
+    first_day: Mapped[date | None]
+    last_day: Mapped[date | None]
+    deleted_at: Mapped[datetime | None]
+
+
+class Document(Base):
+    """A text I sent or said: a note, a timetable, a syllabus."""
+    __tablename__ = "documents"
+    __table_args__ = (
+        CheckConstraint("kind in ('note', 'file')", name="document_kind_is_known"),
+        Index("documents_by_user", "user_id", "kind", "created_at"),
+    )
+
+    id: Mapped[RandomId]
+    user_id: Mapped[UserId]
+    kind: Mapped[str]
+    title: Mapped[str | None]
+    body: Mapped[str]
+    last_day: Mapped[date | None]
+    created_at: Mapped[datetime] = mapped_column(server_default=func.now())
+    deleted_at: Mapped[datetime | None]
+
+
+class Chunk(Base):
+    """One piece of a document, ready to be searched by meaning and by words."""
+    __tablename__ = "chunks"
+    __table_args__ = (
+        Index("chunks_by_user", "user_id"),
+        Index("chunks_by_words", "words", postgresql_using="gin"),
+        Index("chunks_to_embed", "id", postgresql_where=text("embedding is null")),
+    )
+
+    id: Mapped[RandomId]
+    document_id: Mapped[UUID] = mapped_column(ForeignKey("documents.id"))
+    user_id: Mapped[UserId]
+    position: Mapped[int]
+    body: Mapped[str]
+    embedding: Mapped[list[float] | None] = mapped_column(Vector(384))
+    words: Mapped[str] = mapped_column(TSVECTOR, Computed("to_tsvector('english', body)", persisted=True))
+
+
+class Message(Base):
+    """One message of the chat inside the app: mine, or an answer to it."""
+    __tablename__ = "messages"
+    __table_args__ = (
+        CheckConstraint("role in ('me', 'assistant')", name="role_is_known"),
+        Index("messages_by_user", "user_id", "at"),
+    )
+
+    id: Mapped[UUID] = mapped_column(primary_key=True)  # for my messages, the phone makes it
+    user_id: Mapped[UserId]
+    role: Mapped[str]
+    body: Mapped[str]
+    reply_to: Mapped[UUID | None] = mapped_column(ForeignKey("messages.id"), unique=True)
+    needs_yes: Mapped[bool] = mapped_column(server_default="false")
+    changed: Mapped[bool] = mapped_column(server_default="false")
+    at: Mapped[datetime] = mapped_column(server_default=func.clock_timestamp())
+
+
+class Trace(Base):
+    """What the assistant did for one message, how long it took, and what it used."""
+    __tablename__ = "traces"
+    __table_args__ = (Index("traces_by_time", "at"),)
+
+    message_id: Mapped[UUID] = mapped_column(ForeignKey("messages.id"), primary_key=True)
+    user_id: Mapped[UserId]
+    route: Mapped[str]
+    model: Mapped[str | None]
+    steps: Mapped[int]
+    tools: Mapped[list] = mapped_column(JSONB)
+    tokens: Mapped[dict] = mapped_column(JSONB)
+    ms: Mapped[dict] = mapped_column(JSONB)
+    error: Mapped[str | None]
+    at: Mapped[datetime] = mapped_column(server_default=func.now())

@@ -21,7 +21,30 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.13", cache: pip, cache-dependency-path: server/requirements*.txt }
       - run: pip install -r requirements-dev.txt
+      - uses: actions/cache@v4
+        id: model
+        with: { path: ~/model, key: all-MiniLM-L6-v2-913d7300 }
+      - if: steps.model.outputs.cache-hit != 'true'
+        run: |
+          curl -fsSLo m.tgz https://chroma-onnx-models.s3.amazonaws.com/all-MiniLM-L6-v2/onnx.tar.gz
+          echo "913d7300ceae3b2dbc2c50d1de4baacab4be7b9380491c27fab7418616a16ec3  m.tgz" | sha256sum -c
+          mkdir ~/model && tar -xzf m.tgz -C ~/model --strip-components=1
+      - run: EMBED_MODEL=~/model python -m pytest -q
       - run: python -m pytest -q
+        working-directory: runner
+
+  # Builds what runs on Oracle, and starts it. No secrets are needed for that.
+  containers:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          docker build -t server server
+          docker build -t runner runner
+          docker run --rm --read-only --tmpfs /tmp server python -c "from src.embed import embed; assert embed(['hello']).shape == (1, 384)"
+          docker run --rm --read-only --tmpfs /tmp --tmpfs /home/runner:uid=1000,gid=1000 runner claude --version
+          cd server && cp .env.example .env && docker compose config --quiet
+          docker run --rm -e DOMAIN=localhost -v "$PWD/Caddyfile:/etc/caddy/Caddyfile:ro" caddy:2 caddy validate --config /etc/caddy/Caddyfile
 
   app:
     runs-on: ubuntu-latest

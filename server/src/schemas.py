@@ -3,8 +3,16 @@ from datetime import date, datetime, time
 from typing import Annotated, Literal
 from uuid import UUID
 
+from mcp.server.mcpserver.exceptions import ToolError
 from pydantic import (AwareDatetime, BaseModel, BeforeValidator, ConfigDict, Field,
                       PlainSerializer, WithJsonSchema, model_validator)
+
+
+class PlanError(ToolError):
+    """A broken rule, explained in words that Claude can act on.
+
+    It has to be a ToolError: the MCP library hides the text of any other error.
+    """
 
 
 def read_clock(value):
@@ -32,6 +40,8 @@ class BlockIn(BaseModel):
     title: str = Field(min_length=1, max_length=120)
     category: Category
     notes: str | None = Field(default=None, max_length=500)
+    pinned: bool = Field(default=False, description="true for an appointment or an exam: "
+                         "it rings like every task, but moving other tasks leaves it where it is")
 
     @model_validator(mode="after")
     def end_after_start(self):
@@ -47,6 +57,7 @@ class BlockChanges(BaseModel):
     title: str | None = Field(default=None, min_length=1, max_length=120)
     category: Category | None = None
     notes: str | None = Field(default=None, max_length=500)
+    pinned: bool | None = None
 
 
 class BlockOut(BaseModel):
@@ -58,7 +69,30 @@ class BlockOut(BaseModel):
     title: str
     category: str
     notes: str | None
+    pinned: bool
     status: str | None
+
+
+class CommitmentIn(BaseModel):
+    """A time of each week that I can't move, such as a class."""
+    title: str = Field(min_length=1, max_length=120)
+    weekday: int = Field(ge=1, le=7, description="1 is Monday, 7 is Sunday")
+    start: Time
+    end: Time
+    first_day: Day | None = Field(default=None, description="when it begins, if I said so")
+    last_day: Day | None = Field(default=None, description="when it ends, if I said so")
+
+    @model_validator(mode="after")
+    def end_after_start(self):
+        if self.end <= self.start:
+            raise ValueError("end must be after start")
+        return self
+
+
+class ChatIn(BaseModel):
+    """One message to the assistant. The phone makes the id, so sending it twice does no harm."""
+    id: UUID
+    text: str = Field(min_length=1, max_length=20_000)
 
 
 class Answer(BaseModel):

@@ -6,3 +6,7 @@ asyncpg==0.32.0
 sqlalchemy[asyncio]==2.1.10
 alembic==1.20.1
 tzdata==2026.6
+pgvector==0.5.1
+numpy==2.6.0
+onnxruntime==1.32.0
+tokenizers==1.0.1
