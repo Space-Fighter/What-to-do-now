@@ -16,6 +16,7 @@ _chapter = [0, ""]
 SIZES = {}                # slide id -> text size found by check.py
 if os.path.exists(os.path.join(HERE, "sizes.json")):
     SIZES = json.load(open(os.path.join(HERE, "sizes.json"), encoding="utf-8"))
+VOICE = json.load(open(os.path.join(HERE, "voice.json"), encoding="utf-8")) if os.path.exists(os.path.join(HERE, "voice.json")) else {}
 ASSETS = {}
 if os.path.exists(os.path.join(HERE, "assets.json")):
     ASSETS = json.load(open(os.path.join(HERE, "assets.json"), encoding="utf-8"))
@@ -281,6 +282,15 @@ def slide(sid, title, body, notes="", foot="", cls=""):
     raw(sid, title, body, cls + " plain", notes or title)
 
 
+def speaker(sid):
+    """The button at the top right that speaks this slide's explanation. The words are in voice/, the clips in voice.json."""
+    clip = VOICE.get(sid)
+    if not clip:
+        return ""
+    return (f'<img class="voice" src="{ASSETS["voice"]}" data-video="{clip["url"]}" data-video-sound="on" data-video-loop="off" '
+            f'alt="Play the spoken explanation of this slide">')
+
+
 def write(out):
     """Write project/ files for the deck and return the slide ids in order."""
     os.makedirs(os.path.join(out, "project", "slides"), exist_ok=True)
@@ -301,6 +311,7 @@ def write(out):
     for i, s in enumerate(SLIDES):
         size = SIZES.get(s["id"], 28)
         num = "" if i == 0 else f'<p class="num">{link("contents", "Contents")} &#160; {i+1}</p>'
+        num += speaker(s["id"])
         text = f'<section id="{s["id"]}" class="s{size} {s["cls"].strip()}">{s["body"]}{num}<aside>{esc(quotes(s["notes"]))}</aside></section>'
         save(f"project/slides/{s['id']}.html", re.sub(r"@@to:([^@]+)@@", url, text) + "\n")
     g = "https://fonts.googleapis.com/css2?family="
