@@ -15,8 +15,11 @@ final class AppleAlarmClock: AlarmClock {
   }
 
   func setAll(_ alarms: [AlarmRecord]) async throws {
-    for id in saved(key).keys { cancel(id) }
-    var planned: [String: String] = [:]
+    // An alarm that is ringing right now stays, until I answer it.
+    let ringing = Set(((try? AlarmManager.shared.alarms) ?? [])
+      .filter { $0.state == .alerting }.map(\.id.uuidString))
+    var planned = saved(key).filter { ringing.contains($0.key) }
+    for id in saved(key).keys where !ringing.contains(id) { cancel(id) }
     let snoozed = Set(saved(snoozedKey).values)
     for alarm in alarms where !snoozed.contains(alarm.id) {
       guard let date = alarm.date, date > Date() else { continue }

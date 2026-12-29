@@ -43,7 +43,8 @@ class DayPilotAlarmModule : Module() {
     }
     AsyncFunction("stopRinging") { id: String ->
       AlarmClock(context).forget(id)
-      context.stopService(Intent(context, AlarmService::class.java))
+      // Answering an old alarm must not silence a newer one.
+      if (AlarmService.ringing == id) context.stopService(Intent(context, AlarmService::class.java))
       Unit
     }
     // On Android the notification itself opens the alarm screen.

@@ -31,6 +31,7 @@ export default function SettingsScreen() {
   }
 
   async function connect() {
+    if (!settings?.url || !settings.key) return setNews('Fill in the address and the key first.');
     setNews('Connecting...');
     try {
       await saveSettings({ etag: '' });

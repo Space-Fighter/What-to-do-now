@@ -16,14 +16,18 @@ final class RepeatingRing: AlarmClock {
 
   func setAll(_ alarms: [AlarmRecord]) async throws {
     let waiting = await center.pendingNotificationRequests().map(\.identifier)
-    center.removePendingNotificationRequests(withIdentifiers: waiting.filter { $0.hasPrefix("plan/") })
+    // If an alarm's first sound (number 0) has played, it is ringing now: leave the rest alone.
+    let old = waiting.filter { name in
+      name.hasPrefix("plan/") && waiting.contains(String(name.dropLast()) + "0")
+    }
+    center.removePendingNotificationRequests(withIdentifiers: old)
     let snoozed = Set(waiting.filter { $0.hasPrefix("snooze/") }.map { $0.split(separator: "/")[1] })
 
     let next = alarms
       .compactMap { alarm in alarm.date.map { (alarm, $0) } }
       .filter { $0.1 > Date() && !snoozed.contains(Substring($0.0.id)) }
       .sorted { $0.1 < $1.1 }
-      .prefix(mostAlarms - snoozed.count)
+      .prefix(max(0, mostAlarms - snoozed.count))
     for (alarm, date) in next { try await set("plan", alarm, at: date) }
   }
 

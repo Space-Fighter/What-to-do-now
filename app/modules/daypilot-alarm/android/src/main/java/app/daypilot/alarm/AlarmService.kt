@@ -31,6 +31,7 @@ private const val STOP = "stop"
 private const val CHANNEL = "alarm"
 private const val FIRST_WORDS_AFTER = 6_000L
 private const val REPEAT_WORDS_AFTER = 60_000L
+private const val LONGEST_SPEECH = 60_000L
 
 /** Rings, and doesn't stop until I press Done, Snooze or Skip. */
 class AlarmService : Service() {
@@ -42,8 +43,15 @@ class AlarmService : Service() {
   private var player: MediaPlayer? = null
   private var voice: TextToSpeech? = null
 
+  companion object {
+    /** The id of the alarm that is ringing now. */
+    @Volatile var ringing: String? = null
+      private set
+  }
+
   override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
     if (intent?.action == STOP) {
+      ringing?.let { AlarmClock(this).forget(it) }  // or it rings again after unlocking
       stopSelf()
       return START_NOT_STICKY
     }
@@ -54,6 +62,7 @@ class AlarmService : Service() {
       return START_NOT_STICKY
     }
     quiet()  // if an older alarm is still ringing, this one takes over
+    ringing = alarm.id
     raiseVolumeIfMuted()
     player = ring()
     vibrate()
@@ -63,6 +72,7 @@ class AlarmService : Service() {
 
   override fun onDestroy() {
     quiet()
+    ringing = null
     super.onDestroy()
   }
 
@@ -151,11 +161,14 @@ class AlarmService : Service() {
     player?.setVolume(0.15f, 0.15f)
     val result = engine.speak(alarm.sentence, TextToSpeech.QUEUE_FLUSH, null, "task")
     if (result != TextToSpeech.SUCCESS) loudAgain(engine, alarm)
+    // If the voice breaks and never reports back, the ring must not stay quiet.
+    else handler.postDelayed({ loudAgain(engine, alarm) }, LONGEST_SPEECH)
   }
 
   private fun loudAgain(engine: TextToSpeech, alarm: Alarm) {
     handler.post {
       if (voice !== engine) return@post
+      handler.removeCallbacksAndMessages(null)
       player?.setVolume(1f, 1f)
       handler.postDelayed({ speak(engine, alarm) }, REPEAT_WORDS_AFTER)
     }

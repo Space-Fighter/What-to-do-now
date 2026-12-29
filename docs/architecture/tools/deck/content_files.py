@@ -71,12 +71,12 @@ F("f-alarms", "app/src/alarms.ts", "File: alarms.ts", "phone", "It turns tasks i
    ["stopRinging()", "Stops the sound."], ["problems(), fix()", "Find settings that could stop an alarm, and open the right settings page."]], ["A5"])
 F("f-clock", "AlarmClock.kt and AlarmReceiver.kt", "Files: AlarmClock.kt and AlarmReceiver.kt", "phone", "AlarmClock gives our alarms to Android. AlarmReceiver is what Android wakes up at 09:00.",
   "None. It keeps a small list of its own, so alarms can be set again after a restart.", "alarms.ts calls it over the bridge. AlarmReceiver starts AlarmService.", "No.",
-  [["setAll()", "Cancels the old alarms and sets the new ones. A snoozed alarm stays."], ["snooze(), forget()", "Set one alarm for later, or remove it."], ["restore()", "Sets everything again. An alarm missed by less than 15 minutes rings at once."],
+  [["setAll()", "Cancels the old alarms and sets the new ones. A snoozed alarm stays, and so does one that is ringing."], ["snooze(), forget()", "Set one alarm for later, or remove it."], ["restore()", "Sets everything again. An alarm missed by less than 15 minutes rings at once."],
    ["AlarmReceiver", "Woken by Android at the right minute. It starts the ringing."], ["BootReceiver", "Woken after a restart, an update, or a change of time or time zone. It calls restore()."]], ["A6"])
 F("f-service", "AlarmService.kt", "File: AlarmService.kt", "phone", "It rings, vibrates and speaks on Android, and doesn't stop until I answer.",
   "None.", "AlarmReceiver starts it. alarm.tsx stops it when I press a button.", "No.",
   [["onStartCommand()", "Starts everything: notification, sound, vibration, voice."], ["ring(), play()", "Play my own alarm tone in a loop. If that fails, a ring that is built into the app."],
-   ["raiseVolumeIfMuted()", "Turns the alarm volume up if it is at zero."], ["speak(), loudAgain()", "Make the ring quiet, say the task, make the ring loud again, and repeat every minute."],
+   ["raiseVolumeIfMuted()", "Turns the alarm volume up if it is at zero."], ["speak(), loudAgain()", "Make the ring quiet, say the task, make the ring loud again, and repeat every minute. If the voice breaks, the ring gets loud again by itself."],
    ["notification()", "Shows the alarm and opens the alarm screen over the lock screen."], ["quiet()", "Stops all of it."]], ["A7"])
 F("f-swift", "The Swift files", "Files: the iPhone alarm in Swift", "phone", "They do on iPhone what the Kotlin files do on Android. Apple allows less, so there are two ways to ring.",
   "None. AppleAlarmClock keeps a small list of alarm ids.", "alarms.ts calls them over the bridge.", "No.",
@@ -84,7 +84,7 @@ F("f-swift", "The Swift files", "Files: the iPhone alarm in Swift", "phone", "Th
    ["RepeatingRing", "Older iPhones: plans five sounds in a row for each task."], ["spoken()", "Records my sentence into a sound file, so that a closed app can still “speak”."]], ["A8", "A9"])
 F("f-alarm-screen", "app/src/app/alarm.tsx", "Files: alarm.tsx and voice.ts", "phone", "alarm.tsx is the screen I see when it rings. voice.ts speaks when the app itself is open.",
   "It reads the task and stores my press, through database.ts and sync.ts.", "alarms.ts stops the ring. sync.ts sends the press.", "No.",
-  [["AlarmScreen()", "Draws the time, the task and three buttons."], ["finishWith()", "Silence first, then save my answer, then snooze if I asked for it."], ["say()", "Speaks a sentence with my chosen voice."], ["englishVoices()", "Lists the phone's English voices, the best first."]], ["A10"])
+  [["AlarmScreen()", "Draws the time, the task and three buttons."], ["finishWith()", "Silence first, then snooze if I asked for it, then save my answer."], ["say()", "Speaks a sentence with my chosen voice."], ["englishVoices()", "Lists the phone's English voices, the best first."]], ["A10"])
 F("f-today", "app/src/app/(tabs)/index.tsx", "Files: index.tsx and Problems.tsx", "phone", "index.tsx is the Today screen. Problems.tsx adds a red card when a setting could stop an alarm.",
   "It reads blocks through useBlocks().", "sync.ts when I pull down. alarms.ts for the red cards.", "No.",
   [["TodayScreen()", "The list of today's tasks, and when the last sync was."], ["BlockCard()", "One task as a card, with a tick when it is done."], ["isHappeningNow()", "Is this task running right now? Then its border is blue."], ["Problems()", "Shows what is wrong, with a button that fixes it."]], ["A11"])

@@ -37,6 +37,11 @@ data class Alarm(
   }
 }
 
+private const val RECENT = 15 * 60_000L
+
+// The app and the restart code can both change the list, so they take turns.
+private val LOCK = Any()
+
 /** Hands our alarms to Android, and remembers them so they can be set again after a restart. */
 class AlarmClock(private val context: Context) {
   private val alarms = context.getSystemService(AlarmManager::class.java)
@@ -44,42 +49,38 @@ class AlarmClock(private val context: Context) {
   private val storage = context.createDeviceProtectedStorageContext()
     .getSharedPreferences("alarms", Context.MODE_PRIVATE)
 
-  /** Replaces the planned alarms. A snoozed alarm stays, because I asked for it. */
-  @Synchronized
-  fun setAll(planned: List<Alarm>) {
-    val old = saved()
-    val snoozed = old.filter { it.snoozedUntil > System.currentTimeMillis() }
-    old.filter { it !in snoozed }.forEach(::cancel)
+  /** Replaces the planned alarms. Two kinds stay: snoozed ones, and one that is ringing now. */
+  fun setAll(planned: List<Alarm>) = synchronized(LOCK) {
+    val now = System.currentTimeMillis()
+    val keep = saved().filter { it.snoozedUntil > now || it.ringAt() in now - RECENT..now }
+    saved().filter { it !in keep }.forEach(::cancel)
 
-    val all = snoozed + planned.filter { p -> snoozed.none { it.id == p.id } }
-    save(all)
-    all.forEach(::set)
+    val new = planned.filter { p -> keep.none { it.id == p.id } }
+    save(keep + new)
+    new.forEach(::set)
   }
 
-  @Synchronized
-  fun snooze(alarm: Alarm, minutes: Int) {
+  fun snooze(alarm: Alarm, minutes: Int) = synchronized(LOCK) {
     val later = alarm.copy(snoozedUntil = System.currentTimeMillis() + minutes * 60_000L)
     save(saved().filter { it.id != alarm.id } + later)
     set(later)
   }
 
-  @Synchronized
-  fun forget(id: String) {
+  fun forget(id: String) = synchronized(LOCK) {
     val (gone, rest) = saved().partition { it.id == id }
     gone.forEach(::cancel)
     save(rest)
   }
 
   /** After a restart. An alarm that was missed by less than 15 minutes rings now. */
-  @Synchronized
-  fun restore() {
-    val recent = System.currentTimeMillis() - 15 * 60_000
+  fun restore() = synchronized(LOCK) {
+    val recent = System.currentTimeMillis() - RECENT
     val all = saved()
     all.forEach(::cancel)
     all.filter { it.ringAt() > recent }.forEach(::set)
   }
 
-  fun find(id: String) = saved().find { it.id == id }
+  fun find(id: String) = synchronized(LOCK) { saved().find { it.id == id } }
 
   private fun set(alarm: Alarm) {
     val openApp = PendingIntent.getActivity(

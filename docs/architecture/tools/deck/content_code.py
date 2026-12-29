@@ -168,6 +168,7 @@ C("A6", KT + "AlarmClock.kt", "Android: set the alarm, wake up", ("alarms.ts", "
 C("A7", KT + "AlarmService.kt", "Android: ring without a break", ("AlarmReceiver", "AlarmService.kt", "sound, vibration, voice, screen"),
   [("    quiet()  // if", "return START_REDELIVER_INTENT"), ("private fun play", "player.start()")],
   [("quiet()", "Two alarms never ring over each other."),
+   ("ringing = alarm.id", "Remembers which alarm it is, so that answering an old one can't silence this one."),
    ("raiseVolumeIfMuted", "If the alarm volume is at zero, it turns it up."),
    ("player = ring()", "Starts the sound."),
    ("prepareVoice", "The voice speaks after 6 seconds, and then every minute."),
@@ -203,8 +204,8 @@ C("A10", AP + "src/app/alarm.tsx", "The alarm screen", ("the alarm opens it", "a
    ("useKeepAwake", "Keeps the screen bright."),
    ("say(sentenceFor", "iPhone: speaks now. On Android the service already speaks."),
    ("stopRinging", "First of all: silence."),
+   ("await snooze", "Snooze: rings again in 10 minutes. This comes before the sync, so it can't get lost."),
    ("await answer", "Saves the press on the phone, then sends it."),
-   ("await snooze", "Snooze: rings again in 10 minutes."),
    ('text="Done"', "One of three buttons. All three use the same function.")])
 
 C("A11", AP + "src/app/(tabs)/index.tsx", "The Today screen", ("I open the app", "index.tsx", "database.ts, sync.ts"),

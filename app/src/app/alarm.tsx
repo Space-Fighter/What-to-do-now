@@ -32,8 +32,8 @@ export default function AlarmScreen() {
     await stopRinging(id);
     Speech.stop();
     if (block) {
+      if (action === 'snooze') await snooze(block, 10);  // first, so it can't get lost
       if (!isTest) await answer(id, action);
-      if (action === 'snooze') await snooze(block, 10);
     }
     router.replace('/');
   }

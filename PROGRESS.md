@@ -47,7 +47,7 @@ Deck: https://claude.ai/artifact/FyaEFEiDGT3XJu2rwMRS2n
 
 ## Next step
 
-Nothing is left that can be done without the owner. Then, together:
+Working on: 1) code review and fixes, 2) more emulator alarm cases, 3) server and app together, 4) unclear slides. After that, with the owner:
 
 1. Connect the Claude GitHub App to the repository, and push `main-qs4tsk`.
 2. Install the app on a phone and go through the checklist in `app/README.md`.
