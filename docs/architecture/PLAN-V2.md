@@ -65,6 +65,20 @@ Nothing here is built yet, unless it says "measured". [ARCHITECTURE.md](ARCHITEC
 
 **If Claude can't be reached** or the limit is used up, DayPilot says so. Exact commands, alarms and sync go on working.
 
+### "Okay DayPilot" on the lock screen
+
+1. A small model on the phone listens only for these two words. No sound leaves the phone before that. First choice to test: the keyword spotter of sherpa-onnx, which is open source.
+2. When it hears them, the screen turns on and the assistant opens over the lock screen, like the alarm does. It shows what it heard, what it changed, and an Undo button.
+3. After the answer it listens for a few more seconds, then the screen goes off again.
+
+| Phone | What is possible |
+|---|---|
+| Android | Works while DayPilot's listening service runs, with a permanent notification and the microphone sign. Android 14 and newer don't let an app start the microphone from the background or after a restart. So after a restart I must open DayPilot once. Setting DayPilot as the phone's assistant app may avoid this: to be tested |
+| iPhone | As far as we know, an app can't have its own wake word on the lock screen. "Hey Siri" with a DayPilot shortcut is the closest |
+
+- **Battery:** switch for "only while charging". The real use must be measured on a phone.
+- **Safety:** anybody near the phone can speak to it. While it is locked, only today's plan can be changed. Memories aren't read out, and nothing is cleared.
+
 ## 4. Memory
 
 The right method for each kind of data:
@@ -118,9 +132,9 @@ The right method for each kind of data:
 4. The assistant and `POST /v1/chat`.
 5. Facts, commitments, conversation.
 6. RAG.
-7. App: the approved design, the Talk screen, voice, dark mode, sound and voice lists, `frontend-controls.json`.
+7. App, **only when the owner says so**: the approved design, the Talk screen, voice, "Okay DayPilot", dark mode, sound and voice lists, `frontend-controls.json`.
 8. Push, backup and restore. These need my Firebase and Oracle accounts.
-9. Slides and Excalidraw diagrams for all of it, with the skill `project-deep-dive`. They are updated after each step.
+9. Slides and Excalidraw diagrams for all of it, with the skill `project-explainer`. They are updated after each step.
 
 ## 9. Open points
 
@@ -128,3 +142,10 @@ The right method for each kind of data:
 - Claude Code needs 4 GB of memory. Oracle's free limit is 2 processors and 12 GB in total.
 - Push on iPhone needs Apple's paid developer account.
 - Speed on the Oracle machine isn't measured yet.
+
+## 10. Future: the phone's own assistants
+
+DayPilot's tools could also be offered to Gemini and Siri. The rules in `planner.py` stay the same, only a new door is added.
+
+- **Android:** AppFunctions, which Google calls the mobile equivalent of MCP tools. It needs Android 16. In May 2026 the connection to Gemini was a private preview.
+- **iPhone:** App Intents, Apple's way to let Siri use an app.

@@ -1,9 +1,9 @@
 ---
-name: project-deep-dive
+name: project-explainer
 description: Makes or updates the slides and Excalidraw diagrams that teach a project completely, as a Claude deck. Use when asked for project slides, a "PPT", a "Claude deck", a project tutorial, or Excalidraw diagrams of a project.
 ---
 
-# Project deep dive
+# Project explainer
 
 Every rule here comes from the owner. Don't change the format, and don't add rules or sections of your own.
 
