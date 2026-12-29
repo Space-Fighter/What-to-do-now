@@ -91,7 +91,7 @@ The right method for each kind of data:
 | Conversation | "Move that one too" | `messages` | The last messages, older ones summarised |
 | Everything else | Syllabus, sent schedules, old notes, reasons for skipping | `documents`, `chunks` | **RAG**, before planning a day or a longer time |
 
-**RAG, saving:** I send a schedule or a file. It is saved at once, and a background job does the rest: fixed times go to `commitments` after I confirm them, the text is cut into chunks, and each chunk gets an embedding. The jobs table is written in the same transaction, so no job gets lost.
+**RAG, saving:** I send a schedule or a file. It is saved at once, and a background job does the rest: fixed times go to `commitments` after I confirm them, the text is cut into chunks, and each chunk gets an embedding. The chunks are saved first, without embeddings. That is the to-do list, so no job gets lost.
 
 **RAG, searching:** search by meaning (`pgvector`) and by words (Postgres full-text search), join the two lists with Reciprocal Rank Fusion, keep only my rows that are still valid, and take the best few within the token budget. Each result carries its source, so the answer can say where it comes from.
 
@@ -118,7 +118,7 @@ The right method for each kind of data:
 | Left out | Reason |
 |---|---|
 | Kubernetes, microservices | One user and one machine. They add failures and cost, and solve nothing here |
-| Kafka, Redis | A jobs table in Postgres is enough, and it commits together with the data |
+| Kafka, Redis | The chunks table is its own to-do list, and it commits together with the data |
 | A separate vector database | `pgvector` keeps rows and embeddings in one transaction and one backup |
 | Several agents working together | One agent with good tools is faster, cheaper and easier to test |
 | An approximate index (HNSW) at first | With few rows an exact search is quick and finds everything. Add it when measurements show the need |
@@ -128,13 +128,13 @@ The right method for each kind of data:
 
 1. **Done.** Foundations: S2, S3, S4, S6, S7, S8, S10, and tests in GitHub Actions. Traces from S8 come with step 3.
 2. **Done.** Better tools: `shift_tasks`, `swap_tasks`, `undo_last_change`.
-3. Eval set and traces, before the assistant is tuned.
-4. The assistant and `POST /v1/chat`.
-5. Facts, commitments, conversation.
-6. RAG.
+3. **Done.** Eval set and traces, before the assistant is tuned.
+4. **Done.** The assistant and `POST /v1/chat`.
+5. **Done.** Facts, commitments, conversation. The evals also led to pinned tasks: an exam rings like a task, but nothing moves it.
+6. **Done.** RAG. There is no jobs table: a chunk without an embedding is the job.
 7. App, **only when the owner says so**: the approved design, the Talk screen, voice, "Okay DayPilot", dark mode, sound and voice lists, `frontend-controls.json`.
 8. Push, backup and restore. These need my Firebase and Oracle accounts.
-9. Slides and Excalidraw diagrams for all of it, with the skill `project-explainer`. They are updated after each step.
+9. **Done for steps 1 to 6.** Slides and Excalidraw diagrams for all of it, with the skill `project-explainer`. They are updated after each step.
 
 ## 9. Open points
 

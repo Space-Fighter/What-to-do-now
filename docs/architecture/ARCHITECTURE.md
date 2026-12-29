@@ -1,6 +1,6 @@
 # DayPilot: architecture
 
-Version 2, with the assistant inside the app, is planned in [PLAN-V2.md](PLAN-V2.md).
+This is version 2, with an assistant and a memory. The server side is written. The new app screens are not built yet: see section 8 of [PLAN-V2.md](PLAN-V2.md).
 
 This is the short written version. The slides explain the same things slowly, with every column, function and parameter.
 
@@ -8,13 +8,13 @@ This is the short written version. The slides explain the same things slowly, wi
 
 A plan made in a chat can't ring, and nobody knows in the evening what was really done. DayPilot joins the two halves:
 
-1. I describe my day to Claude. Claude saves a plan on my server.
+1. I describe my day to Claude, in its own app or inside DayPilot. The plan is saved on my server.
 2. My phone copies the plan, rings at each task like an alarm clock, and says what to do.
 3. I press Done, Snooze or Skip. Claude reads the answers and plans tomorrow better.
 
 Rules that shape everything:
 
-- All AI runs in my own Claude chat. The server and the phone need no AI key.
+- All AI uses my own Claude subscription. There is no paid API key.
 - After a sync, the phone needs no internet to ring, speak or save an answer.
 - The alarm **rings** until I answer. A notification alone isn't enough.
 
@@ -25,7 +25,9 @@ Rules that shape everything:
 | Part | Built with | Its job |
 |---|---|---|
 | Server | Python, FastAPI, MCP SDK, Pydantic | Checks who is calling, applies the rules |
-| Database | Postgres at Neon, SQLAlchemy, Alembic | The true copy of plans, answers and notes |
+| Runner | Claude Code in a container of its own | Runs the agent loop for the assistant, signed in with my subscription |
+| Database | Postgres at Neon with pgvector, SQLAlchemy, Alembic | The true copy of plans, answers, memory and chat |
+| Search | ONNX Runtime, all-MiniLM-L6-v2 | Turns texts into 384 numbers, on our own machine |
 | App | TypeScript, React Native, Expo | One app for iPhone and Android: screens, its own copy of the plan, sync |
 | Ringing | Kotlin on Android, Swift on iPhone | Rings while the app is closed |
 | Hosting | Oracle's free machine, Docker, Caddy | Keeps the server running, with HTTPS |
@@ -34,32 +36,59 @@ Rules that shape everything:
 
 ![Inside the server](mcp-server.png)
 
-It has two doors: `/mcp` for Claude and `/v1` for the phone. Both use the same functions in `planner.py`, so each rule is written once.
+It has two doors: `/mcp` for the AI and `/v1` for the phone. Both use the same functions in `planner.py`, so each rule is written once.
 
-| Tool for Claude | What it does |
+| Tools behind `/mcp` (17) | What they do |
 |---|---|
-| `get_schedule` | Reads one day, the newest five notes, and when the phone last synced |
-| `set_schedule` | Replaces a day. Tasks that I already did or skipped are kept, and their time is free again |
-| `update_block` | Changes one task |
-| `delete_block` | Hides one task. The row stays, so its history survives |
-| `get_progress` | Lists what I finished, skipped or snoozed, for at most 92 days |
-| `add_note` | Remembers something I said |
+| `get_schedule`, `set_schedule`, `add_tasks` | Read a day, save a whole day, or add tasks to it |
+| `update_block`, `delete_block`, `shift_tasks`, `swap_tasks` | Change, remove, move or swap tasks |
+| `undo_last_change` | Takes back the last change. After a chat message, it takes back everything that message did |
+| `answer_task`, `get_progress` | Mark a task as done or skipped, and list what I finished |
+| `remember_fact`, `add_fixed_times`, `get_fixed_times` | Everyday facts, and times I can't move |
+| `add_note`, `save_document`, `search_memory`, `forget` | Longer texts: save, find and forget them |
 
 | Endpoint for the phone | What it does |
 |---|---|
 | `GET /v1/sync` | The next seven days, or status 304 if nothing changed |
 | `POST /v1/progress` | Stores my button presses. A repeated press is ignored |
 | `GET /v1/history` | One line per past day |
+| `POST /v1/chat` | Takes a message to the assistant and streams the answer |
+| `GET /v1/chat` | The newest messages |
+| `GET /v1/memory`, `DELETE /v1/memory/{id}` | Show what DayPilot remembers, and forget one thing |
 
-Rules checked before saving: the end is after the start, tasks don't overlap, a title has 1 to 120 characters, and a day has at most 40 tasks. If a rule is broken, Claude gets a clear sentence and can correct the plan.
+Rules checked before saving: the end is after the start, tasks don't overlap each other or a fixed time, a title has 1 to 120 characters, and a day has at most 40 tasks. If a rule is broken, the AI gets a clear sentence and can correct the plan. If somebody else changed the day in the meantime, nothing is saved and the AI reads it again (optimistic locking).
 
 **Models and schemas are separate.** `models.py` describes how a row is stored. `schemas.py` describes what may come in and go out.
 
+### The assistant
+
+![The assistant](assistant.png)
+
+One message takes the cheapest way that works:
+
+1. **Shortcuts:** "undo", "skip" or "move everything by 30 minutes" need no AI and take about 0.02 seconds.
+2. **Router:** ordinary code sends short messages to Haiku, and planning to Sonnet.
+3. **Prompt:** the fixed rules come first, so they can be cached. Then come the time, the plan, my facts and the texts that fit.
+4. **Gateway:** `gateway.py` is the only file that knows how the model is reached. A paid API key would change only this file.
+5. **Runner:** Claude Code runs the agent loop. It has no built-in tools, only ours, and a key that works for this one message.
+
+![One message, step by step](sequence-chat.png)
+
+The phone gives each message an id, so a message that is sent twice is carried out once. Every message leaves a trace: way, model, tools, tokens and times.
+
+### The memory
+
+![The memory](memory.png)
+
+Few things are always in the prompt: at most 20 facts, and the fixed times of that day. Longer texts are cut into pieces of about 120 words. A search by meaning and a search by words are joined with Reciprocal Rank Fusion, and the best 3 to 6 pieces go into the prompt.
+
 ## 4. The database
 
-![The tables](data-model.png)
+![The tables for the plan](data-model.png)
 
-Six tables: `users`, `api_tokens`, `schedules`, `blocks`, `progress_log` and `notes`. The phone has three small ones of its own: `blocks`, `outbox` and `days`.
+![The tables for memory and chat](data-model-memory.png)
+
+Twelve tables: `users`, `api_tokens`, `schedules`, `blocks`, `progress_log`, `plan_changes`, `facts`, `commitments`, `documents`, `chunks`, `messages` and `traces`. The phone has three small ones of its own: `blocks`, `outbox` and `days`.
 
 ![Why the columns are there](data-model-why.png)
 
@@ -100,20 +129,25 @@ Limits that no app can remove: a phone that is turned off doesn't ring, and "For
 - Every request needs a secret key. Claude and the phone have different keys, and each opens only its own door.
 - The database stores only a SHA-256 hash of each key. The phone keeps its key in encrypted storage.
 - Every query is limited to the owner of the key.
-- Claude has six small tools. None can run a command or erase a row.
+- The AI has 17 small tools. None can run a command or reach another person's data.
+- Removing three open tasks or more needs my yes. The server enforces this, not the prompt. Every change of the plan can be undone.
+- Saved texts are marked as data in the prompt, so an order hidden in a text is not followed. One eval checks this.
+- My Claude sign-in is only in the runner, and the database address only in the server.
+- There are limits: 300 requests a minute for each internet address, 120 for each key, 10 chat messages for each person.
 
 ## 8. Hosting
 
 ![Hosting](hosting.png)
 
-Caddy is the only part that can be reached from outside. It handles HTTPS and passes requests to the server. The database is at Neon, because Oracle may stop a free machine that does almost nothing. The steps are in [server/README.md](../../server/README.md).
+Caddy is the only part that can be reached from outside. It handles HTTPS and passes requests to the server. The runner is a third container without an open port. The database is at Neon, because Oracle may stop a free machine that does almost nothing. The steps are in [server/README.md](../../server/README.md).
 
 ## 9. When something breaks
 
 | What breaks | What happens |
 |---|---|
 | No internet, or the server is down | Alarms ring as normal. Presses wait in the outbox |
-| Claude sends a bad plan | Nothing is saved, and the old plan stays |
+| The AI can't be reached, or my plan is used up | The assistant says so. Shortcuts and alarms still work |
+| The AI sends a bad plan | Nothing is saved, and the old plan stays |
 | The phone restarts | Android: `BootReceiver` sets the alarms again. iPhone: the system keeps them |
 | The voice fails | The ring goes on, and the task is on the screen |
 | Oracle stops the machine | Start it again. The plan is safe at Neon |
@@ -122,12 +156,14 @@ Caddy is the only part that can be reached from outside. It handles HTTPS and pa
 
 | Part | Status |
 |---|---|
-| Server | 15 tests pass on a real Postgres, also tried with a real MCP client |
+| Server and runner | 48 and 3 tests pass, with a real Postgres and a real MCP client. They run on GitHub after each change |
+| Assistant | 63 of 63 evals give the right plan with the real Claude (an earlier run: 62). Half of the quick answers take under 2.2 seconds, 95 of 100 under 4.8 seconds, on a cloud computer |
+| Search | The right piece is among the first five for 95 of 100 questions |
 | App logic and sync | 9 tests pass, types are correct, the JavaScript builds for both phones |
 | Android ringing (Kotlin) | The app builds. In an Android 14 emulator it rang on time with the screen off, with the app closed, without internet, with two alarms close together and after a restart, and stopped on Done. A press made without a server arrived later. The voice and the lock screen need a real phone |
 | iPhone ringing (Swift) | Not compiled yet: this needs Apple's tools |
-| Real phones, Docker, Caddy, Oracle | Not tried yet |
+| Real phones, all containers together, Oracle, Neon | Not tried yet |
 
-## 11. Left out of version 1
+## 11. Left out for now
 
-A login page, push messages, several users, and an AI inside the app. Without push, the phone learns about a changed plan at the next sync. If a new task starts within 20 minutes, Claude tells me to open the app.
+The new app screens with the chat, a login page, push messages, and several users. Without push, the phone learns about a changed plan at the next sync. If a new task starts within 20 minutes, Claude tells me to open the app.

@@ -59,7 +59,9 @@ Review and plan: [docs/architecture/PLAN-V2.md](docs/architecture/PLAN-V2.md). F
 - [x] Skill `project-explainer`: the owner's rules for slides and diagrams.
 - [x] Look of the prototype approved: https://claude.ai/artifact/58abZ5BBrvZzUvGzirqCDy
 - [x] Prototype: Talk screen, and "Okay DayPilot" on the lock screen.
-- [ ] Steps 1 to 9 of the plan. **Don't change the app's screens (step 7) until the owner says so.** Do the rest first.
+- [x] Steps 1 to 6: 48 server tests, 3 runner tests, 63 of 63 evals.
+- [x] Step 9 for these steps: deck with 248 slides, new drawings, ARCHITECTURE.md.
+- [ ] Steps 7 and 8 of the plan. **Don't change the app's screens (step 7) until the owner says so.** Step 8 needs their Firebase and Oracle accounts.
 
 The owner doesn't want a simplified version: good system design and AI system design, low cost, low latency. Read the docs before making claims.
 
@@ -67,6 +69,7 @@ The owner doesn't want a simplified version: good system design and AI system de
 
 With the owner:
 
+0. Wait for their go to build the new app screens (step 7).
 1. Decide: should the app ask for a reason after Skip? (The time of a done or skipped task is free again: finished.)
 2. Install the app on a phone and go through the checklist in `app/README.md`.
 3. Put the server on Oracle: `server/README.md`.

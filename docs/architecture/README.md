@@ -14,10 +14,14 @@
 | Ringing on time | [excalidraw](alarm-on-time.excalidraw) | [png](alarm-on-time.png) |
 | The ring on Android | [excalidraw](alarm-android.excalidraw) | [png](alarm-android.png) |
 | The ring on iPhone | [excalidraw](alarm-iphone.excalidraw) | [png](alarm-iphone.png) |
+| The assistant | [excalidraw](assistant.excalidraw) | [png](assistant.png) |
+| Step by step: I ask the assistant | [excalidraw](sequence-chat.excalidraw) | [png](sequence-chat.png) |
+| The memory | [excalidraw](memory.excalidraw) | [png](memory.png) |
 | Step by step: I change my plan | [excalidraw](sequence-plan-update.excalidraw) | [png](sequence-plan-update.png) |
 | Step by step: the alarm rings | [excalidraw](sequence-alarm-fires.excalidraw) | [png](sequence-alarm-fires.png) |
 | Hosting | [excalidraw](hosting.excalidraw) | [png](hosting.png) |
-| Data model | [excalidraw](data-model.excalidraw) | [png](data-model.png) |
+| Data model: the plan | [excalidraw](data-model.excalidraw) | [png](data-model.png) |
+| Data model: memory and chat | [excalidraw](data-model-memory.excalidraw) | [png](data-model-memory.png) |
 | Why these columns | [excalidraw](data-model-why.excalidraw) | [png](data-model-why.png) |
 
 Open a drawing with the VS Code extension "Excalidraw" (pomdtr.excalidraw-editor), or drag it onto excalidraw.com.
