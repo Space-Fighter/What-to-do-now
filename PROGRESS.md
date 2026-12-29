@@ -73,11 +73,13 @@ The owner doesn't want a simplified version: good system design and AI system de
 
 Three things: Render's free plan as an always-on test server, the owner's own domain on their PC, and onboarding with GIFs.
 
-- [ ] `render/` + `render.yaml`: server and Claude Code in one free container (512 MB, 0.1 CPU). Test it in Docker with these limits.
-- [ ] `/connect` page with a QR code, and the app's `connect` screen.
-- [ ] `server/compose.domain.yaml` + `setup_pc.py`: own domain through a Cloudflare Tunnel.
-- [ ] App: `welcome` (onboarding) and `setup` (guides with GIFs, drawn by `docs/setup/gifs/`).
-- [ ] Guides in `docs/setup/`, new APK, slides for all of this.
+- [x] `render/` + `render.yaml`: server and Claude Code in one free container (512 MB, 0.1 CPU). Tested in Docker with these limits: a chat needs at most 306 MB. Not yet tried at Render.
+- [x] `/connect` page with a QR code, and the app's `connect` screen.
+- [x] `server/compose.domain.yaml` + `setup_pc.py`: own domain through a Cloudflare Tunnel. Not yet tried with a real domain.
+- [x] App: `welcome` (onboarding) and `setup` (guides with GIFs, drawn by `docs/setup/gifs/`).
+- [x] Guides in `docs/setup/` (made by `make-docs.py` from `app/src/guides.json`).
+- [ ] New APK 2.2.0 in `downloads/`, tried in the emulator.
+- [ ] Slides for all of this in the live deck.
 
 ## Next step
 

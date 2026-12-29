@@ -17,14 +17,27 @@ The evals ask the real Claude 63 things and check the plan afterwards. They use 
     EVAL_DATABASE_URL=postgresql://localhost/daygoof_eval python -m evals.run
     EVAL_DATABASE_URL=postgresql://localhost/daygoof_eval python -m evals.search   # needs no Claude
 
+## Run it online, on Render
+
+Free, and always on. The guide with moving pictures: [docs/setup/online.md](../docs/setup/online.md). In short: get a key with `claude setup-token`, make a free database at Neon, then open [the deploy link](https://render.com/deploy?repo=https://github.com/Space-Fighter/What-to-do-now/tree/main-qs4tsk) and paste both. Open the server's address to connect the phone.
+
+- `render.yaml` describes the setup, `render/start.py` starts the server and the runner in one container.
+- A push that changes the server starts a new build.
+- To change a key, change `DEVICE_KEY` or `AGENT_KEY` in Render. The old one stops working at the next start.
+- It ran in Docker with Render's limits (512 MB, a tenth of a processor), but not yet at Render itself. Render neither offers nor forbids the ping that keeps it awake. `STAY_AWAKE=no` turns it off.
+
 ## Run it on my own PC
+
+The guide with moving pictures: [docs/setup/pc.md](../docs/setup/pc.md).
 
 Free, and nothing is open to the internet. The app reaches the server only while the PC is on and awake. Alarms ring anyway, because the phone has its own copy of the plan.
 
 1. Install [Docker Desktop](https://www.docker.com/products/docker-desktop/) and open it.
 2. Install [Tailscale](https://tailscale.com/download) on the PC **and** on the phone, and sign in with the same account on both. It connects only my own devices, and gives the PC an `https` address. Android refuses anything else.
 3. In this folder: `python setup_pc.py "Sam" Asia/Kolkata`. It asks for the key that `claude setup-token` prints, and then does the rest.
-4. In the app: Settings, Server. Enter the address and the device key that it shows.
+4. Scan the code that it shows with the phone.
+
+With my own domain instead of Tailscale: `python setup_pc.py "Sam" Asia/Kolkata daygoof.com`. It asks for the key of a Cloudflare Tunnel. Guide: [docs/setup/domain.md](../docs/setup/domain.md).
 
 After changing the code, run it again. My plan is in the Docker volume `db_data`: `docker compose down` keeps it, **`docker compose down -v` deletes it**. To close the address: `tailscale serve reset`.
 

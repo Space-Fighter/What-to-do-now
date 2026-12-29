@@ -22,7 +22,9 @@
 | The glass | [excalidraw](glass.excalidraw) | [png](glass.png) |
 | Step by step: I change my plan | [excalidraw](sequence-plan-update.excalidraw) | [png](sequence-plan-update.png) |
 | Step by step: the alarm rings | [excalidraw](sequence-alarm-fires.excalidraw) | [png](sequence-alarm-fires.png) |
-| Hosting | [excalidraw](hosting.excalidraw) | [png](hosting.png) |
+| Hosting on Oracle | [excalidraw](hosting.excalidraw) | [png](hosting.png) |
+| Three places for the server | [excalidraw](hosting-ways.excalidraw) | [png](hosting-ways.png) |
+| Connecting the phone | [excalidraw](connect-phone.excalidraw) | [png](connect-phone.png) |
 | Data model: the plan | [excalidraw](data-model.excalidraw) | [png](data-model.png) |
 | Data model: memory and chat | [excalidraw](data-model-memory.excalidraw) | [png](data-model-memory.png) |
 | Why these columns | [excalidraw](data-model-why.excalidraw) | [png](data-model-why.png) |

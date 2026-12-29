@@ -148,6 +148,50 @@
   "src": "src/memory.py"
  },
  {
+  "name": "GET /connect",
+  "door": "phone",
+  "does": "Shows a small web page that connects the phone. The code that I scan leads here.",
+  "caller": "The browser: on my PC, to show the code, and on my phone, after I scanned it.",
+  "tables": "None. The page holds no secret, so everybody may open it.",
+  "path": [
+   "connect_page() in src/main.py sends the file src/connect.html.",
+   "The page looks behind the # of its own address.",
+   "With a key there, it shows the button “Open DayGoof”.",
+   "Without one, it asks for the device key and fetches the QR code."
+  ],
+  "send": "GET /connect\n(the part behind the # stays in the browser)",
+  "back": "200  the page\nContent-Security-Policy: default-src 'none'; ...",
+  "says": "The headers are the protection. **no-store**: no copy stays behind. **no-referrer**: no other page learns the address. **Content-Security-Policy**: the page may load nothing from other places.",
+  "tag": "S25",
+  "take": [
+   "    return FileResponse(CONNECT_PAGE",
+   "\"Content-Security-Policy\""
+  ],
+  "src": "src/main.py"
+ },
+ {
+  "name": "GET /v1/connect-code",
+  "door": "phone",
+  "does": "Draws the QR code that connects the phone, as a picture.",
+  "caller": "The page /connect on my PC, after I pasted the device key there.",
+  "tables": "It reads api_tokens to check the key. It changes nothing.",
+  "path": [
+   "connect_code() in src/main.py receives the request.",
+   "require_token() checks the device key.",
+   "connect_link() in src/auth.py builds the link.",
+   "The library segno turns the link into a QR code."
+  ],
+  "send": "GET /v1/connect-code\nAuthorization: Bearer <device key>",
+  "back": "200  a picture (SVG)\n401  wrong key",
+  "says": "The picture contains the key. So only somebody who already has the key gets the picture.",
+  "tag": "S25",
+  "take": [
+   "    await require_token(authorization, \"device\")\n    key =",
+   "    segno.make("
+  ],
+  "src": "src/main.py"
+ },
+ {
   "name": "get_schedule",
   "door": "claude",
   "does": "Reads one day and everything that matters for planning it.",

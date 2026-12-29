@@ -221,7 +221,7 @@ def board_tags(name):
 
 
 # picture name -> (board, first y, height or None for the rest), in board units
-CROPS = {**{n: (n, 112, None) for n in ("system-overview", "mcp-server", "phone-app", "async-js", "alarm-on-time", "alarm-android", "alarm-iphone", "hosting", "okay-daygoof", "timer", "glass")},
+CROPS = {**{n: (n, 112, None) for n in ("system-overview", "mcp-server", "phone-app", "async-js", "alarm-on-time", "alarm-android", "alarm-iphone", "hosting", "hosting-ways", "connect-phone", "okay-daygoof", "timer", "glass")},
          "sequence-plan-update": ("sequence-plan-update", 112, None), "sequence-alarm-fires": ("sequence-alarm-fires", 112, None),
          **{n: (n, 112, None) for n in ("assistant", "sequence-chat", "memory")},
          "db-map": ("data-model", 140, 690), "why-4": ("data-model-why", 1560, 475), "why-1": ("data-model-why", 135, 475), "why-2": ("data-model-why", 610, 475), "why-3": ("data-model-why", 1085, 475)}

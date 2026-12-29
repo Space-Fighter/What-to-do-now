@@ -30,7 +30,7 @@ Rules that shape everything:
 | Search | ONNX Runtime, all-MiniLM-L6-v2 | Turns texts into 384 numbers, on our own machine |
 | App | TypeScript, React Native, Expo | One app for iPhone and Android: screens, its own copy of the plan, sync |
 | Ringing | Kotlin on Android, Swift on iPhone | Rings while the app is closed |
-| Hosting | Oracle's free machine, Docker, Caddy | Keeps the server running, with HTTPS |
+| Hosting | Docker, on Render, on my PC or on Oracle's free machine | Keeps the server running, with HTTPS |
 
 ## 3. The server
 
@@ -142,7 +142,24 @@ Limits that no app can remove: a phone that is turned off doesn't ring, and "For
 
 ## 8. Hosting
 
-![Hosting](hosting.png)
+![Three places for the server](hosting-ways.png)
+
+| Place | What is special | Guide |
+|---|---|---|
+| Render, free | Always online, for trying it every day. Server and runner share one container, but run as two users with separate secrets. It has 512 MB; a chat needs 306 MB. Render stops a free server after 15 minutes without a visitor, so `render/start.py` visits its own `/health` every 10 minutes. That page doesn't wake the database | [online.md](../setup/online.md) |
+| My PC | Free and private, while the PC is on. Tailscale lets only my own devices in | [pc.md](../setup/pc.md) |
+| My PC with my own domain | A Cloudflare Tunnel calls out from the PC, so the router needs no open port | [domain.md](../setup/domain.md) |
+| Oracle | A machine of my own, later | [server/README.md](../../server/README.md) |
+
+### Connecting the phone
+
+![Connecting the phone](connect-phone.png)
+
+The server shows a QR code with its address and the device key. The key stands behind a `#`, which browsers never send, so it is in no log. The app always asks before it connects, because any web page could contain such a link.
+
+### On the Oracle machine
+
+![Hosting on Oracle](hosting.png)
 
 Caddy is the only part that can be reached from outside. It handles HTTPS and passes requests to the server. The runner is a third container without an open port. The database is at Neon, because Oracle may stop a free machine that does almost nothing. The steps are in [server/README.md](../../server/README.md).
 
@@ -161,10 +178,10 @@ Caddy is the only part that can be reached from outside. It handles HTTPS and pa
 
 | Part | Status |
 |---|---|
-| Server and runner | 48 and 3 tests pass, with a real Postgres and a real MCP client. They run on GitHub after each change |
+| Server and runner | 51 and 3 tests pass, with a real Postgres and a real MCP client. They run on GitHub after each change |
 | Assistant | 63 of 63 evals give the right plan with the real Claude (an earlier run: 62). Half of the quick answers take under 2.2 seconds, 95 of 100 under 4.8 seconds, on a cloud computer |
 | Search | The right piece is among the first five for 95 of 100 questions |
-| App logic, sync and chat | 18 tests pass, types are correct |
+| App logic, sync and chat | 19 tests pass, types are correct |
 | "Okay DayGoof" | Tested with 60 computer voices: it heard 110 of 120 calls in a quiet room and 68 of 120 with noise. Similar sentences woke it 8 times in 180 tries, 7 of them "Okay, they goofed it up". In the emulator the listener starts and runs, but the emulator is too slow to follow speech. Not tried with real voices or on a real phone |
 | New screens | Looked at in an Android 14 emulator, dark and light: sample day, alarm, sounds, Talk with the keyboard, Settings |
 | Android ringing (Kotlin) | The app builds. In an Android 14 emulator it rang on time with the screen off, with the app closed, without internet, with two alarms close together and after a restart, and stopped on Done. A press made without a server arrived later. The voice and the lock screen need a real phone |

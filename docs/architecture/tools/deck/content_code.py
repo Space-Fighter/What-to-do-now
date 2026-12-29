@@ -506,3 +506,43 @@ C("A21", AP + "src/app/(tabs)/index.tsx", "The large timer", ("index.tsx", "Hero
    ("return null", "Nothing left today: draw no timer."),
    ("{countdown", "Until the end of this task, or until the start of the next one."),
    ("left, until", "Says which of the two it is.")])
+
+C("S25", SV + "src/main.py", "The code that connects a phone", ("the page /connect", "main.py", "connect_link() in auth.py"),
+  [('@app.get("/v1/connect-code")', "return Response(picture")],
+  [('@app.get("/v1/connect-code")', "Only the page /connect asks for this address."),
+   ("require_token", "No device key, no picture."),
+   ("key = ", "The key without the word Bearer."),
+   ("picture = ", "A file that exists only in memory."),
+   ("segno.make", "The library segno draws the QR code. connect_link() builds the text in it: the address, then #, then the key."),
+   ("return Response", "Sends the picture. `no-store` means: don't keep a copy.")])
+
+C("S26", "render/start.py", "Two programs in one container", ("Render", "start.py", "the server and the runner"),
+  [("def main():", "last_ping = time.monotonic()\n    while"), ("    while all(", "sys.exit(max(codes")],
+  [("prepare()", "First the tables and my keys. Until then, nobody gets in."),
+   ("**as_server(*uvicorn", "Starts the server as user 1001, open to the outside."),
+   ('"--host", "127.0.0.1"', "Starts the runner as user 1000. 127.0.0.1 means: only this container can reach it."),
+   ("signal.signal", "When Render wants to stop the container, both programs may finish properly."),
+   ("while all(", "Looks once a second: do both still run?"),
+   ("ping()", "Every 10 minutes one visit, so the server stays awake."),
+   ("sys.exit(", "One stopped, so everything stops. Render sees that and starts it again.")])
+
+C("A22", AP + "src/sync.ts", "Connecting to a new server", ("connect.tsx", "connectTo()", "/ready, then sync()"),
+  [("export async function connectTo", "^}")],
+  [("const url = ", "Refuses anything that isn't a safe address."),
+   ("const { url: oldUrl", "Remembers the old server, in case the new one doesn't work."),
+   ("const until", "A sleeping server gets 90 seconds."),
+   ("/ready", "Are the server and its database awake? Try again every 3 seconds."),
+   ("if (running)", "Waits for a sync with the old server, so that the two plans can't mix."),
+   ("etag: ''", "An empty ETag means: I have no plan from you yet, send everything."),
+   ("await sync()", "The real test: does the key work, and does the plan arrive?"),
+   ("url: oldUrl", "If not, everything is as before.")])
+
+C("A23", AP + "src/Problems.tsx", "What the phone still has to allow", ("welcome.tsx, index.tsx", "useProblems()", "alarms.ts, Android"),
+  [("export function useProblems", "^}")],
+  [("const [list", "null means “not checked yet”. An empty list means “everything is fine”."),
+   ("const check", "Asks our Kotlin code what is missing."),
+   ("AppState.addEventListener", "I leave the app to change a setting. When I come back, check again, so the page moves on by itself."),
+   ("return () => state.remove()", "Stops listening when the screen closes."),
+   ("PermissionsAndroid.request", "Shows Android's own question. Since Android 13, notifications need it."),
+   ("Linking.openSettings", "After two times No, Android doesn't ask again. Then only the settings page helps."),
+   ("await fix(problem)", "Opens the right settings page for the other three.")])

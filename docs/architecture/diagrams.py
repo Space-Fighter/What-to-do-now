@@ -341,6 +341,65 @@ with frame:
 S.save(OUT)
 
 
+# ------------------------------------------------------------------ 20
+S, frame, OUT = board("hosting-ways", "Three places for the server", 1640, 960,
+                      "The same code in three packings. Render gets both programs in one container. In each one, the runner has no open door to the internet.")
+with frame:
+    for x, title in ((30, "Render"), (570, "My own PC"), (1110, "Oracle: later")):
+        S.box(f"ph{x}", x + 125, 170, 250, 75, "My phone", "blue", size=B)
+        S.zone(f"z{x}", x, 400, 500, 420, title, "gray")
+    S.zone("one", 55, 455, 450, 345, "512 MB", "cyan")
+    S.box("rs", 80, 520, 400, 105, "Server (user 1001)", "cyan", size=B)
+    S.box("rr", 80, 670, 400, 105, "Runner (user 1000)", "yellow", size=B)
+    S.box("tu", 595, 455, 450, 80, "Tailscale, or a tunnel for my domain", "green", size=F)
+    S.box("ps", 595, 580, 210, 95, "Server", "cyan", size=B)
+    S.box("pr", 835, 580, 210, 95, "Runner", "yellow", size=B)
+    S.cylinder("pd", 595, 710, 450, 95, "Postgres on the PC", "orange", size=B)
+    S.box("ca", 1135, 455, 450, 80, "Caddy", "green", size=B)
+    S.box("os", 1135, 630, 210, 110, "Server", "cyan", size=B)
+    S.box("or", 1375, 630, 210, 110, "Runner", "yellow", size=B)
+    S.arrow("ph30", "rs", "")
+    S.arrow("ph570", "tu", "")
+    S.arrow("ph1110", "ca", "")
+    S.arrow("rs", "rr", "", both=True)
+    S.arrow("tu", "ps", "")
+    S.arrow("ps", "pr", "", both=True)
+    S.arrow("ps", "pd", "", both=True)
+    S.arrow("ca", "os", "")
+    S.arrow("os", "or", "", both=True)
+    S.text(30, 262, "name.onrender.com", F, color=MUTED)
+    S.text(570, 262, "my-pc.ts.net\nor daygoof.com", F, color=MUTED)
+    S.text(1110, 262, "your-name\n.duckdns.org", F, color=MUTED)
+    S.text(30, 850, "Render and Oracle keep my plan in the database at Neon. On the PC, it has a container of its own.\n"
+           "The runner alone talks to the Claude models. It knows no database address, and the server doesn't know my Claude key.", F, color=MUTED)
+    S.tags("rs", "S26")
+S.save(OUT)
+
+
+# ------------------------------------------------------------------ 21
+S, frame, OUT = board("connect-phone", "Connecting the phone", 1640, 960,
+                      "I paste the key once on my PC. After that, the camera carries it to the phone.")
+with frame:
+    S.zone("z1", 30, 180, 1580, 270, "On my PC, in the browser", "cyan")
+    S.box("page", 60, 225, 330, 180, "The page /connect\nasks for the\ndevice key", "cyan", size=B)
+    S.box("srv", 640, 225, 330, 180, "My server\nchecks the key and\ndraws the code", "cyan", size=B)
+    S.box("qr", 1220, 225, 360, 180, "QR code\naddress # key", "yellow", size=28)
+    S.arrow("page", "srv", "key", size=F)
+    S.arrow("srv", "qr", "picture", size=F)
+    S.zone("z2", 30, 560, 1580, 270, "On my phone", "blue")
+    S.box("cam", 1220, 605, 360, 180, "The camera opens\nthe page. The key\nstays behind the #", "gray", size=B)
+    S.box("ask", 640, 605, 330, 180, "DayGoof asks:\nconnect to this\nserver?", "pink", size=B)
+    S.box("ok", 60, 605, 330, 180, "Saved, encrypted.\nThe first sync\nbrings the plan", "green", size=B)
+    S.arrow("qr", "cam", "scan", size=F)
+    S.arrow("cam", "ask", "daygoof://", size=F)
+    S.arrow("ask", "ok", "yes", size=F)
+    S.text(30, 860, "The page itself holds no secret, so everybody may open it. Only somebody with the key gets the code.", F, color=MUTED)
+    S.tags("srv", "S25")
+    S.tags("ask", "A22")
+    S.tags("ok", "A22")
+S.save(OUT)
+
+
 # ------------------------------------------------------------------ 11
 # The words for every table live in tools/db-tables.json, which the deck reads too.
 TABLES = json.loads((Path(__file__).parent / "tools" / "db-tables.json").read_text(encoding="utf-8"))

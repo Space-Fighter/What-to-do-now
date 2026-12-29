@@ -7,6 +7,9 @@ One app for iPhone and Android: React Native, Expo and TypeScript. The ringing i
 | Folder or file | What it is |
 |---|---|
 | `src/app/` | The screens: Today, Talk, History, Settings, the ringing alarm, and the lock screen assistant |
+| `src/app/welcome.tsx` | The first minutes: sound, permissions, a test ring, the server |
+| `src/app/setup.tsx`, `guides.json` | The guides with moving pictures. `python ../docs/setup/make-docs.py` makes the same guides as pages, `node ../docs/setup/gifs/make.js` draws the pictures |
+| `src/app/connect.tsx` | Opens from the server's QR code |
 | `src/Glass.tsx` | The liquid glass and its rainbow edges (chroma) |
 | `src/assistant.ts`, `ears.ts`, `voice.ts` | The conversation, my speech to text, and the spoken answers |
 | `frontend-controls.json` | All numbers and colours of the look. More `chroma` gives stronger rainbow edges |
@@ -27,8 +30,7 @@ The Android app has been built on Linux (last section), but Expo's cloud build h
 2. Android: `npx eas-cli build --profile phone --platform android`
 3. iPhone: `npx eas-cli build --profile phone --platform ios`. This needs an Apple developer account ($99 a year), but no Mac.
 4. Open the link that Expo shows on your phone, and install the app.
-5. In the app's **Settings**, enter the server address and the **device key**.
-6. On **Today**, fix every red card.
+5. Open the app. The welcome leads through everything.
 
 ## Test the ring on a real phone
 

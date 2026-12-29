@@ -267,3 +267,40 @@ params("p-shader", "The function: Skia.RuntimeEffect.Make()", "**The library:** 
 file_slide("f-glass")
 code_slide("A20")
 file_slide("f-parts")
+
+slide("onboarding", "Idea: the first minutes decide", cards([
+    ("Onboarding", "The first minutes with an app. Many people delete an app on the first day, because it asks for much before it gives anything.", "gray"),
+    ("Show the use early", "Duolingo starts with a small lesson, and asks for an account later. DayGoof lets me hear a real ring, and has a sample day, before I need a server.", "green"),
+    ("One thing per screen", "One question, one picture, one big button. A bar at the top shows how much is left.", "yellow"),
+    ("Ask when it makes sense", "Android advises to ask for a permission at the moment it is needed, and to say why. So the reason comes first, then the phone’s own question.", "blue"),
+    ("Never a dead end", "Every step has “Not now” or “Later”. What I left out waits on Today as a red card.", "coral"),
+    ("Don’t explain everything", "Studies show that people skip long tutorials. So the welcome is short, and help appears where I need it.", "teal")]),
+    "A good welcome is a part of the design, not decoration.", "Sources: Android’s guide to permissions, and the Nielsen Norman Group on onboarding.")
+slide("welcome-screens", "The welcome of DayGoof", photo("welcome-screens", 96, 140, 1728, 800, "Six pages of the welcome: hello, sound, permission, test ring, server, ready"),
+      "Hello, sound, permission, test ring, server, ready.", "The real app code, drawn in a browser.")
+file_slide("f-welcome")
+code_slide("A23")
+file_slide("f-guides")
+params("p-gif", "The tool: ffmpeg, which makes the GIFs", "**What it is:** a program that turns pictures into films and back. make.js takes 10 pictures a second in a browser, and ffmpeg joins them into one GIF.",
+       "ffmpeg -framerate 10 -i %04d.png\n  -vf \"split[a][b];[a]palettegen=max_colors=128[p];[b][p]paletteuse=dither=none\"\n  -loop 2 neon.gif",
+       [["-framerate 10", "How many pictures one second has. More looks smoother but makes the file bigger.", "A number. Films use 24."],
+        ["-i %04d.png", "The pictures: 0000.png, 0001.png, and so on.", "A pattern. %04d means four digits."],
+        ["palettegen", "A GIF can show only 256 colours. This finds the best ones for our pictures.", "max_colors: we use 128, for smaller files."],
+        ["paletteuse", "Draws the film with these colours.", "dither=none: no dots between colours. Our flat drawings stay clean and small."],
+        ["-loop 2", "Plays it two more times and then stops, so nothing moves while I read.", "0 would mean: forever."]],
+       "**All 16 GIFs together are less than 1 MB.** They are drawings, not screenshots, so they show only what matters.")
+slide("deep-link", "Idea: a link that opens an app", dia({
+    "q": (0, 40, 400, 120, "**The QR code**\nholds a web address", "yellow"), "w": (660, 40, 400, 120, "**The page /connect**\nin the phone’s browser", "teal"), "a": (1328, 40, 400, 120, "**DayGoof**\nasks: connect?", "blue")},
+    [("q", "r", "w", "l", "camera"), ("w", "r", "a", "l", "button")],
+    [(0, 230, 820, "**The problem:** a key has 43 random letters. Nobody wants to type that on a phone."),
+     (908, 230, 820, "**A deep link** is a link that opens an app instead of a page. Ours starts with **daygoof://**. The app tells the phone that these links belong to it."),
+     (0, 420, 820, "**Why the page in between?** A camera opens web addresses, but not every camera opens daygoof:// links. The page also helps if the app isn’t installed yet."),
+     (908, 420, 820, "**The key stands behind a #.** Browsers never send that part to a server. So the key isn’t in any log on the way."),
+     (0, 610, 820, "**On Android the link names our app exactly.** Otherwise another app could say “daygoof:// belongs to me” and catch the key."),
+     (908, 610, 820, "**The app asks before it connects.** Any web page could contain such a link. Without the question, a bad page could swap my server for its own."),
+     (0, 800, 1728, "**The general rule:** a link is a message from a stranger. An app may read it, but a person decides.")]),
+    "Payment and sign-in links work the same way.")
+slide("d-connect", "Connecting the phone on one page", picture("connect-phone", 96, 130, 1728, 880, "From the key on my PC over the QR code to the connected phone"),
+      "The key goes from screen to camera, and never through a log.", "Click a tag to see the code.")
+file_slide("f-connect")
+code_slide("A22")

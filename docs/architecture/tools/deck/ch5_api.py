@@ -18,11 +18,13 @@ slide("api-map", "All endpoints for the phone, and the runner’s own", '<div cl
     ["GET /v1/chat", "[[e-get-chat|Gives]] the newest messages", "None"],
     ["GET /v1/memory", "[[e-get-memory|Shows]] what DayGoof remembers about me", "None"],
     ["DELETE /v1/memory/{id}", "[[e-delete-memory|Forgets]] one of these things", "facts, commitments or documents"],
+    ["GET /v1/connect-code", "[[e-get-connect-code|Draws]] the QR code that connects the phone", "None"],
+    ["GET /connect", "[[e-get-connect|Shows]] the page with this code. It needs no key", "None"],
     ["POST /run", "[[e-post-run|Runs]] the agent loop. It belongs to the runner, and only our server can reach it", "None"],
     ["GET /health", "Says that the program runs. It needs no key", "None"],
     ["GET /ready", "Says that the program also reaches the database. It needs no key", "None"]], 1728) + "</div>",
     "The app uses all of them: the first three to keep the plan up to date, the chat ones on Talk, and the memory ones in Settings.",
-    "The app uses the first seven. The runner’s own is only for our server.")
+    "The app uses the first seven. My browser uses the two with “connect”.")
 slide("tool-map", "All 17 tools behind /mcp", '<div class="cols">' + table([("Tool", 400, "teal")] + W[1:], [
     ["get_schedule", "[[e-get_schedule|Reads]] one day with everything that matters", "None"],
     ["set_schedule", "[[e-set_schedule|Saves]] a whole day", "schedules, blocks, plan_changes"],
