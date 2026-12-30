@@ -18,7 +18,8 @@ export const Native = requireOptionalNativeModule<{
   stopFetch(): void;
   remove(): Promise<void>;
   warm(): Promise<void>;
-  listen(): Promise<void>;
+  listen(names: string): Promise<void>;
+  smaller(): Promise<boolean>;
   stopListening(): Promise<void>;
   speak(id: string, text: string, voice: number, speed: number): void;
   hush(): void;
@@ -71,7 +72,10 @@ async function check() {
   set({ step: 'check', part: 1 });
   try {
     await Native!.warm();
-    await saveSettings({ fast: judge(await Native!.check()) });
+    const fast = judge(await Native!.check());
+    // Too slow, or it misunderstood: try the small ears before the phone's own ones.
+    if (!fast.hear && await Native!.smaller()) return load();
+    await saveSettings({ fast });
     set({ step: 'ready', part: 1 });
   } catch {
     set({ step: 'failed', part: 1, why: 'The voice doesn’t run on this phone.' });
@@ -88,11 +92,15 @@ Native?.addListener('fetched', e => {
   else set({ step: e.step as Download['step'], part: e.bytes / Native.size() });
 });
 
+function load() {
+  set({ step: 'download', part: 0 });
+  Native!.fetch();
+}
+
 export function getVoice() {
   if (!Native || ['download', 'unpack', 'check'].includes(now.step)) return;
-  if (Native.ready()) return void check();
-  set({ step: 'download', part: 0 });
-  Native.fetch();
+  if (Native.ready()) check();
+  else load();
 }
 
 export async function removeVoice() {

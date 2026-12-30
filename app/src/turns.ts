@@ -39,3 +39,10 @@ export const spokenForm = (text: string) => text
 export const unloop = (text: string) =>
   text.replace(/(?<!\S)(\S.{1,60}?)(?:[\s,.]+\1(?!\w)){2,}(.*)$/i, (all, once: string, rest: string) =>
     once.toLowerCase().startsWith(rest.trim().toLowerCase()) ? once : all);
+
+/** The words in my tasks, so it writes "LeetCode" and not "leaked code". Its alphabet is English. */
+export function names(blocks: { title: string }[]) {
+  const words = blocks.flatMap(b => b.title.match(/[A-Za-z][A-Za-z']{2,}/g) ?? []).filter(w => !/^(and|the|for|with|from|my)$/i.test(w));
+  // "Gym" stands in the plan, but in a sentence it is "gym".
+  return [...new Set(words.flatMap(w => /^[A-Z][a-z]+$/.test(w) ? [w, w.toLowerCase()] : [w]))].slice(0, 80).join('/');
+}

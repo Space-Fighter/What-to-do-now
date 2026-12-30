@@ -4,7 +4,7 @@ import { accent, font, onAccent, useLook } from './look';
 import { Card, quiet, words } from './parts';
 import { saveSettings, useSettings } from './settings';
 
-const SIZE = Native ? Math.round(Native.size() / 1_000_000) : 0;
+export const sizeOfVoice = () => Native ? Math.round(Native.size() / 1_000_000) : 0;
 const STEPS = { none: '', download: 'Loading the voice', unpack: 'Unpacking it', check: 'Testing it on this phone', ready: '', failed: '' };
 
 /** How far the download is. */
@@ -14,7 +14,7 @@ export function VoiceProgress() {
   if (!STEPS[step]) return null;
   return (
     <View accessibilityLiveRegion="polite" style={{ marginTop: 6 }}>
-      <Text style={quiet(colors)}>{STEPS[step]}{step === 'download' ? `, ${Math.round(part * 100)} of 100` : '…'}</Text>
+      <Text style={quiet(colors)}>{STEPS[step]}{step === 'check' ? '…' : `, ${Math.round(part * 100)} of 100`}</Text>
       <View style={{ height: 8, borderRadius: 4, marginTop: 6, backgroundColor: colors.line, overflow: 'hidden' }}>
         <View style={{ width: `${Math.round(part * 100)}%`, height: 8, backgroundColor: accent }} />
       </View>
@@ -33,7 +33,7 @@ export function VoiceOffer() {
   return (
     <Card style={{ marginHorizontal: 16 }}>
       <Text style={[words(colors), { fontFamily: font.strong }]}>Talk to me like to a person</Text>
-      <Text style={quiet(colors)}>{step === 'failed' ? why : `A natural voice and better ears. One download of ${SIZE} MB, best over Wi-Fi. Free, and your voice stays on this phone.`}</Text>
+      <Text style={quiet(colors)}>{step === 'failed' ? why : `A natural voice and better ears. One download of ${sizeOfVoice()} MB, best over Wi-Fi. Free, and your voice stays on this phone.`}</Text>
       <VoiceProgress />
       {!busy && (
         <View style={{ flexDirection: 'row', gap: 10, marginTop: 12 }}>

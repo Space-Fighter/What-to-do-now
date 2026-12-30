@@ -1,7 +1,8 @@
 import { ExpoSpeechRecognitionModule as Phone } from 'expo-speech-recognition';
-import { blocksOf } from './database';
+import { blocksOf, upcoming } from './database';
 import { hearsWell, mayListen, Native } from './engine';
 import { today } from './time';
+import { names } from './turns';
 
 export type EarEvent = 'began' | 'words' | 'heard' | 'nothing' | 'closed' | 'problem';
 type Tell = (event: EarEvent, text: string) => void;
@@ -27,7 +28,7 @@ export async function openEars(tell: Tell, askMe: boolean): Promise<{ ears: Ears
 
 async function ownEars(tell: Tell): Promise<Ears> {
   const line = Native!.addListener('ears', e => tell(e.event as EarEvent, e.text));
-  await Native!.listen();
+  await Native!.listen(names(await upcoming().catch(() => [])));
   return { handsFree: true, start: () => {}, stop: () => { line.remove(); Native!.stopListening().catch(() => {}); } };
 }
 

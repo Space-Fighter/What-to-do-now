@@ -55,12 +55,14 @@ class DayGoofVoiceModule : Module() {
         }
       }
     }
+    /** False means: these already are the small ears. */
+    AsyncFunction("smaller") { -> engine.release(); models.smaller() }
     Function("stopFetch") { models.stop() }
     AsyncFunction("remove") { -> ears.stop(); mouth.hush(); engine.release(); models.remove() }
 
     AsyncFunction("warm") { -> if (models.ready()) { engine.warm(); rest() } }
     /** The microphone opens at once. The models load while I begin to speak. */
-    AsyncFunction("listen") { -> ears.start(); thread { runCatching { engine.warm() } }; Unit }
+    AsyncFunction("listen") { names: String -> engine.names = names; ears.start(); thread { runCatching { engine.warm() } }; Unit }
     AsyncFunction("stopListening") { -> ears.stop(); rest() }
 
     Function("speak") { id: String, text: String, voice: Int, speed: Float ->

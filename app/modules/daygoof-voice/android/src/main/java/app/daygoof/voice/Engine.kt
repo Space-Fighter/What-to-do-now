@@ -10,6 +10,7 @@ import com.k2fsa.sherpa.onnx.OfflineTts
 import com.k2fsa.sherpa.onnx.OfflineTtsConfig
 import com.k2fsa.sherpa.onnx.OfflineTtsModelConfig
 import com.k2fsa.sherpa.onnx.OfflineTtsSupertonicModelConfig
+import com.k2fsa.sherpa.onnx.OfflineTransducerModelConfig
 import java.io.File
 import kotlin.math.abs
 
@@ -20,6 +21,8 @@ class Engine(private val models: Models) {
   private val threads = (Runtime.getRuntime().availableProcessors() / 2).coerceIn(2, 4)
   private var ears: OfflineRecognizer? = null
   private var mouth: OfflineTts? = null
+  private var large = false
+  @Volatile var names = ""  // words that I probably say, such as my tasks: "LeetCode/gym/DBMS"
   private val hearing = Any()
   private val speaking = Any()
 
@@ -29,18 +32,28 @@ class Engine(private val models: Models) {
     synchronized(speaking) { mouth() }
   }
 
-  /** Gives about 400 MB of memory back. */
+  /** Gives 400 to 900 MB of memory back. */
   fun release() {
     synchronized(hearing) { ears?.release(); ears = null }
     synchronized(speaking) { mouth?.release(); mouth = null }
   }
 
-  private fun ears() = ears ?: models.folder(HEARING).let { at ->
-    OfflineRecognizer(null, OfflineRecognizerConfig(
+  private fun ears() = ears ?: models.hearing.let { model ->
+    fun file(name: String) = File(models.folder(model), name).path
+    large = model == LARGE
+    OfflineRecognizer(null, if (large) OfflineRecognizerConfig(
+      // The search follows several guesses at once. That makes it possible to prefer the names.
+      decodingMethod = "modified_beam_search", hotwordsScore = 2f,
+      modelConfig = OfflineModelConfig(
+        transducer = OfflineTransducerModelConfig(
+          encoder = file("encoder.int8.onnx"), decoder = file("decoder.int8.onnx"), joiner = file("joiner.int8.onnx")),
+        modelType = "nemo_transducer", modelingUnit = "bpe", bpeVocab = file("bpe.vocab"),
+        tokens = file("tokens.txt"), numThreads = threads)
+    ) else OfflineRecognizerConfig(
       modelConfig = OfflineModelConfig(
         moonshine = OfflineMoonshineModelConfig(
-          encoder = File(at, "encoder_model.ort").path, mergedDecoder = File(at, "decoder_model_merged.ort").path),
-        tokens = File(at, "tokens.txt").path, numThreads = threads)))
+          encoder = file("encoder_model.ort"), mergedDecoder = file("decoder_model_merged.ort")),
+        tokens = file("tokens.txt"), numThreads = threads)))
   }.also { ears = it }
 
   private fun mouth() = mouth ?: models.folder(SPEAKING).let { at ->
@@ -55,7 +68,7 @@ class Engine(private val models: Models) {
 
   fun hear(sound: FloatArray): String = synchronized(hearing) {
     val model = ears()
-    val stream = model.createStream()
+    val stream = if (large && names.isNotEmpty()) model.createStream(names) else model.createStream()
     try {
       stream.acceptWaveform(sound, HEAR_RATE)
       model.decode(stream)

@@ -7,7 +7,7 @@ vi.mock('../src/voice', () => ({}));
 vi.mock('react', () => ({}));
 
 const { Conversation } = await import('../src/conversation');
-const { isEcho, isFiller, isGoodbye, spokenForm, unfinished, unloop } = await import('../src/turns');
+const { isEcho, isFiller, isGoodbye, names, spokenForm, unfinished, unloop } = await import('../src/turns');
 
 let sent: string[]; let turns: { open: () => boolean; onSpoken: () => void }[]; let answers: (() => void)[];
 let ended: string[]; let seen: string[]; let speaking: boolean; let lately: string;
@@ -141,4 +141,10 @@ test('a model that got stuck says each thing once', () => {
   expect(unloop('Move gym to 7 and drop drop drop drop drop')).toBe('Move gym to 7 and drop');
   for (const mine of ['No, no, no, don’t do that', 'Move gym to seven and gym clothes to eight', 'Very, very good', ''])
     expect(unloop(mine)).toBe(mine);
+});
+
+test('the ears are told the names in my plan', () => {
+  expect(names([{ title: 'LeetCode' }, { title: 'Gym and DBMS revision' }, { title: 'Gym' }, { title: 'जिम 🏋️ C++ 7' }]))
+    .toBe('LeetCode/Gym/gym/DBMS/revision');
+  expect(names([])).toBe('');
 });

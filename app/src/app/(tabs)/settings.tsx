@@ -16,7 +16,7 @@ import { SERVER } from '../../shared';
 import { connectTo } from '../../sync';
 import { getVoice, isNatural, NATURAL, Native, removeVoice, useDownload } from '../../engine';
 import { hush, say, useVoices } from '../../voice';
-import { VoiceProgress } from '../../VoiceOffer';
+import { sizeOfVoice, VoiceProgress } from '../../VoiceOffer';
 import { applyWake, canWake } from '../../wake';
 
 /** The alarms carry the sound and the voice with them, so they are set again after a change. */
@@ -143,7 +143,7 @@ export default function SettingsScreen() {
           </View> : download.step === 'ready' && settings.fast ? (
             <Text style={quiet(colors)}>This phone is too slow for them, so its own voice speaks.{settings.fast.hear ? ' The better ears work.' : ''}</Text>
           ) : <>
-            <Text style={quiet(colors)}>{download.why || 'One download of 240 MB, best over Wi-Fi. They also bring better ears for talking.'}</Text>
+            <Text style={quiet(colors)}>{download.why || `One download of ${sizeOfVoice()} MB, best over Wi-Fi. They also bring better ears for talking.`}</Text>
             <VoiceProgress />
             {['none', 'failed', 'ready'].includes(download.step) && <BigButton text={download.step === 'failed' ? 'Try again' : 'Get the natural voices'} onPress={getVoice} />}
           </>}
