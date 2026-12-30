@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import { ActivityIndicator } from 'react-native';
 import { accent } from '../look';
 import { Card } from '../parts';
-import { saveSettings } from '../settings';
+import { loadSettings, saveSettings } from '../settings';
 import { finish } from '../signin';
 import { Step } from '../Steps';
 
@@ -23,7 +23,12 @@ export default function SignedInScreen() {
     if (!code) return setProblem(error ?? 'The sign-in broke off. Please try again.');
     if (started.current === code) return;
     started.current = code;
-    finish(code).then(() => to(5), e => setProblem(e instanceof Error ? e.message : 'That didn’t work.'));
+    (async () => {
+      const { key, verifier } = await loadSettings();
+      if (key && !verifier) return router.replace('/');  // an old link, opened again: I am signed in already
+      await finish(code);
+      await to(5);
+    })().catch(e => setProblem(e instanceof Error ? e.message : 'That didn’t work.'));
   }, [code, error]);
 
   if (problem) return <Step step={0} of={1} title="That didn’t work" note={problem} main={{ text: 'Try again', onPress: () => to(4) }} />;

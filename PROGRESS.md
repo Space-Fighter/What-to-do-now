@@ -81,6 +81,18 @@ Three things: Render's free plan as an always-on test server, the owner's own do
 - [x] New APK 2.2.0 in `downloads/`. Tried in the emulator: the welcome, the ring from a locked screen, and the link that connects. Not yet tried on a real phone.
 - [x] Slides for all of this in the live deck: 299 slides, 21 drawings (version 1798568797-bb07).
 
+## Customers (30 Dec)
+
+DayGoof is for many customers. That is settled.
+
+- [x] Server: sign-in with Google, Apple and email codes (`signin.py`, `accounts.py`), the paid API with our own agent loop (`claude.py`), limits per customer and per month (`usage.py`), delete account. 83 tests.
+- [x] App 2.3.0: sign-in page, account card, sign out, delete account. 29 tests. `"server"` in `app/frontend-controls.json` is empty until the owner has a server; until then the app says "Accounts open soon".
+- [x] Drawings: customers, sequence-sign-in, cost-guard, data-model-customers.
+- [x] Live deck: 352 slides, new chapter 8 "Customers" (version 1798601270-38b4).
+- [x] Steps for the owner: [docs/setup/customers.md](docs/setup/customers.md).
+- [ ] Never tried with the real Google, Apple, Resend or Claude API: that needs the owner's accounts.
+- [ ] Before a store: a privacy page, a web page for deleting an account, https app links instead of `daygoof://`.
+
 ## Next step
 
 With the owner:

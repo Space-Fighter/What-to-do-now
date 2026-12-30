@@ -26,7 +26,8 @@
         "microphonePermission": "DayGoof listens when you press the microphone.",
         "speechRecognitionPermission": "DayGoof turns what you say into text."
       }],
-      "./plugins/alarm-screen", "./plugins/smaller-app", "./plugins/steady-app"
+      "./plugins/alarm-screen", "./plugins/smaller-app", "./plugins/steady-app",
+      "./plugins/late-link"
     ]
   }
 }
