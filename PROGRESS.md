@@ -136,6 +136,8 @@ After Skip, DayGoof acts like a secretary with a boss: it argues once with a tru
 
 - [x] Free version: a model on the customer's phone (`src/brain.ts` with llama.rn, server `phone.py` and `small.py`). The server sends what to read and a grammar down the open chat line. The model writes only commands, and the server carries them out with all the usual rules. Tasks are named, not numbered: with numbers the small models took the wrong ones.
 - [x] Paid version: Gemini (`gemini.py`, `users.plus`, migration 0010, one new column), switched on by hand with `python -m src.plus`. Never tried with a real key. Prices are from other price lists, because Google's page was out of reach.
+- [x] The phone's model is Gemma 4 E2B in 4 bit (2.6 GB, phones with 8 GB of memory). `mend.py` checks its commands against my words. 91 of 99 sentences right, 11 of 16 on sentences it never saw (server/evals/RESULTS.md). Smaller models changed the plan wrongly.
+- [ ] Try it on a real phone: speed, memory, battery.
 - [ ] Payments in the app.
 
 ## Next step

@@ -15,6 +15,25 @@ With question cards and the preview of a new day (30 Dec), the same models: **82
 
 More effort is not better here, only slower. One run for each setting, on a cloud computer, not on Oracle. The answers differ a little from run to run, so 63 of 63 doesn't mean that it is never wrong. An earlier run of the used setting had 62 right.
 
+### The free model on the phone (`python -m evals.small`, 30 Dec)
+
+The same sentences, with a small open model instead of Claude. It writes commands that fit a grammar, and `small.py` carries them out.
+
+| Model | Download | Rules | Right |
+|---|---|---|---|
+| Qwen 3.5 0.8B | 0.5 GB | descriptions | 26 of 83 |
+| Qwen 3.5 2B | 1.3 GB | descriptions | 40 of 83 |
+| Gemma 4 E2B, 2-bit | 2.2 GB | descriptions | useless: nearly always "30 minutes later" |
+| Gemma 4 E2B, 4-bit | 2.6 GB | examples | 52 of 83 |
+| the same, with checks in `mend.py` | | | 68 of 83, and 11 of 16 new sentences |
+| **the same, with more checks** | | | **77 of 83, and 14 of 16** |
+
+- **11 of 16 is the honest number.** I wrote those sentences after the rules and ran them once. Then I saw the mistakes, and some of the last checks help exactly there. The held-out sentences of the 83 were seen too.
+- One of the 91 was only right by luck: asked "am I free at 4:30?", it said "from 14:30 to 16:00".
+- What small models can't do is ordinary code now: sums, times that I never said, a command that is written twice, timetables.
+- Claude got 82 of the 83.
+- Half of the answers came in under 7 seconds on a cloud computer. Nobody has measured a phone yet.
+
 ### What the evals changed
 
 - An appointment on one date is a **pinned task**. Before, it was sometimes saved as a fixed time, which doesn't ring.
