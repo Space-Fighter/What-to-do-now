@@ -8,6 +8,7 @@ import { accent, controls, font, PHOTOS, sceneName, useLook } from '../../look';
 import { ownPhotoUri, pickPhoto } from '../../ownPhoto';
 import { AccountCard } from '../../AccountCard';
 import { MemoryCard } from '../../MemoryCard';
+import { YourClaude } from '../../YourClaude';
 import { BigButton, Caption, Choices, Field, Fold, PlayRow, quiet, toast, Toggle, words } from '../../parts';
 import { Screen } from '../../Screen';
 import { Quiet } from '../../Steps';
@@ -120,6 +121,7 @@ export default function SettingsScreen() {
   return (
     <Screen title="Settings" note="Tap a card to open it">
       <AccountCard />
+      <YourClaude />
 
       <Fold title="Alarm sound" icon="bell" note={SOUNDS.find(s => s.id === settings.sound)?.name ?? ''} open>
         {Platform.OS === 'ios' && (

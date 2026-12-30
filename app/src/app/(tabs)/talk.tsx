@@ -14,8 +14,11 @@ import { useConversation, type Phase } from '../../conversation';
 import { warmUp } from '../../engine';
 import { hush } from '../../voice';
 import { VoiceOffer } from '../../VoiceOffer';
+import { AskYourClaude, useAccount } from '../../YourClaude';
 
 const IDEAS = ['I’m late, move everything by 30 minutes', 'What’s next?', 'Plan my evening', 'I can’t focus after lunch'];
+
+const QUICK = ['What’s next?', 'I’m 30 minutes late', 'Done', 'Undo'];  // these need no AI
 
 const PHASES: Record<Phase, string> = {
   off: '', resting: '', listening: 'Listening. Just talk', thinking: 'One moment', speaking: 'Speaking. You can interrupt me',
@@ -63,6 +66,8 @@ export default function TalkScreen() {
     ended: (why, words) => { if (why === 'problem') toast(words); },
   });
   const talking = talk.phase !== 'off';
+  const [me] = useAccount();
+  const ownClaude = me?.thinks === false;
 
   const last = lines.at(-1);
   const busy = last?.state === 'writing';
@@ -95,6 +100,7 @@ export default function TalkScreen() {
   const quick = last?.questions?.length || last?.plan?.length ? []  // the cards have their own buttons
     : last?.choices?.length ? last.choices
     : last?.needsYes ? ['Yes', 'No']
+    : ownClaude ? QUICK
     : last?.changed ? ['Undo', ...IDEAS.slice(1)] : IDEAS;
 
   return (
@@ -104,11 +110,11 @@ export default function TalkScreen() {
 
         <ScrollView ref={list} style={{ flex: 1 }} contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: 8, flexGrow: 1, justifyContent: 'flex-end' }}
           onContentSizeChange={() => list.current?.scrollToEnd({ animated: true })} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
-          {lines.length === 0 && <Bubble line={{ id: '', role: 'assistant', text: 'Hello! Tell me about your day, and I plan it. If something changes, just say so.' }} />}
+          {lines.length === 0 && <Bubble line={{ id: '', role: 'assistant', text: ownClaude ? 'Hello! Your own Claude plans your day. I ring, and I do the quick things.' : 'Hello! Tell me about your day, and I plan it. If something changes, just say so.' }} />}
           {lines.map(l => <Bubble key={l.id} line={l} last={l === last} send={send} />)}
         </ScrollView>
 
-        <VoiceOffer />
+        {ownClaude && !talking && !keyboard ? <AskYourClaude me={me} onConnect={() => router.push('/settings')} /> : <VoiceOffer />}
         {!busy && !text && quick.length > 0 && (
           <ScrollView horizontal showsHorizontalScrollIndicator={false} keyboardShouldPersistTaps="handled"
             style={{ flexGrow: 0, marginBottom: 10 }} contentContainerStyle={{ gap: 8, paddingHorizontal: 16 }}>

@@ -38,7 +38,15 @@ export async function post(url: string, path: string, body: object) {
   return answer;
 }
 
-export type Account = { id: string; name: string; email: string | null; timezone: string; used_today: number | null };
+export type Account = {
+  id: string; name: string; email: string | null; timezone: string; used_today: number | null;
+  thinks?: boolean;                             // false: the chat here has no AI, so my own Claude plans
+  claude?: { last_used: string | null } | null; // null: my Claude isn't connected
+};
+export type ClaudeKey = { address: string; key: string };
+
+export const newClaudeKey = async (): Promise<ClaudeKey> => (await ask('/v1/claude-key', { method: 'POST' })).json();
+export const removeClaudeKey = async () => { await ask('/v1/claude-key', { method: 'DELETE' }); return null; };
 
 /** Whose key is it? Also with a key that isn't saved yet. */
 export async function fetchAccount(url: string, key: string): Promise<Account> {

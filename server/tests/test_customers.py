@@ -20,7 +20,7 @@ from conftest import URL
 from cryptography.hazmat.primitives import serialization
 from cryptography.hazmat.primitives.asymmetric import ec, rsa
 from test_chat import say
-from test_server import DAY, LEET, blocks, new_user, phone
+from test_server import DAY, LEET, blocks, new_user, phone, rpc, tool
 
 from src import claude, gateway, signin, usage
 from src.auth import scramble
@@ -410,12 +410,36 @@ def test_a_month_has_a_limit_for_all_together(world, api, monkeypatch):
 
 
 def test_my_own_subscription_never_works_for_customers(ready, outside, monkeypatch):
-    """Anthropic's rules: customers need a paid key. Without one, nobody signs in, and nobody's message reaches the runner."""
+    """Anthropic's rules: my subscription is for me alone. Without a paid key, customers sign in and bring their own Claude."""
     customer = sign_in(ready, outside, sub="late", email="late@gmail.com")
     monkeypatch.delenv("ANTHROPIC_API_KEY")
     monkeypatch.setattr(gateway, "ask_runner", lambda job: pytest.fail("the runner was asked"))
-    assert not any(ready.get("/v1/auth/ways").json().values())
-    assert say(ready, customer, "hi there")[-1]["text"].startswith("I can't think at the moment.")
+    assert all(ready.get("/v1/auth/ways").json().values())
+    assert say(ready, customer, "hi there")[-1]["text"].startswith("Ask your own Claude")
+    assert account(ready, customer)["thinks"] is False and account(ready, new_user())["thinks"] is True
+    assert say(ready, customer, "what's next?")[-1]["text"] == "Nothing more is planned for today."  # needs no AI
+
+
+def test_a_customer_connects_their_own_claude(ready, outside, monkeypatch):
+    monkeypatch.delenv("ANTHROPIC_API_KEY")
+    sam, ana = (sign_in(ready, outside, sub=s, email=f"{s}@gmail.com") for s in ("own1", "own2"))
+    opens = lambda key: rpc(ready, key, "tools/list").status_code == 200
+    new_key = lambda: ready.post("/v1/claude-key", headers=phone(sam["device"])).json()
+    assert account(ready, sam)["claude"] is None
+    made = new_key()
+    assert made["address"].endswith("/mcp") and account(ready, sam)["claude"] == {"last_used": None}
+
+    assert "added" in tool(ready, made["key"], "add_tasks", date=DAY, tasks=[LEET])
+    day = lambda who: ready.get("/v1/sync", params={"from": DAY}, headers=phone(who["device"])).json()["days"]
+    assert [b["title"] for b in day(sam)[0]["blocks"]] == ["LeetCode"] and not day(ana)
+    assert account(ready, sam)["claude"]["last_used"]
+    assert ready.get("/v1/account", headers=phone(made["key"])).status_code == 401  # it opens only /mcp
+
+    again = new_key()
+    assert not opens(made["key"]) and opens(again["key"])  # the old one stopped at once
+    assert ready.delete("/v1/claude-key", headers=phone(sam["device"])).json() == {"disconnected": True}
+    assert not opens(again["key"]) and account(ready, sam)["claude"] is None
+    assert ready.post("/v1/claude-key").status_code == 401
 
 
 def test_prices_match_the_models():

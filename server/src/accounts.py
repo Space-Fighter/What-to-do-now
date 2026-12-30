@@ -1,11 +1,12 @@
 """The doors for customers: signing in, signing out, and leaving for good."""
 import json
+import secrets
 from typing import Annotated, Literal
 from urllib.parse import parse_qs, quote
 from uuid import UUID
 
 from fastapi import APIRouter, Header, HTTPException, Query, Request
-from fastapi.responses import RedirectResponse
+from fastapi.responses import JSONResponse, RedirectResponse
 from sqlalchemy import delete, func, select, update
 
 from src import signin, usage
@@ -112,9 +113,46 @@ async def account(authorization: Annotated[str | None, Header()] = None):
         me = await session.get_one(User, user_id)
         today = (await local_now(session, user_id)).date()
         spent = await session.scalar(select(Usage.micros).where(Usage.user_id == user_id, Usage.day == today)) or 0
+        thinks = usage.paid() or not await usage.is_customer(session, user_id)
+        claude = await session.scalar(select(ApiToken).where(*claude_keys(user_id)).order_by(ApiToken.expires_at.desc()).limit(1))
     most = usage.limit("DAILY_DOLLARS_EACH", "0.15")
     return {"id": me.id, "name": me.name, "email": me.email, "timezone": me.timezone,
+            "thinks": thinks,  # does the chat inside the app reach an AI?
+            "claude": {"last_used": claude.last_used_at} if claude else None,
             "used_today": min(100, round(100 * spent / most)) if usage.paid() and most else None}
+
+
+def claude_keys(user_id: UUID):
+    """The keys that open /mcp for this customer and still work."""
+    return (ApiToken.user_id == user_id, ApiToken.kind == "agent",
+            ApiToken.revoked_at.is_(None), ApiToken.expires_at > func.now())
+
+
+async def end_claude_keys(session, user_id: UUID):
+    await session.execute(update(ApiToken).where(*claude_keys(user_id)).values(revoked_at=func.now()))
+
+
+@router.post("/v1/claude-key")
+async def claude_key(request: Request, authorization: Annotated[str | None, Header()] = None):
+    """The customer's own Claude, or another AI that speaks MCP, uses this key for their plan.
+    It is shown once, because only its fingerprint is kept. The one before it stops."""
+    user_id = await require_token(authorization, "device")
+    key = secrets.token_urlsafe(32)
+    async with Session.begin() as session:
+        await session.execute(select(User.id).where(User.id == user_id).with_for_update())  # two taps, one key
+        await end_claude_keys(session, user_id)
+        session.add(ApiToken(token_hash=scramble(key), user_id=user_id, kind="agent"))
+    forget_keys(user_id)
+    return JSONResponse({"address": f"{str(request.base_url).rstrip('/')}/mcp", "key": key}, headers={"Cache-Control": "no-store"})
+
+
+@router.delete("/v1/claude-key")
+async def disconnect_claude(authorization: Annotated[str | None, Header()] = None):
+    user_id = await require_token(authorization, "device")
+    async with Session.begin() as session:
+        await end_claude_keys(session, user_id)
+    forget_keys(user_id)
+    return {"disconnected": True}
 
 
 @router.delete("/v1/account")

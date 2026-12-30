@@ -46,12 +46,18 @@ def cost(model: str, used) -> int:
                      + (used.cache_read_input_tokens or 0) * price.cached + used.output_tokens * price.out)
 
 
+async def is_customer(session: AsyncSession, user_id) -> bool:
+    """Everybody who signed in. I alone came in with a key that a script made."""
+    customer = or_(User.email.is_not(None), exists().where(Identity.user_id == User.id))
+    return bool(await session.scalar(select(User.id).where(User.id == user_id, customer)))
+
+
 async def room(session: AsyncSession, user_id) -> int:
     """How much this customer may still spend today. I alone, on my own subscription, have no limit here."""
     if not paid():
-        customer = or_(User.email.is_not(None), exists().where(Identity.user_id == User.id))
-        if await session.scalar(select(User.id).where(User.id == user_id, customer)):
-            raise Spent("I can't think at the moment. ")
+        if await is_customer(session, user_id):  # my subscription is for me alone, so customers bring their own
+            raise Spent("Ask your own Claude for that: open the Claude app and tell it there. "
+                        "If it isn't connected yet, open Settings, Your Claude. ")
         return 0
     today = (await planner.local_now(session, user_id)).date()
     everybody = await session.scalar(

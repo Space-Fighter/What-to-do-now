@@ -25,7 +25,6 @@ from src.db import Session
 from src.limits import Limit
 from src.logs import log
 from src.models import ApiToken, EmailCode, Identity, SignIn, User
-from src.usage import paid
 
 APP = "daygoof://signed-in"
 MAIL_SERVICE = "https://api.resend.com/emails"
@@ -71,9 +70,8 @@ codes_per_address = Limit(per_minute=5 / 60, burst=5)  # five emails, then one e
 
 
 def ways() -> dict[str, bool]:
-    """Which ways this server is set up for. The app shows only these buttons.
-    Without a paid key there are none: my own subscription must not work for customers."""
-    return {way: paid() and all(os.environ.get(name) for name in names) for way, names in NEEDS.items()}
+    """Which ways this server is set up for. The app shows only these buttons."""
+    return {way: all(os.environ.get(name) for name in names) for way, names in NEEDS.items()}
 
 
 def need(way: str):
