@@ -14,10 +14,10 @@ vi.mock('../src/engine', () => ({ Native: {
 } }));
 const { canThink, choose, getBrain, removeBrain, think } = await import('../src/brain');
 
-test('each phone gets a model that fits into its memory', () => {
+test('only a phone with enough memory gets the model', () => {
   expect(choose(11_500_000_000)?.name).toContain('gemma');
-  expect(choose(5_600_000_000)?.name).toContain('qwen');
-  expect(choose(2_800_000_000)).toBe(null);
+  expect(choose(7_600_000_000)?.name).toContain('gemma');
+  expect(choose(5_600_000_000)).toBe(null);
 });
 
 test('it is loaded, tested once, and then thinks', async () => {

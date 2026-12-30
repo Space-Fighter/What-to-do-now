@@ -6,18 +6,14 @@ import { fetchAccount, type Thought } from './api';
 import { Native } from './engine';
 import { loadSettings, saveSettings } from './settings';
 
-// Both are open and free, also in a paid app (Apache 2.0). Pinned to one version each, and checked after the download.
-const HOME = 'https://huggingface.co/unsloth';
-const LARGE = {
-  name: 'gemma-4-e2b.gguf', bytes: 2_186_186_784, sha256: '0a5bbc20f91f92da96ab4870fa71b356c45b8500a7b8b9c3e0eb48359b72da28',
-  address: `${HOME}/gemma-4-E2B-it-qat-mobile-GGUF/resolve/46af839dc23aceb4b965ab640dae7fc1bea39bba/gemma-4-E2B-it-qat-UD-Q2_K_XL.gguf`,
-};
-const SMALL = {
-  name: 'qwen-3.5-0.8b.gguf', bytes: 532_517_120, sha256: 'bd258782e35f7f458f8aced1adc053e6e92e89bc735ba3be89d38a06121dc517',
-  address: `${HOME}/Qwen3.5-0.8B-GGUF/resolve/6ab461498e2023f6e3c1baea90a8f0fe38ab64d0/Qwen3.5-0.8B-Q4_K_M.gguf`,
+// Open and free, also in a paid app (Apache 2.0). Pinned to one version, and checked after the download.
+// Smaller models were tried and changed my plan wrongly, so a phone with less memory gets none (server/evals/RESULTS.md).
+const GEMMA = {
+  name: 'gemma-4-e2b-q4.gguf', bytes: 2_620_370_976, sha256: 'e531007218dfab990486a5de7676a6932d6ea8dea233d1f698d7c21cf8a16889',
+  address: 'https://huggingface.co/unsloth/gemma-4-E2B-it-qat-GGUF/resolve/66a399f68ddd113b06dff02fca9523e55465d11d/gemma-4-E2B-it-qat-UD-Q4_K_XL.gguf',
 };
 /** A phone sold with 8 GB reports a little less. */
-export const choose = (memory: number) => (memory > 6_800_000_000 ? LARGE : memory > 3_400_000_000 ? SMALL : null);
+export const choose = (memory: number) => (memory > 6_800_000_000 ? GEMMA : null);
 const MODEL = Native?.memory ? choose(Native.memory()) : null;
 export const sizeOfBrain = MODEL ? (MODEL.bytes / 1e9).toFixed(1) : '';
 export const canHaveBrain = !!MODEL;

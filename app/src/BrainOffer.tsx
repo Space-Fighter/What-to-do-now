@@ -36,9 +36,9 @@ export function BrainCard() {
   return (
     <Fold title="Brain" icon="gear" note={note}>
       {me.plus && <Text style={words(colors, 14)}>You have the paid version: Google’s Gemini thinks for you. If its daily limit is reached, the free brain on this phone goes on.</Text>}
-      {!canHaveBrain ? <Text style={quiet(colors)}>The free brain needs an Android phone with at least 4 GB of memory. Short commands such as “I’m 30 minutes late” still work.</Text>
+      {!canHaveBrain ? <Text style={quiet(colors)}>The free brain needs an Android phone with at least 8 GB of memory. Short commands such as “I’m 30 minutes late” still work.</Text>
         : here ? <>
-          <Text style={quiet(colors)}>An AI on this phone understands what you write and say. It is free and has no limits.{brain === 'slow' ? ' This phone is a bit slow, so an answer can take half a minute.' : ''} Gemma by Google or Qwen by Alibaba (Apache 2.0).</Text>
+          <Text style={quiet(colors)}>An AI on this phone understands what you write and say. It is free and has no limits.{brain === 'slow' ? ' This phone is a bit slow, so an answer can take half a minute.' : ''} It is Gemma by Google (Apache 2.0).</Text>
           <Quiet text="Remove it from this phone" onPress={removeBrain} />
         </> : <View>
           <Text style={quiet(colors)}>{step === 'failed' ? why : `One download of ${sizeOfBrain} GB, best over Wi-Fi. Then I understand whole sentences, free and without limits.`}</Text>

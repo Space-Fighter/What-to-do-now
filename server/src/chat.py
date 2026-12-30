@@ -189,7 +189,8 @@ async def build_prompt(session: AsyncSession, turn: Turn, text: str, route: str)
 
 
 # ------------------------------------------------------------ one message, from start to end
-YES = re.compile(r"(yes|yeah|yep|yup|sure|ok|okay|do it|go ahead|yes do it|yes i'm sure|i'm sure|confirm(ed)?)")
+YES = re.compile(r"(yes|yeah|yep|yup|sure|ok|okay|do it|go ahead|yes do it|yes i'm sure|i'm sure|confirm(ed)?|(yes )?that's (right|correct)|(that )?looks good|correct)")
+NO = re.compile(r"(no|nope|never ?mind|forget it|(no |actually )?(leave|keep) (it|them)( as it is)?|don't( do it)?)")
 STILL = "Alarms still ring, and short commands like “skip” or “move everything by 30 minutes” still work."
 SORRY = {
     gateway.LimitReached: f"I have no room left for thinking right now. {STILL}",
@@ -251,6 +252,9 @@ async def ask_claude(turn: Turn, text: str, say, trace: Trace, since) -> str:
             select(Message).where(Message.user_id == turn.user_id, Message.role == "assistant")
             .order_by(Message.at.desc()).limit(1))
         turn.said_yes = bool(before and before.needs_yes and YES.fullmatch(plain(text)))
+        if before and (before.needs_yes or before.questions) and NO.fullmatch(plain(text)):
+            trace.route, trace.model = "shortcut", None
+            return "Okay, I left everything as it was."
         try:
             way, room = await usage.way(session, turn)
         except usage.Spent as e:

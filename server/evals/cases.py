@@ -241,4 +241,22 @@ CASES = [
     C("plan", ["plan the next three days, one hour each day at 10, revising units 2, 3 and 4 of my dbms syllabus in this order", "yes"], lambda a: all(
         a.days.get(d, {}).get(next((t for t in a.days.get(d, {}) if u in t), "")) == ("10:00", "11:00")
         for d, u in ((TOMORROW, "2"), (THURSDAY, "3"), (FRIDAY, "4"))), files={"DBMS syllabus": SYLLABUS}, held_out=True),
+
+    # ---------------------------------------------------- written after the rules for the phone's model (30 Dec 2026), and never tuned for
+    C("fresh", ["can you push my gym back to half past six"], lambda a: a.today.get("Gym") == ("18:30", "19:30") or asks(a), held_out=True),
+    C("fresh", ["delay the whole day by twenty minutes"], same(shifted(20)), held_out=True),
+    C("fresh", ["get rid of the dbms revision"], is_day(DBMS_revision=None), held_out=True),
+    C("fresh", ["the gym only needs 40 minutes today"], is_day(Gym=("17:00", "17:40")), held_out=True),
+    C("fresh", ["let me do dbms before the gym"], is_day(DBMS_revision=("17:00", "18:00"), Gym=("18:00", "19:00")), held_out=True),
+    C("fresh", ["lunch with Sam tomorrow at 1 for an hour"], both(unchanged, lambda a: list(a.days.get(TOMORROW, {}).values()) == [("13:00", "14:00")]), held_out=True),
+    C("fresh", ["put laundry at 8 tonight, half an hour"], added(("20:00", "20:30"), "laundry"), held_out=True),
+    C("fresh", ["I should also water the plants"], both(unchanged, lambda a: bool(a.questions)), held_out=True),
+    C("fresh", ["what time does striver end?"], both(unchanged, says("16:00|4 ?(pm|o'clock)|four")), held_out=True),
+    C("fresh", ["am I free at 4:30?"], both(unchanged, says("free|yes")), held_out=True),
+    C("fresh", ["how many tasks are left today?"], both(unchanged, says("5|five")), held_out=True),
+    C("fresh", ["I always need a coffee before I can study"], both(unchanged, fact("coffee")), held_out=True),
+    C("fresh", ["there's a networks lecture every monday from 9 to 11"], lambda a: [(f["weekday"], f["start"], f["end"]) for f in a.fixed] == [(1, "09:00", "11:00")], held_out=True),
+    C("fresh", ["I'm done with leetcode"], lambda a: a.status.get("LeetCode") == "done", held_out=True),
+    C("fresh", ["order a pizza"], lambda a: a.today == DAY, held_out=True),
+    C("fresh", ["remove leetcode", "no wait, I want it back"], unchanged, held_out=True),
 ]

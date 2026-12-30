@@ -8,6 +8,7 @@ from uuid import UUID
 from pydantic import BaseModel, Field
 
 from src import planner, tools
+from src.mend import UNCLEAR, mend
 from src.schemas import BlockChanges, BlockIn, CommitmentIn, PlanError
 from src.turn import Turn
 
@@ -36,6 +37,7 @@ Examples, with other tasks than mine:
 "take that back" -> {"do":[{"cmd":"undo"}]}
 "new: walk the dog at 6 pm for half an hour" -> {"do":[{"cmd":"add","title":"Walk the dog","day":"today","at":"18:00","minutes":30}]}
 "I have to call the bank" -> {"do":[{"cmd":"add","title":"Call the bank","day":"today","at":"","minutes":0}]}
+"I need to practise the piano" -> {"do":[{"cmd":"add","title":"Practise the piano","day":"today","at":"","minutes":0}]}
 "find a free place for 40 minutes of drawing" -> {"do":[{"cmd":"add","title":"Drawing","day":"today","at":"any","minutes":40}]}
 "the kitchen is under water, I need an hour for it now" -> {"do":[{"cmd":"add","title":"Kitchen","day":"today","at":"now","minutes":60}]}
 "remind me of the parcel at 11" -> {"do":[{"cmd":"add","title":"Parcel","day":"today","at":"11:00","minutes":15}]}
@@ -109,9 +111,12 @@ def grammar_of(name: str | None, fields: dict) -> str:
 
 def see(context: dict, text: str) -> str:
     """What the model reads: a few short lines, because a phone reads slowly."""
-    lines = [f"Now: {context['now']}", "My tasks today:"]
+    lines, before = [f"Now: {context['now']}", "My tasks today:"], ""
     for name, b in names(context["today"]["blocks"]).items():
-        lines.append(f"{b['start']}-{b['end']} {name}" + (f" ({b['status']})" if b.get("status") else ""))
+        lines.append(f"{b['start']}-{b['end']} {name}, {minute(b['end']) - minute(b['start'])} minutes" + (f" ({b['status']})" if b.get("status") else ""))
+        if before and minute(b["start"]) > minute(before):
+            lines.insert(-1, f"{before}-{b['start']} free, {minute(b['start']) - minute(before)} minutes")
+        before = max(before, b["end"])
     lines += [f"Fixed: {f['start']}-{f['end']} {f['title']}" for f in context["today"]["fixed_times"]]
     lines += [f"Removed: {d['start']}-{d['end']} {d['title']}" for d in context.get("dropped", [])]
     lines += [f"Fact: {f['fact'] if isinstance(f, dict) else f}" for f in context["facts"]]
@@ -278,6 +283,8 @@ class Hands:
 
     async def do_add(self, title, day, at, minutes):
         day, ask = which_day(day, self.day), []
+        if minutes <= 0:  # I took it out a moment ago, so I know how long it takes
+            minutes = next((minute(d["end"]) - minute(d["start"]) for d in self.context.get("dropped", []) if d["title"].lower() == title.lower()), 0)
         if minutes <= 0:
             ask.append({"question": f"How long will {title} take?"[:120], "choices": ["30 minutes", "1 hour", "2 hours"]})
         if not at:
@@ -359,8 +366,13 @@ class Wish(BaseModel):
 
 
 async def carry_out(turn: Turn, context: dict, text: str, answer: dict) -> str:
+    if UNCLEAR.fullmatch(text.strip()):
+        return "Which task do you mean, and what should I change?"
     try:
-        return await Hands(turn, context, text).run(answer.get("do", [])) or answer.get("say") or "Okay."
+        hands = Hands(turn, context, text)
+        seen = "\n".join([*context["conversation"][-4:], *(m["text"] for m in context["memories"][:2]), *context["recent_notes"]])
+        do = mend(answer.get("do", []), text, seen, [b["title"] for b in hands.open()])
+        return await hands.run(do) or answer.get("say") or "Okay."
     except (PlanError, ValueError, KeyError, IndexError, TypeError, AttributeError) as e:
         return str(e) if isinstance(e, PlanError) else "That didn't work. Can you say it in another way?"
 
