@@ -103,15 +103,14 @@ After Skip, DayGoof acts like a secretary with a boss: it argues once with a tru
 - [x] App 2.4.0: after an alarm's Skip the lock screen speaks and shows four buttons. 32 tests.
 - [x] Slides and drawing written (357 slides). [ ] Live deck not updated yet, APK 2.4.0 not built, emulator test of Skip not finished.
 
-## The owner's feedback on 2.3.0 (30 Dec), in this order
+## The owner's feedback on 2.3.0 (30 Dec), version 2.5.0
 
-1. [ ] Voice conversation must feel like ChatGPT's or Claude's voice mode. Now it uses the phone's own recognition and voice: hears badly, sounds robotic. All options are allowed. Measured here (2 threads of a cloud computer, made-up voices, so not real accents):
-   - listening: Moonshine base 135 MB, 3.4% wrong words, 4.1% with noise, 0.19 s. Parakeet 631 MB, 3.1%, 0.44 s. Nemotron 11.8%, Zipformer 21.6%.
-   - speaking: Supertonic 92 MB (version 3: 142 MB), 0.2 s for a short sentence. Pocket 0.9 s.
-   - paid: Gemini Live about $0.005 a minute in, $0.018 out. Deepgram Flux listening $0.0065 a minute (from search results, not from the official pages).
-2. [x] Today didn't show a new task until the app was opened again (`database.ts`, `sync.ts`). Fixed with tests, not in an APK yet.
-3. [ ] Like Claude Code for scheduling: question cards to tap, asks how long a task takes, shows the plan before big changes, visible steps, undo.
-4. [ ] Backgrounds: solid colours, more pictures, an own photo.
+1. [x] Voice conversation on Android: tap once and talk, interrupt at any time. Silero, Moonshine base and Supertonic 3 run on the phone, free and private, after one download of 240 MB (`modules/daygoof-voice`, `engine.ts`, `ears.ts`, `conversation.ts`). A slow phone, and iPhone for now, uses its own voice and ears. Licences: `docs/setup/voices.md`.
+   - If accents are a problem on a real phone: Deepgram Flux for listening ($0.0065 a minute, from search results). Most natural, but paid: Gemini Live.
+2. [x] Today shows a new task at once (`database.ts`, `sync.ts`).
+3. [x] Like Claude Code for scheduling: question cards (`ask_me`), preview of a new day (`planner.show_schedule`, migration 0008), visible steps, undo. Evals 82 of 83. 106 server tests, 48 app tests.
+4. [x] Backgrounds: 13 pictures, 12 solid colours, an own photo. The veil over a picture fits its brightness, so words stay readable.
+- [x] Slides (381) and the drawings `voice-talk` and `cards`, live deck updated.
 
 ## Next step
 
