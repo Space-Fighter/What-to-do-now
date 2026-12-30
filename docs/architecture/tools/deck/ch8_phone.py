@@ -147,24 +147,43 @@ slide("voice-path", "Idea: from my voice to an answer I can hear", dia({
      (908, 500, 820, "**So we never wait for the whole answer.** A short “Okay” comes first. The first sentence is spoken while the AI still writes the second."),
      (0, 700, 1728, "**Typing uses the same path**, only without the first and the last box. So there is one conversation, whether I type, tap the microphone, or say “Okay DayGoof”.")]),
     "The phone does the cheap work at both ends, and the AI does only what needs an AI.")
-slide("d-voice", "A conversation on one page", picture("voice-talk", 96, 130, 1728, 880, "Microphone, Silero, Moonshine and conversation.ts lead to Claude, and voice.ts, Supertonic and the loudspeaker lead back to me"),
+slide("d-voice", "A conversation on one page", picture("voice-talk", 96, 130, 1728, 880, "Microphone, Silero, Parakeet and conversation.ts lead to Claude, and voice.ts, Supertonic and the loudspeaker lead back to me"),
       "Everything except Claude runs on the phone.")
-slide("voice-models", "Three small AI models inside the phone", '<div class="cols">' + table([("Model", 330, "teal"), ("What it does", 560, ""), ("Size", 250, ""), ("Why this one", 588, "")], [
+slide("voice-models", "The AI models inside the phone", '<div class="cols">' + table([("Model", 330, "teal"), ("What it does", 560, ""), ("Size", 250, ""), ("Why this one", 588, "")], [
     ["Silero VAD", "Answers one question, 31 times a second: is somebody speaking now?", "0.6 MB, inside the app", "It is tiny, so it may run all the time. It is trained to tell a voice from a fan or a car."],
-    ["Moonshine (base)", "Turns the sound of my sentence into text.", "111 MB to download", "In our test it wrote 3 to 4 of 100 words wrong. Its work grows with the length of my sentence, so a short sentence is quick."],
+    ["Parakeet v2", "Turns the sound of my sentence into text.", "482 MB to download", "Best of six models with Indian accents. It can be told which names to expect. For phones with 6 GB of memory or more."],
+    ["Moonshine (base)", "The same, on smaller phones.", "111 MB to download", "Quick and good with American voices, but weaker with accents."],
     ["Supertonic 3", "Turns a sentence into a natural voice. We offer six of its voices.", "129 MB to download", "On our test computer it made 3 seconds of voice in about 0.7 seconds."]], 1728) + "</div>",
-    "All three run through the library sherpa-onnx, which also finds the words “Okay DayGoof”.", "The library: [[p-kws|sherpa-onnx]], which also hears “Okay DayGoof”.")
+    "They all run through the library sherpa-onnx, which also finds the words “Okay DayGoof”.", "The library: [[p-kws|sherpa-onnx]], which also hears “Okay DayGoof”.")
 slide("voice-choice", "Which other ways did we look at?", '<div class="cols">' + table([("Way", 500, "teal"), ("Good", 560, ""), ("Not so good", 668, "")], [
     ["What every phone has", "Free, and already there. Nothing to download.", "The voice sounds like a robot, and it can’t be interrupted. The recognition is weak with names."],
-    ["Our own models on the phone (used)", "Free without limit, private, natural, and it works without internet up to the AI.", "One download of 240 MB. An old phone may be too slow."],
+    ["Our own models on the phone (used)", "Free without limit, private, natural, and it works without internet up to the AI.", "One download of 611 MB, or 240 MB on a small phone. An old phone may be too slow."],
     ["A service that only listens, such as Deepgram", "Understands accents very well.", "Costs money for each minute, and hears my room."],
     ["A service that listens, thinks and speaks", "The most natural talk of all.", "The most expensive way. And it would replace Claude, who plans well with our tools."]], 1728) + "</div>",
     "If a phone is too slow for one of the models, the phone’s own voice or recognition does that part. On iPhone it always does, for now.", "Too slow for a model? Then the phone’s own voice or recognition does that part, as on iPhone for now.")
+slide("accents", "We tested six models with Indian accents", '<div class="cols">' + table([("Model", 620, "teal"), ("Size", 260, ""), ("Wrong words, of 100", 388, ""), ("Time for a sentence", 460, "")], [
+    ["Parakeet v2, told the names (used)", "482 MB", "10 to 11", "0.45 s"],
+    ["Parakeet v3", "488 MB", "14", "0.38 s"],
+    ["Parakeet v2", "482 MB", "15", "0.37 s"],
+    ["Parakeet unified", "501 MB", "16", "0.46 s"],
+    ["Moonshine base (for small phones)", "111 MB", "24", "about 0.2 s"],
+    ["Parakeet 110M", "104 MB", "24", "0.17 s"],
+    ["Whisper small", "636 MB", "not finished", "more than 1 s"]], 1728) + "</div>",
+    "12 sentences with 7 made-up voices, trained on recordings of people from India. Real voices still have to be tried.", "12 sentences, 7 computer voices with Indian accents, on our test computer. Real voices may give other numbers.")
+slide("ear-names", "Idea: tell the ears which names to expect", dia({
+    "s": (0, 60, 330, 120, "**The sound**\n“skip leet code”", "blue"), "a": (560, 0, 420, 80, "skip lead code: 40", "gray"), "b": (560, 100, 420, 80, "skip LeetCode: 35", "gray"), "c": (560, 200, 420, 80, "skip late code: 25", "gray"), "p": (1100, 90, 260, 100, "**My plan**\n+ 2 points", "yellow"), "o": (1448, 80, 280, 120, "**skip LeetCode**", "green")},
+    [("s", "r", "a", "l", ""), ("s", "r", "b", "l", ""), ("s", "r", "c", "l", ""), ("b", "r", "p", "l", ""), ("p", "r", "o", "l", "")],
+    [(0, 350, 820, "**The problem:** “LeetCode”, “DBMS” or “Striver” aren’t normal English words. A model writes the normal words that sound alike, such as “lead code”."),
+     (908, 350, 820, "**Several guesses at once.** Normally the model takes the best piece at each step. Now it follows the four best guesses in parallel. This is called beam search."),
+     (0, 580, 820, "**The names in my plan get extra points.** So “LeetCode” wins if it sounds almost as good. If it doesn’t sound like it, the points aren’t enough."),
+     (908, 580, 820, "**How strong?** We tried 1.5, 2, 2.5 and 3 points. All gave 10 to 11 wrong words of 100, instead of 15. We take 2, so that it doesn’t hear names that I never said."),
+     (0, 790, 1728, "**It costs nothing.** The names are already on the phone. The numbers in the drawing are only an example.")]),
+    "Giving a speech model such hints is called contextual biasing.")
 slide("turn-end", "Idea: how does it know that I have finished?", dia({
     "s": (0, 60, 640, 90, "**I speak:** “move gym to seven”", "blue"), "q": (660, 60, 340, 90, "silence", "gray"), "e": (1020, 60, 340, 90, "still silence", "gray"), "x": (1380, 60, 348, 90, "**It answers**", "green")},
     [], [(660, 165, 340, "0.32 s: it starts to understand"), (1020, 165, 340, "0.64 s: my turn is over"),
      (0, 280, 820, "**A person hears the end of a sentence.** A program only sees sound. So it counts the silence. If it waits too little, it interrupts me. If it waits too long, it feels slow."),
-     (908, 280, 820, "**It works ahead.** After 0.32 seconds of silence, Moonshine already turns the sound into text. If I stay silent, the text is ready at 0.64 seconds. If I go on, it is thrown away."),
+     (908, 280, 820, "**It works ahead.** After 0.32 seconds of silence, Parakeet already turns the sound into text. If I stay silent, the text is ready at 0.64 seconds. If I go on, it is thrown away."),
      (0, 510, 820, "**Half sentences:** I say “move it to…” and think. The text ends with “to”, so more must come. Then it waits up to 1.3 seconds longer and joins both parts."),
      (908, 510, 820, "**A cough or a click** is shorter than 0.2 seconds, so it doesn’t count as speaking. A lonely “um” isn’t sent to the AI either."),
      (0, 730, 1728, "**No AI decides this.** It is a small class that gets one number for each 32 milliseconds of sound. So we can read it, test it and change it.")]),
@@ -201,6 +220,15 @@ params("p-mic", "Android: AudioRecord, the microphone in a call", "**What it doe
         ["bufferSizeInBytes", "How much sound may wait until we read it. Too small, and sound gets lost.", "A number, at least what getMinBufferSize() says."],
         ["read(piece, from, count)", "Waits for new sound and puts it into the piece.", "Our list of 512 numbers, which is 32 milliseconds."]])
 code_slide("A27")
+params("p-recognizer", "The function: OfflineRecognizer(), which turns sound into text", "**The library:** sherpa-onnx. “Offline” means here: it gets a whole sentence at once, and not piece by piece.",
+       "OfflineRecognizer(null, OfflineRecognizerConfig(decodingMethod = \"modified_beam_search\",\n  hotwordsScore = 2f, modelConfig = OfflineModelConfig(transducer = ..., ...)))\nmodel.createStream(\"LeetCode/gym/DBMS\")",
+       [["transducer", "The three files of Parakeet. The encoder understands the sound, the decoder knows what is already written, and the joiner decides on the next piece of a word.", "Three paths."],
+        ["decodingMethod", "greedy_search takes the best piece at each step. modified_beam_search follows several guesses.", "A name."],
+        ["hotwordsScore", "How many extra points a name from my plan gets.", "A number. 2 for us."],
+        ["modelingUnit, bpeVocab", "The model writes pieces of words, not letters. With this list, our names are cut into the same pieces.", "“bpe” and a path."],
+        ["numThreads", "How many cores of the processor work on it.", "A number. Half of the cores, 2 to 4."],
+        ["createStream(names)", "Begins a new sentence, with the names to expect.", "A text with / between the names."]])
+code_slide("A31")
 params("p-tts", "The function: generateWithConfig(), which makes the voice", "**The library:** sherpa-onnx, with the model Supertonic 3. It gets a sentence and gives back sound as a long list of numbers.",
        "mouth().generateWithConfig(text, GenerationConfig(\n  sid = voice, speed = 1.05f * speed, numSteps = 5, extra = mapOf(\"lang\" to \"en\")))",
        [["text", "One sentence. voice.ts has already turned 14:30 into 2:30 PM, because nobody says “fourteen colon thirty”.", "A text."],
@@ -212,12 +240,12 @@ params("p-tts", "The function: generateWithConfig(), which makes the voice", "**
 code_slide("A28")
 file_slide("f-engine")
 slide("voice-download", "Idea: a large download that can break off", cards([
-    ("Not inside the app", "Both models are 240 MB. Inside the app, everybody would have to download them again with every update. So the app is small, and the voice comes once.", "teal"),
+    ("Not inside the app", "Both models are 611 MB. Inside the app, everybody would have to download them again with every update. So the app is small, and the voice comes once.", "teal"),
     ("I decide", "The app asks before it downloads, and says how large it is. In Settings I can remove the voice again. Until then, the phone’s own voice speaks.", "blue"),
     ("Go on, don’t start again", "If the internet breaks off, the part that is there stays. The next request asks only for the rest: “Range: bytes=50000000-”.", "green"),
     ("Is it really the right file?", "We know the fingerprint (SHA-256) of the right file. If one single letter differs, the fingerprint is another one, and the file is thrown away.", "orange"),
     ("Never half finished", "The files are unpacked into a folder with another name. Only at the very end it gets its real name. So a half folder is never used.", "yellow"),
-    ("Measure, don’t guess", "At the end the phone speaks one sentence, listens to it and measures the time. Then it knows if it is fast enough.", "coral")]),
+    ("Measure, don’t guess", "At the end the phone speaks one sentence, listens to it and measures the time. Too slow? Then it loads the smaller model.", "coral")]),
     "The same ideas work for every large file that an app has to fetch.")
 
 slide("read-pieces", "Idea: the pieces are cut in the wrong places", dia({

@@ -812,7 +812,7 @@ with frame:
     S.zone("in", 30, 190, 1160, 230, "Listening: the microphone stays open", "blue")
     S.box("mic", 55, 250, 230, 140, "Microphone\nin call mode", "blue", size=B)
     S.box("vad", 345, 250, 240, 140, "Silero, Turn.kt\nwho speaks,\nand until when?", "blue", size=B)
-    S.box("moon", 645, 250, 220, 140, "Moonshine\nsound to text", "blue", size=B)
+    S.box("moon", 645, 250, 220, 140, "Parakeet\nsound to text", "blue", size=B)
     S.box("conv", 925, 250, 240, 140, "conversation.ts\nfinished? echo?\nonly \"um\"?", "blue", size=B)
     S.box("ai", 1340, 440, 270, 170, "My server\nand Claude", "yellow", size=B)
     S.zone("out", 30, 630, 1160, 230, "Speaking", "green")

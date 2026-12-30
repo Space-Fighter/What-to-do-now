@@ -196,7 +196,7 @@ Caddy is the only part that can be reached from outside. It handles HTTPS and pa
 | Server and runner | 106 and 3 tests pass, with a real Postgres and a real MCP client. They run on GitHub after each change |
 | Assistant | 82 of 83 evals give the right plan with the real Claude (the run before: 79). Half of the quick answers take under 2.7 seconds, 95 of 100 under 4.9 seconds, on a cloud computer |
 | Search | The right piece is among the first five for 95 of 100 questions |
-| App logic, sync, chat and conversation | 49 tests pass, types are correct |
+| App logic, sync, chat and conversation | 50 tests pass, types are correct |
 | "Okay DayGoof" | Tested with 60 computer voices: it heard 110 of 120 calls in a quiet room and 68 of 120 with noise. Similar sentences woke it 8 times in 180 tries, 7 of them "Okay, they goofed it up". In the emulator the listener starts and runs, but the emulator is too slow to follow speech. Not tried with real voices or on a real phone |
 | New screens | Looked at in an Android 14 emulator, dark and light: sample day, alarm, sounds, Talk with the keyboard, Settings |
 | Android ringing (Kotlin) | The app builds. In an Android 14 emulator it rang on time with the screen off, with the app closed, without internet, with two alarms close together and after a restart, and stopped on Done. A press made without a server arrived later. The voice and the lock screen need a real phone |
@@ -207,7 +207,7 @@ Caddy is the only part that can be reached from outside. It handles HTTPS and pa
 
 ![A conversation](voice-talk.png)
 
-Listening and speaking run on the phone, so they are free, without limit and private. Silero notices who speaks and when I have finished, Moonshine writes it down, Supertonic speaks. Only Claude's thinking needs the server. The two large models (240 MB) are loaded once, checked by their SHA-256, and measured on the phone. On a phone that is too slow, and on iPhone for now, the phone's own voice and recognition do the work.
+Listening and speaking run on the phone, so they are free, without limit and private. Silero notices who speaks and when I have finished, Parakeet writes it down, Supertonic speaks. Parakeet gets the names in my plan, so it writes “LeetCode” and not “lead code”. With seven made-up Indian voices it had 10 to 11 wrong words of 100, and Moonshine 24. A phone with less than 6 GB of memory uses Moonshine. Only Claude's thinking needs the server. The two large models (611 MB, or 240 MB on a small phone) are loaded once, checked by their SHA-256, and measured on the phone. On a phone that is too slow, and on iPhone for now, the phone's own voice and recognition do the work.
 
 ![Cards and preview](cards.png)
 

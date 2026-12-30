@@ -410,7 +410,7 @@ C("A13", AP + "src/ears.ts", "Which ears does this phone have?", ("conversation.
    ("isRecognitionAvailable", "Otherwise the phone's own recognition. Some phones have none, so I can only type."),
    ("requestPermissions", "Asks for the microphone, but only when I first use it."),
    ("Native!.addListener", "From now on, Kotlin reports what it hears: began, words, heard."),
-   ("Native!.listen()", "Opens the microphone for the whole conversation."),
+   ("Native!.listen(", "Opens the microphone, and says which names from my plan to expect."),
    ("handsFree: true", "It stays open while DayGoof speaks, so I can interrupt.")])
 
 C("A14", AP + "src/api.ts", "Reading the answer in pieces", ("assistant.ts", "api.ts", "POST /v1/chat"),
@@ -726,6 +726,16 @@ C("A28", "app/modules/daygoof-voice/android/src/main/java/app/daygoof/voice/Mout
    ("toPlay.put(", "Gives it to the other thread. Waits here if three are ready."),
    ("\"voice-play\"", "Thread 2 only plays. So sentence 2 is made while I hear sentence 1."),
    ("fun hush()", "One step up, and everything older is worthless.")])
+
+C("A31", "app/modules/daygoof-voice/android/src/main/java/app/daygoof/voice/Engine.kt", "Sound becomes text, with the names in my plan", ("Ears.kt, the sound of a sentence", "Engine.hear()", "conversation.ts"),
+  [("    OfflineRecognizer(null, if (large)", "modelType ="), ("  fun hear(", "^  }")],
+  [("modified_beam_search", "Follow several guesses, so that the names can win."),
+   ("OfflineTransducerModelConfig", "The three files of Parakeet."),
+   ("modelType", "Parakeet cuts words into pieces, and our names are cut in the same way."),
+   ("synchronized(hearing)", "Only one sentence at a time."),
+   ("createStream(names)", "Tell it the names. The small model can't do that."),
+   ("acceptWaveform", "Hand over the sound. Then decode() does the work."),
+   ("stream.release()", "Gives the memory of this sentence back, also after an error.")])
 
 C("A29", AP + "src/assistant.ts", "The cards are answered on the phone", ("a tap, or my voice", "ask()", "the next card, or the server"),
   [("  const cards = !again", "    text = answers")],

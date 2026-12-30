@@ -5,7 +5,7 @@ chapter(11, "ch-build", "Running it", "What is finished, how the server gets ont
 slide("order", "What is finished, and what comes next", '<div class="cols">' + table([("Step", 440, "yellow"), ("Where we are", 700, ""), ("What is still missing", 588, "")], [
     ["1. The server", "Written, now for many customers. 106 tests pass, with a real Postgres and a real MCP client. They also run on GitHub after each change. The whole server starts in Docker.", "It hasn’t run on your PC, at Render or on the Oracle machine yet."],
     ["2. The assistant and its memory", "Written. With the real Claude, 82 of 83 test cases gave the right plan. The search finds the right piece in 95 of 100 cases.", "A try from the app on your phone. The speed on the Oracle machine."],
-    ["3. The app’s screens and sync", "Written: the welcome with its guides, the glass design, Talk, and “Okay DayGoof”, signing in, the account, the natural voice, the question cards, and the secretary after a Skip. 49 tests pass. It runs in an Android 14 emulator, and the finished app is on GitHub.", "Your phone and your voice. The iPhone version."],
+    ["3. The app’s screens and sync", "Written: the welcome with its guides, the glass design, Talk, and “Okay DayGoof”, signing in, the account, the natural voice, the question cards, and the secretary after a Skip. 50 tests pass. It runs in an Android 14 emulator, and the finished app is on GitHub.", "Your phone and your voice. The iPhone version."],
     ["4. The ring on Android (Kotlin)", "It rang in an Android 14 emulator: screen off, app closed, no internet, two alarms close together, and after a restart.", "The voice and the locked screen need a real phone."],
     ["5. The ring on iPhone (Swift)", "Written, but not compiled. That needs Apple’s tools, which Expo has in the cloud.", "An Apple developer account ($99 a year), then a first build."],
     ["6. Everything together", "It works on my computer: a real MCP client saved a plan, the emulator rang, and the press reached the database.", "The same with your own Claude, your phone and the Oracle machine."],
@@ -126,7 +126,7 @@ slide("libraries-phone", "Every library in the app", '<div class="cols">' + tabl
     ["expo-sqlite", "A small database inside the app", "[[p-sqlite|getAllAsync()]]", "Phone"],
     ["expo-background-task", "Syncs while the app is closed", "[[p-background|registerTaskAsync()]]", "Phone"],
     ["expo-speech, expo-speech-recognition", "The phone’s own voice and ears, when ours aren’t there", "[[p-speech|speak()]], [[p-ears|start()]]", "Phone"],
-    ["sherpa-onnx", "Runs all speech models on the phone, without internet", "[[p-kws|KeywordSpotter]], [[p-tts|voice]]", "Phone"],
+    ["sherpa-onnx", "Runs all speech models on the phone, without internet", "[[p-kws|KeywordSpotter]], [[p-recognizer|ears]], [[p-tts|voice]]", "Phone"],
     ["React Native Skia", "Bends the photo behind the glass", "[[p-shader|RuntimeEffect]]", "Phone"],
     ["AlarmManager, AlarmKit", "Ring at the exact time", "[[p-alarm|Android]], [[p-alarmkit|iPhone]]", "Part of the phone"]], 1728) + "</div>",
     "Smaller ones: expo-image-picker opens my photos, expo-file-system saves the one I pick, expo-secure-store keeps my key encrypted, expo-router connects the screens, expo-notifications opens the alarm on older iPhones.")

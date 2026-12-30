@@ -139,7 +139,7 @@ export default function SettingsScreen() {
               <PlayRow key={v.id} name={v.name} chosen={v.id === mine} playing={playing === v.id}
                 onChoose={() => change({ voice: v.id })} onPlay={() => hearVoice(v.id)} />
             ))}
-            <Text style={quiet(colors)}>These voices are made by an AI on this phone. They are free and work without internet.</Text>
+            <Text style={quiet(colors)}>These voices are made by an AI on this phone. They are free and work without internet. Ears: Parakeet by NVIDIA (CC BY 4.0) or Moonshine. Voice: Supertonic 3.</Text>
           </View> : download.step === 'ready' && settings.fast ? (
             <Text style={quiet(colors)}>This phone is too slow for them, so its own voice speaks.{settings.fast.hear ? ' The better ears work.' : ''}</Text>
           ) : <>

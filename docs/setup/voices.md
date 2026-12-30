@@ -5,7 +5,8 @@ They run on the phone through [sherpa-onnx](https://github.com/k2-fsa/sherpa-onn
 | Model | What it does | Licence |
 |---|---|---|
 | Silero VAD | Notices when somebody speaks | MIT |
-| Moonshine base, English | Turns sound into text | MIT |
+| Parakeet TDT 0.6B v2, by NVIDIA | Turns sound into text, on phones with 6 GB of memory or more | CC BY 4.0: DayGoof must name NVIDIA |
+| Moonshine base, English | The same, on smaller phones | MIT |
 | Supertonic 3 | Turns text into a voice | OpenRAIL-M for the model |
 
 ## What OpenRAIL-M means for DayGoof
