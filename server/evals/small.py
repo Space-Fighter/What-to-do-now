@@ -24,8 +24,11 @@ async def ask_small(job):
     body = {"messages": [{"role": "system", "content": small.RULES}, {"role": "user", "content": small.see(context, text)}],
             "temperature": 0, "max_tokens": 700, "chat_template_kwargs": {"enable_thinking": False}, "cache_prompt": True,
             "grammar": small.answer_form(list(small.names(context["today"]["blocks"])))}
-    async with httpx.AsyncClient(timeout=300, trust_env=False) as http:
-        reply = await http.post(os.environ["SMALL_URL"] + "/v1/chat/completions", json=body)
+    try:
+        async with httpx.AsyncClient(timeout=300, trust_env=False) as http:
+            reply = await http.post(os.environ["SMALL_URL"] + "/v1/chat/completions", json=body)
+    except httpx.HTTPError as e:
+        raise gateway.ModelDown(type(e).__name__) from e
     if reply.status_code != 200:
         raise gateway.ModelDown(reply.text[:300])
     said = reply.json()
