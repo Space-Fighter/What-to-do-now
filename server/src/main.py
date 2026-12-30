@@ -13,7 +13,7 @@ from uuid import uuid4
 import segno
 from fastapi import FastAPI, Header, HTTPException, Query, Request, Response
 from fastapi.exceptions import RequestValidationError
-from fastapi.responses import FileResponse, JSONResponse, RedirectResponse, StreamingResponse
+from fastapi.responses import FileResponse, JSONResponse, StreamingResponse
 from pydantic import Field
 from sqlalchemy import text
 
@@ -123,9 +123,22 @@ async def ready():
     return {"ok": True}
 
 
+def plain_page(name: str) -> FileResponse:
+    """A page that only shows text: no scripts, and nothing from elsewhere."""
+    return FileResponse(Path(__file__).with_name(name), headers={
+        "Cache-Control": "public, max-age=300", "X-Frame-Options": "DENY",
+        "Content-Security-Policy": "default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"})
+
+
 @app.get("/", include_in_schema=False)
-async def start_page():
-    return RedirectResponse("/connect")
+async def home_page():
+    return plain_page("home.html")
+
+
+@app.get("/privacy", include_in_schema=False)
+async def privacy_page():
+    """Google and the app stores want this address before customers may sign in."""
+    return plain_page("privacy.html")
 
 
 @app.get("/connect", include_in_schema=False)

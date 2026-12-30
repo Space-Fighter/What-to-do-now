@@ -565,9 +565,17 @@ def test_migrations_match_the_models(world):
     subprocess.run([sys.executable, "-m", "alembic", "check"], check=True, cwd=Path(__file__).parents[1])
 
 
+def test_the_pages_for_everybody(world):
+    http, *_ = world
+    home, privacy = http.get("/"), http.get("/privacy")
+    assert home.status_code == privacy.status_code == 200
+    assert "DayGoof.apk" in home.text and 'href="/privacy"' in home.text
+    assert "Delete my account" in privacy.text
+    assert "script" not in privacy.headers["Content-Security-Policy"]
+
+
 def test_the_connect_page_and_its_code(world):
     http, me, _ = world
-    assert http.get("/", follow_redirects=False).headers["location"] == "/connect"
     page = http.get("/connect")
     assert page.status_code == 200 and "script-src" in page.headers["content-security-policy"]
     assert http.get("/v1/connect-code").status_code == 401

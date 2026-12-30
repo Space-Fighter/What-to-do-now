@@ -1,0 +1,15 @@
+# Runs DayGoof with its own domain on a machine that already runs another website.
+# In .env: COMPOSE_FILE=compose.yaml:compose.domain.yaml:compose.shared.yaml
+services:
+  server:
+    # Only for checks on the machine itself. The phone comes in through the tunnel.
+    ports: ["127.0.0.1:8000:8000"]
+
+  # The tunnel was made with the program cloudflared, so it learns here where the server is.
+  tunnel:
+    environment:
+      TUNNEL_URL: http://server:8000
+
+  # Not needed here: the other website has ports 80 and 443, and Cloudflare does the https.
+  caddy:
+    profiles: [alone]
