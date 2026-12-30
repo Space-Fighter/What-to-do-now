@@ -111,7 +111,9 @@ After Skip, DayGoof acts like a secretary with a boss: it argues once with a tru
 2. [x] Today shows a new task at once (`database.ts`, `sync.ts`).
 3. [x] Like Claude Code for scheduling: question cards (`ask_me`), preview of a new day (`planner.show_schedule`, migration 0008), visible steps, undo. Evals 82 of 83. 106 server tests, 50 app tests.
 4. [x] Backgrounds: 13 pictures, 12 solid colours, an own photo. The veil over a picture fits its brightness, so words stay readable.
-- [x] Slides (381) and the drawings `voice-talk` and `cards`, live deck updated.
+- [x] Slides (385) and the drawings `voice-talk` and `cards`, live deck updated.
+- [x] The mascot has no ears any more: app, icon, guide films, slides (`docs/logo/make.py`).
+- [x] APK 2.5.0 in `downloads/`. In the emulator: question cards, the voice models load, Talk opens the microphone in call mode and closes after silence. Not tested: a spoken talk on a real phone, Parakeet inside the app on a phone (its Kotlin code ran on a computer), the natural alarm voice, an own photo.
 
 ## Next step
 
