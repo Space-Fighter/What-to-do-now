@@ -11,7 +11,7 @@ services:
     buildFilter:               # changes in the app or the slides don't start a new build
       paths: [server/**, runner/**, render/**, render.yaml]
     envVars:
-      # Render asks me for the first two.
+      # Render asks me for everything with "sync: false". For only me, the first two are enough.
       - key: DATABASE_URL
         sync: false
       - key: CLAUDE_CODE_OAUTH_TOKEN
@@ -25,5 +25,20 @@ services:
         generateValue: true
       - key: AGENT_KEY
         generateValue: true
+      # For customers. The server leaves out what is empty, and docs/setup/customers.md explains each one.
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: DAILY_DOLLARS_EACH    # what one customer may cost me on one day
+        value: "0.15"
+      - key: MONTHLY_DOLLARS       # what all of them together may cost me in a month
+        value: "20"
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: GOOGLE_CLIENT_SECRET
+        sync: false
+      - key: RESEND_API_KEY
+        sync: false
+      - key: EMAIL_FROM
+        sync: false
       - key: ADDRESS_HEADER
         value: cf-connecting-ip

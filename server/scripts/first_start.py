@@ -9,11 +9,11 @@ import os
 import sys
 from zoneinfo import ZoneInfo
 
-from sqlalchemy import func, select, update
+from sqlalchemy import exists, func, select, update
 
 from src.auth import scramble
 from src.db import Session, engine
-from src.models import ApiToken, User
+from src.models import ApiToken, Identity, User
 
 SHORTEST = 32
 
@@ -23,7 +23,9 @@ async def first_start(name, timezone, keys):
     if any(len(key) < SHORTEST for key in keys.values()):
         sys.exit(f"DEVICE_KEY and AGENT_KEY need at least {SHORTEST} characters.")
     async with Session.begin() as session:
-        me = await session.scalar(select(User).where(User.name == name))
+        me = await session.scalar(select(User).where(
+            # A customer may have my name. Customers have an address, or an identity at Google or Apple.
+            User.name == name, User.email.is_(None), ~exists().where(Identity.user_id == User.id)))
         if me is None:
             me = User(name=name, timezone=timezone)
             session.add(me)

@@ -12,7 +12,7 @@ from sqlalchemy import func, select
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from src import gateway, memory, planner
+from src import gateway, memory, planner, usage
 from src.db import Session
 from src.logs import log, note
 from src.models import Message, PlanChange, Trace
@@ -137,9 +137,10 @@ async def build_prompt(session: AsyncSession, turn: Turn, text: str, route: str)
 
 # ------------------------------------------------------------ one message, from start to end
 YES = re.compile(r"(yes|yeah|yep|yup|sure|ok|okay|do it|go ahead|yes do it|yes i'm sure|i'm sure|confirm(ed)?)")
+STILL = "Alarms still ring, and short commands like “skip” or “move everything by 30 minutes” still work."
 SORRY = {
-    gateway.LimitReached: "Claude has no room left on your plan for now. Alarms still ring, and short commands like “skip” or “move everything by 30 minutes” still work.",
-    gateway.ModelDown: "I can't reach Claude right now. Alarms still ring, and short commands like “skip” or “move everything by 30 minutes” still work.",
+    gateway.LimitReached: f"I have no room left for thinking right now. {STILL}",
+    gateway.ModelDown: f"I can't reach Claude right now. {STILL}",
 }
 
 
@@ -184,12 +185,17 @@ async def ask_claude(turn: Turn, text: str, say, trace: Trace, since) -> str:
             select(Message).where(Message.user_id == turn.user_id, Message.role == "assistant")
             .order_by(Message.at.desc()).limit(1))
         turn.said_yes = bool(before and before.needs_yes and YES.fullmatch(plain(text)))
+        try:
+            room = await usage.room(session, turn.user_id)
+        except usage.Spent as e:
+            trace.error, trace.model = "Spent", None
+            return f"{e}{STILL}"
         prompt = await build_prompt(session, turn, text, trace.route)
     trace.ms["context"] = since()
 
     key = issue_pass(turn, settings["seconds"])
     try:
-        async for kind, value in gateway.run(gateway.Job(system=SYSTEM, prompt=prompt, key=key, **settings)):
+        async for kind, value in gateway.run(gateway.Job(system=SYSTEM, prompt=prompt, key=key, room=room, **settings)):
             if kind == "tool":
                 trace.tools = [*trace.tools, value]
                 say({"type": "working", "tool": value})

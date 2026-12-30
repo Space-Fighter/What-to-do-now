@@ -6,6 +6,18 @@ services:
       DATABASE_URL: ${DATABASE_URL}
       RUNNER_KEY: ${RUNNER_KEY}
       RUNNER_URL: http://runner:9000
+      # For customers. What is empty is left out.
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      DAILY_DOLLARS_EACH: ${DAILY_DOLLARS_EACH:-0.15}
+      MONTHLY_DOLLARS: ${MONTHLY_DOLLARS:-20}
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
+      GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-}
+      APPLE_CLIENT_ID: ${APPLE_CLIENT_ID:-}
+      APPLE_TEAM_ID: ${APPLE_TEAM_ID:-}
+      APPLE_KEY_ID: ${APPLE_KEY_ID:-}
+      APPLE_PRIVATE_KEY: ${APPLE_PRIVATE_KEY:-}
+      RESEND_API_KEY: ${RESEND_API_KEY:-}
+      EMAIL_FROM: ${EMAIL_FROM:-}
     networks: [front, inside]
     restart: unless-stopped
 

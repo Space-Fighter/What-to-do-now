@@ -44,6 +44,12 @@ async def require_token(header: str | None, kind: str) -> UUID:
     return user_id
 
 
+def forget_keys(user_id: UUID):
+    """After signing out or deleting the account, the keys must stop at once."""
+    for key in [key for key, (owner, _) in checked.items() if owner == user_id]:
+        del checked[key]
+
+
 async def look_up(token_hash: str, kind: str) -> UUID | None:
     """Finds the owner of a valid key, and writes down that the key was used."""
     async with Session.begin() as session:

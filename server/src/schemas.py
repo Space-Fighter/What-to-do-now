@@ -2,10 +2,11 @@
 from datetime import date, datetime, time
 from typing import Annotated, Literal
 from uuid import UUID
+from zoneinfo import available_timezones
 
 from mcp.server.mcpserver.exceptions import ToolError
-from pydantic import (AwareDatetime, BaseModel, BeforeValidator, ConfigDict, Field,
-                      PlainSerializer, WithJsonSchema, model_validator)
+from pydantic import (AfterValidator, AwareDatetime, BaseModel, BeforeValidator, ConfigDict, Field,
+                      PlainSerializer, StringConstraints, WithJsonSchema, model_validator)
 
 
 class PlanError(ToolError):
@@ -32,6 +33,32 @@ Day = date
 
 Category = Literal["github_project", "leetcode", "contest",
                    "striver_dsa", "college", "break", "other"]
+
+
+def known_zone(name: str) -> str:
+    if name not in available_timezones():
+        raise ValueError("unknown time zone")
+    return name
+
+
+Zone = Annotated[str, AfterValidator(known_zone)]
+# Only the shape. Whether the address exists shows when the code arrives.
+Email = Annotated[str, StringConstraints(strip_whitespace=True, to_lower=True, max_length=254,
+                                         pattern=r"^[^@\s,;<>\"]+@[^@\s,;<>\"]+\.[^@\s,;<>\"]+$")]
+
+
+class EmailIn(BaseModel):
+    email: Email
+
+
+class CodeIn(EmailIn):
+    code: str = Field(pattern=r"^\d{6}$")
+    timezone: Zone
+
+
+class FinishIn(BaseModel):
+    code: str = Field(max_length=100)
+    verifier: str = Field(min_length=43, max_length=128)
 
 
 class BlockIn(BaseModel):

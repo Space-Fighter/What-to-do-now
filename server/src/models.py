@@ -4,7 +4,7 @@ from typing import Annotated
 from uuid import UUID, uuid4
 
 from pgvector.sqlalchemy import Vector
-from sqlalchemy import CheckConstraint, Computed, DateTime, ForeignKey, Index, UniqueConstraint, func, text
+from sqlalchemy import BigInteger, CheckConstraint, Computed, DateTime, ForeignKey, Index, UniqueConstraint, func, text
 from sqlalchemy.dialects.postgresql import JSONB, TSVECTOR, ExcludeConstraint
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship
 
@@ -22,11 +22,59 @@ class User(Base):
     id: Mapped[RandomId]
     name: Mapped[str]
     timezone: Mapped[str]
+    email: Mapped[str | None] = mapped_column(unique=True)  # only an address that surely belongs to this person
+    created_at: Mapped[datetime] = mapped_column(server_default=func.now())
+
+
+class Identity(Base):
+    """One way a customer signs in with Google or Apple. The subject never changes, an email address can."""
+    __tablename__ = "identities"
+    __table_args__ = (Index("identities_by_user", "user_id"),)
+
+    provider: Mapped[str] = mapped_column(primary_key=True)
+    subject: Mapped[str] = mapped_column(primary_key=True)
+    user_id: Mapped[UserId]
+
+
+class SignIn(Base):
+    """A sign-in with Google or Apple that is under way. It lives for ten minutes."""
+    __tablename__ = "sign_ins"
+
+    state_hash: Mapped[str] = mapped_column(primary_key=True)
+    provider: Mapped[str]
+    challenge: Mapped[str]  # only the phone that began has the secret that fits
+    nonce: Mapped[str]
+    timezone: Mapped[str]
+    started_at: Mapped[datetime] = mapped_column(server_default=func.now())
+    user_id: Mapped[UUID | None] = mapped_column(ForeignKey("users.id"))
+    code_hash: Mapped[str | None] = mapped_column(unique=True)
+
+
+class EmailCode(Base):
+    """The newest six digits sent to an address. They work for ten minutes and five tries."""
+    __tablename__ = "email_codes"
+
+    email: Mapped[str] = mapped_column(primary_key=True)
+    code_hash: Mapped[str]
+    tries: Mapped[int] = mapped_column(server_default="0")
+    sent_at: Mapped[datetime] = mapped_column(server_default=func.now())
+
+
+class Usage(Base):
+    """What one customer's messages cost on one day, in millionths of a dollar."""
+    __tablename__ = "usage"
+    __table_args__ = (Index("usage_by_day", "day"),)
+
+    user_id: Mapped[UUID] = mapped_column(ForeignKey("users.id"), primary_key=True)
+    day: Mapped[date] = mapped_column(primary_key=True)
+    messages: Mapped[int]
+    micros: Mapped[int] = mapped_column(BigInteger)
 
 
 class ApiToken(Base):
     __tablename__ = "api_tokens"
-    __table_args__ = (CheckConstraint("kind in ('agent', 'device')", name="kind_is_known"),)
+    __table_args__ = (CheckConstraint("kind in ('agent', 'device')", name="kind_is_known"),
+                      Index("tokens_by_user", "user_id"))
 
     token_hash: Mapped[str] = mapped_column(primary_key=True)
     user_id: Mapped[UserId]

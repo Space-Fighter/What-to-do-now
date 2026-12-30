@@ -6,6 +6,8 @@ from dataclasses import dataclass, field
 
 import httpx
 
+from src.usage import paid
+
 
 @dataclass
 class Job:
@@ -16,6 +18,7 @@ class Job:
     max_steps: int
     seconds: float
     effort: str = "low"
+    room: int = 0   # what this message may cost, in millionths of a dollar. Only for the paid API
 
 
 @dataclass
@@ -30,12 +33,23 @@ class ModelDown(Exception):
 
 
 class LimitReached(ModelDown):
-    """My subscription has no room left for now."""
+    """My subscription, or a customer's day, has no room left for now."""
 
 
-async def run(job: Job) -> AsyncIterator[tuple[str, object]]:
-    """Runs the agent loop in the runner. Gives ("tool", name), ("text", piece),
-    ("restart", None) when the text so far was not the answer yet, and ("result", Result)."""
+def run(job: Job) -> AsyncIterator[tuple[str, object]]:
+    """Runs the agent loop. Gives ("tool", name), ("text", piece),
+    ("restart", None) when the text so far was not the answer yet, and ("result", Result).
+
+    With a paid key, everybody may use this server, and claude.py asks the API. Without one,
+    the runner uses my own subscription. That is allowed for me alone, never for customers.
+    """
+    if paid():
+        from src import claude  # here, because claude.py needs this file too
+        return claude.run(job)
+    return ask_runner(job)
+
+
+async def ask_runner(job: Job) -> AsyncIterator[tuple[str, object]]:
     address = os.environ.get("RUNNER_URL", "http://runner:9000")
     headers = {"Authorization": f"Bearer {os.environ['RUNNER_KEY']}"}
     body = {"model": job.model, "system": job.system, "prompt": job.prompt,

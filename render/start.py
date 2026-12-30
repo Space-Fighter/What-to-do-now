@@ -63,10 +63,12 @@ def main():
     programs = [
         subprocess.Popen(**as_server(*uvicorn, PORT, "--host", "0.0.0.0", "--proxy-headers",
                                      "--forwarded-allow-ips", "*", "src.main:app")),
-        # Only this container reaches the runner.
-        subprocess.Popen([*uvicorn, RUNNER_PORT, "--host", "127.0.0.1", "app:app"], cwd="/runner",
-                         env=runner_env, user=1000, group=1000, extra_groups=[]),
     ]
+    if not os.environ.get("ANTHROPIC_API_KEY"):
+        # Only for me, with my own subscription. With a paid key the server asks Claude itself.
+        # Only this container reaches the runner.
+        programs.append(subprocess.Popen([*uvicorn, RUNNER_PORT, "--host", "127.0.0.1", "app:app"], cwd="/runner",
+                                         env=runner_env, user=1000, group=1000, extra_groups=[]))
 
     def stop(*_):
         for program in programs:

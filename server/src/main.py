@@ -17,7 +17,7 @@ from fastapi.responses import FileResponse, JSONResponse, RedirectResponse, Stre
 from pydantic import Field
 from sqlalchemy import text
 
-from src import chat, memory, planner
+from src import accounts, chat, memory, planner
 from src.auth import connect_link, require_token
 from src.db import Session, engine
 from src.limits import Limit
@@ -40,6 +40,7 @@ async def lifespan(app):
 
 
 app = FastAPI(title="DayGoof", lifespan=lifespan)
+app.include_router(accounts.router)
 
 # For callers without a key too, so nobody can try out keys quickly.
 by_address = Limit(per_minute=300, burst=150)
