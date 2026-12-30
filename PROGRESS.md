@@ -128,6 +128,7 @@ After Skip, DayGoof acts like a secretary with a boss: it argues once with a tru
 - [x] "What DayGoof knows about me" (`app/knows.tsx`): week, facts, notes with their whole text, photos. Add and delete.
 - [x] A photo of a timetable or a notice (`app/photo.tsx`): the phone reads it (ML Kit, Vision on iPhone, `modules/daygoof-eyes`), ordinary code finds days and times (`timetable.ts`), I check it. The photo stays on the phone.
 - [x] Google Calendar through the phone's calendar, no Google key (`calendar.ts`, server `calendar_copy.py`, migration 0009, a new table only): events keep their time free, the plan is copied into a calendar, the assistant can move or remove an event.
+- [x] APK 2.6.0 in `downloads/`: signature and permissions checked.
 - [ ] Not tried on a real phone. The server on Oracle needs this version first, with `alembic upgrade head`.
 - [ ] Slides and drawings don't show 2.6.0 yet.
 - [ ] Customers get their AI from a model on the phone (the owner's decision). Tests of candidates were stopped, nothing is built.
