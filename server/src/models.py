@@ -23,6 +23,7 @@ class User(Base):
     name: Mapped[str]
     timezone: Mapped[str]
     email: Mapped[str | None] = mapped_column(unique=True)  # only an address that surely belongs to this person
+    plus: Mapped[bool] = mapped_column(server_default="false")  # pays, so Gemini answers instead of the phone
     created_at: Mapped[datetime] = mapped_column(server_default=func.now())
 
 

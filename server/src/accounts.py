@@ -113,13 +113,16 @@ async def account(authorization: Annotated[str | None, Header()] = None):
         me = await session.get_one(User, user_id)
         today = (await local_now(session, user_id)).date()
         spent = await session.scalar(select(Usage.micros).where(Usage.user_id == user_id, Usage.day == today)) or 0
-        thinks = usage.paid() or not await usage.is_customer(session, user_id)
+        customer = await usage.is_customer(session, user_id)
+        plus = usage.gemini() and me.plus and customer
+        thinks = usage.paid() or plus or not customer
         claude = await session.scalar(select(ApiToken).where(*claude_keys(user_id)).order_by(ApiToken.expires_at.desc()).limit(1))
     most = usage.limit("DAILY_DOLLARS_EACH", "0.15")
     return {"id": me.id, "name": me.name, "email": me.email, "timezone": me.timezone,
-            "thinks": thinks,  # does the chat inside the app reach an AI?
+            "thinks": thinks,  # does the server think? If not, the phone needs a model of its own
+            "plus": plus,
             "claude": {"last_used": claude.last_used_at} if claude else None,
-            "used_today": min(100, round(100 * spent / most)) if usage.paid() and most else None}
+            "used_today": min(100, round(100 * spent / most)) if (usage.paid() or plus) and most else None}
 
 
 def claude_keys(user_id: UUID):

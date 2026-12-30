@@ -22,7 +22,7 @@ from cryptography.hazmat.primitives.asymmetric import ec, rsa
 from test_chat import say
 from test_server import DAY, LEET, blocks, new_user, phone, rpc, tool
 
-from src import claude, gateway, signin, usage
+from src import claude, gateway, gemini, signin, usage
 from src.auth import scramble
 from src.models import Base
 
@@ -388,7 +388,7 @@ def test_a_broken_answer_changes_nothing(world, api, turn):
     me = new_user()
     api.turns.append(turn)
     reply = say(world[0], me, "add leetcode at nine")[-1]
-    assert reply["text"].startswith("I can't reach Claude right now.") and not blocks(world[0], me)
+    assert reply["text"].startswith("I can't think right now.") and not blocks(world[0], me)
     assert sql(f"select coalesce(sum(micros), 0) from usage where user_id = '{owner(me)}'") == ("0" if isinstance(turn, int) else str(ONE_CALL))
 
 
@@ -416,7 +416,7 @@ def test_my_own_subscription_never_works_for_customers(ready, outside, monkeypat
     monkeypatch.delenv("ANTHROPIC_API_KEY")
     monkeypatch.setattr(gateway, "ask_runner", lambda job: pytest.fail("the runner was asked"))
     assert all(ready.get("/v1/auth/ways").json().values())
-    assert say(ready, customer, "hi there")[-1]["text"].startswith("I can't understand free sentences")
+    assert say(ready, customer, "hi there")[-1]["text"].startswith("I need my free brain on your phone")
     assert account(ready, customer)["thinks"] is False and account(ready, new_user())["thinks"] is True
     assert say(ready, customer, "what's next?")[-1]["text"] == "Nothing more is planned for today."  # needs no AI
 
@@ -444,4 +444,4 @@ def test_a_customer_connects_their_own_claude(ready, outside, monkeypatch):
 
 
 def test_prices_match_the_models():
-    assert set(usage.PRICES) == set(claude.MODELS.values())
+    assert set(usage.PRICES) - {gemini.MODEL} == set(claude.MODELS.values())

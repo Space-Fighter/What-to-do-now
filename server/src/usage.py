@@ -1,4 +1,4 @@
-"""What the messages cost, and when to stop. Used only with the paid API."""
+"""Which AI answers a message, what that costs, and when to stop."""
 import math
 import os
 from dataclasses import dataclass
@@ -24,6 +24,9 @@ class Price:
 PRICES = {
     "claude-haiku-5-5": Price(0.10, 0.125, 0.01, 0.50),
     "claude-sonnet-5-6": Price(2.00, 2.50, 0.10, 10.00),
+    # From price lists of others, 30 December 2026: ai.google.dev was out of reach. Cached tokens count
+    # as fresh ones here, so a customer's day can only cost less than this says.
+    "gemini-3.5-flash-lite": Price(0.30, 0.30, 0.30, 2.50),
 }
 
 
@@ -33,6 +36,10 @@ class Spent(Exception):
 
 def paid() -> bool:
     return bool(os.environ.get("ANTHROPIC_API_KEY"))
+
+
+def gemini() -> bool:
+    return bool(os.environ.get("GEMINI_API_KEY"))
 
 
 def limit(name: str, dollars: str) -> int:
@@ -52,12 +59,29 @@ async def is_customer(session: AsyncSession, user_id) -> bool:
     return bool(await session.scalar(select(User.id).where(User.id == user_id, customer)))
 
 
+async def way(session: AsyncSession, turn) -> tuple[str, int]:
+    """Who thinks about this message, and how much it may cost.
+
+    "runner": my own subscription, for me alone. "claude" and "gemini": an API that I pay for.
+    "phone": the free model on the customer's own phone.
+    """
+    if paid():
+        return "claude", await room(session, turn.user_id)
+    if not await is_customer(session, turn.user_id):
+        return "runner", 0
+    if gemini() and await session.scalar(select(User.plus).where(User.id == turn.user_id)):
+        try:
+            return "gemini", await room(session, turn.user_id)
+        except Spent:
+            if not turn.can_think:
+                raise
+    if turn.can_think:
+        return "phone", 0
+    raise Spent("I need my free brain on your phone for that. You can load it in Settings. ")
+
+
 async def room(session: AsyncSession, user_id) -> int:
-    """How much this customer may still spend today. I alone, on my own subscription, have no limit here."""
-    if not paid():
-        if await is_customer(session, user_id):  # my subscription is for me alone
-            raise Spent("I can't understand free sentences here yet. ")
-        return 0
+    """How much this customer may still spend today."""
     today = (await planner.local_now(session, user_id)).date()
     everybody = await session.scalar(
         select(func.coalesce(func.sum(Usage.micros), 0)).where(Usage.day >= today.replace(day=1)))

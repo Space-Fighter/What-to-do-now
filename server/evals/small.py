@@ -49,4 +49,5 @@ if __name__ == "__main__":
     options.quick = options.planning = "small:low"
     options.times = 1
     gateway.run = ask_small
+    run.PORT, run.RUNNER_PORT = (int(os.environ["SMALL_URL"].rsplit(":", 1)[1]) + n for n in (100, 200))  # several models at once
     asyncio.run(run.main_(options))

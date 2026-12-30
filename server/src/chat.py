@@ -23,6 +23,7 @@ from src.turn import Turn, current_turn, end_pass, issue_pass
 # Small changes need speed, planning needs a better thinker.
 QUICK = {"model": "haiku", "max_steps": 8, "seconds": 45}
 PLANNING = {"model": "sonnet", "max_steps": 16, "seconds": 120}
+PHONE = {"model": "phone", "max_steps": 1, "seconds": 170}  # a small model on a phone is slow
 ABOUT_PLANNING = re.compile(r"\b(plan|replan|organi[sz]e|timetable|syllabus|exams?|week|month|prepare|roadmap)\b")
 LONG = 400  # letters. A pasted timetable is longer than a command
 
@@ -192,7 +193,7 @@ YES = re.compile(r"(yes|yeah|yep|yup|sure|ok|okay|do it|go ahead|yes do it|yes i
 STILL = "Alarms still ring, and short commands like “skip” or “move everything by 30 minutes” still work."
 SORRY = {
     gateway.LimitReached: f"I have no room left for thinking right now. {STILL}",
-    gateway.ModelDown: f"I can't reach Claude right now. {STILL}",
+    gateway.ModelDown: f"I can't think right now. {STILL}",
 }
 
 
@@ -251,16 +252,20 @@ async def ask_claude(turn: Turn, text: str, say, trace: Trace, since) -> str:
             .order_by(Message.at.desc()).limit(1))
         turn.said_yes = bool(before and before.needs_yes and YES.fullmatch(plain(text)))
         try:
-            room = await usage.room(session, turn.user_id)
+            way, room = await usage.way(session, turn)
         except usage.Spent as e:
             trace.error, trace.model = "Spent", None
             return f"{e}{STILL}"
         prompt = await build_prompt(session, turn, text, trace.route)
     trace.ms["context"] = since()
+    if way in ("phone", "gemini"):
+        trace.model = way
+    if way == "phone":
+        settings = PHONE
 
     key = issue_pass(turn, settings["seconds"])
     try:
-        async with aclosing(gateway.run(gateway.Job(system=SYSTEM, prompt=prompt, key=key, room=room, **settings))) as events:
+        async with aclosing(gateway.run(gateway.Job(system=SYSTEM, prompt=prompt, key=key, way=way, room=room, **settings))) as events:
             async for kind, value in events:
                 if kind == "result":
                     trace.steps, trace.tokens = value.steps, value.tokens
@@ -268,7 +273,9 @@ async def ask_claude(turn: Turn, text: str, say, trace: Trace, since) -> str:
                 if turn.questions:  # the cards say it all, so there is nothing to wait for
                     trace.steps = len(trace.tools)
                     return ""
-                if kind == "tool":
+                if kind == "think":  # the phone's model has to work now
+                    say({"type": "think", **value})
+                elif kind == "tool":
                     trace.tools = [*trace.tools, value]
                     say({"type": "working", "tool": value})
                 elif kind == "text":
@@ -291,7 +298,7 @@ def done(reply: str, needs_yes: bool, changed: bool, **more) -> dict:
     return {"type": "done", "text": reply, "needs_yes": needs_yes, "changed": changed} | {k: v for k, v in more.items() if v}
 
 
-async def talk(user_id: UUID, message_id: UUID, text: str, skip: UUID | None = None) -> AsyncIterator[dict]:
+async def talk(user_id: UUID, message_id: UUID, text: str, skip: UUID | None = None, can_think: bool = False) -> AsyncIterator[dict]:
     """Streams what happens. The phone may send a message twice, and it is carried out once.
 
     The work is a task of its own: if the phone loses the connection, it still finishes.
@@ -325,7 +332,7 @@ async def talk(user_id: UUID, message_id: UUID, text: str, skip: UUID | None = N
 
     async def work():
         try:
-            await answer(Turn(user_id, message_id), text, events.put_nowait, skip)
+            await answer(Turn(user_id, message_id, can_think=can_think), text, events.put_nowait, skip)
         except Exception:
             log.exception("chat failed")
             events.put_nowait({"type": "failed", "text": "Something went wrong. Please try again."})

@@ -10,6 +10,7 @@ from uuid import UUID
 class Turn:
     user_id: UUID
     message_id: UUID
+    can_think: bool = False  # the phone has a model of its own
     said_yes: bool = False   # I just confirmed a big removal
     needs_yes: bool = False  # the server refused one, so the answer is a question
     changed: bool = False    # the plan looks different now

@@ -165,6 +165,12 @@ class ChatIn(BaseModel):
     id: UUID
     text: str = Field(min_length=1, max_length=20_000)
     skip: UUID | None = None  # I pressed Skip on this task
+    can_think: bool = False  # this phone has an AI model of its own
+
+
+class ThoughtIn(BaseModel):
+    """What the model on the phone wrote. None: it couldn't."""
+    answer: str | None = Field(default=None, max_length=20_000)
 
 
 class Answer(BaseModel):

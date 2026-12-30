@@ -5,6 +5,8 @@ import re
 from datetime import date, timedelta
 from uuid import UUID
 
+from pydantic import BaseModel, Field
+
 from src import planner, tools
 from src.schemas import BlockChanges, BlockIn, CommitmentIn, PlanError
 from src.turn import Turn
@@ -93,6 +95,8 @@ def see(context: dict, text: str) -> str:
     return "\n".join(lines) + f"\n\nI say now: {text}"
 
 
+COMMANDS = {"shift", "start_at", "swap", "move", "length", "remove", "clear", "done", "skip", "undo", "add", "plan",
+            "fact", "note", "forget", "weekly"}
 minute = lambda t: int(t[:2]) * 60 + int(t[3:5])
 clock = lambda m: f"{m // 60:02}:{m % 60:02}"
 
@@ -148,7 +152,10 @@ class Hands:
     async def run(self, commands: list[dict]) -> str:
         for c in commands:
             c = dict(c)
-            await getattr(self, "do_" + c.pop("cmd"))(**{k + "_" if k in ("from", "except") else k: v for k, v in c.items()})
+            name = c.pop("cmd", None)
+            if name not in COMMANDS:
+                raise ValueError("unknown command")
+            await getattr(self, "do_" + name)(**{k + "_" if k in ("from", "except") else k: v for k, v in c.items()})
         if self.weekly:
             await self.save_weekly()
         return " ".join(self.said)
@@ -316,10 +323,16 @@ likeness = lambda a, b: len(words(a) & words(b))
 alike = lambda a, b: likeness(a, b) >= 1 and likeness(a, b) * 2 >= min(len(words(a)), len(words(b)))
 
 
+class Wish(BaseModel):
+    """The answer comes from a customer's phone, so its form is checked here too. Each command checks its own fields."""
+    do: list[dict] = Field(max_length=14)
+    say: str = Field(max_length=300)
+
+
 async def carry_out(turn: Turn, context: dict, text: str, answer: dict) -> str:
     try:
         return await Hands(turn, context, text).run(answer["do"]) or answer["say"] or "Okay."
-    except (PlanError, ValueError, KeyError, IndexError) as e:
+    except (PlanError, ValueError, KeyError, IndexError, TypeError, AttributeError) as e:
         return str(e) if isinstance(e, PlanError) else "That didn't work. Can you say it in another way?"
 
 

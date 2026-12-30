@@ -6,8 +6,6 @@ from dataclasses import dataclass, field
 
 import httpx
 
-from src.usage import paid
-
 
 @dataclass
 class Job:
@@ -18,6 +16,7 @@ class Job:
     max_steps: int
     seconds: float
     effort: str = "low"
+    way: str = "runner"  # who thinks: runner, claude, gemini or phone. See usage.way
     room: int = 0   # what this message may cost, in millionths of a dollar. Only for the paid API
 
 
@@ -40,13 +39,10 @@ def run(job: Job) -> AsyncIterator[tuple[str, object]]:
     """Runs the agent loop. Gives ("tool", name), ("text", piece),
     ("restart", None) when the text so far was not the answer yet, and ("result", Result).
 
-    With a paid key, everybody may use this server, and claude.py asks the API. Without one,
-    the runner uses my own subscription. That is allowed for me alone, never for customers.
+    The runner uses my own subscription. That is allowed for me alone, never for customers.
     """
-    if paid():
-        from src import claude  # here, because claude.py needs this file too
-        return claude.run(job)
-    return ask_runner(job)
+    from src import claude, gemini, phone  # here, because they need this file too
+    return {"runner": ask_runner, "claude": claude.run, "gemini": gemini.run, "phone": phone.run}[job.way](job)
 
 
 async def ask_runner(job: Job) -> AsyncIterator[tuple[str, object]]:

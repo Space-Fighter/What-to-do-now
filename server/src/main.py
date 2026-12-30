@@ -17,12 +17,12 @@ from fastapi.responses import FileResponse, JSONResponse, RedirectResponse, Stre
 from pydantic import Field
 from sqlalchemy import text
 
-from src import accounts, calendar_copy, chat, memory, planner
+from src import accounts, calendar_copy, chat, memory, phone, planner
 from src.auth import connect_link, require_token
 from src.db import Session, engine
 from src.limits import Limit
 from src.logs import log, note, request_id
-from src.schemas import Answer, CalendarIn, ChatIn, CommitmentIn, Day, MemoryIn, PlanError
+from src.schemas import Answer, CalendarIn, ChatIn, CommitmentIn, Day, MemoryIn, PlanError, ThoughtIn
 from src.tools import current_user, mcp
 from src.turn import current_turn, turn_of
 
@@ -194,7 +194,7 @@ async def talk(
     user_id = await require_token(authorization, "device")
     if not chats.take(user_id):
         raise HTTPException(429, "Too many messages. Try again in a minute")
-    events = chat.talk(user_id, message.id, message.text, message.skip)
+    events = chat.talk(user_id, message.id, message.text, message.skip, message.can_think)
     try:
         first = await anext(events)
     except PlanError as e:
@@ -207,6 +207,15 @@ async def talk(
 
     return StreamingResponse(stream(), media_type="text/event-stream",
                              headers={"Cache-Control": "no-store"})
+
+
+@app.post("/v1/chat/{message_id}/thought")
+async def thought(message_id: UUID, it: ThoughtIn, authorization: Annotated[str | None, Header()] = None):
+    """The phone's own model has thought about a message. /v1/chat is waiting for this and goes on."""
+    user_id = await require_token(authorization, "device")
+    if not phone.hand_in(user_id, message_id, it.answer):
+        raise HTTPException(404, "Nobody is waiting for this")
+    return {"ok": True}
 
 
 @app.get("/v1/chat")

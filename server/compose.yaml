@@ -8,6 +8,7 @@ services:
       RUNNER_URL: http://runner:9000
       # For customers. What is empty is left out.
       ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}  # for customers who pay
       DAILY_DOLLARS_EACH: ${DAILY_DOLLARS_EACH:-0.15}
       MONTHLY_DOLLARS: ${MONTHLY_DOLLARS:-20}
       GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
