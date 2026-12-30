@@ -25,8 +25,12 @@
 | Hosting on Oracle | [excalidraw](hosting.excalidraw) | [png](hosting.png) |
 | Three places for the server | [excalidraw](hosting-ways.excalidraw) | [png](hosting-ways.png) |
 | Connecting the phone | [excalidraw](connect-phone.excalidraw) | [png](connect-phone.png) |
+| Many customers | [excalidraw](customers.excalidraw) | [png](customers.png) |
+| Step by step: signing in | [excalidraw](sequence-sign-in.excalidraw) | [png](sequence-sign-in.png) |
+| The limits that protect my money | [excalidraw](cost-guard.excalidraw) | [png](cost-guard.png) |
 | Data model: the plan | [excalidraw](data-model.excalidraw) | [png](data-model.png) |
 | Data model: memory and chat | [excalidraw](data-model-memory.excalidraw) | [png](data-model-memory.png) |
+| Data model: customers | [excalidraw](data-model-customers.excalidraw) | [png](data-model-customers.png) |
 | Why these columns | [excalidraw](data-model-why.excalidraw) | [png](data-model-why.png) |
 
 Open a drawing with the VS Code extension "Excalidraw" (pomdtr.excalidraw-editor), or drag it onto excalidraw.com.

@@ -192,6 +192,194 @@
   "src": "src/main.py"
  },
  {
+  "name": "GET /v1/auth/ways",
+  "door": "phone",
+  "does": "Says which ways to sign in this server offers, so the app shows only buttons that work.",
+  "caller": "ways() in signin.ts, when the page Sign in opens.",
+  "tables": "None. It only looks at the server's settings.",
+  "path": [
+   "ways() in src/accounts.py receives the request. It needs no key.",
+   "ways() in src/signin.py checks which secrets are filled in."
+  ],
+  "send": "GET /v1/auth/ways",
+  "back": "200  { \"google\": true,\n       \"apple\": false,\n       \"email\": true }",
+  "says": "A way counts as ready only if all its secrets are there. And without a paid Claude key every answer is false, because my own subscription must never work for customers.",
+  "tag": "S27",
+  "take": [
+   "    return {way: paid()",
+   "    return {way: paid()"
+  ],
+  "src": "src/signin.py"
+ },
+ {
+  "name": "GET /v1/auth/{way}/start",
+  "door": "phone",
+  "does": "Begins a sign-in with Google or Apple, and sends the browser on to their page.",
+  "caller": "The phone's browser. openProvider() in signin.ts opens this address.",
+  "tables": "It adds a row to sign_ins.",
+  "path": [
+   "start() in src/accounts.py checks the two values.",
+   "begin() in src/signin.py makes two random texts and saves the row.",
+   "The browser follows the address in the reply."
+  ],
+  "send": "GET /v1/auth/google/start\n    ?challenge=E9Melho...&timezone=Asia/Kolkata",
+  "back": "302  Location: https://accounts.google.com/...\n404  this way isn't set up",
+  "says": "302 means “go to this other address”. The browser does it by itself, so I see Google's page at once.",
+  "tag": "S27",
+  "take": [
+   "        return RedirectResponse(await signin.begin",
+   "        return RedirectResponse(await signin.begin"
+  ],
+  "src": "src/accounts.py"
+ },
+ {
+  "name": "GET /v1/auth/{way}/callback",
+  "door": "phone",
+  "does": "Receives the customer when Google or Apple is finished, checks who it is, and opens the app again.",
+  "caller": "The phone's browser, sent here by the provider. Google uses GET. Apple uses POST with a form.",
+  "tables": "It reads and changes sign_ins. It may add rows to users and identities.",
+  "path": [
+   "come_back() in src/accounts.py reads the provider's code.",
+   "come_back() in src/signin.py finds the open sign-in.",
+   "ask_provider() trades the code for a signed statement and checks it.",
+   "find_or_add() finds the account or makes one."
+  ],
+  "send": "GET /v1/auth/google/callback\n    ?code=4/0Ab...&state=Jx7...",
+  "back": "302  Location: daygoof://signed-in?code=...\n302  Location: daygoof://signed-in?error=...",
+  "says": "If I press Cancel, there is no code, and the app opens again without a word about it. The code in the address is our own one, never Google's.",
+  "tag": "S35",
+  "take": [
+   "        code = await signin.come_back",
+   "        return back_to_app(code=code)"
+  ],
+  "src": "src/accounts.py"
+ },
+ {
+  "name": "POST /v1/auth/finish",
+  "door": "phone",
+  "does": "Gives the phone its key, if it can show the secret that it started with.",
+  "caller": "finish() in signin.ts, when the browser has opened the app again.",
+  "tables": "It deletes the row in sign_ins and adds one to api_tokens.",
+  "path": [
+   "FinishIn in src/schemas.py checks the shape.",
+   "finish() in src/signin.py compares the fingerprint of the secret.",
+   "new_key() makes the key."
+  ],
+  "send": "{ \"code\": \"pQ9...\", \"verifier\": \"4f1c...\" }",
+  "back": "200  { \"key\": \"8sK2...\" }\n400  the sign-in is too old, or the secret is wrong",
+  "says": "The code is used up by any try, right or wrong. So nobody can try secrets one after the other.",
+  "tag": "S28",
+  "take": [
+   "        return {\"key\": await signin.finish",
+   "        return {\"key\": await signin.finish"
+  ],
+  "src": "src/accounts.py"
+ },
+ {
+  "name": "POST /v1/auth/email",
+  "door": "phone",
+  "does": "Sends six digits to an address.",
+  "caller": "sendCode() in signin.ts, when I press “Send me a code”.",
+  "tables": "It writes one row in email_codes.",
+  "path": [
+   "EmailIn in src/schemas.py checks that it is one address.",
+   "send_code() in src/signin.py makes the digits and saves their fingerprint.",
+   "The email service Resend delivers the email."
+  ],
+  "send": "{ \"email\": \"ana@example.org\" }",
+  "back": "200  { \"sent\": true }\n400  not an email address\n429  too many codes, or the email failed",
+  "says": "The answer is the same for a new address and for a customer's address. So nobody can find out who uses DayGoof.",
+  "tag": "S30",
+  "take": [
+   "        await signin.send_code",
+   "        await signin.send_code"
+  ],
+  "src": "src/accounts.py"
+ },
+ {
+  "name": "POST /v1/auth/email/check",
+  "door": "phone",
+  "does": "Compares the six digits, and gives the phone its key.",
+  "caller": "checkCode() in signin.ts, when I press “Sign in”.",
+  "tables": "It changes and deletes the row in email_codes. It may add a row to users, and it adds one to api_tokens.",
+  "path": [
+   "CodeIn in src/schemas.py wants exactly six digits.",
+   "check_code() in src/signin.py counts the try, then compares.",
+   "find_or_add() finds the account or makes one."
+  ],
+  "send": "{ \"email\": \"ana@example.org\",\n  \"code\": \"042917\",\n  \"timezone\": \"Asia/Kolkata\" }",
+  "back": "200  { \"key\": \"8sK2...\" }\n400  wrong or too old",
+  "says": "The error never says which of the two it was, wrong or too old. That would help a thief.",
+  "tag": "S30",
+  "take": [
+   "        return {\"key\": await signin.check_code",
+   "        return {\"key\": await signin.check_code"
+  ],
+  "src": "src/accounts.py"
+ },
+ {
+  "name": "POST /v1/auth/sign-out",
+  "door": "phone",
+  "does": "Ends the key of this one phone.",
+  "caller": "signOut() in signin.ts, from the card Account.",
+  "tables": "It fills in revoked_at in api_tokens.",
+  "path": [
+   "require_token() checks the device key.",
+   "sign_out() in src/accounts.py switches this key off.",
+   "forget_keys() in src/auth.py removes it from the server's short memory."
+  ],
+  "send": "POST /v1/auth/sign-out\nAuthorization: Bearer <device key>",
+  "back": "200  { \"signed_out\": true }",
+  "says": "Other phones of the same customer stay signed in, because each phone has a key of its own.",
+  "tag": "S36",
+  "take": [
+   "    forget_keys(user_id)",
+   "    return {\"signed_out\": True}"
+  ],
+  "src": "src/accounts.py"
+ },
+ {
+  "name": "GET /v1/account",
+  "door": "phone",
+  "does": "Says who I am here, and how much of today's room is used.",
+  "caller": "fetchAccount() in api.ts: when the phone gets a new key, and when I open the card Account.",
+  "tables": "It reads users and usage.",
+  "path": [
+   "require_token() checks the device key.",
+   "account() in src/accounts.py reads the customer and today's row in usage."
+  ],
+  "send": "GET /v1/account\nAuthorization: Bearer <device key>",
+  "back": "200  { \"id\": \"7f3a9c...\", \"name\": \"Sam\",\n       \"email\": \"sam@gmail.com\",\n       \"timezone\": \"Asia/Kolkata\",\n       \"used_today\": 4 }",
+  "says": "used_today is a percentage. Customers don't need to know my prices.",
+  "tag": "S33",
+  "take": [
+   "    return {\"id\": me.id",
+   "\"used_today\""
+  ],
+  "src": "src/accounts.py"
+ },
+ {
+  "name": "DELETE /v1/account",
+  "door": "phone",
+  "does": "Deletes the customer and everything about them, for good.",
+  "caller": "deleteAccount() in signin.ts, after I confirmed it.",
+  "tables": "It deletes rows in every table that belongs to a customer.",
+  "path": [
+   "require_token() checks the device key.",
+   "delete_everything() in src/accounts.py goes through all tables.",
+   "forget_keys() ends all keys of this customer."
+  ],
+  "send": "DELETE /v1/account\nAuthorization: Bearer <device key>",
+  "back": "200  { \"deleted\": true }",
+  "says": "All of it happens in one transaction. Either everything is gone, or nothing is.",
+  "tag": "S36",
+  "take": [
+   "    async with Session.begin() as session:\n        await delete_everything",
+   "    forget_keys(user_id)"
+  ],
+  "src": "src/accounts.py"
+ },
+ {
   "name": "get_schedule",
   "door": "claude",
   "does": "Reads one day and everything that matters for planning it.",

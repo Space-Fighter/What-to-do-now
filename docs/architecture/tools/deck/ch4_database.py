@@ -1,6 +1,6 @@
 from kinds import *
 
-chapter(3, "ch-db", "The database", "Where everything is remembered: what a table is, how our twelve tables connect, what every column means, and why we chose them.")
+chapter(3, "ch-db", "The database", "Where everything is remembered: what a table is, how our sixteen tables connect, what every column means, and why we chose them.")
 
 slide("db-basics", "What is a table?", '<div class="cols">' + f'<div class="col" style="width:1728px">{p("A database is a set of tables. A table looks like a sheet in Excel, but with strict rules. This is a small piece of our **blocks** table:")}<div style="height:10px"></div>'
       + table([("id", 230, "mono"), ("schedule_id", 280, "mono"), ("start_time", 280, "mono"), ("title", 560, ""), ("category", 378, "mono")],
@@ -11,7 +11,7 @@ slide("db-basics", "What is a table?", '<div class="cols">' + f'<div class="col"
                      (0, 700, 1728, "**SQL** is the language for talking to a database: insert adds rows, select reads them, update changes them. Our database program is called Postgres.")], top=230),
       "One-to-many is the most common link: one day has many tasks, so each task stores the id of its day.")
 
-slide("db-map", "How our twelve tables connect", picture("db-map", 96, 134, 1728, 850, "The twelve tables and the arrows between them"),
+slide("db-map", "How our sixteen tables connect", picture("db-map", 96, 134, 1728, 850, "The sixteen tables and the arrows between them"),
     "Read each arrow as a sentence: one person has many schedules. The table at the arrow’s tip stores the id of the row it belongs to.",
     "Read an arrow as a sentence: “One person has many schedules.” The table at its tip stores the id of the other one.")
 slide("db-links", "The arrows in words", dia({}, (), [
@@ -23,8 +23,10 @@ slide("db-links", "The arrows in words", dia({}, (), [
     (908, 320, 820, "**messages to traces:** each of my messages has one trace, which says what the assistant did."),
     (0, 470, 820, "**documents to chunks:** a long text is cut into many pieces, and each piece stores the id of its text."),
     (908, 470, 820, "**facts and commitments** stand alone. They belong only to a person."),
-    (0, 660, 1728, "**Why not one big table?** Then every task would repeat my name, my timezone and the date. If one copy changed and another didn’t, we wouldn’t know which is right. Storing each fact once is called **normalisation**.")]),
-    "Storing each fact once is the main rule of a good table design.", "The next twelve slides explain every column of every table.")
+    (0, 590, 820, "**users to identities and usage:** a customer can sign in with Google and Apple, and has one line of costs for each day."),
+    (908, 590, 820, "**sign_ins** points to a customer only at the end. **email_codes** points to nobody, because the address may be new."),
+    (0, 730, 1728, "**Why not one big table?** Then every task would repeat my name, my timezone and the date. If one copy changed and another didn’t, we wouldn’t know which is right. Storing each fact once is called **normalisation**.")]),
+    "Storing each fact once is the main rule of a good table design.", "The next sixteen slides explain every column of every table.")
 
 for i, t in enumerate(TABLES, 1):
     table_slide(t, i)

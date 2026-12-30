@@ -22,7 +22,7 @@ slide("agent-loop", "The agent loop: how Claude gets things done", dia({
     [("goal", "r", "think", "l", ""), ("think", "r", "act", "l", "needs a tool"), ("act", "b", "see", "t", "our server\nruns it", {"w": 170}),
      ("see", "l", "think", "b:0.7", "the result goes back in", {"route": "hv", "at": (840, 440), "w": 360}), ("think", "b:0.2", "done", "r", "no more\ntools needed", {"route": "vh", "at": (400, 270), "w": 190})],
     [(0, 650, 820, "**An agent is a model running in a loop.** It thinks, uses a tool, looks at the result, and thinks again. It stops when it has enough to answer."),
-     (908, 650, 820, "**Who runs the loop?** A program from Anthropic: Claude’s own app, or [[claude-code|Claude Code]] for the chat inside DayGoof. Our server supplies the tools and runs them when asked.")]),
+     (908, 650, 820, "**Who runs the loop?** For the chat inside DayGoof it is our own server: [[f-claude|claude.py]]. In Claude’s own app, Anthropic does it. Our server supplies the tools and runs them when asked.")]),
     "In code, an agent loop is a while loop: while the model asks for a tool, run the tool, add the result to the conversation, and call the model again.",
     "The next slide shows the same loop written as code.")
 
@@ -47,8 +47,8 @@ slide("agent-loop-code", "The same loop as code", cols(
         "**2. Finished?** If the reply asks for no tool, the loop ends.",
         "**3. Act.** The tool runs on our server, not inside the model.",
         "**4. Observe.** The result is added to the conversation, so the model can use it in the next round."], "yellow", first=True),
-        sec("Where is this in our project?", "This loop runs inside Claude’s app and inside Claude Code. This is a simplified version of it. Our part begins where run_tool calls /mcp.", "coral"))),
-    "With an API key you could write this loop yourself. DayGoof uses the tested one inside Claude Code, which also works with a subscription.")
+        sec("Where is this in our project?", "This is a simplified version. The real one for customers is [[S31|S31, claude.py]]. For only me, [[claude-code|Claude Code]] runs it.", "coral"))),
+    "DayGoof has both: its own loop for customers, and the one inside Claude Code for my own subscription.")
 
 slide("d-sequence-plan-update", "The loop in DayGoof: I change my plan", picture("sequence-plan-update", 96, 130, 1728, 880, "Sequence diagram: I tell Claude I am late, Claude reads and saves the schedule, and the phone syncs it"),
       "Steps 2 and 3 are the first round of the agent loop. Steps 4 to 6 are the second round. Step 7 is the answer. Steps 8 to 10 are the phone catching up.",

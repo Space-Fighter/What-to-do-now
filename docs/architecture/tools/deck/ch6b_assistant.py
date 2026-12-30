@@ -1,6 +1,6 @@
 from kinds import *
 
-chapter(6, "ch-assistant", "The assistant in the app", "What happens between my words and a changed plan: the cheapest way for each message, the agent loop with my own subscription, streaming, safety, and how we measure it.")
+chapter(6, "ch-assistant", "The assistant in the app", "What happens between my words and a changed plan: the cheapest way for each message, the agent loop, streaming, safety, and how we measure it.")
 
 board = lambda sid, name, title, foot, notes: slide(sid, title, picture(name, 96, 134, 1728, 860, title), notes, foot)
 board("d-assistant", "assistant", "The assistant on one page", "Follow 1 to 7. Click a tag to see its code.",
@@ -40,15 +40,15 @@ params("p-re", "The function: re.compile() and fullmatch()", "**The library:** r
        "**Why so strict?** A wrong shortcut would change my plan without any thinking. If we aren’t sure, the AI decides.")
 code_slide("S18")
 
-slide("claude-code", "Claude Code: the agent loop with my own subscription", dia({
-    "a": (0, 60, 520, 230, "**An API key**\nI pay for each token,\non top of my subscription.\nI write the loop myself.", "gray"),
+slide("claude-code", "Claude Code: the agent loop for only me", dia({
+    "a": (0, 60, 520, 230, "**An API key**\nI pay for each token.\nWe write the loop\nourselves.", "yellow"),
     "b": (604, 60, 520, 230, "**Claude’s own app**\nuses my subscription and\nour tools, but I have to\nleave DayGoof.", "yellow"),
     "c": (1208, 60, 520, 230, "**Claude Code on my server**\nuses my subscription and our\ntools, and the answer\nappears in DayGoof.", "green")},
-    [], [(1208, 300, 520, "We chose this one.", "green"),
+    [], [(0, 300, 520, "For customers: [[hand-loop|see chapter 8]].", "yellow"), (1208, 300, 520, "For my own messages.", "green"),
          (0, 380, 820, "**Claude Code** is Anthropic’s own agent. You know it as a tool for programming, but it is really a tested agent loop: think, use a tool, read the result, repeat."),
          (908, 380, 820, "**It can also run without a window.** With `--print` it takes one prompt, does its work and stops. Signed in with my subscription, this uses the limits of my plan, so it costs nothing extra."),
-         (0, 600, 820, "**The limit:** a subscription is only for me. Anthropic doesn’t allow other people’s messages on it. If DayGoof gets other users, it needs an API key."),
-         (908, 600, 820, "**That is why there is a gateway.** Only one small file knows how we reach the model. Changing to an API key would mean changing that file, and nothing else."),
+         (0, 600, 820, "**The limit:** a subscription is only for me. Anthropic doesn’t allow other people’s messages on it. So for customers DayGoof uses [[who-pays|the paid API]]."),
+         (908, 600, 820, "**That is why there is a gateway.** Only one small file knows how we reach the model. So we could add the paid API for customers without touching the chat, the tools or the app."),
          (0, 820, 1728, "**An open point:** Anthropic’s rules allow my own use in Claude Code. They don’t mention a small private server like this one.")]),
     "Both other ways still work: Claude’s own app uses the same tools through /mcp.")
 

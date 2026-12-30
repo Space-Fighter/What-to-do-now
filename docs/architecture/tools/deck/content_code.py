@@ -370,7 +370,7 @@ C("A9", IOS + "RepeatingRing.swift", "Older iPhones: sounds in a row", ("alarms.
   [("The honest limit", "The silent switch still mutes these sounds, and they end after about 90 seconds.")])
 
 C("A10", AP + "src/app/alarm.tsx", "The alarm screen", ("the alarm opens it", "alarm.tsx", "alarms.ts and sync.ts"),
-  [("const { id } = useLocal", "const block"), ("if (block && Platform.OS", "say("), ("async function finishWith", "^  }"), ("async function tell", "listen: '1'")],
+  [("const { id } = useLocal", "const block"), ("if (block && Platform.OS", "say("), ("async function finishWith", "^  }"), ("    router.replace({ pathname: '/talk'", "listen: '1'")],
   [("useLocalSearchParams", "Which task rang? The id is in the address of this screen."),
    ("useBlock", "Reads the task from the phone's own copy."),
    ("isTest ?", "The test alarm isn't in the plan, so it has a task of its own."),
@@ -517,25 +517,26 @@ C("S25", SV + "src/main.py", "The code that connects a phone", ("the page /conne
    ("return Response", "Sends the picture. `no-store` means: don't keep a copy.")])
 
 C("S26", "render/start.py", "Two programs in one container", ("Render", "start.py", "the server and the runner"),
-  [("    prepare()\n    uvicorn", "src.main:app"), ("        subprocess.Popen([*uvicorn, RUNNER_PORT", "extra_groups=[]),"), ("    signal.signal", "    signal.signal"), ("    while all(", "sys.exit(max(codes")],
+  [("    prepare()\n    uvicorn", "src.main:app"), ("    if not os.environ.get(", "    if not"), ("        programs.append(", "extra_groups=[]))"), ("    signal.signal", "    signal.signal"), ("    while all(", "            ping()"), ("    sys.exit(max(codes", "sys.exit(max(codes")],
   [("prepare()", "First the tables and my keys. Until then, nobody gets in."),
    ("**as_server(*uvicorn", "Starts the server as user 1001, open to the outside."),
-   ('"--host", "127.0.0.1"', "Starts the runner as user 1000. 127.0.0.1 means: only this container can reach it."),
+   ("if not os.environ", "With a paid key for customers, no runner is needed."),
+   ('"127.0.0.1", "app:app"', "Starts the runner as user 1000. 127.0.0.1 means: only this container can reach it."),
    ("signal.signal", "Render says “stop”: let both finish properly."),
    ("while all(", "Looks once a second: do both still run?"),
    ("ping()", "Every 10 minutes one visit, so the server stays awake."),
    ("sys.exit(", "One stopped, so everything stops. Render sees that and starts it again.")])
 
-C("A22", AP + "src/sync.ts", "Connecting to a new server", ("connect.tsx", "connectTo()", "/ready, then sync()"),
-  [("export async function connectTo", "const { url: oldUrl"), ("  const until", "if (reply.ok) break"), ("  if (running) await", "    await saveSettings({ url: oldUrl")],
+C("A22", AP + "src/sync.ts", "Connecting to a server", ("connect.tsx, signin.ts", "connectTo()", "GET /v1/account, then sync()"),
+  [("export async function connectTo", "^}")],
   [("const url = ", "Refuses unsafe addresses."),
-   ("const { url: oldUrl", "Remembers the old server, in case the new one doesn't work."),
-   ("const until", "A sleeping server gets 90 seconds."),
-   ("/ready", "Are the server and its database awake? Try again every 3 seconds."),
-   ("if (running)", "Waits for a sync with the old server."),
-   ("etag: ''", "Empty means: I have no plan from you yet."),
-   ("await sync()", "The real test: does the key work, and does the plan arrive?"),
-   ("url: oldUrl", "If not, everything is as before.")])
+   ("waitFor(", "A sleeping server gets 90 seconds to wake up."),
+   ("fetchAccount", "The real test: does the key work, and whose is it? If it doesn't work, everything stays as before."),
+   (".account !== id", "Is this somebody else than before?"),
+   ("await sync()", "Then the last presses still go out, under the old name."),
+   ("clearAll", "And the old plan leaves the phone."),
+   ("stopSync", "Waits for a sync that is running."),
+   ("etag: ''", "Empty means: I have no plan from you yet.")])
 
 C("A23", AP + "src/Problems.tsx", "What the phone still has to allow", ("welcome.tsx, index.tsx", "useProblems()", "alarms.ts, Android"),
   [("  const [list, setList] = useState<", "return () => state.remove()"), ("  const repair", "  }, [check]);")],
@@ -545,3 +546,123 @@ C("A23", AP + "src/Problems.tsx", "What the phone still has to allow", ("welcome
    ("PermissionsAndroid.request", "Shows Android's own question."),
    ("Linking.openSettings", "After two times No, Android doesn't ask again. Then only the settings page helps."),
    ("await fix(problem)", "Opens the right settings page for the other three.")])
+
+C("S27", SV + "src/signin.py", "Beginning a sign-in", ("openProvider() on the phone", "begin()", "Google's or Apple's page"),
+  [("    need(way)\n    provider, state", "**provider.extra")],
+  [("need(way)", "Stops if this way isn't set up."),
+   ("token_urlsafe(32)", "Two random texts. The state must come back to us, and the nonce must be in the signed statement."),
+   ("delete(SignIn)", "Clears away sign-ins that nobody finished."),
+   ("session.add(SignIn", "Remembers this sign-in. Of the state we keep only the fingerprint."),
+   ("client_id", "Our name at Google, which isn't secret. And where to send the customer back: Google accepts only addresses that I registered."),
+   ('"scope"', "What we ask for: only who it is. No contacts, no mail.")])
+
+C("S35", SV + "src/signin.py", "Is this statement really from Google?", ("come_back()", "ask_provider()", "Google or Apple"),
+  [("            reply = await http.post(provider.exchange", "raise SignInError"), ("    if not hmac.compare_digest(who.get(\"nonce\"", "    return who |")],
+  [("http.post(", "Our server asks the provider directly. The browser isn't part of this."),
+   ("client_secret", "Proves that we are DayGoof."),
+   ("id_token", "The signed statement about the customer."),
+   ("get_signing_key", "Fetches the provider's public key. The library keeps it for a while."),
+   ("jwt.decode", "Checks the signature, for whom it was made, who made it, and whether it is still valid."),
+   ("except (", "Anything wrong ends the sign-in, with the same words each time."),
+   ("nonce", "Was it made for this sign-in? compare_digest() takes equally long for right and wrong.")])
+
+C("S28", SV + "src/signin.py", "The phone collects its key", ("POST /v1/auth/finish", "finish()", "sign_ins, api_tokens"),
+  [("def fingerprint", ".rstrip(b"), ("async def finish", "raise SignInError"), ("def new_key", "    return key")],
+  [("def fingerprint", "The sum that the phone did at the beginning."),
+   ("sha256", "The fingerprint, written with letters that are allowed in an address."),
+   ("delete(SignIn)", "Takes the row out while reading it. So the code works only once, also if two requests come together."),
+   ("fresh(", "Not older than ten minutes."),
+   ("compare_digest", "Does the secret fit the fingerprint from the start?"),
+   ("raise SignInError", "No: the code is used up anyway."),
+   ("token_urlsafe(32)", "The new key for this phone."),
+   ("scramble(key)", "We save only its fingerprint.")])
+
+C("S29", SV + "src/signin.py", "One person, one account", ("come_back(), check_code()", "find_or_add()", "users, identities"),
+  [("    if way:\n        # Two sign-ins", "    return user_id")],
+  [("pg_advisory_xact_lock", "If the same person signs in twice at the same moment, the second one waits here."),
+   ("select(Identity.user_id)", "First by the provider's number, which never changes."),
+   ("name = (", "A name for the greeting: from the provider, or from the address."),
+   ("insert(User)", "A new customer."),
+   ("on_conflict_do_nothing", "Unless the address is known. Then nothing is added."),
+   ("select(User.id)", "In both cases we now have the right account."),
+   ("else", "Nobody vouches for an address, so it becomes an account of its own."),
+   ("session.add(Identity", "Next time, the number alone is enough.")])
+
+C("S30", SV + "src/signin.py", "Six digits by email", ("POST /v1/auth/email/check", "check_code()", "email_codes"),
+  [("    digits = f\"", "    fields = {"), ("        wanted = await session.scalar(", "        return new_key(session, await find_or_add(session, timezone, None, email))")],
+  [("randbelow", "Six random digits from a safe source. :06 keeps the zeros at the front."),
+   ("scramble(email + digits)", "Only a fingerprint is saved."),
+   ("EmailCode.tries <", "Finds the row only if it is fresh and has tries left."),
+   ("tries=EmailCode.tries + 1", "Counts the try before we know if it was right."),
+   ("compare_digest", "Right or wrong?"),
+   ("delete(EmailCode)", "Right: the code is used up."),
+   ("new_key", "The account is found or made, and the phone gets its key.")])
+
+C("S31", SV + "src/claude.py", "The agent loop, written by hand", ("gateway.py", "claude.py", "Claude's API"),
+  [("            for step in range", "output_config="), ("                    system=[", "cache_control=KEEP,"), ("                if reply.stop_reason == \"end_turn\"", "                    return"), ("                if reply.stop_reason != \"tool_use\"", "                    raise LimitReached"), ("                talk +=", "for b in reply.content if b.type == \"tool_use\"]}]")],
+  [("for step in range", "Another round, but never more than max_steps."),
+   ("messages.stream", "One call to Claude."),
+   ("effort", "How much it should think."),
+   ("cache_control", "The two marks for the [[prompt-cache|prompt cache]]."),
+   ('"end_turn"', "Claude is finished, so we are too."),
+   ('!= "tool_use"', "Cut off or refused. Such a reply may hold half an order, so no tool runs."),
+   ("job.room <= 0", "The money for today has ended in the middle."),
+   ("talk +=", "Otherwise: run the tools, add their results, and go round again.")])
+
+C("S32", SV + "src/claude.py", "Running one tool", ("the loop", "use()", "tools.py"),
+  [("async def tool_list", "sorted("), ("async def use(", "return {\"type\"")],
+  [("tool_list", "The same tools that Claude's own app sees at /mcp."),
+   ("sorted(", "Always in the same order. A different order would be a different text, and the cache would miss."),
+   ("mcp.call_tool", "Runs our function directly, without a trip over the network."),
+   ("except ToolError", "A broken rule, such as two tasks at the same time."),
+   ('"tool_use_id"', "Says which order this result belongs to. With is_error, Claude knows that it should correct itself.")])
+
+C("S33", SV + "src/usage.py", "Is there room for one more message?", ("chat.py", "room()", "usage"),
+  [("    if not paid():", "    return left")],
+  [("if not paid()", "Without a paid key, only I may talk to the AI."),
+   ("raise Spent", "A customer gets a friendly no. My subscription is never used for them."),
+   ("local_now", "Today, where the customer lives."),
+   ("func.sum", "What everybody together has cost since the first of the month."),
+   ("MONTHLY_DOLLARS", "The limit for all."),
+   ("mine = ", "What this customer has cost today."),
+   ("DAILY_DOLLARS_EACH", "The limit for one."),
+   ("return left", "The loop gets this number and counts down from it.")])
+
+C("S34", SV + "src/usage.py", "What one call cost", ("claude.py", "cost(), add()", "usage"),
+  [("def cost(", "used.output_tokens * price.out"), ("    line = insert(Usage)", "micros\": Usage.micros")],
+  [("def cost(", "Claude's API tells how many tokens each call used."),
+   ("price.fresh", "Text it read for the first time."),
+   ("price.written", "Text it stored for next time costs a quarter more."),
+   ("price.cached", "Text it remembered costs a tenth or less."),
+   ("price.out", "What it wrote costs the most."),
+   ("insert(Usage)", "The first message of the day makes a new row."),
+   ("on_conflict_do_update", "After that, the numbers are added inside the database. Two calls at once can't lose one of the sums.")])
+
+C("S36", SV + "src/accounts.py", "Leaving, without leaving anything behind", ("DELETE /v1/account", "delete_everything()", "every table of a customer"),
+  [("async def delete_everything", "delete(User)")],
+  [("async def", "Runs inside one transaction: all or nothing."),
+   ("delete(EmailCode)", "This table knows only the address."),
+   ("sorted_tables", "All our tables. SQLAlchemy sorts them so that a table comes after the ones it points to, and reversed() turns that around."),
+   ("Block.__table__", "Tasks don't know their customer, only their day. So we go through the day."),
+   ('"user_id" in table.c', "Every other table that belongs to a customer, including tables that I add next year."),
+   ("delete(User)", "At last, the customer.")])
+
+C("A24", AP + "src/signin.ts", "Opening Google's page", ("SignIn.tsx", "openProvider()", "the phone's browser"),
+  [("  const verifier", "router.push(")],
+  [("getRandomBytes", "The secret: 32 random bytes, written as text."),
+   ("digestStringAsync", "Its fingerprint. Only this leaves the phone."),
+   ("saveSettings", "Kept in the encrypted storage, because Android may end the app while the browser is open."),
+   ("const page", "The address on our server."),
+   ("openAuthSessionAsync", "Opens the phone's own browser over the app, and waits."),
+   ("Platform.OS", "The iPhone gives us the address that came back. Android opens our page signed-in by itself."),
+   ("router.push", "The page signed-in then calls finish().")])
+
+C("A25", AP + "src/signin.ts", "Signing out, and deleting the account", ("AccountCard.tsx", "signOut(), deleteAccount()", "database.ts, alarms.ts"),
+  [("async function empty", "^}"), ("export async function signOut", "^}"), ("export async function deleteAccount", "^}")],
+  [("stopSync", "A sync that is running must not bring the old plan back."),
+   ("saveSettings", "Forgets the key and the account. The sounds and the look stay."),
+   ("clearAll", "Empties all three tables on the phone."),
+   ("resetAlarms([])", "No alarms of somebody who has left."),
+   ("await sync()", "My last presses still go out."),
+   (".catch(", "Without internet, at least this phone forgets the key."),
+   ("await ask('/v1/account'", "Deleting has no such catch. If the server can't be reached, the account still exists, and the app must say so.")])

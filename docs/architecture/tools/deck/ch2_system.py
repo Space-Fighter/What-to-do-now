@@ -3,11 +3,11 @@ from core import *
 chapter(1, "ch-system", "System design", "System design means choosing the parts of a program, deciding what each part does, and planning what happens when something breaks. This chapter does that for DayGoof.")
 
 slide("sd-questions", "Five questions that design any system", cards([
-    ("1. Who uses it?", "Me, through two programs: an AI (to plan) and my phone (to be reminded and to talk). So the server needs two doors.", "green"),
+    ("1. Who uses it?", "Many customers. Each one uses two programs: an AI (to plan) and a phone (to be reminded and to talk). So the server needs two doors, and must keep the customers apart.", "green"),
     ("2. What must it remember?", "Plans, the buttons I press, our chat, and what it knows about me. So we need a database.", "blue"),
     ("3. Where does each thing run?", "Thinking runs in Claude’s models. Rules and storage run on my server. Ringing runs on my phone.", "yellow"),
     ("4. What if a part fails?", "The internet will fail sometimes. So the phone keeps its own copy and can ring without anyone’s help.", "coral"),
-    ("5. What if it grows?", "One user today, maybe thousands later. So the server keeps nothing in its own memory, and we can add more copies of it.", "orange"),
+    ("5. What if it grows?", "From ten customers to thousands. So the server keeps nothing in its own memory, and we can add more copies of it.", "orange"),
     ("The answer to all five", "Those answers are the design. Every file in this project exists because of one of them.", "teal")]),
     "You can use the same five questions for any project, not only this one.")
 
@@ -21,7 +21,7 @@ slide("client-server", "Client, server, database: like a restaurant", dia({
     [(0, 490, 520, "**A client** is a program that asks. In a restaurant it is the customer. It never walks into the kitchen."),
      (604, 490, 520, "**A server** is a program that waits for requests and answers them. It is the waiter: it checks the order and says no to a bad one."),
      (1208, 490, 520, "**A database** is a program that stores data safely. It is the kitchen store: only the staff may enter."),
-     (0, 720, 1728, "**An API is the menu:** the exact list of things a client may ask for. **An endpoint is one line on that menu**, such as GET /v1/sync. Our API has seven addresses for the phone, and one for the AI, /mcp, with 17 tools behind it.")]),
+     (0, 720, 1728, "**An API is the menu:** the exact list of things a client may ask for. **An endpoint is one line on that menu**, such as GET /v1/sync. Our API has seven addresses for the plan, the chat and the memory, nine for signing in, and one for the AI, /mcp, with 17 tools behind it.")]),
     "Clients never touch the database directly. That way every rule is checked in one place, the server.")
 
 
@@ -39,7 +39,7 @@ slide("walk", "The seven steps, one by one", '<div class="cols">' + table([("Ste
     ["4", "At 09:00 the phone wakes up by itself. It rings, then speaks the task.", "Nothing. This works without internet"],
     ["5", "I press Done, Snooze or Skip.", "One button press, saved on the phone first"],
     ["6", "The phone sends the press to the server, which stores it in progress_log.", "The task’s id, which button, and the time"],
-    ["7", "Or I talk inside DayGoof. The server asks a Claude model through the runner, which uses the same tools.", "My message, then the answer word by word"]], 1728) + "</div>",
+    ["7", "Or I talk inside DayGoof. The server asks a Claude model, which uses the same tools.", "My message, then the answer word by word"]], 1728) + "</div>",
     "Compare each row with the same number on the diagram before this slide.", "Compare each row with the same number on the [[d-system-overview|overview diagram]].")
 
 slide("stateless", "Principle 1: a stateless server", dia({
@@ -73,7 +73,7 @@ board("d-phone-app", "phone-app", "Inside the phone app", "Left: what I see. Mid
 slide("failures", "What if something breaks?", '<div class="cols">' + table([("What breaks", 470, "coral"), ("What I notice", 560, ""), ("How it recovers", 698, "")], [
     ["No internet", "“Last synced 2 hours ago”. Alarms ring as normal.", "The phone tries again by itself, waiting longer each time."],
     ["The server sends an error", "The same as no internet.", "My button presses stay on the phone until the server confirms them."],
-    ["The AI can’t be reached, or my plan has no room left", "The assistant says so. Alarms ring as normal.", "Short commands such as “skip” still work, because they need no AI."],
+    ["The AI can’t be reached, or today’s room is used up", "The assistant says so. Alarms ring as normal.", "Short commands such as “skip” still work, because they need no AI."],
     ["The AI sends a bad plan", "Nothing. The old plan is untouched.", "The server says what is wrong, and the AI corrects it."],
     ["The phone restarts", "Nothing.", "Android: BootReceiver sets every alarm again. iPhone: the system keeps them."],
     ["The voice fails", "The ringtone keeps playing, and the task is on the screen.", "The alarm never depends on the voice."],
@@ -82,8 +82,8 @@ slide("failures", "What if something breaks?", '<div class="cols">' + table([("W
     "A good design decides these answers before they happen.")
 
 slide("growth", "What changes when it grows", '<div class="cols">' + table([("Users", 260, "yellow"), ("What becomes a problem", 640, ""), ("What we change", 828, "")], [
-    ["1 (now)", "Nothing. One user sends a few requests an hour.", "Nothing."],
-    ["About 10", "My subscription is only for me. And I make each secret key by hand.", "A paid API key for the AI: only gateway.py changes. A normal login page (OAuth), and a push message that tells the phone to sync now."],
+    ["1 to 100", "Nothing. One small server and one database can do this. Each customer signs in, and each has [[d-cost-guard|a limit]] for the AI.", "Nothing."],
+    ["Hundreds", "The free server is too small. If it stops, everybody waits. And phones learn about a changed plan too late.", "A paid server that never sleeps, two copies of it, and a push message that tells the phone to sync now."],
     ["Thousands", "One database answers every question, and progress_log becomes very long. One server program holds the one-message keys.", "Extra read-only copies of the database, progress_log split by month, and the keys in Redis, so several servers can share them."]], 1728) + "</div>"
     + f'<div class="cols" style="top:700px"><div class="panel" style="width:1728px">{p("**What doesn’t change:** the files, the tools and the tables. The plan lives only in the database, each table that needs an owner stores user_id, and the phone only downloads changes. Those three choices cost little now and save a rewrite later.")}</div></div>',
     "Designing for thousands on day one would be a waste. Knowing what would change is enough.")
@@ -94,8 +94,8 @@ slide("choices", "What we chose, and what it costs", '<div class="cols">' + tabl
     ["SQLAlchemy", "Writing SQL by hand", "It is common in companies, and rows become Python objects.", "One more library to learn"],
     ["Oracle’s free machine", "Render’s free server", "It is always on. Render’s free server falls asleep.", "You look after the machine yourself"],
     ["Neon Postgres", "A database on the same machine", "The plan survives if Oracle stops the machine.", "The first question after a pause is slow, because Neon wakes up"],
-    ["Secret keys", "A login page (OAuth)", "I am the only user, and it is about 30 lines of code.", "Awkward for many users"],
-    ["My Claude subscription for the AI", "A paid API key", "It is already paid for. Claude Code may use it for my own work.", "Only for me, and it shares the limits of my plan"],
+    ["Google, Apple and email codes", "Passwords", "I store no secrets of my customers.", "We depend on Google, Apple and the email service"],
+    ["Claude’s paid API for customers", "My own subscription", "Anthropic’s rules demand it. My subscription is only for me.", "Each message costs a little, so there are limits"],
     ["pgvector in our Postgres", "A separate vector database", "One place for all data. Deleting a text can’t be forgotten in the other one.", "Slower with millions of pieces"],
     ["The phone’s own voice", "A paid voice service", "It is free, private, and works offline.", "It sounds as good as the voices installed"]], 1728) + "</div>",
     "Every choice has a cost. If someone can’t name the cost of a choice, they haven’t finished thinking about it.")

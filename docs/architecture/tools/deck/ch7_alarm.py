@@ -1,6 +1,6 @@
 from kinds import *
 
-chapter(8, "ch-alarm", "Ringing at the right time", "Synchronous and asynchronous code, who keeps the time while the app is closed, and why a ring is not the same as a notification.")
+chapter(9, "ch-alarm", "Ringing at the right time", "Synchronous and asynchronous code, who keeps the time while the app is closed, and why a ring is not the same as a notification.")
 
 slide("sync-async", "Synchronous or asynchronous?", dia({
     "s1": (0, 60, 520, 90, "Put the rice on the stove", "blue"), "s2": (600, 60, 520, 90, "Stare at the pot", "coral"), "s3": (1200, 60, 528, 90, "Cut the vegetables", "blue"),

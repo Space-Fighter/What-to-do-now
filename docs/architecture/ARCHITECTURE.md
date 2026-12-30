@@ -14,7 +14,7 @@ A plan made in a chat can't ring, and nobody knows in the evening what was reall
 
 Rules that shape everything:
 
-- All AI uses my own Claude subscription. There is no paid API key.
+- DayGoof is for many customers. Their messages go to Claude's paid API, with a limit for each customer and for each month. My own subscription is only for my own messages, because Anthropic's rules demand that.
 - After a sync, the phone needs no internet to ring, speak or save an answer.
 - The alarm **rings** until I answer. A notification alone isn't enough.
 
@@ -69,12 +69,27 @@ One message takes the cheapest way that works:
 1. **Shortcuts:** "undo", "skip" or "move everything by 30 minutes" need no AI and take about 0.02 seconds.
 2. **Router:** ordinary code sends short messages to Haiku, and planning to Sonnet.
 3. **Prompt:** the fixed rules come first, so they can be cached. Then come the time, the plan, my facts and the texts that fit.
-4. **Gateway:** `gateway.py` is the only file that knows how the model is reached. A paid API key would change only this file.
-5. **Runner:** Claude Code runs the agent loop. It has no built-in tools, only ours, and a key that works for this one message.
+4. **Gateway:** `gateway.py` is the only file that knows how the model is reached. For customers it uses `claude.py`: our own agent loop with the paid API. For only me it uses the runner.
+5. **Runner:** Claude Code runs the agent loop with my subscription. It has no built-in tools, only ours, and a key that works for this one message.
 
 ![One message, step by step](sequence-chat.png)
 
 The phone gives each message an id, so a message that is sent twice is carried out once. Every message leaves a trace: way, model, tools, tokens and times.
+
+### Customers
+
+![Many customers](customers.png)
+
+- **Signing in:** with Google, Apple, or six digits by email. No passwords. `signin.py` checks the provider's signed note, and PKCE makes sure that only the phone that began can finish. Each phone gets a key of its own.
+- **Kept apart:** the customer's id always comes from the key, never from the request. The AI's tools have no field for it. Tests let two customers try to see each other's data.
+- **Costs:** `usage.py` writes down each call in millionths of a dollar. A customer may use 15 cents a day, and all together 20 dollars a month. Both numbers are settings.
+- **Leaving:** "Delete my account" clears every table that has a `user_id`, in one transaction.
+
+![Signing in, step by step](sequence-sign-in.png)
+
+![The limits](cost-guard.png)
+
+What the owner has to set up: [docs/setup/customers.md](../setup/customers.md).
 
 ### The memory
 
@@ -190,4 +205,4 @@ Caddy is the only part that can be reached from outside. It handles HTTPS and pa
 
 ## 11. Left out for now
 
-A login page, push messages, and several users. "Okay DayGoof" doesn't check whose voice it is, so anybody near the phone can speak to it while it is on. Without push, the phone learns about a changed plan at the next sync. If a new task starts within 20 minutes, Claude tells me to open the app.
+Push messages, a second copy of the server, and Postgres's own row level security. The limits against too many requests are kept in memory, so they assume one server process. "Okay DayGoof" doesn't check whose voice it is, so anybody near the phone can speak to it while it is on. Without push, the phone learns about a changed plan at the next sync. If a new task starts within 20 minutes, Claude tells me to open the app.

@@ -32,7 +32,7 @@ S, frame, OUT = board("system-overview", "DayGoof: system overview", 1640, 960,
 with frame:
     S.box("me", 30, 250, 170, 130, "Me", "gray", shape="ellipse", size=30)
     S.box("claude", 300, 225, 280, 180, "Claude's own app\nor claude.ai", "yellow", size=B)
-    S.box("runner", 300, 610, 280, 180, "Runner\nClaude Code, with my\nsubscription", "yellow", size=B)
+    S.box("runner", 300, 610, 280, 180, "The AI\nClaude's paid API, or\nmy own subscription", "yellow", size=B)
 
     S.zone("srv", 770, 180, 340, 640, "My server (Oracle)", "cyan")
     S.box("mcp", 795, 210, 290, 130, "/mcp\n17 tools for the AI", "cyan", size=B)
@@ -62,7 +62,7 @@ with frame:
     S.tags("mcp", "S9")
     S.tags("rest", "S5 S17")
     S.tags("pg:top", "S1")
-    S.tags("runner", "S20")
+    S.tags("runner", "S31 S20")
     S.tags("btn", "A10")
     S.tags("alarm", "A7 A8")
     S.tags("cache", "A1")
@@ -403,21 +403,23 @@ S.save(OUT)
 # ------------------------------------------------------------------ 11
 # The words for every table live in tools/db-tables.json, which the deck reads too.
 TABLES = json.loads((Path(__file__).parent / "tools" / "db-tables.json").read_text(encoding="utf-8"))
-S, frame, OUT = board("data-model", "Database: how the tables connect, and the plan", 1640, 3805,
+S, frame, OUT = board("data-model", "Database: how the tables connect, and the plan", 1640, 4135,
                       "First how all tables connect, then every column of the six tables for the plan, with an example value.")
 with frame:
     cells = [("users", "a person", "gray", 40, 170), ("schedules", "a day's plan", "orange", 480, 170), ("blocks", "a task", "orange", 920, 170),
              ("progress_log", "a press", "orange", 1350, 170), ("api_tokens", "a secret key", "red", 40, 390), ("plan_changes", "a copy for undo", "orange", 480, 390),
              ("messages", "a chat message", "orange", 920, 390), ("traces", "what the AI did", "orange", 1350, 390), ("facts", "an everyday fact", "orange", 40, 660),
+             ("identities", "Google's number", "red", 40, 900), ("sign_ins", "an open sign-in", "red", 480, 900), ("email_codes", "six digits", "red", 920, 900), ("usage", "the cost of a day", "orange", 1350, 900),
              ("commitments", "a fixed time", "orange", 480, 660), ("documents", "a longer text", "orange", 920, 660), ("chunks", "a piece of it", "orange", 1350, 660)]
     for name, words, color, x, y in cells:
         S.box("m-" + name, x, y, 250, 110, f"{name}\n{words}", color, size=B)
     S.zone("mz", 30, 610, 1580, 185, "What DayGoof remembers about me", "green")
+    S.zone("cz", 30, 850, 1580, 185, "Customers: signing in, and what they cost", "pink")
     for one, many, words in [("users", "schedules", "has many"), ("schedules", "blocks", "has many"), ("blocks", "progress_log", "has many"), ("users", "api_tokens", "has many"),
                              ("schedules", "plan_changes", "has many"), ("messages", "plan_changes", "makes"), ("messages", "traces", "has one"), ("documents", "chunks", "has many")]:
         S.arrow("m-" + one, "m-" + many, words, size=F)
-    S.text(40, 525, "Every table except users also belongs to a person: directly with user_id, or through its day (blocks).", F, color=MUTED)
-    y = 880
+    S.text(40, 525, "Each of these tables also belongs to a person: directly with user_id, or through its day (blocks).", F, color=MUTED)
+    y = 1110
     for t in TABLES[:6]:
         y = S.explained_table(t["name"], 40, y, 1560, t["name"], t["about"], t["columns"], t["color"]) + 60
 S.save(OUT)
@@ -426,8 +428,18 @@ S, frame, OUT = board("data-model-memory", "Database: memory and chat", 1640, 35
                       "Every column of the six tables for what DayGoof remembers and what we say to each other.")
 with frame:
     y = 150
-    for t in TABLES[6:]:
+    for t in TABLES[6:12]:
         y = S.explained_table(t["name"], 40, y, 1560, t["name"], t["about"], t["columns"], t["color"]) + 60
+S.save(OUT)
+
+
+S, frame, OUT = board("data-model-customers", "Database: customers", 1640, 1859,
+                      "Every column of the four tables for signing in and for what the AI costs.")
+with frame:
+    y = 150
+    for t in TABLES[12:]:
+        y = S.explained_table(t["name"], 40, y, 1560, t["name"], t["about"], t["columns"], t["color"]) + 60
+    print("data-model-customers ends at", y)
 S.save(OUT)
 
 
@@ -461,8 +473,8 @@ with frame:
          "Claude must pick one of seven words, such\nas leetcode or college.\n\n"
          "Without it, we could end up with\n\"LeetCode\", \"leetcode\" and \"LC\" counted as\nthree different types of work.", "green"),
         ("9. Rows know which person they belong to",
-         "Only I use DayGoof now, but every plan\nalready says whose it is.\n\n"
-         "Without it, adding a second person would\nmean changing every table and every\nquestion we ask the database.", "green"),
+         "Every plan says whose it is, and every\nquestion asks for that person too.\n\n"
+         "Without it, one customer could see the\nplan of another. It was there from the\nstart, so adding customers changed no\nold table.", "green"),
         ("10. A copy is kept before each change",
          "Before a day changes, all its tasks are\ncopied into one row of plan_changes.\n\n"
          "Without it, a wrong change by the AI would\nbe final. We would have to guess what\nthe day looked like.", "orange"),
@@ -491,10 +503,10 @@ with frame:
     S.box("co", 780, 215, 310, 120, "planner.py, memory.py\nthe rules", "green", size=B)
     S.box("mc", 780, 395, 310, 120, "/mcp\n17 tools", "cyan", size=B)
     S.box("gw", 780, 575, 310, 150, "gateway.py\nthe only way\nto the AI", "cyan", size=B)
-    S.zone("rz", 1230, 180, 380, 670, "Runner", "yellow")
+    S.zone("rz", 1230, 180, 380, 670, "The agent loop", "yellow")
     S.box("th", 1265, 215, 310, 120, "Think\nwith Haiku or Sonnet", "yellow", size=B)
     S.box("ac", 1265, 395, 310, 120, "Act\nuse a tool", "yellow", size=B)
-    S.box("cc", 1265, 575, 310, 150, "Claude Code\nruns the agent loop", "yellow", size=B)
+    S.box("cc", 1265, 575, 310, 150, "claude.py for customers,\nClaude Code in the\nrunner for me", "yellow", size=B)
     S.arrow("ph", "sc", "1", size=F)
     S.arrow("sc", "ro", "2. not a shortcut", size=F)
     S.arrow("ro", "pr", "3", size=F)
@@ -505,14 +517,14 @@ with frame:
     S.arrow("ac", "mc", "6", size=F, both=True)
     S.arrow("mc", "co", "", both=True)
     S.text(360, 757, "7. The words come back through the gateway,\nand go to the phone at once.", F, color=MUTED)
-    S.text(1265, 757, "Signed in with my own\nClaude subscription.", F, color=MUTED)
+    S.text(1265, 757, "Customers: the paid API.\nMe: my own subscription.", F, color=MUTED)
     S.text(30, 380, "\"Move\neverything\nby 30 minutes\"\n\ntakes 0.02 s,\nbecause it needs\nno AI.", F, color=MUTED)
     S.text(30, 880, "The key for step 6 works only for this one message. When the answer is there, the key is destroyed.", F, color=MUTED)
     S.tags("sc", "S16")
     S.tags("ro", "S18")
     S.tags("pr", "S18")
     S.tags("gw", "S19")
-    S.tags("cc", "S20")
+    S.tags("cc", "S31 S20")
     S.tags("mc", "S9")
     S.tags("co", "S11 S12")
 S.save(OUT)
@@ -670,4 +682,96 @@ with frame:
     S.arrow("keep", "red", "all three look at this photo", size=F, via=[(1390, 470), (770, 470)])
     S.text(30, 885, "In the middle all three look at the same place, so there is no rainbow and the photo stays clear.", F, color=MUTED)
     S.tags("mix", "A20")
+S.save(OUT)
+
+# ------------------------------------------------------------------ 16
+S, frame, OUT = board("customers", "One server for many customers", 1640, 960,
+                      "Every phone uses the same server. Each request says whose it is, and each customer has a limit.")
+with frame:
+    S.box("p1", 30, 215, 270, 110, "Ana's phone\nkey A", "blue", size=B)
+    S.box("p2", 30, 415, 270, 110, "Ben's phone\nkey B", "blue", size=B)
+    S.box("p3", 30, 615, 270, 110, "Ana's tablet\nkey C", "blue", size=B)
+
+    S.zone("srv", 470, 180, 720, 660, "The one server", "cyan")
+    S.box("au", 500, 390, 290, 160, "auth.py\nkey A is Ana,\nkey B is Ben", "red", size=B)
+    S.box("si", 500, 215, 290, 110, "signin.py\ngives out the keys", "red", size=B)
+    S.box("pl", 870, 390, 290, 160, "planner.py, memory.py\nonly rows of\nthis customer", "green", size=B)
+    S.box("us", 500, 640, 290, 160, "usage.py\nroom left today?\nroom this month?", "yellow", size=B)
+    S.box("cl", 870, 640, 290, 160, "claude.py\nthe agent loop", "yellow", size=B)
+
+    S.box("go", 1340, 215, 270, 110, "Google, Apple,\nemail service", "gray", size=B)
+    S.cylinder("pg", 1340, 380, 270, 180, "Postgres\nuser_id in\nevery table", "orange", size=B)
+    S.box("an", 1340, 640, 270, 160, "Claude's API\npaid by me,\nfor each token", "yellow", size=B)
+
+    S.arrow("p1", "au", "", via=[(385, 270), (385, 440)])
+    S.arrow("p2", "au", "")
+    S.arrow("p3", "au", "", via=[(385, 670), (385, 500)])
+    S.arrow("au", "pl", "")
+    S.arrow("si", "go", "who is this?", size=F, both=True)
+    S.arrow("pl", "pg", "", both=True)
+    S.arrow("au", "us", "a chat message", size=F)
+    S.arrow("us", "cl", "")
+    S.arrow("cl", "an", "", both=True)
+    S.arrow("cl", "pl", "tools", size=F, both=True)
+    S.text(30, 870, "Ana has two keys, one for each device, but only one account: both show the same plan.\n"
+           "The customers never see an address, a QR code or a key. They only see \"Continue with Google\".", F, color=MUTED)
+    S.tags("au", "S3")
+    S.tags("si", "S27 S29")
+    S.tags("us", "S33")
+    S.tags("cl", "S31")
+S.save(OUT)
+
+# ------------------------------------------------------------------ 17
+S, frame, OUT = board("sequence-sign-in", "Sequence: I sign in with Google", 1640, 960,
+                      "Read from top to bottom. Solid = a request, dashed = the reply. Apple works the same way.")
+with frame:
+    x = {}
+    for key, left, label, color in [("ap", 30, "The app", "blue"), ("br", 490, "Phone's browser", "gray"), ("sv", 950, "Our server", "cyan"), ("go", 1390, "Google", "yellow")]:
+        x[key] = S.lifeline(key, left, 130, 220, 640, label, color)
+    S.message(x["ap"], x["br"], 245, "1. secret stays here", size=F)
+    S.message(x["br"], x["sv"], 295, "2. /start + fingerprint", size=F)
+    S.message(x["sv"], x["br"], 345, "3. go to Google", style="dashed", size=F)
+    S.message(x["br"], x["go"], 395, "4. I choose my account on Google's own page", size=F)
+    S.message(x["go"], x["br"], 445, "5. back, with Google's code", style="dashed", size=F)
+    S.message(x["br"], x["sv"], 495, "6. /callback + code", size=F)
+    S.message(x["sv"], x["go"], 545, "7. the code", size=F)
+    S.message(x["go"], x["sv"], 595, "8. signed note", style="dashed", size=F)
+    S.message(x["sv"], x["br"], 645, "9. our own code", style="dashed", size=F)
+    S.message(x["br"], x["ap"], 695, "10. opens the app", style="dashed", size=F)
+    S.message(x["ap"], x["sv"], 745, "11. /finish: our code + the secret", size=F)
+    S.message(x["sv"], x["ap"], 795, "12. this phone's key", style="dashed", size=F)
+    S.text(30, 868, "My Google password is typed only on Google's page (4). Neither the app nor our server ever sees it.\n"
+           "Whoever steals the code in step 10 gets nothing, because step 11 also needs the secret from step 1.", F, color=MUTED)
+S.save(OUT)
+
+# ------------------------------------------------------------------ 18
+S, frame, OUT = board("cost-guard", "The limits that protect my money", 1640, 960,
+                      "Each message must pass three questions before it may cost anything, and one more after each round.")
+with frame:
+    S.box("m", 30, 225, 250, 130, "A message\narrives", "blue", size=B)
+    S.box("q1", 370, 225, 320, 130, "Does it need AI?\nshortcut()", "green", size=B)
+    S.box("q2", 780, 225, 360, 130, "This month, everybody:\nunder 20 dollars?", "yellow", size=B)
+    S.box("q3", 1230, 225, 330, 130, "Today, this customer:\nunder 15 cents?", "yellow", size=B)
+    S.box("a1", 370, 490, 320, 130, "Done, for free\n\"undo\", \"skip\"", "green", size=B)
+    S.box("a2", 780, 490, 360, 130, "\"I'm taking a break\nuntil next month\"", "red", size=B)
+    S.box("a3", 1230, 490, 330, 130, "\"You've used up\ntoday's thinking\"", "red", size=B)
+    S.arrow("m", "q1", "")
+    S.arrow("q1", "q2", "yes", size=F)
+    S.arrow("q2", "q3", "yes", size=F)
+    S.arrow("q1", "a1", "no", size=F)
+    S.arrow("q2", "a2", "no", size=F)
+    S.arrow("q3", "a3", "no", size=F)
+    S.zone("lz", 30, 690, 1580, 165, "The agent loop", "cyan")
+    S.box("l1", 60, 725, 320, 95, "One call to Claude", "yellow", size=B)
+    S.box("l2", 530, 725, 420, 95, "Write down its cost", "orange", size=B)
+    S.box("l3", 1100, 725, 480, 95, "Room left? Then one more round", "yellow", size=B)
+    S.arrow("l1", "l2", "")
+    S.arrow("l2", "l3", "")
+    S.arrow("q3", "l1", "yes", size=F, via=[(1602, 290), (1602, 655), (275, 655)])
+    S.text(30, 882, "The alarms and the buttons never ask any of this. They work for a customer without any room left, too.", F, color=MUTED)
+    S.tags("q1", "S16")
+    S.tags("q2", "S33")
+    S.tags("q3", "S33")
+    S.tags("l1", "S31")
+    S.tags("l2", "S34")
 S.save(OUT)

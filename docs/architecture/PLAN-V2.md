@@ -61,6 +61,8 @@ Nothing here is built yet, unless it says "measured". [ARCHITECTURE.md](ARCHITEC
 4. **Agent loop:** Claude Code runs on the server with my subscription. It gets the DayGoof tools and nothing else. It has a time limit and a step limit. Only one message per user runs at a time.
 5. The answer is streamed to the phone, so speaking can start early. Then the phone syncs and sets the alarms.
 
+> **Changed later:** customers now sign in, and their messages go to Claude's paid API. See [ARCHITECTURE.md](ARCHITECTURE.md).
+
 **Model gateway:** `assistant.py` talks to an interface, not to Claude Code directly. A second version uses the Claude API. Reasons: the subscription is only for me, so other users need an API key, and a subscription limit must not break the design.
 
 **If Claude can't be reached** or the limit is used up, DayGoof says so. Exact commands, alarms and sync go on working.

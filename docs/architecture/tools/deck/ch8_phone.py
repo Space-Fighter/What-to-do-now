@@ -1,6 +1,6 @@
 from kinds import *
 
-chapter(9, "ch-phone", "The phone app, file by file", "How the app keeps its own copy, sets the alarms, speaks, listens and draws its glass. Ideas first, then functions, then code.")
+chapter(10, "ch-phone", "The phone app, file by file", "How the app keeps its own copy, sets the alarms, speaks, listens and draws its glass. Ideas first, then functions, then code.")
 
 slide("ts-basics", "TypeScript for someone who knows Python", '<div class="cols">' + table([("In Python", 620, "mono"), ("In TypeScript", 640, "mono"), ("What it means", 468, "")], [
     ['title = "LeetCode"', "const title = 'LeetCode';", "A name for a value. const: it stays the same"],
@@ -270,14 +270,14 @@ file_slide("f-parts")
 
 slide("onboarding", "Idea: the first minutes decide", cards([
     ("Onboarding", "The first minutes with an app. Many people delete an app on the first day, because it asks for much before it gives anything.", "gray"),
-    ("Show the use early", "Duolingo starts with a small lesson, and asks for an account later. DayGoof lets me hear a real ring, and has a sample day, before I need a server.", "green"),
+    ("Show the use early", "Duolingo starts with a small lesson, and asks for an account later. DayGoof lets me hear a real ring, and has a sample day, before I sign in.", "green"),
     ("One thing per screen", "One question, one picture, one big button. A bar at the top shows how much is left.", "yellow"),
     ("Ask when it makes sense", "Android advises to ask for a permission at the moment it is needed, and to say why. So the reason comes first, then the phone’s own question.", "blue"),
     ("Never a dead end", "Every step has “Not now” or “Later”. What I left out waits on Today as a red card.", "coral"),
     ("Don’t explain everything", "Studies show that people skip long tutorials. So the welcome is short, and help appears where I need it.", "teal")]),
     "A good welcome is a part of the design, not decoration.", "Sources: Android’s guide to permissions, and the Nielsen Norman Group on onboarding.")
-slide("welcome-screens", "The welcome of DayGoof", photo("welcome-screens", 96, 140, 1728, 800, "Six pages of the welcome: hello, sound, permission, test ring, server, ready"),
-      "Hello, sound, permission, test ring, server, ready.", "The real app code, drawn in a browser.")
+slide("welcome-screens", "The welcome of DayGoof", photo("welcome-screens", 96, 140, 1728, 800, "Six pages of the welcome: hello, sound, permission, test ring, signing in, ready"),
+      "Hello, sound, permission, test ring, signing in, ready.", "The real app code, drawn in a browser.")
 file_slide("f-welcome")
 code_slide("A23")
 file_slide("f-guides")
@@ -289,7 +289,7 @@ params("p-gif", "The tool: ffmpeg, which makes the GIFs", "**What it is:** a pro
         ["paletteuse", "Draws the film with these colours.", "dither=none: no dots between colours. Our flat drawings stay clean and small."],
         ["-loop 2", "Plays it two more times and then stops, so nothing moves while I read.", "0 would mean: forever."]],
        "**All 16 GIFs together are less than 1 MB.** They are drawings, not screenshots, so they show only what matters.")
-slide("deep-link", "Idea: a link that opens an app", dia({
+slide("deep-link", "Idea: a link that opens an app (for my own server)", dia({
     "q": (0, 40, 400, 120, "**The QR code**\nholds a web address", "yellow"), "w": (660, 40, 400, 120, "**The page /connect**\nin the phone’s browser", "teal"), "a": (1328, 40, 400, 120, "**DayGoof**\nasks: connect?", "blue")},
     [("q", "r", "w", "l", "camera"), ("w", "r", "a", "l", "button")],
     [(0, 230, 820, "**The problem:** a key has 43 random letters. Nobody wants to type that on a phone."),

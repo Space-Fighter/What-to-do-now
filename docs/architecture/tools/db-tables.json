@@ -3,9 +3,10 @@
   "name": "users",
   "color": "gray",
   "tags": [
-   "S1"
+   "S1",
+   "S29"
   ],
-  "about": "One row for each person who uses DayGoof. Today that is only me.",
+  "about": "One row for each customer who uses DayGoof.",
   "purpose": "It stores who the people are. Every plan, key and note has to belong to somebody, and this is the table they point to.",
   "links": [
    [
@@ -31,12 +32,24 @@
     "text",
     "The part of the world this person lives in. The server needs it to know which date \"today\" is.",
     "Asia/Kolkata"
+   ],
+   [
+    "email",
+    "text or empty",
+    "The address this customer proved to own. It is unique, so the same address always leads to the same account. It is empty when Google can't vouch for the address, or for me with my own server.",
+    "sam@gmail.com"
+   ],
+   [
+    "created_at",
+    "date and time",
+    "The moment this customer joined.",
+    "2026-12-30 09:12"
    ]
   ],
   "points": [
-   "The row is added once, during setup, by create_tokens() in scripts/create_tokens.py.",
-   "read_schedule() in src/planner.py reads timezone when Claude asks for \"today\".",
-   "Nothing in the app changes this table yet."
+   "A row is added the first time somebody signs in, by find_or_add() in src/signin.py.",
+   "With my own server, first_start.py or create_tokens.py adds me instead.",
+   "delete_everything() in src/accounts.py removes the row when the customer deletes the account."
   ]
  },
  {
@@ -92,7 +105,8 @@
    ]
   ],
   "points": [
-   "create_tokens() in scripts/create_tokens.py adds two rows: one key for Claude and one for my phone.",
+   "new_key() in src/signin.py adds a row for each sign-in, so each phone has its own key. With my own server, create_tokens.py makes them.",
+    "sign_out() in src/accounts.py fills in revoked_at for this one phone.",
    "require_token() in src/auth.py looks here when a key arrives. It remembers a good key for 60 seconds, so most requests don't need this question."
   ]
  },
@@ -795,6 +809,211 @@
     "The moment the answer was finished.",
     "28 Dec, 14:05"
    ]
+  ]
+ },
+ {
+  "name": "identities",
+  "color": "red",
+  "tags": [
+   "S1",
+   "S29"
+  ],
+  "about": "How Google and Apple call our customers.",
+  "purpose": "Google and Apple have a number of their own for each person. This table says which customer of ours that number belongs to. So a customer who comes back finds the same plan.",
+  "links": [
+   [
+    "users",
+    "Each row stores the id of its customer. One customer can have two rows: one for Google and one for Apple."
+   ]
+  ],
+  "columns": [
+   [
+    "provider",
+    "text, part of the key",
+    "Who vouches for this person: google or apple. Together with subject it names the row.",
+    "google"
+   ],
+   [
+    "subject",
+    "text, part of the key",
+    "The provider's own number for this person. It never changes, even if the person gets a new address. So we compare this, and not the address.",
+    "1093847..."
+   ],
+   [
+    "user_id",
+    "id of a user",
+    "The customer of ours who is this person.",
+    "7f3a9c..."
+   ]
+  ],
+  "points": [
+   "find_or_add() in src/signin.py looks here first, and adds a row for a new person.",
+   "A sign-in with an email code needs no row here, because the address itself is in users.",
+   "No password is stored, here or anywhere else."
+  ]
+ },
+ {
+  "name": "sign_ins",
+  "color": "red",
+  "tags": [
+   "S1",
+   "S28"
+  ],
+  "about": "One row for each sign-in that is open in a browser right now.",
+  "purpose": "A sign-in with Google or Apple takes several steps, with a trip to another website in between. This row remembers what we must check when the customer comes back. It lives for ten minutes.",
+  "links": [
+   [
+    "users",
+    "At the end the row stores which customer it was, until the phone collects its key."
+   ]
+  ],
+  "columns": [
+   [
+    "state_hash",
+    "text, names the row",
+    "The fingerprint of a long random text that we send along and that must come back. Without it, somebody could slip a sign-in of their own into my browser.",
+    "9f2c41..."
+   ],
+   [
+    "provider",
+    "text",
+    "Which provider was asked: google or apple.",
+    "google"
+   ],
+   [
+    "challenge",
+    "text",
+    "The fingerprint of the phone's secret. Only the phone that knows the secret can finish this sign-in.",
+    "E9Melho..."
+   ],
+   [
+    "nonce",
+    "text",
+    "A random text that the provider must write into its signed statement. It proves that the statement was made for this sign-in and isn't an old one.",
+    "kq83Zx..."
+   ],
+   [
+    "timezone",
+    "text",
+    "The phone's timezone, for a new customer.",
+    "Asia/Kolkata"
+   ],
+   [
+    "started_at",
+    "date and time",
+    "When it began. After ten minutes it is worth nothing.",
+    "09:12:04"
+   ],
+   [
+    "user_id",
+    "id of a user, or empty",
+    "Which customer it was. It is filled in when the provider has answered.",
+    "7f3a9c..."
+   ],
+   [
+    "code_hash",
+    "text or empty",
+    "The fingerprint of our own code that travels back to the phone. The phone trades it for its key, once.",
+    "41be07..."
+   ]
+  ],
+  "points": [
+   "begin() in src/signin.py adds the row, come_back() completes it, and finish() deletes it.",
+   "begin() also clears away rows that are older than an hour, so nothing piles up."
+  ]
+ },
+ {
+  "name": "email_codes",
+  "color": "red",
+  "tags": [
+   "S1",
+   "S30"
+  ],
+  "about": "The six digits that we sent to an address, until they are used.",
+  "purpose": "A customer without Google or Apple types in an address and gets six digits by email. This row lets us check the digits. There is at most one row for each address, so only the newest code works.",
+  "links": [
+   [
+    "no table",
+    "The address may belong to nobody yet. The customer is added only when the digits were right."
+   ]
+  ],
+  "columns": [
+   [
+    "email",
+    "text, names the row",
+    "The address that got the code.",
+    "ana@example.org"
+   ],
+   [
+    "code_hash",
+    "text",
+    "The fingerprint of the address and the six digits together. The digits themselves are never written down.",
+    "c07ad1..."
+   ],
+   [
+    "tries",
+    "number",
+    "How often somebody tried. After five tries the code is dead, so it can't be guessed.",
+    "1"
+   ],
+   [
+    "sent_at",
+    "date and time",
+    "When the email went out. After ten minutes the code is too old.",
+    "09:12:04"
+   ]
+  ],
+  "points": [
+   "send_code() in src/signin.py writes the row and sends the email.",
+   "check_code() raises tries before it compares, so a wrong try always counts.",
+   "A code that worked is deleted at once."
+  ]
+ },
+ {
+  "name": "usage",
+  "color": "orange",
+  "tags": [
+   "S1",
+   "S33"
+  ],
+  "about": "What each customer cost me on each day.",
+  "purpose": "Each call to Claude costs a little money, and I pay for it. This table adds it up, so the server can stop before it gets too much.",
+  "links": [
+   [
+    "users",
+    "Each row stores the id of its customer. There is one row for each customer and day."
+   ]
+  ],
+  "columns": [
+   [
+    "user_id",
+    "id of a user, part of the key",
+    "Whose messages these were.",
+    "7f3a9c..."
+   ],
+   [
+    "day",
+    "date, part of the key",
+    "The day, in the customer's own timezone. Each new day begins with a new row, so nobody has to reset anything.",
+    "2026-12-30"
+   ],
+   [
+    "messages",
+    "number",
+    "How many messages needed the AI on this day. Shortcuts such as “undo” don't count.",
+    "12"
+   ],
+   [
+    "micros",
+    "number",
+    "The cost so far, in millionths of a dollar. Whole numbers add up exactly, and numbers with a comma don't.",
+    "6600"
+   ]
+  ],
+  "points": [
+   "add() in src/usage.py raises it after each call, also after one that broke off.",
+   "room() reads it before each message: this customer today, and everybody this month.",
+   "The card Account in the app shows it as a percentage."
   ]
  }
 ]

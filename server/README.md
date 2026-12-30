@@ -26,6 +26,10 @@ Free, and always on. The guide with moving pictures: [docs/setup/online.md](../d
 - To change a key, change `DEVICE_KEY` or `AGENT_KEY` in Render. The old one stops working at the next start.
 - It ran in Docker with Render's limits (512 MB, a tenth of a processor), but not yet at Render itself. Render neither offers nor forbids the ping that keeps it awake. `STAY_AWAKE=no` turns it off.
 
+## Open it for customers
+
+Customers sign in with Google, Apple or an email code, and their messages use Claude's paid API. Steps for each account: [docs/setup/customers.md](../docs/setup/customers.md).
+
 ## Run it on my own PC
 
 The guide with moving pictures: [docs/setup/pc.md](../docs/setup/pc.md).

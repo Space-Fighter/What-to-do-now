@@ -324,9 +324,9 @@
   {
    "id": "system-overview.runner:label",
    "type": "text",
-   "x": 295.0,
+   "x": 287.75,
    "y": 653.125,
-   "width": 290.0,
+   "width": 304.5,
    "height": 93.75,
    "angle": 0,
    "strokeColor": "#1e1e1e",
@@ -350,8 +350,8 @@
    "customData": {
     "generated": true
    },
-   "text": "Runner\nClaude Code, with my\nsubscription",
-   "originalText": "Runner\nClaude Code, with my\nsubscription",
+   "text": "The AI\nClaude's paid API, or\nmy own subscription",
+   "originalText": "The AI\nClaude's paid API, or\nmy own subscription",
    "fontSize": 25,
    "fontFamily": 1,
    "textAlign": "center",
@@ -2558,7 +2558,84 @@
    "autoResize": true
   },
   {
-   "id": "system-overview.tag:A10:19",
+   "id": "system-overview.tag:S31:19",
+   "type": "rectangle",
+   "x": 450,
+   "y": 591,
+   "width": 58,
+   "height": 34,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "#1e1e1e",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "strokeStyle": "solid",
+   "roughness": 0,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "system-overview.frame",
+   "roundness": {
+    "type": 3
+   },
+   "seed": 644727294,
+   "version": 1,
+   "versionNonce": 218123758,
+   "isDeleted": false,
+   "boundElements": [
+    {
+     "type": "text",
+     "id": "system-overview.tag:S31:19:label"
+    }
+   ],
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true,
+    "tag": "S31"
+   }
+  },
+  {
+   "id": "system-overview.tag:S31:19:label",
+   "type": "text",
+   "x": 461.675,
+   "y": 594.875,
+   "width": 34.650000000000006,
+   "height": 26.25,
+   "angle": 0,
+   "strokeColor": "#ffffff",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "system-overview.frame",
+   "roundness": null,
+   "seed": 2117743769,
+   "version": 1,
+   "versionNonce": 1939304495,
+   "isDeleted": false,
+   "boundElements": null,
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   },
+   "text": "S31",
+   "originalText": "S31",
+   "fontSize": 21,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "containerId": "system-overview.tag:S31:19",
+   "lineHeight": 1.25,
+   "autoResize": true
+  },
+  {
+   "id": "system-overview.tag:A10:20",
    "type": "rectangle",
    "x": 1519,
    "y": 191,
@@ -2577,14 +2654,14 @@
    "roundness": {
     "type": 3
    },
-   "seed": 705648234,
+   "seed": 2029960463,
    "version": 1,
-   "versionNonce": 644570338,
+   "versionNonce": 1324821353,
    "isDeleted": false,
    "boundElements": [
     {
      "type": "text",
-     "id": "system-overview.tag:A10:19:label"
+     "id": "system-overview.tag:A10:20:label"
     }
    ],
    "updated": 1,
@@ -2596,7 +2673,7 @@
    }
   },
   {
-   "id": "system-overview.tag:A10:19:label",
+   "id": "system-overview.tag:A10:20:label",
    "type": "text",
    "x": 1530.675,
    "y": 194.875,
@@ -2613,9 +2690,9 @@
    "groupIds": [],
    "frameId": "system-overview.frame",
    "roundness": null,
-   "seed": 699897093,
+   "seed": 849401653,
    "version": 1,
-   "versionNonce": 604312351,
+   "versionNonce": 1650844271,
    "isDeleted": false,
    "boundElements": null,
    "updated": 1,
@@ -2630,12 +2707,12 @@
    "fontFamily": 2,
    "textAlign": "center",
    "verticalAlign": "middle",
-   "containerId": "system-overview.tag:A10:19",
+   "containerId": "system-overview.tag:A10:20",
    "lineHeight": 1.25,
    "autoResize": true
   },
   {
-   "id": "system-overview.tag:A8:20",
+   "id": "system-overview.tag:A8:21",
    "type": "rectangle",
    "x": 1519,
    "y": 411,
@@ -2654,14 +2731,14 @@
    "roundness": {
     "type": 3
    },
-   "seed": 542571816,
+   "seed": 1464978866,
    "version": 1,
-   "versionNonce": 1650519059,
+   "versionNonce": 1664917468,
    "isDeleted": false,
    "boundElements": [
     {
      "type": "text",
-     "id": "system-overview.tag:A8:20:label"
+     "id": "system-overview.tag:A8:21:label"
     }
    ],
    "updated": 1,
@@ -2673,7 +2750,7 @@
    }
   },
   {
-   "id": "system-overview.tag:A8:20:label",
+   "id": "system-overview.tag:A8:21:label",
    "type": "text",
    "x": 1536.45,
    "y": 414.875,
@@ -2690,9 +2767,9 @@
    "groupIds": [],
    "frameId": "system-overview.frame",
    "roundness": null,
-   "seed": 183065926,
+   "seed": 748574449,
    "version": 1,
-   "versionNonce": 1281461476,
+   "versionNonce": 945053843,
    "isDeleted": false,
    "boundElements": null,
    "updated": 1,
@@ -2707,12 +2784,12 @@
    "fontFamily": 2,
    "textAlign": "center",
    "verticalAlign": "middle",
-   "containerId": "system-overview.tag:A8:20",
+   "containerId": "system-overview.tag:A8:21",
    "lineHeight": 1.25,
    "autoResize": true
   },
   {
-   "id": "system-overview.tag:A7:21",
+   "id": "system-overview.tag:A7:22",
    "type": "rectangle",
    "x": 1455,
    "y": 411,
@@ -2731,14 +2808,14 @@
    "roundness": {
     "type": 3
    },
-   "seed": 254991848,
+   "seed": 373001309,
    "version": 1,
-   "versionNonce": 1784942930,
+   "versionNonce": 463525510,
    "isDeleted": false,
    "boundElements": [
     {
      "type": "text",
-     "id": "system-overview.tag:A7:21:label"
+     "id": "system-overview.tag:A7:22:label"
     }
    ],
    "updated": 1,
@@ -2750,7 +2827,7 @@
    }
   },
   {
-   "id": "system-overview.tag:A7:21:label",
+   "id": "system-overview.tag:A7:22:label",
    "type": "text",
    "x": 1472.45,
    "y": 414.875,
@@ -2767,9 +2844,9 @@
    "groupIds": [],
    "frameId": "system-overview.frame",
    "roundness": null,
-   "seed": 1570049407,
+   "seed": 1820137442,
    "version": 1,
-   "versionNonce": 252927608,
+   "versionNonce": 2003543853,
    "isDeleted": false,
    "boundElements": null,
    "updated": 1,
@@ -2784,12 +2861,12 @@
    "fontFamily": 2,
    "textAlign": "center",
    "verticalAlign": "middle",
-   "containerId": "system-overview.tag:A7:21",
+   "containerId": "system-overview.tag:A7:22",
    "lineHeight": 1.25,
    "autoResize": true
   },
   {
-   "id": "system-overview.tag:A1:22",
+   "id": "system-overview.tag:A1:23",
    "type": "rectangle",
    "x": 1519,
    "y": 646,
@@ -2808,14 +2885,14 @@
    "roundness": {
     "type": 3
    },
-   "seed": 860935041,
+   "seed": 1146610455,
    "version": 1,
-   "versionNonce": 1731577987,
+   "versionNonce": 1583822238,
    "isDeleted": false,
    "boundElements": [
     {
      "type": "text",
-     "id": "system-overview.tag:A1:22:label"
+     "id": "system-overview.tag:A1:23:label"
     }
    ],
    "updated": 1,
@@ -2827,7 +2904,7 @@
    }
   },
   {
-   "id": "system-overview.tag:A1:22:label",
+   "id": "system-overview.tag:A1:23:label",
    "type": "text",
    "x": 1536.45,
    "y": 649.875,
@@ -2844,9 +2921,9 @@
    "groupIds": [],
    "frameId": "system-overview.frame",
    "roundness": null,
-   "seed": 1633904553,
+   "seed": 1192520724,
    "version": 1,
-   "versionNonce": 699913630,
+   "versionNonce": 1905194121,
    "isDeleted": false,
    "boundElements": null,
    "updated": 1,
@@ -2861,7 +2938,7 @@
    "fontFamily": 2,
    "textAlign": "center",
    "verticalAlign": "middle",
-   "containerId": "system-overview.tag:A1:22",
+   "containerId": "system-overview.tag:A1:23",
    "lineHeight": 1.25,
    "autoResize": true
   }

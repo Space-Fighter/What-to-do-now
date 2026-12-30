@@ -41,7 +41,8 @@ slide("problem", "The problem: a plan in a chat can’t wake me up", dia({
 slide("stack", "The languages and libraries, before anything else", '<div class="cols">' + table([("Part", 300, "teal"), ("Language", 330, "yellow"), ("Libraries and services", 560, ""), ("Why this one", 538, "")], [
     ["Server", "Python", "FastAPI, Uvicorn, Pydantic, MCP SDK", "You are most comfortable in Python."],
     ["Database", "Python (SQL underneath)", "SQLAlchemy, Alembic, and Postgres at Neon", "Many companies use SQLAlchemy, and it teaches you to keep tables and API shapes apart."],
-    ["Assistant in the app", "Python", "Claude Code, run in a container of its own", "It uses the Claude subscription you already pay for. No API key."],
+    ["Assistant in the app", "Python", "Claude’s paid API with the SDK anthropic. For only me: Claude Code", "Customers need the paid API. My own subscription is only for my own messages."],
+    ["Signing in", "Python", "PyJWT, Google, Apple, and Resend for the emails", "Customers need no password, and I store none."],
     ["Search in my notes", "Python", "pgvector, ONNX Runtime, the model all-MiniLM-L6-v2", "It runs on our own machine, so it is free and private."],
     ["App", "TypeScript", "React Native, Expo, and Skia for the glass", "One app for iPhone and Android."],
     ["Ringing on Android", "Kotlin (a little)", "Android’s own AlarmManager", "Only the phone’s own code can ring while the app is closed."],

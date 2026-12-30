@@ -1,14 +1,15 @@
 from kinds import *
 
-chapter(10, "ch-build", "Running it", "What is finished, how the server gets onto the internet, how the app gets onto your phone, how we test, and what you need to decide.")
+chapter(11, "ch-build", "Running it", "What is finished, how the server gets onto the internet, how the app gets onto your phone, how we test, and what you need to decide.")
 
 slide("order", "What is finished, and what comes next", '<div class="cols">' + table([("Step", 440, "yellow"), ("Where we are", 700, ""), ("What is still missing", 588, "")], [
-    ["1. The server", "Written. 51 tests pass, with a real Postgres and a real MCP client. They also run on GitHub after each change. The whole server starts in Docker.", "It hasn’t run on your PC, at Render or on the Oracle machine yet."],
+    ["1. The server", "Written, now for many customers. 83 tests pass, with a real Postgres and a real MCP client. They also run on GitHub after each change. The whole server starts in Docker.", "It hasn’t run on your PC, at Render or on the Oracle machine yet."],
     ["2. The assistant and its memory", "Written. With the real Claude, 63 of 63 test cases gave the right plan. The search finds the right piece in 95 of 100 cases.", "A try from the app on your phone. The speed on the Oracle machine."],
-    ["3. The app’s screens and sync", "Written: the welcome with its guides, the glass design, Talk, and “Okay DayGoof”. 19 tests pass. It runs in an Android 14 emulator, and the finished app is on GitHub.", "Your phone and your voice. The iPhone version."],
+    ["3. The app’s screens and sync", "Written: the welcome with its guides, the glass design, Talk, and “Okay DayGoof”, signing in and the account. 29 tests pass. It runs in an Android 14 emulator, and the finished app is on GitHub.", "Your phone and your voice. The iPhone version."],
     ["4. The ring on Android (Kotlin)", "It rang in an Android 14 emulator: screen off, app closed, no internet, two alarms close together, and after a restart.", "The voice and the locked screen need a real phone."],
     ["5. The ring on iPhone (Swift)", "Written, but not compiled. That needs Apple’s tools, which Expo has in the cloud.", "An Apple developer account ($99 a year), then a first build."],
-    ["6. Everything together", "It works on my computer: a real MCP client saved a plan, the emulator rang, and the press reached the database.", "The same with your own Claude, your phone and the Oracle machine."]], 1728) + "</div>",
+    ["6. Everything together", "It works on my computer: a real MCP client saved a plan, the emulator rang, and the press reached the database.", "The same with your own Claude, your phone and the Oracle machine."],
+    ["7. Customers", "Written and tested with stand-ins for Google, Apple, the email service and Claude’s API.", "The real accounts at these four, and an address that is always on. See [[customers-setup|the list]]."]], 1728) + "</div>",
     "Written is not the same as working. The next honest test is the one on your phone.")
 slide("ways", "Three free places for the server", '<div class="cols">' + table([("Question", 300, "yellow"), ("Render: quick and always online", 476, ""), ("My own PC", 476, ""), ("Oracle: a machine of my own", 476, "")], [
     ["What do I need?", "Accounts at Render and Neon", "Docker, and Tailscale or a domain", "Accounts at Oracle, Neon and DuckDNS"],
@@ -73,7 +74,7 @@ slide("hosting-words", "Oracle, Docker, Caddy, HTTPS: what each one does", cards
 slide("deploy", "Putting the server on the Oracle machine", cols(
     col(1080, code([(1, "git clone <your repository>"), (None, "cd What-to-do-now/server"), (2, "cp .env.example .env"), (None, "nano .env"), (None, ""), (3, "docker compose up -d --build"), (4, "docker compose exec server alembic upgrade head"), (5, "docker compose exec server \\"), (None, '  python -m scripts.create_tokens "Sam" Asia/Kolkata'), (None, ""), (6, "curl https://your-name.duckdns.org/ready")], 1080),
         sec("Before you start", "You need free accounts at Oracle, Neon and DuckDNS, and Docker on the Oracle machine. Ports 80 and 443 must be open, in Oracle’s settings and on the machine itself.", "coral")),
-    col(604, sec("What the numbers mean", ["Copies the project to the machine.", "Makes your secret settings file. You fill in Neon’s address, your web name, and two keys for the assistant.", "Builds the images and starts all three containers.", "Creates the twelve tables.", "Shows your two secret keys, once.", "Should answer {\"ok\":true}."], "yellow", first=True, numbered=True),
+    col(604, sec("What the numbers mean", ["Copies the project to the machine.", "Makes your secret settings file. You fill in Neon’s address, your web name, and two keys for the assistant.", "Builds the images and starts all three containers.", "Creates the sixteen tables.", "Shows your two secret keys, once.", "Should answer {\"ok\":true}."], "yellow", first=True, numbered=True),
         sec("The key for the assistant", "Run `claude setup-token` on your own computer. It signs in with your Claude plan and prints a key. Never set ANTHROPIC_API_KEY, or every message costs extra.", "teal"),
         sec("Not tested yet", "These steps are the plan. We go through them together. Never paste keys into our chat.", "coral"))),
     "Oracle may stop a free machine that is almost idle. It sends an email first. You can start it again, and the plan is safe at Neon.")
@@ -84,22 +85,29 @@ slide("connect", "Connecting Claude to the server", cols(
         sec("The free plan", "Claude’s free plan allows one custom connector. DayGoof needs exactly one.", "green"))),
     "Claude changes its menus from time to time, so a name may differ slightly. The direct page is claude.ai/customize/connectors.")
 slide("install", "Getting the app onto your phone", cols(
-    col(842, sec("Android: ready to install", ["On the phone, open our repository on GitHub, branch **main-qs4tsk**, folder **downloads**, and download **DayGoof.apk** (39 MB).", "Open the file. The phone asks you to allow it, because it doesn’t come from the Play Store.", "Open DayGoof. The [[onboarding|welcome]] leads you through the sound, the permissions and a test ring.", "Choose where the server should run, or take the sample day first."], "green", first=True, numbered=True),
+    col(842, sec("Android: ready to install", ["On the phone, open our repository on GitHub, branch **main-qs4tsk**, folder **downloads**, and download **DayGoof.apk** (39 MB).", "Open the file. The phone asks you to allow it, because it doesn’t come from the Play Store.", "Open DayGoof. The [[onboarding|welcome]] leads you through the sound, the permissions and a test ring.", "Sign in, or take the sample day first."], "green", first=True, numbered=True),
         sec("With your server", "Scan the code that the server shows. You can also type the address and the **device key** in **Settings**, **Server**. Without a server, alarms and the sample day work, but the chat doesn’t.", "yellow")),
     col(842, sec("Building it yourself, for example for iPhone", [], "blue", first=True),
         code([(1, "cd app && npm install"), (2, "npx eas-cli login"), (3, "npx eas-cli build --profile phone \\"), (None, "  --platform ios")], 842),
         sec("What the numbers mean", ["Downloads the libraries.", "Your free Expo account.", "Builds the app in Expo’s cloud. With android instead of ios, it builds the Android app."], "yellow", numbered=True),
         sec("iPhone", "Apple wants $99 a year before an app may stay on your phone. You don’t need a Mac. This version hasn’t been built yet.", "coral"))),
     "EAS is Expo’s build service. Its free offer has a monthly limit, which is enough for us.")
+slide("customers-setup", "Opening DayGoof for customers: what only you can do", '<div class="cols">' + table([("Account", 330, "yellow"), ("What you do there", 760, ""), ("What the server needs", 398, "mono"), ("Cost", 240, "")], [
+    ["1. A server and a name", "Start the server with the [[render|deploy link]]. Its address, such as daygoof.onrender.com, goes into frontend-controls.json as `server`.", "DATABASE_URL", "Free to begin with"],
+    ["2. Claude’s API", "At platform.claude.com: add some money, set a monthly spending limit, and make a key.", "ANTHROPIC_API_KEY", "By use"],
+    ["3. Google", "At console.cloud.google.com: make a project, fill in the consent screen, then create an OAuth client of the kind “Web application”. Its redirect address is the server’s address with /v1/auth/google/callback.", "GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET", "Free"],
+    ["4. Email", "At resend.com: add your own domain and create a key. Without a domain it sends only to yourself.", "RESEND_API_KEY, EMAIL_FROM", "Free for a small number, plus the domain"],
+    ["5. Apple", "Needed for the App Store: an app with Google sign-in must also offer a private one, such as Apple’s.", "APPLE_CLIENT_ID and three more", "$99 a year"]], 1728) + "</div>",
+    "Numbers 1 to 3 are enough to let the first customers in. The app shows only the buttons that are set up.", "1 to 3 are enough to begin. The exact clicks are in docs/setup/customers.md.")
 slide("testing", "How we know that it works", cards([
-    ("The rules", "51 server tests run in about 20 seconds: overlaps, wrong keys, the same press twice, two agents at once, a chat message sent twice.", "green"),
+    ("The rules", "83 server tests run in about 35 seconds: overlaps, wrong keys, the same press twice, two agents at once, a chat message sent twice.", "green"),
     ("The assistant", "Here a normal test isn’t enough, because an AI doesn’t say the same thing twice. So we have [[evals|evals]]: 63 sentences for the real AI, and a check of the plan.", "orange"),
     ("The sync", "The app’s tests use a pretend server that can be “offline”. A press must wait in the outbox and be sent later.", "blue"),
     ("All parts together", "A test program played Claude and saved a plan. The emulator fetched it, rang and sent my press back. Then I looked into the tables. Still to try: your own Claude.", "yellow"),
     ("The ring", "In an Android emulator it rang with the screen off and the app closed, until I pressed Done. The screen also lit up by itself. Still to try on a phone: locked screen, silent mode, voice.", "coral"),
     ("The bad days", "I switched the server off and pressed Done. The press waited on the phone and arrived when the server came back. The alarm also rang after a restart.", "teal")]),
     "The ring still needs a real phone.")
-slide("libraries", "Every library on one page", '<div class="cols">' + table([("Library", 330, "teal"), ("The problem it solves", 760, ""), ("Where to see it", 300, ""), ("Runs on", 338, "")], [
+slide("libraries", "Every library on the server", '<div class="cols">' + table([("Library", 330, "teal"), ("The problem it solves", 760, ""), ("Where to see it", 300, ""), ("Runs on", 338, "")], [
     ["FastAPI + Uvicorn", "Connects an address to a function, and listens to the network", "[[p-fastapi|@app.get()]]", "Server"],
     ["Pydantic", "Refuses data with the wrong shape", "[[p-pydantic|BaseModel]]", "Server"],
     ["MCP SDK", "Speaks Claude’s tool language for us", "[[p-tool|@mcp.tool()]]", "Server"],
@@ -109,6 +117,11 @@ slide("libraries", "Every library on one page", '<div class="cols">' + table([("
     ["ONNX Runtime, tokenizers", "Run the small model that turns texts into numbers", "[[p-onnx|run()]]", "Server"],
     ["httpx", "Sends a request and reads the reply bit by bit", "[[p-httpx|stream()]]", "Server"],
     ["Claude Code", "Runs the agent loop with my subscription", "[[p-claude|claude --print]]", "Runner"],
+    ["anthropic", "Talks to Claude’s paid API", "[[p-messages|messages.stream()]]", "Server"],
+    ["PyJWT", "Checks the signed notes of Google and Apple", "[[p-jwt|jwt.decode()]]", "Server"]], 1728) + "</div>",
+    "The libraries of the app are on the next slide.")
+slide("libraries-phone", "Every library in the app", '<div class="cols">' + table([("Library", 330, "teal"), ("The problem it solves", 760, ""), ("Where to see it", 300, ""), ("Runs on", 338, "")], [
+    ["expo-web-browser", "Opens Google’s page and comes back", "[[p-browser|openAuthSessionAsync()]]", "Phone"],
     ["React Native + Expo", "One app for both phones", "[[p-react|useState()]]", "Phone"],
     ["expo-sqlite", "A small database inside the app", "[[p-sqlite|getAllAsync()]]", "Phone"],
     ["expo-background-task", "Syncs while the app is closed", "[[p-background|registerTaskAsync()]]", "Phone"],
@@ -118,7 +131,7 @@ slide("libraries", "Every library on one page", '<div class="cols">' + table([("
     ["AlarmManager, AlarmKit", "Ring at the exact time", "[[p-alarm|Android]], [[p-alarmkit|iPhone]]", "Part of the phone"]], 1728) + "</div>",
     "Smaller ones: expo-secure-store keeps my key encrypted, expo-router connects the screens, expo-notifications opens the alarm on older iPhones.")
 slide("quiz", "Can you answer these?", cards([
-    ("1. The loop", "Who runs the agent loop, and why does DayGoof need no paid API key?\n[[claude-code|Look it up]]", "yellow"),
+    ("1. The loop", "Who runs the agent loop for a customer, and why not my own subscription?\n[[who-pays|Look it up]]", "yellow"),
     ("2. The lost reply", "The server saved my press, but the reply got lost. Why isn’t it counted twice?\n[[outbox|Look it up]]", "blue"),
     ("3. The two searches", "Why do we search by meaning and by words, and how do we join the two?\n[[rrf|Look it up]]", "orange"),
     ("4. The closed app", "My app is closed at 09:00. Who makes the phone ring?\n[[handover|Look it up]]", "green"),

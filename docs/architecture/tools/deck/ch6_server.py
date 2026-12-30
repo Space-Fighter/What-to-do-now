@@ -71,7 +71,7 @@ slide("py-async", "Idea: one server, many visitors at once", dia({
      (908, 340, 820, "**async def** marks a function that may pause. **await** is the place where it pauses: “wake me when the answer is here”. Meanwhile the program serves someone else."),
      (0, 550, 820, "**Like a waiter:** they don't stand in the kitchen until your food is ready. They take the next table's order."),
      (908, 550, 820, "**The rule:** never do slow work without await in such a function, because then everyone waits. That is why we use the async version of SQLAlchemy."),
-     (0, 750, 1728, "**The app uses the same two words**, async and await, for the same reason. [[ch-alarm|Chapter 8]] looks at it closely.")]),
+     (0, 750, 1728, "**The app uses the same two words**, async and await, for the same reason. [[ch-alarm|Chapter 9]] looks at it closely.")]),
     "This is called concurrency: many things are in progress, although only one runs at any moment.")
 
 slide("pooling", "Idea: a pool of open connections", dia({

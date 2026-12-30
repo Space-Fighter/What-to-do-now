@@ -74,6 +74,9 @@ TABLES = data("db-tables.json")
 
 
 def eid(name):
+    name = name.replace("/{way}", "")
+    if "/v1/a" in name:  # the endpoints for accounts have longer addresses
+        return "e-" + name.replace(" /v1/", "-").replace("/", "-").lower()
     return "e-" + re.sub(r"/\{.*", "", name).replace("/v1/", "/").replace(" /", "-").replace("GET", "get").replace("POST", "post").replace("DELETE", "delete")
 
 
