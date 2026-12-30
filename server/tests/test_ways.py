@@ -52,8 +52,8 @@ wish = lambda *do, say="": json.dumps({"do": list(do), "say": say})
 def test_the_phone_thinks_and_the_server_acts(ready, customer):  # noqa: F811
     today = f"{datetime.now(ZoneInfo(account(ready, customer)['timezone'])):%Y-%m-%d}"
     tool(ready, key(ready, customer), "add_tasks", date=today, tasks=[LEET])
-    first, last = think(ready, customer, "make leetcode shorter, half an hour is enough", wish({"cmd": "length", "task": 1, "how": "set", "minutes": 30}))
-    assert first["type"] == "think" and "1. 09:00" in first["prompt"] and "commands" in first["system"] and first["form"]["type"] == "object"
+    first, *_, last = think(ready, customer, "make leetcode shorter, half an hour is enough", wish({"cmd": "length", "task": "LeetCode", "how": "set", "minutes": 30}))
+    assert first["type"] == "think" and "09:00-10:30 LeetCode" in first["prompt"] and "commands" in first["system"] and "LeetCode" in first["form"]
     assert last["changed"] and "30 minutes" in last["text"]
     assert blocks(ready, customer, today)["LeetCode"][1] == "09:30"
     assert account(ready, customer)["thinks"] is False and account(ready, customer)["plus"] is False
@@ -64,7 +64,7 @@ def key(http, me):
     return http.post("/v1/claude-key", headers=phone(me["device"])).json()["key"]
 
 
-@pytest.mark.parametrize("answer", [None, "", "no json", '{"do": [{"cmd": "run"}], "say": ""}', '{"do": [{"cmd": "length", "task": 99, "how": "set", "minutes": 5}], "say": ""}',
+@pytest.mark.parametrize("answer", [None, "", "no json", '{"do": [{"cmd": "run"}], "say": ""}', '{"do": [{"cmd": "length", "task": "No such", "how": "set", "minutes": 5}], "say": ""}',
                                     '{"do": [{"cmd": "shift", "minutes": "x", "color": 1}], "say": ""}', '{"do": [{}], "say": ""}'])
 def test_nonsense_from_a_phone_changes_nothing(ready, customer, answer):  # noqa: F811
     last = think(ready, customer, "do something with my day", answer)[-1]

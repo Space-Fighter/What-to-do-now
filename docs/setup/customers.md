@@ -9,7 +9,7 @@ Every key goes into the server's settings (Render: your service, then **Environm
 | | What for | Cost |
 |---|---|---|
 | 1. A server | One address for all customers | Free to begin with |
-| 2. Claude's API | The thinking | By use, with a limit you choose |
+| 2. The thinking | Free on the customer's phone. Gemini for those who pay | Free, or by use with a limit you choose |
 | 3. Google | "Continue with Google" | Free |
 | 4. The app | Knows the address of the server | Free |
 | 5. Email | "Send me a code" | Free for a small number. It needs your own domain |
@@ -20,15 +20,19 @@ Every key goes into the server's settings (Render: your service, then **Environm
 Follow [online.md](online.md). At the end you have an address such as `https://daygoof.onrender.com`. Below it is called `ADDRESS`.
 When Render asks for `CLAUDE_CODE_OAUTH_TOKEN`, leave it empty: that is your own subscription, and customers may not use it.
 
-## 2. Claude's API
+## 2. The thinking
 
-1. Open https://platform.claude.com and sign in.
-2. Add some money under **Billing**, and set a monthly spending limit there. This is the second guard, next to the limits in DayGoof.
-3. Make a key under **API keys**.
-4. In the server's settings: `ANTHROPIC_API_KEY` = the key.
-5. Check the two limits: `DAILY_DOLLARS_EACH` (0.15 = 15 cents for one customer on one day) and `MONTHLY_DOLLARS` (20 = all customers together).
+**Free version:** nothing to set up. The customer's phone loads an AI model once and thinks by itself.
 
-Without this key nobody but you can sign in.
+**Paid version: Gemini.**
+
+1. Open https://aistudio.google.com/apikey and make a key.
+2. Turn on billing for its project. Only then do Google's terms for paid use count for your customers' data.
+3. In the server's settings: `GEMINI_API_KEY` = the key.
+4. Check the two limits: `DAILY_DOLLARS_EACH` (0.15 = 15 cents for one customer on one day) and `MONTHLY_DOLLARS` (20 = all customers together). After the daily limit the phone's own model goes on.
+5. Turn it on for a customer: `docker compose run --rm -T server python -m src.plus someone@example.com on`. The app can't take payments yet.
+
+Leave `ANTHROPIC_API_KEY` empty. With it, Claude's paid API would answer every customer, also those who don't pay.
 
 ## 3. Google
 

@@ -12,6 +12,8 @@ export type Settings = {
   needsNewKey: boolean;  // the server refused the key
   voice: string | null;  // 'natural:5' or a voice of the phone. null means: the best one
   fast: { hear: boolean; speak: boolean } | null;  // is this phone fast enough for the natural voice? null: not measured
+  brain: 'ready' | 'slow' | null;  // the AI model on this phone. null: not loaded or not tested
+  brainLater: boolean;   // I said "Not now" to it
   voiceLater: boolean;   // I said "Not now" to the natural voice
   rate: number;          // speaking speed, 1 is normal
   sound: string;         // 'phone' is the phone's own alarm sound
@@ -28,7 +30,7 @@ export type Settings = {
 
 const empty: Settings = {
   url: '', key: '', etag: '', lastSync: '', account: '', verifier: '',
-  needsNewKey: false, voice: null, fast: null, voiceLater: false, rate: 1, sound: 'phone',
+  needsNewKey: false, voice: null, fast: null, brain: null, brainLater: false, voiceLater: false, rate: 1, sound: 'phone',
   theme: null, scene: {}, chatBox: 'solid', calendarRead: false, calendarInto: '', wake: false, wakeCharging: false,
   onboarded: false, welcomeStep: 0,
 };

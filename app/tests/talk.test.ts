@@ -11,10 +11,14 @@ vi.mock('expo/fetch', () => ({ fetch: vi.fn() }));
 vi.mock('expo-speech', () => ({ stop: vi.fn(), speak: (text: string, o: { onDone: () => void }) => { spoken.push({ text, ...o }); } }));
 vi.mock('../src/engine', () => ({ Native: null, numberOf: () => 0, speaksNaturally: async () => false }));
 vi.mock('../src/settings', () => ({ loadSettings: async () => ({ url, voice: null, rate: 1 }) }));
+const thoughts: (string | null)[] = [];
+let think = async () => '{"say":"Hi."}';
+vi.mock('../src/brain', () => ({ canThink: async () => true, think: () => think() }));
 vi.mock('../src/sync', () => ({ syncSurely: async () => {} }));
 vi.mock('../src/database', () => ({ blocksOf: async () => [] }));
 vi.mock('../src/api', async original => ({
   ...(await original<object>()),
+  sendThought: async (_id: string, answer: string | null) => { thoughts.push(answer); },
   chat: async (_id: string, text: string, tell: (e: ChatEvent) => void) => { told(text); events.forEach(tell); },
 }));
 
@@ -132,4 +136,12 @@ test('its steps stay under the answer, and it says a short word while it works',
   await ask('Move all', { aloud: true });
   await vi.waitFor(() => expect(spoken.map(s => s.text)).toEqual(['Okay.', 'Moved.']));
   expect(lineNow()).toMatchObject({ text: 'Moved.', steps: ['Moved tasks'] });
+});
+
+test('the phone thinks when the server asks for it, and says so if it can’t', async () => {
+  events = [{ type: 'think', system: 's', prompt: 'p', form: 'f' }, { type: 'still' }, { type: 'done', text: 'Hi.', needs_yes: false, changed: false }];
+  expect((await ask('hello there')).text).toBe('Hi.');
+  think = async () => { throw new Error('no memory'); };
+  await ask('hello again');
+  await vi.waitFor(() => expect(thoughts).toEqual(['{"say":"Hi."}', null]));
 });

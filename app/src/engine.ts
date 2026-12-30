@@ -10,6 +10,7 @@ type Events = {
   said: (e: { id: string }) => void;
   ears: (e: { event: string; text: string }) => void;
   fetched: (e: { bytes: number; step: string; why?: string }) => void;
+  brain: (e: { bytes: number; step: string; why?: string }) => void;
 };
 export const Native = requireOptionalNativeModule<{
   ready(): boolean;
@@ -27,6 +28,10 @@ export const Native = requireOptionalNativeModule<{
   record(name: string, text: string, voice: number, speed: number): Promise<string>;
   keepRecords(names: string[]): Promise<void>;
   check(): Promise<Check>;
+  memory(): number;
+  brainPath(name: string): string | null;
+  fetchBrain(address: string, name: string, bytes: number, sha256: string): void;
+  removeBrain(): Promise<void>;
   addListener<E extends keyof Events>(event: E, tell: Events[E]): { remove(): void };
 }>('DayGoofVoice');
 

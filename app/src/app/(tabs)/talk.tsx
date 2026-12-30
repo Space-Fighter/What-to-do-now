@@ -15,6 +15,9 @@ import { warmUp } from '../../engine';
 import { TESTING } from '../../shared';
 import { hush } from '../../voice';
 import { VoiceOffer } from '../../VoiceOffer';
+import { BrainOffer, useNeedsBrain } from '../../BrainOffer';
+import { warmBrain } from '../../brain';
+import { useSettings } from '../../settings';
 import { AskYourClaude, useAccount } from '../../YourClaude';
 
 const IDEAS = ['I’m late, move everything by 30 minutes', 'What’s next?', 'Plan my evening', 'I can’t focus after lunch'];
@@ -77,7 +80,9 @@ export default function TalkScreen() {
   });
   const talking = talk.phase !== 'off';
   const [me] = useAccount();
-  const ownClaude = me?.thinks === false;
+  const { brain } = useSettings();
+  const ownClaude = me?.thinks === false && !brain;
+  const needsBrain = useNeedsBrain();
 
   const last = lines.at(-1);
   const busy = last?.state === 'writing';
@@ -95,6 +100,7 @@ export default function TalkScreen() {
   }, [startNow]);
   useFocusEffect(useCallback(() => {
     warmUp();
+    warmBrain().catch(() => {});
     return () => talk.stop();  // another page: the microphone closes
   }, []));
 
@@ -124,7 +130,7 @@ export default function TalkScreen() {
           {lines.map(l => <Bubble key={l.id} line={l} last={l === last} send={send} />)}
         </ScrollView>
 
-        {TESTING && ownClaude && !talking && !keyboard ? <AskYourClaude me={me} onConnect={() => router.push('/settings')} /> : <VoiceOffer solid />}
+        {TESTING && ownClaude && !talking && !keyboard ? <AskYourClaude me={me} onConnect={() => router.push('/settings')} /> : needsBrain ? <BrainOffer solid /> : <VoiceOffer solid />}
         {!busy && !text && quick.length > 0 && (
           <ScrollView horizontal showsHorizontalScrollIndicator={false} keyboardShouldPersistTaps="handled"
             style={{ flexGrow: 0, marginBottom: 10 }} contentContainerStyle={{ gap: 8, paddingHorizontal: 16 }}>

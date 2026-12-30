@@ -4,7 +4,7 @@ The phone holds the line of /v1/chat open. We send it what to read, and it hands
 wrote at /v1/chat/{id}/thought. The commands are then carried out here, with all the usual rules.
 """
 import asyncio
-import json
+import time
 from collections.abc import AsyncIterator
 from uuid import UUID
 
@@ -35,10 +35,14 @@ async def run(job: Job) -> AsyncIterator[tuple[str, object]]:
     _waiting[turn.message_id] = turn.user_id, future
     try:
         yield "think", {"system": small.RULES, "prompt": small.see(context, text),
-                        "form": small.answer_form(len(context["today"]["blocks"]))}
-        answer = await asyncio.wait_for(future, job.seconds)
-    except TimeoutError as e:
-        raise ModelDown("the phone was too slow") from e
+                        "form": small.answer_form(list(small.names(context["today"]["blocks"])))}
+        until = time.monotonic() + job.seconds
+        while not future.done():
+            if time.monotonic() > until:
+                raise ModelDown("the phone was too slow")
+            await asyncio.wait([future], timeout=15)
+            yield "still", None  # Cloudflare cuts a line that is silent for 100 seconds
+        answer = future.result()
     finally:
         _waiting.pop(turn.message_id, None)
     try:

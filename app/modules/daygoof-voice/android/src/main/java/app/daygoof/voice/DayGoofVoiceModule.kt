@@ -28,6 +28,8 @@ class DayGoofVoiceModule : Module() {
   }
   private val main = Handler(Looper.getMainLooper())
   @Volatile private var fetching = false
+  private val brain by lazy { Brain(context) }
+  @Volatile private var growing = false
 
   /** The models leave the memory two minutes after the last word. */
   private fun rest() {
@@ -37,7 +39,7 @@ class DayGoofVoiceModule : Module() {
 
   override fun definition() = ModuleDefinition {
     Name("DayGoofVoice")
-    Events("said", "ears", "fetched")
+    Events("said", "ears", "fetched", "brain")
 
     Function("ready") { models.ready() }
     Function("size") { models.total.toDouble() }
@@ -52,6 +54,21 @@ class DayGoofVoiceModule : Module() {
             .exceptionOrNull()
           fetching = false
           sendEvent("fetched", mapOf("bytes" to 0.0, "step" to if (problem == null) "ready" else "failed", "why" to (problem?.message ?: "")))
+        }
+      }
+    }
+    Function("memory") { brain.memory.toDouble() }
+    Function("brainPath") { name: String -> brain.path(name) }
+    AsyncFunction("removeBrain") { -> brain.remove() }
+    Function("fetchBrain") { address: String, name: String, bytes: Double, sha256: String ->
+      if (!growing) {
+        growing = true
+        thread(name = "brain-fetch") {
+          val problem = runCatching {
+            brain.fetch(address, name, bytes.toLong(), sha256) { here, step -> sendEvent("brain", mapOf("bytes" to here.toDouble(), "step" to step)) }
+          }.exceptionOrNull()
+          growing = false
+          sendEvent("brain", mapOf("bytes" to 0.0, "step" to if (problem == null) "ready" else "failed", "why" to (problem?.message ?: "")))
         }
       }
     }

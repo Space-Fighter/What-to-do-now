@@ -131,7 +131,12 @@ After Skip, DayGoof acts like a secretary with a boss: it argues once with a tru
 - [x] APK 2.6.0 in `downloads/`: signature and permissions checked.
 - [ ] Not tried on a real phone. The server on Oracle needs this version first, with `alembic upgrade head`.
 - [ ] Slides and drawings don't show 2.6.0 yet.
-- [ ] Customers get their AI from a model on the phone (the owner's decision). Tests of candidates were stopped, nothing is built.
+
+## 2.7.0 (30 Dec): who thinks
+
+- [x] Free version: a model on the customer's phone (`src/brain.ts` with llama.rn, server `phone.py` and `small.py`). The server sends what to read and a grammar down the open chat line. The model writes only commands, and the server carries them out with all the usual rules. Tasks are named, not numbered: with numbers the small models took the wrong ones.
+- [x] Paid version: Gemini (`gemini.py`, `users.plus`, migration 0010, one new column), switched on by hand with `python -m src.plus`. Never tried with a real key. Prices are from other price lists, because Google's page was out of reach.
+- [ ] Payments in the app.
 
 ## Next step
 

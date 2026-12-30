@@ -7,6 +7,7 @@ import { Icon } from '../../Icon';
 import { accent, controls, font, PHOTOS, sceneName, useLook } from '../../look';
 import { ownPhotoUri, pickPhoto } from '../../ownPhoto';
 import { AccountCard } from '../../AccountCard';
+import { BrainCard } from '../../BrainOffer';
 import { CalendarCard } from '../../CalendarCard';
 import { MemoryCard } from '../../MemoryCard';
 import { YourClaude } from '../../YourClaude';
@@ -166,6 +167,8 @@ export default function SettingsScreen() {
         <Caption>Speaking speed</Caption>
         <Choices all={controls.speeds} now={settings.rate} onChoose={async rate => { quietNow(); await change({ rate }); say('This is how fast I speak.'); }} />
       </Fold>
+
+      <BrainCard />
 
       <Fold title="Okay DayGoof" icon="lock" note={!canWake ? 'Not possible on iPhone' : !settings.wake ? 'Off' : settings.wakeCharging ? 'On while charging' : 'On, also when the phone is locked'}>
         {canWake ? <>

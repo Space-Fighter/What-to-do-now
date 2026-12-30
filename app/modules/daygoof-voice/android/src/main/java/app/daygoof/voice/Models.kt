@@ -79,45 +79,9 @@ class Models(context: Context) {
     }
   }
 
-  private fun download(model: Model, into: File, tell: (Long) -> Unit) {
-    if (into.length() == model.bytes) return
-    if (into.length() > model.bytes) into.delete()
-    val line = URL(model.address).openConnection() as HttpURLConnection
-    line.connectTimeout = 20_000
-    line.readTimeout = 30_000
-    if (into.length() > 0) line.setRequestProperty("Range", "bytes=${into.length()}-")
-    try {
-      val more = line.responseCode == 206  // 200 means: from the beginning again
-      if (!more && line.responseCode != 200) throw IOException("The download server said ${line.responseCode}.")
-      var here = if (more) into.length() else 0L
-      var told = 0L
-      FileOutputStream(into, more).use { out ->
-        line.inputStream.use { from ->
-          val piece = ByteArray(1 shl 16)
-          while (true) {
-            if (stopped) throw IOException("Stopped")
-            val count = from.read(piece)
-            if (count < 0) break
-            out.write(piece, 0, count)
-            here += count
-            if (here - told > 500_000) { told = here; tell(here) }
-          }
-        }
-      }
-      if (here != model.bytes) throw IOException("The download broke off.")
-    } finally {
-      line.disconnect()
-    }
-  }
+  private fun download(model: Model, into: File, tell: (Long) -> Unit) = download(model.address, model.bytes, into, { stopped }, tell)
 
-  private fun hash(file: File): String {
-    val sum = MessageDigest.getInstance("SHA-256")
-    file.inputStream().use { from ->
-      val piece = ByteArray(1 shl 16)
-      while (true) { val count = from.read(piece); if (count < 0) break; sum.update(piece, 0, count) }
-    }
-    return sum.digest().joinToString("") { "%02x".format(it) }
-  }
+  private fun hash(file: File) = hashOf(file)
 
   /** Unpacks next to the final place and renames it at the end, so a half folder never counts. */
   private fun unpack(packed: File, model: Model, tell: (Long) -> Unit) {
@@ -143,5 +107,71 @@ class Models(context: Context) {
       }
     }
     if (!half.renameTo(folder(model))) throw IOException("The voice couldn't be saved.")
+  }
+}
+
+/** Loads one file, and continues where it broke off before. */
+fun download(address: String, bytes: Long, into: File, stopped: () -> Boolean, tell: (Long) -> Unit) {
+  if (into.length() == bytes) return
+  if (into.length() > bytes) into.delete()
+  val line = URL(address).openConnection() as HttpURLConnection
+  line.connectTimeout = 20_000
+  line.readTimeout = 30_000
+  if (into.length() > 0) line.setRequestProperty("Range", "bytes=${into.length()}-")
+  try {
+    val more = line.responseCode == 206  // 200 means: from the beginning again
+    if (!more && line.responseCode != 200) throw IOException("The download server said ${line.responseCode}.")
+    var here = if (more) into.length() else 0L
+    var told = 0L
+    FileOutputStream(into, more).use { out ->
+      line.inputStream.use { from ->
+        val piece = ByteArray(1 shl 16)
+        while (true) {
+          if (stopped()) throw IOException("Stopped")
+          val count = from.read(piece)
+          if (count < 0) break
+          out.write(piece, 0, count)
+          here += count
+          if (here - told > 500_000) { told = here; tell(here) }
+        }
+      }
+    }
+    if (here != bytes) throw IOException("The download broke off.")
+  } finally {
+    line.disconnect()
+  }
+}
+
+fun hashOf(file: File): String {
+  val sum = MessageDigest.getInstance("SHA-256")
+  file.inputStream().use { from ->
+    val piece = ByteArray(1 shl 16)
+    while (true) { val count = from.read(piece); if (count < 0) break; sum.update(piece, 0, count) }
+  }
+  return sum.digest().joinToString("") { "%02x".format(it) }
+}
+
+/** The AI model that understands what I write. One file. src/brain.ts says which one, and lets it think. */
+class Brain(context: Context) {
+  private val home = File(context.noBackupFilesDir, "brain")
+  val memory = ActivityManager.MemoryInfo()
+    .also { context.getSystemService(ActivityManager::class.java).getMemoryInfo(it) }.totalMem
+
+  fun path(name: String) = File(home, name).takeIf { it.isFile }?.path
+  fun remove() { home.deleteRecursively() }
+
+  fun fetch(address: String, name: String, bytes: Long, sha256: String, tell: (Long, String) -> Unit) {
+    if (path(name) != null) return
+    home.mkdirs()
+    val part = File(home, "$name.part")
+    home.listFiles()?.filter { it != part }?.forEach { it.delete() }  // an older model
+    if (home.usableSpace < bytes - part.length() + 300_000_000) throw IOException("The brain needs ${bytes / 1_000_000 + 300} MB of free space.")
+    download(address, bytes, part, { false }) { tell(it, "download") }
+    tell(bytes, "check")
+    if (hashOf(part) != sha256) {
+      part.delete()
+      throw IOException("The download was damaged. Please try again.")
+    }
+    if (!part.renameTo(File(home, name))) throw IOException("The brain couldn't be saved.")
   }
 }

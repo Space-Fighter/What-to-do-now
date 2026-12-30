@@ -1,7 +1,8 @@
 // The conversation with the assistant. Talk and the lock screen share it.
 import { randomUUID } from 'expo-crypto';
 import { useSyncExternalStore } from 'react';
-import { BadKey, chat, fetchChat, Refused, type DayPlan, type Question } from './api';
+import { BadKey, chat, fetchChat, Refused, sendThought, type DayPlan, type Question } from './api';
+import { canThink, think } from './brain';
 import { blocksOf, type Block } from './database';
 import { loadSettings } from './settings';
 import { keyProblem } from './shared';
@@ -115,7 +116,11 @@ export async function ask(text: string, { aloud = false, onSpoken, again, skip, 
   try {
     if (!(await loadSettings()).url) throw new Refused('Please sign in first. You find it in Settings.');
     await chat(id, text, e => {
-      if (e.type === 'working') {
+      if (e.type === 'still') return;
+      if (e.type === 'think') {  // it's my phone's turn. The server waits for its answer
+        change(answerId, { steps: ['Thinking on this phone'] });
+        think(e).catch(() => null).then(answer => sendThought(id, answer)).catch(() => {});
+      } else if (e.type === 'working') {
         if (STEPS[e.tool] && !steps.includes(STEPS[e.tool])) {
           steps.push(STEPS[e.tool]);
           change(answerId, { steps: [...steps] });
@@ -140,7 +145,7 @@ export async function ask(text: string, { aloud = false, onSpoken, again, skip, 
           choices: cards[0]?.choices ?? ((done && e.choices) || []), moves: [], plan, ok: done,
         };
       }
-    }, skip);
+    }, { skip, canThink: await canThink() });
     if (!last.text) throw new Error('The answer broke off.');
   } catch (e) {
     speaker?.stop();

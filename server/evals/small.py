@@ -23,7 +23,7 @@ async def ask_small(job):
         text, context["conversation"] = small.before_yes(context, text), context["conversation"][:-2]
     body = {"messages": [{"role": "system", "content": small.RULES}, {"role": "user", "content": small.see(context, text)}],
             "temperature": 0, "max_tokens": 700, "chat_template_kwargs": {"enable_thinking": False}, "cache_prompt": True,
-            "response_format": {"type": "json_schema", "json_schema": {"name": "a", "schema": small.answer_form(len(context["today"]["blocks"]))}}}
+            "grammar": small.answer_form(list(small.names(context["today"]["blocks"])))}
     async with httpx.AsyncClient(timeout=300, trust_env=False) as http:
         reply = await http.post(os.environ["SMALL_URL"] + "/v1/chat/completions", json=body)
     if reply.status_code != 200:

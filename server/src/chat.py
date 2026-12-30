@@ -275,6 +275,8 @@ async def ask_claude(turn: Turn, text: str, say, trace: Trace, since) -> str:
                     return ""
                 if kind == "think":  # the phone's model has to work now
                     say({"type": "think", **value})
+                elif kind == "still":
+                    say({"type": "still"})
                 elif kind == "tool":
                     trace.tools = [*trace.tools, value]
                     say({"type": "working", "tool": value})

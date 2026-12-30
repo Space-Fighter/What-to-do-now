@@ -41,7 +41,8 @@ export async function post(url: string, path: string, body: object) {
 
 export type Account = {
   id: string; name: string; email: string | null; timezone: string; used_today: number | null;
-  thinks?: boolean;                             // false: the chat here has no AI, so my own Claude plans
+  thinks?: boolean;                             // false: the server doesn't think for me, so this phone has to
+  plus?: boolean;                               // I pay, so Gemini answers
   claude?: { last_used: string | null } | null; // null: my Claude isn't connected
 };
 export type ClaudeKey = { address: string; key: string };
@@ -95,10 +96,15 @@ export type Question = { question: string; choices: string[] };
 /** A day that I haven't accepted yet. */
 export type DayPlan = { date: string; blocks: { start: string; end: string; title: string; notes: string | null }[] };
 
+/** What the model on this phone has to read, and the grammar that its answer must fit. */
+export type Thought = { system: string; prompt: string; form: string };
+
 export type ChatEvent =
   | { type: 'working'; tool: string }
   | { type: 'text'; text: string }
   | { type: 'restart' }
+  | { type: 'still' }                       // the line stays open while my phone thinks
+  | { type: 'think' } & Thought
   | { type: 'done'; text: string; needs_yes: boolean; changed: boolean; choices?: string[]; questions?: Question[]; plan?: DayPlan[] }
   | { type: 'failed'; text: string };
 
@@ -115,14 +121,14 @@ export function readEvents(waiting: string): [events: ChatEvent[], rest: string]
 }
 
 /** Sends one message and reports everything that happens, until "done" or "failed". */
-export async function chat(id: string, text: string, onEvent: (e: ChatEvent) => void, skip?: string) {
+export async function chat(id: string, text: string, onEvent: (e: ChatEvent) => void, { skip, canThink = false }: { skip?: string; canThink?: boolean } = {}) {
   const { url, key } = await loadSettings();
   // Expo's fetch hands over the answer piece by piece. React Native's own waits for the end.
   const reply = await streamingFetch(url + '/v1/chat', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${key}` },
-    body: JSON.stringify({ id, text, skip }),
-    signal: AbortSignal.timeout(150_000),
+    body: JSON.stringify({ id, text, skip, can_think: canThink }),
+    signal: AbortSignal.timeout(200_000),
   });
   if (reply.status === 401) throw new BadKey('Token not accepted');
   if (!reply.ok) {
@@ -140,6 +146,9 @@ export async function chat(id: string, text: string, onEvent: (e: ChatEvent) => 
     events.forEach(onEvent);
   }
 }
+
+/** What my phone's model wrote. The server carries it out. null: it couldn't. */
+export const sendThought = (id: string, answer: string | null) => ask(`/v1/chat/${id}/thought`, send('POST', { answer }));
 
 export async function fetchChat(): Promise<OldMessage[]> {
   return (await ask('/v1/chat?limit=60')).json();
