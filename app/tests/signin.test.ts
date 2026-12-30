@@ -15,6 +15,7 @@ vi.mock('expo-router', () => ({ router: { push: (to: object) => calls.push(JSON.
 vi.mock('expo-web-browser', () => ({ openAuthSessionAsync: async (page: string) => { opened = page; return result; } }));
 vi.mock('react-native', () => ({ Platform: { OS: 'ios' } }));
 vi.mock('../src/alarms', () => ({ resetAlarms: async (all: unknown[]) => { calls.push(`alarms ${all.length}`); } }));
+vi.mock('../src/kept', () => ({ forgetPhotos: () => {} }));
 vi.mock('../src/database', () => ({ clearAll: async () => { calls.push('clear'); } }));
 vi.mock('../src/settings', () => ({ loadSettings: async () => settings, saveSettings: async (s: object) => { settings = { ...settings, ...s }; } }));
 vi.mock('../src/sync', () => ({ connectTo: async (_: string, key: string) => { calls.push(`connect ${key}`); }, stopSync: async () => {}, sync: async () => {}, waitFor: async () => {} }));

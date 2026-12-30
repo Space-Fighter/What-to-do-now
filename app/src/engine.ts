@@ -75,7 +75,9 @@ async function check() {
     const fast = judge(await Native!.check());
     // Too slow, or it misunderstood: try the small ears before the phone's own ones.
     if (!fast.hear && await Native!.smaller()) return load();
-    await saveSettings({ fast });
+    // An old voice that I chose before must not hide the new ones, which I have just asked for.
+    const { voice } = await loadSettings();
+    await saveSettings(fast.speak && !isNatural(voice) ? { fast, voice: null } : { fast });
     set({ step: 'ready', part: 1 });
   } catch {
     set({ step: 'failed', part: 1, why: 'The voice doesn’t run on this phone.' });

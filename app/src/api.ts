@@ -1,6 +1,7 @@
 import { fetch as streamingFetch } from 'expo/fetch';
 import type { Answer, Block, Day } from './database';
 import { loadSettings } from './settings';
+import type { Lesson } from './timetable';
 
 type Plan =
   | { kind: 'same' }
@@ -153,6 +154,20 @@ export type Memory = {
 export async function fetchMemory(): Promise<Memory> {
   return (await ask('/v1/memory')).json();
 }
+
+const send = (method: string, body: object) => ({ method, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+
+export const fetchText = async (id: string): Promise<{ title: string | null; text: string }> => (await ask(`/v1/memory/${id}`)).json();
+export const saveFact = (text: string) => ask('/v1/memory', send('POST', { kind: 'fact', text }));
+export const saveText = (title: string, text: string) => ask('/v1/memory', send('POST', { kind: 'file', title: title || null, text }));
+export const saveTimetable = (lessons: Lesson[]) => ask('/v1/fixed-times', send('POST', lessons));
+
+export type CalendarEvent = { phone_id: string; title: string; day: string; start: string; end: string; can_change: boolean };
+/** What the assistant changed in my calendar. The phone still has to do it. */
+export type Wish = { id: string; phone_id: string; wish: 'move' | 'delete'; day: string; start: string; end: string };
+export const sendCalendar = async (events: CalendarEvent[], done: string[]): Promise<Wish[]> =>
+  (await (await ask('/v1/calendar', send('PUT', { events, done }))).json()).wishes;
+export const forgetCalendar = () => ask('/v1/calendar', { method: 'DELETE' });
 
 export async function forget(id: string) {
   await ask(`/v1/memory/${id}`, { method: 'DELETE' });

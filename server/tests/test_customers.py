@@ -300,6 +300,7 @@ def fill(me):
         insert into plan_changes (id, user_id, schedule_id, what, before) values (gen_random_uuid(), '{who}', '{day}', 'x', '[]');
         insert into facts (id, user_id, body) values (gen_random_uuid(), '{who}', 'x');
         insert into commitments (id, user_id, title, weekday, start_time, end_time) values (gen_random_uuid(), '{who}', 'x', 1, '09:00', '10:00');
+        insert into calendar_events values (gen_random_uuid(), '{who}', 'x', 'x', '{DAY}', '09:00', '10:00', true);
         insert into documents (id, user_id, kind, body) values ('{doc}', '{who}', 'note', 'x');
         insert into chunks (id, document_id, user_id, position, body) values (gen_random_uuid(), '{doc}', '{who}', 0, 'x');
         insert into messages (id, user_id, role, body) values ('{message}', '{who}', 'me', 'x');
@@ -415,7 +416,7 @@ def test_my_own_subscription_never_works_for_customers(ready, outside, monkeypat
     monkeypatch.delenv("ANTHROPIC_API_KEY")
     monkeypatch.setattr(gateway, "ask_runner", lambda job: pytest.fail("the runner was asked"))
     assert all(ready.get("/v1/auth/ways").json().values())
-    assert say(ready, customer, "hi there")[-1]["text"].startswith("Ask your own Claude")
+    assert say(ready, customer, "hi there")[-1]["text"].startswith("I can't understand free sentences")
     assert account(ready, customer)["thinks"] is False and account(ready, new_user())["thinks"] is True
     assert say(ready, customer, "what's next?")[-1]["text"] == "Nothing more is planned for today."  # needs no AI
 

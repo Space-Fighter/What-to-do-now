@@ -4,18 +4,18 @@ import { Pressable, Text, TextInput, View } from 'react-native';
 import type { DayPlan, Question } from './api';
 import type { Move } from './assistant';
 import { Icon } from './Icon';
-import { accent, font, onAccent, useLook } from './look';
+import { accent, font, onAccent, useChatLook } from './look';
 import { quiet, words } from './parts';
 import { longDay } from './time';
 
 const useBox = () => {
-  const { colors } = useLook();
+  const { colors } = useChatLook();
   return { padding: 14, borderRadius: 18, borderWidth: 1, borderColor: colors.rim, backgroundColor: colors.bar } as const;
 };
 
 /** One question at a time. I tap an answer, or write my own. */
 export function QuestionCard({ questions, answers, send }: { questions: Question[]; answers: string[]; send: (words: string) => void }) {
-  const { colors } = useLook();
+  const { colors } = useChatLook();
   const box = useBox();
   const [own, setOwn] = useState('');
   const { question, choices } = questions[answers.length];
@@ -47,7 +47,7 @@ export function QuestionCard({ questions, answers, send }: { questions: Question
 
 /** A plan that isn't saved yet. The buttons are there only as long as it is the last message. */
 export function PlanCard({ plan, send }: { plan: DayPlan[]; send?: (words: string) => void }) {
-  const { colors } = useLook();
+  const { colors } = useChatLook();
   const box = useBox();
   const button = { flex: 1, minHeight: 48, borderRadius: 24, alignItems: 'center', justifyContent: 'center' } as const;
   return (
@@ -79,7 +79,7 @@ export function PlanCard({ plan, send }: { plan: DayPlan[]; send?: (words: strin
 
 /** What it did for this answer, one line for each step. The last one is still running. */
 export function Steps({ steps, working }: { steps?: string[]; working: boolean }) {
-  const { colors } = useLook();
+  const { colors } = useChatLook();
   if (!steps?.length) return null;
   return (
     <View accessibilityLiveRegion="polite" style={{ marginBottom: 6, paddingVertical: 6, paddingHorizontal: 12, borderRadius: 12, alignSelf: 'flex-start', backgroundColor: colors.bar }}>
@@ -95,7 +95,7 @@ export function Steps({ steps, working }: { steps?: string[]; working: boolean }
 
 /** What looks different now: the old time crossed out, then the new one. */
 export function Moves({ moves }: { moves?: Move[] }) {
-  const { colors } = useLook();
+  const { colors } = useChatLook();
   const box = useBox();
   if (!moves?.length) return null;
   return (

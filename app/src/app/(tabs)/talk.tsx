@@ -1,17 +1,18 @@
 import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
-import { useCallback, useEffect, useRef, useState, type ComponentRef } from 'react';
+import { useCallback, useEffect, useRef, useState, type ComponentRef, type ReactNode } from 'react';
 import { Keyboard, Pressable, ScrollView, Text, TextInput, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { ask, loadLines, useLines, type Line } from '../../assistant';
 import { Moves, PlanCard, QuestionCard, Steps } from '../../Cards';
 import { Glass, Scene } from '../../Glass';
 import { Icon } from '../../Icon';
-import { accent, font, onAccent, useLook } from '../../look';
+import { accent, font, onAccent, useChatLook } from '../../look';
 import { quiet, toast, words } from '../../parts';
 import { Pulse } from '../../Pulse';
 import { barTop, Title } from '../../Screen';
 import { useConversation, type Phase } from '../../conversation';
 import { warmUp } from '../../engine';
+import { TESTING } from '../../shared';
 import { hush } from '../../voice';
 import { VoiceOffer } from '../../VoiceOffer';
 import { AskYourClaude, useAccount } from '../../YourClaude';
@@ -25,8 +26,17 @@ const PHASES: Record<Phase, string> = {
 };
 const PATIENCE = 45_000;
 
+const inputBar = { marginHorizontal: 16, padding: 6, flexDirection: 'row', alignItems: 'flex-end', gap: 8 } as const;
+
+/** The box at the bottom: solid, or real glass if I chose that. */
+function InputBar({ children }: { children: ReactNode }) {
+  const { colors, glass } = useChatLook();
+  return glass ? <Glass fixed kind="bottomBar" radius={29} style={inputBar}>{children}</Glass>
+    : <View style={[inputBar, { borderRadius: 29, borderWidth: 1, borderColor: colors.line, backgroundColor: colors.bar }]}>{children}</View>;
+}
+
 function Bubble({ line, last, send }: { line: Line; last?: boolean; send?: (words: string) => void }) {
-  const { colors } = useLook();
+  const { colors } = useChatLook();
   const mine = line.role === 'me';
   const cards = !!last && !line.state && !!line.questions?.length && (line.answers?.length ?? 0) < line.questions.length;
   if (cards) return <QuestionCard questions={line.questions!} answers={line.answers ?? []} send={send!} />;
@@ -52,7 +62,7 @@ function Bubble({ line, last, send }: { line: Line; last?: boolean; send?: (word
 }
 
 export default function TalkScreen() {
-  const { colors } = useLook();
+  const { colors } = useChatLook();
   const { height } = useWindowDimensions();
   const { top, bottom } = useSafeAreaInsets();
   const lines = useLines();
@@ -106,15 +116,15 @@ export default function TalkScreen() {
   return (
     <Scene>
       <View style={{ flex: 1, paddingTop: top + 16, paddingBottom: keyboard ? keyboard + bottom + 10 : height - barTop(height, bottom) + 12 }}>
-        <View style={{ paddingHorizontal: 16 }}><Title title="Talk" note="Tell me what to change, or send me a timetable" /></View>
+        <View style={{ paddingHorizontal: 16 }}><Title title="Talk" note="Tell me what to change, or add a photo of a timetable" /></View>
 
         <ScrollView ref={list} style={{ flex: 1 }} contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: 8, flexGrow: 1, justifyContent: 'flex-end' }}
           onContentSizeChange={() => list.current?.scrollToEnd({ animated: true })} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
-          {lines.length === 0 && <Bubble line={{ id: '', role: 'assistant', text: ownClaude ? 'Hello! Your own Claude plans your day. I ring, and I do the quick things.' : 'Hello! Tell me about your day, and I plan it. If something changes, just say so.' }} />}
+          {lines.length === 0 && <Bubble line={{ id: '', role: 'assistant', text: 'Hello! Tell me about your day, and I plan it. If something changes, just say so.' }} />}
           {lines.map(l => <Bubble key={l.id} line={l} last={l === last} send={send} />)}
         </ScrollView>
 
-        {ownClaude && !talking && !keyboard ? <AskYourClaude me={me} onConnect={() => router.push('/settings')} /> : <VoiceOffer />}
+        {TESTING && ownClaude && !talking && !keyboard ? <AskYourClaude me={me} onConnect={() => router.push('/settings')} /> : <VoiceOffer solid />}
         {!busy && !text && quick.length > 0 && (
           <ScrollView horizontal showsHorizontalScrollIndicator={false} keyboardShouldPersistTaps="handled"
             style={{ flexGrow: 0, marginBottom: 10 }} contentContainerStyle={{ gap: 8, paddingHorizontal: 16 }}>
@@ -127,7 +137,13 @@ export default function TalkScreen() {
           </ScrollView>
         )}
 
-        <Glass fixed kind="bottomBar" radius={29} style={{ marginHorizontal: 16, padding: 6, flexDirection: 'row', alignItems: 'flex-end', gap: 8 }}>
+        <InputBar>
+          {!talking && (
+            <Pressable onPress={() => router.push('/photo')} accessibilityRole="button" accessibilityLabel="Add a photo of a timetable or a notice"
+              style={{ width: 46, height: 46, alignItems: 'center', justifyContent: 'center' }}>
+              <Icon name="photo" color={colors.text} />
+            </Pressable>
+          )}
           {talking ? (
             <View accessibilityLiveRegion="polite" style={{ flex: 1, minHeight: 46, justifyContent: 'center', paddingHorizontal: 14 }}>
               {!!talk.words && <Text numberOfLines={3} style={words(colors, 16)}>{talk.words}</Text>}
@@ -135,7 +151,7 @@ export default function TalkScreen() {
             </View>
           ) : <TextInput value={text} onChangeText={setText} multiline maxLength={20_000}
             placeholder="Tell me what to change" placeholderTextColor={colors.soft} accessibilityLabel="Message"
-            style={{ flex: 1, minHeight: 46, maxHeight: 130, paddingLeft: 14, paddingRight: 6, paddingVertical: 11, fontFamily: font.normal, fontSize: 16, color: colors.text }} />}
+            style={{ flex: 1, minHeight: 46, maxHeight: 130, paddingLeft: 2, paddingRight: 6, paddingVertical: 11, fontFamily: font.normal, fontSize: 16, color: colors.text }} />}
           {text && !talking ? (
             <Pressable onPress={() => send(text)} disabled={busy} accessibilityRole="button" accessibilityLabel="Send"
               style={{ width: 46, height: 46, borderRadius: 23, alignItems: 'center', justifyContent: 'center', backgroundColor: accent, opacity: busy ? 0.5 : 1 }}>
@@ -149,7 +165,7 @@ export default function TalkScreen() {
               </Pressable>
             </Pulse>
           )}
-        </Glass>
+        </InputBar>
       </View>
     </Scene>
   );

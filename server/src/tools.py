@@ -6,7 +6,7 @@ from uuid import UUID, uuid4
 from mcp.server import MCPServer
 from pydantic import Field
 
-from src import memory, planner
+from src import calendar_copy, memory, planner
 from src.db import Session
 from src.schemas import Answer, BlockChanges, BlockIn, CommitmentIn, Day, PlanError, Question, Time
 from src.turn import current_turn
@@ -182,6 +182,17 @@ async def get_fixed_times(first_day: Day, last_day: Day) -> dict:
     fixed times and pinned tasks. For a single day, get_schedule already has them."""
     async with Session.begin() as session:
         return await planner.taken_times(session, current_user.get(), first_day, last_day)
+
+
+@mcp.tool()
+async def change_calendar_event(
+    id: UUID, date: Day | None = None, start: Time | None = None, end: Time | None = None, remove: bool = False,
+) -> dict:
+    """Move or remove an event of my own calendar, such as Google Calendar. Those are the fixed times with
+    "from_calendar". Only do it when I clearly ask for this event, and never to make room for a task.
+    New tasks need no event: my phone copies the plan into the calendar itself. undo_last_change can't take this back."""
+    async with Session.begin() as session:
+        return await calendar_copy.change(session, current_user.get(), id, remove, date, start, end)
 
 
 @mcp.tool()

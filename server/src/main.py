@@ -17,12 +17,12 @@ from fastapi.responses import FileResponse, JSONResponse, RedirectResponse, Stre
 from pydantic import Field
 from sqlalchemy import text
 
-from src import accounts, chat, memory, planner
+from src import accounts, calendar_copy, chat, memory, planner
 from src.auth import connect_link, require_token
 from src.db import Session, engine
 from src.limits import Limit
 from src.logs import log, note, request_id
-from src.schemas import Answer, ChatIn, Day, PlanError
+from src.schemas import Answer, CalendarIn, ChatIn, CommitmentIn, Day, MemoryIn, PlanError
 from src.tools import current_user, mcp
 from src.turn import current_turn, turn_of
 
@@ -224,6 +224,58 @@ async def everything_remembered(authorization: Annotated[str | None, Header()] =
     user_id = await require_token(authorization, "device")
     async with Session.begin() as session:
         return await memory.read_all(session, user_id)
+
+
+@app.post("/v1/memory")
+async def remember(new: MemoryIn, authorization: Annotated[str | None, Header()] = None):
+    """Saves a fact or a text that I typed or photographed, without the assistant."""
+    user_id = await require_token(authorization, "device")
+    try:
+        async with Session.begin() as session:
+            if new.kind == "fact":
+                return await memory.save_fact(session, user_id, new.text, None)
+            saved = await memory.save_text(session, user_id, "file", new.text, new.title)
+    except PlanError as e:
+        raise HTTPException(409, str(e)) from e
+    memory.worker.wake()
+    return {"id": str(saved.id)}
+
+
+@app.get("/v1/memory/{thing}")
+async def whole_text(thing: UUID, authorization: Annotated[str | None, Header()] = None):
+    user_id = await require_token(authorization, "device")
+    try:
+        async with Session.begin() as session:
+            return await memory.read_text(session, user_id, thing)
+    except PlanError as e:
+        raise HTTPException(404, str(e)) from e
+
+
+@app.post("/v1/fixed-times")
+async def timetable(
+    times: Annotated[list[CommitmentIn], Field(min_length=1, max_length=100)],
+    authorization: Annotated[str | None, Header()] = None,
+):
+    """A timetable that I photographed and checked."""
+    user_id = await require_token(authorization, "device")
+    async with Session.begin() as session:
+        return await memory.add_timetable(session, user_id, times)
+
+
+@app.put("/v1/calendar")
+async def calendar(new: CalendarIn, authorization: Annotated[str | None, Header()] = None):
+    """The phone sends its calendar and gets the changes that it should make there."""
+    user_id = await require_token(authorization, "device")
+    async with Session.begin() as session:
+        return {"wishes": await calendar_copy.take_copy(session, user_id, new)}
+
+
+@app.delete("/v1/calendar")
+async def calendar_off(authorization: Annotated[str | None, Header()] = None):
+    user_id = await require_token(authorization, "device")
+    async with Session.begin() as session:
+        await calendar_copy.forget_all(session, user_id)
+    return {"forgotten": True}
 
 
 @app.delete("/v1/memory/{thing}")

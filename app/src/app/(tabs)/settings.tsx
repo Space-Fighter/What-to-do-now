@@ -7,6 +7,7 @@ import { Icon } from '../../Icon';
 import { accent, controls, font, PHOTOS, sceneName, useLook } from '../../look';
 import { ownPhotoUri, pickPhoto } from '../../ownPhoto';
 import { AccountCard } from '../../AccountCard';
+import { CalendarCard } from '../../CalendarCard';
 import { MemoryCard } from '../../MemoryCard';
 import { YourClaude } from '../../YourClaude';
 import { BigButton, Caption, Choices, Field, Fold, PlayRow, quiet, toast, Toggle, words } from '../../parts';
@@ -116,12 +117,14 @@ export default function SettingsScreen() {
   const natural = download.step === 'ready' && !!settings.fast?.speak;
   const mine = natural && isNatural(settings.voice) ? settings.voice ?? NATURAL[0].id : settings.voice;
   const voice = [...NATURAL, ...voices].find(v => v.id === mine);
+  const [oldVoices, setOldVoices] = useState(false);
+  const canBeNatural = !!Native && !(download.step === 'ready' && settings.fast && !settings.fast.speak);
   const sounds = SOUNDS.filter(s => Platform.OS === 'android' || s.id !== 'phone');
 
   return (
     <Screen title="Settings" note="Tap a card to open it">
       <AccountCard />
-      <YourClaude />
+      {TESTING && <YourClaude />}
 
       <Fold title="Alarm sound" icon="bell" note={SOUNDS.find(s => s.id === settings.sound)?.name ?? ''} open>
         {Platform.OS === 'ios' && (
@@ -133,7 +136,7 @@ export default function SettingsScreen() {
         ))}
       </Fold>
 
-      <Fold title="Voice" icon="mic" note={`${voice?.name ?? 'Your phone’s voice'}, speed ${settings.rate}`}>
+      <Fold title="Voice" icon="mic" note={canBeNatural && !natural ? 'Old voice. Tap to get the new ones' : `${voice?.name ?? 'Your phone’s voice'}, speed ${settings.rate}`}>
         {Native && <>
           <Text style={words(colors, 14)}>Natural voices</Text>
           {natural ? <View style={{ marginTop: 8 }}>
@@ -150,15 +153,16 @@ export default function SettingsScreen() {
             {['none', 'failed', 'ready'].includes(download.step) && <BigButton text={download.step === 'failed' ? 'Try again' : 'Get the natural voices'} onPress={getVoice} />}
           </>}
           {download.step === 'ready' && <Quiet text="Remove them from this phone" onPress={removeVoice} />}
-          <Caption>The phone’s own voices</Caption>
+          {!canBeNatural || oldVoices ? <Caption>The phone’s own voices</Caption>
+            : <Quiet text="Show the phone’s old voices" onPress={() => setOldVoices(true)} />}
         </>}
-        <ScrollView nestedScrollEnabled style={{ maxHeight: 318 }}>
+        {(!canBeNatural || oldVoices) && <ScrollView nestedScrollEnabled style={{ maxHeight: 318 }}>
           {voices.map(v => (
             <PlayRow key={v.id} name={v.name} chosen={v.id === mine} playing={playing === v.id}
               onChoose={() => change({ voice: v.id })} onPlay={() => hearVoice(v.id)} />
           ))}
           {voices.length === 0 && <Text style={quiet(colors)}>No English voice found. Install one in the phone’s settings, under text-to-speech.</Text>}
-        </ScrollView>
+        </ScrollView>}
         <Caption>Speaking speed</Caption>
         <Choices all={controls.speeds} now={settings.rate} onChoose={async rate => { quietNow(); await change({ rate }); say('This is how fast I speak.'); }} />
       </Fold>
@@ -194,8 +198,19 @@ export default function SettingsScreen() {
               style={{ flex: 1, maxWidth: 52, aspectRatio: 1, borderRadius: 26, borderWidth: 3, backgroundColor: s.color, borderColor: scene === `solid:${s.color}` ? accent : colors.line }} />
           ))}
         </View>
+        <Caption>Boxes in Talk</Caption>
+        <Choices all={['solid', 'glass']} now={settings.chatBox} name={c => (c === 'solid' ? (mode === 'dark' ? 'Dark' : 'White') : 'Liquid glass')}
+          onChoose={chatBox => saveSettings({ chatBox })} />
+        <View style={{ flexDirection: 'row', gap: 8, paddingTop: 10 }}>
+          {[...controls.solids[mode]].map(s => (
+            <Pressable key={s.color} onPress={() => saveSettings({ chatBox: s.color })} accessibilityRole="radio" accessibilityLabel={`${s.name} boxes`}
+              accessibilityState={{ checked: settings.chatBox === s.color }}
+              style={{ flex: 1, maxWidth: 52, aspectRatio: 1, borderRadius: 26, borderWidth: 3, backgroundColor: s.color, borderColor: settings.chatBox === s.color ? accent : colors.line }} />
+          ))}
+        </View>
       </Fold>
 
+      <CalendarCard />
       <MemoryCard connected={!!settings.url} />
 
       {TESTING && settings.url !== SERVER && !!settings.url && <Fold title="My server" icon="server" note={settings.needsNewKey ? 'Key not accepted' : settings.lastSync ? 'Connected' : 'Not synced yet'}>

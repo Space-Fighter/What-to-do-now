@@ -46,6 +46,25 @@ export function useLook(always?: Mode) {
   return { mode: shown, theme, colors, scene };
 }
 
+/** Black or white, whatever is easier to read on this colour. */
+export function inkOn(color: string) {
+  const [r, g, b] = [1, 3, 5].map(i => parseInt(color.slice(i, i + 2), 16));
+  return 0.299 * r + 0.587 * g + 0.114 * b > 150 ? '#111511' : '#ffffff';
+}
+
+/** The boxes in Talk have a look of their own: solid like the theme, in one colour, or glass. */
+export function useChatLook() {
+  const { colors, mode } = useLook();
+  const { chatBox } = useSettings();
+  if (chatBox === 'glass') return { colors, glass: true };
+  const back = chatBox.startsWith('#') ? chatBox : controls.chat[mode];
+  const dark = inkOn(back) === '#ffffff';
+  const own = controls[dark ? 'dark' : 'light'];
+  const chat: Colors = { ...colors, bar: back, text: own.text, soft: own.soft, line: own.line, rim: own.line,
+    row: dark ? 'rgba(255,255,255,0.07)' : 'rgba(17,21,17,0.05)' };
+  return { colors: chat, glass: false };
+}
+
 /** Poppins has one file for each weight. */
 export const font = {
   normal: 'Poppins_400Regular', medium: 'Poppins_500Medium',

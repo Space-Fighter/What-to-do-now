@@ -13,6 +13,7 @@ import { SignIn } from '../SignIn';
 import { saveSettings, useSettings } from '../settings';
 import { SERVER, TESTING } from '../shared';
 import { Step } from '../Steps';
+import { VoiceOffer } from '../VoiceOffer';
 import { applyWake, canWake } from '../wake';
 
 const LAST = 5;
@@ -231,6 +232,7 @@ function Ready({ back }: PageProps) {
       main={url ? { text: 'Plan my day', onPress: () => finish('/talk') } : { text: 'Show my sample day', onPress: () => finish() }}
       other={url ? { text: 'Just look around', onPress: () => finish() } : undefined}>
       <Image source={require('../../assets/mascot.png')} accessible={false} resizeMode="contain" style={{ width: '100%', height: 170, marginBottom: 12 }} />
+      <VoiceOffer />
       {canWake && (
         <Card>
           <Toggle text="Listen for “Okay DayGoof”" on={wake} onChange={listen} />

@@ -11,7 +11,8 @@
     "  blur      - how blurred the picture behind the glass is, in pixels. A small number shows the rainbow edges better.",
     "  saturate  - how strong its colours are. 1 = unchanged.",
     "dark and light: the colours of each mode. tintTop and tintBottom colour the glass, bar colours the bottom bar.",
-    "shape: corner sizes in pixels. scenes: the pictures, from assets/scenes. solids: plain colours for the background of each mode."
+    "shape: corner sizes in pixels. scenes: the pictures, from assets/scenes. solids: plain colours for the background of each mode.",
+    "chat: the solid colour of the boxes in Talk, for each mode."
   ],
   "theme": "system",
   "accent": "#10b981",
@@ -60,5 +61,6 @@
       { "color": "#f9d9c9", "name": "Peach" }, { "color": "#e2d8f5", "name": "Lavender" }, { "color": "#f7e6a8", "name": "Butter" }
     ]
   },
+  "chat": { "dark": "#161b1f", "light": "#ffffff" },
   "speeds": [0.8, 0.9, 1, 1.1, 1.2]
 }

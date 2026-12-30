@@ -83,7 +83,7 @@ def test_claude_sees_the_tools(world):
     tools = {t["name"]: t for t in rpc(http, me["agent"], "tools/list").json()["result"]["tools"]}
     assert set(tools) == {"get_schedule", "set_schedule", "update_block", "delete_block", "get_progress", "add_note",
                           "answer_task", "add_tasks", "shift_tasks", "swap_tasks", "undo_last_change", "remember_fact", "add_fixed_times",
-                          "get_fixed_times", "save_document", "search_memory", "forget", "ask_me"}
+                          "get_fixed_times", "save_document", "search_memory", "forget", "ask_me", "change_calendar_event"}
     assert set(tools["get_progress"]["inputSchema"]["properties"]) == {"from", "to"}
 
 
@@ -249,6 +249,56 @@ def test_fixed_times_can_not_be_planned_over(world):
     assert "no such memory" in tool(http, other["agent"], "forget", id=saved[0]["id"])
     use("forget", id=saved[0]["id"])
     assert use("get_schedule", date=tuesday)["fixed_times"] == []
+
+
+def test_the_phones_calendar_keeps_its_time_free(world):
+    http, _, other = world
+    me, day = new_user(), "2030-02-05"
+    use = lambda name, **a: tool(http, me["agent"], name, **a)
+    event = lambda i, title, start, end, **more: {"phone_id": i, "title": title, "day": day, "start": start, "end": end, "can_change": True} | more
+    send = lambda events, done=(), who=me: http.put("/v1/calendar", headers=phone(who["device"]), json={"events": events, "done": list(done)}).json()
+    dentist, team = event("7", "Dentist", "15:00", "16:00"), event("8", "Team call", "10:00", "11:00", can_change=False)
+    assert send([dentist, team]) == {"wishes": []}
+    assert send([event("7", "Something of theirs", "08:00", "09:00")], who=other) == {"wishes": []}
+
+    seen = {f["title"]: f for f in use("get_schedule", date=day)["fixed_times"]}
+    assert seen["Dentist"]["from_calendar"] and seen["Team call"]["start"] == "10:00" and len(seen) == 2
+    assert "overlaps the fixed time" in plan(http, me["agent"], day, [{**LEET, "start": "15:30", "end": "16:30"}])
+    assert "repeats" in use("change_calendar_event", id=seen["Team call"]["id"], remove=True)
+    assert "no such event" in tool(http, other["agent"], "change_calendar_event", id=seen["Dentist"]["id"], remove=True)
+    assert "end must be after" in use("change_calendar_event", id=seen["Dentist"]["id"], start="17:00")
+
+    # A change is a wish until the phone has carried it out. An old copy from the phone doesn't undo it.
+    use("change_calendar_event", id=seen["Dentist"]["id"], start="17:00", end="18:00")
+    [wish] = send([dentist, team])["wishes"]
+    assert (wish["phone_id"], wish["wish"], wish["start"], wish["end"]) == ("7", "move", "17:00", "18:00")
+    moved = {**dentist, "start": "17:00", "end": "18:00"}
+    assert send([moved, team], [wish["id"]]) == {"wishes": []}
+    use("change_calendar_event", id=wish["id"], remove=True)
+    assert [f["title"] for f in use("get_schedule", date=day)["fixed_times"]] == ["Team call"]
+    [gone] = send([moved, team])["wishes"]
+    assert gone["wish"] == "delete" and send([team], [gone["id"]]) == {"wishes": []}
+    assert http.delete("/v1/calendar", headers=phone(me["device"])).status_code == 200
+    assert use("get_schedule", date=day)["fixed_times"] == []
+
+
+def test_what_i_save_by_hand(world):
+    http, _, other = world
+    me = new_user()
+    post = lambda path, body: http.post(path, headers=phone(me["device"]), json=body)
+    lesson = {"title": "DBMS", "weekday": 2, "start": "09:00", "end": "10:00"}
+    assert [r["title"] for r in post("/v1/fixed-times", [lesson, lesson, {**lesson, "weekday": 3}]).json()] == ["DBMS", "DBMS"]
+    assert post("/v1/fixed-times", [lesson]).json() == []  # the same photo again
+    assert post("/v1/fixed-times", [{**lesson, "end": "08:00"}]).status_code == 400
+    assert post("/v1/memory", {"kind": "fact", "text": "x" * 201}).status_code == 400
+    post("/v1/memory", {"kind": "fact", "text": "I can't focus after lunch"})
+    text = post("/v1/memory", {"kind": "file", "title": "Exam notice", "text": "Bring a pen. " * 40}).json()["id"]
+    seen = http.get("/v1/memory", headers=phone(me["device"])).json()
+    assert [f["fact"] for f in seen["facts"]] == ["I can't focus after lunch"]
+    assert len(seen["fixed_times"]) == 2 and len(seen["texts"][0]["begins"]) == 200
+    whole = f"/v1/memory/{text}"
+    assert http.get(whole, headers=phone(me["device"])).json()["text"] == "Bring a pen. " * 40
+    assert http.get(whole, headers=phone(other["device"])).status_code == 404
 
 
 def test_search_finds_by_meaning_and_by_words(world):
@@ -429,7 +479,7 @@ def test_an_answer_reaches_a_second_phone(world):
     assert ask(after.headers["etag"]).status_code == 304
 
 
-def test_reading_a_day_costs_five_queries(world):
+def test_reading_a_day_costs_six_queries(world):
     http, me, _ = world
     blocks(http, me)  # the key is remembered now
     seen = []
@@ -439,7 +489,7 @@ def test_reading_a_day_costs_five_queries(world):
         blocks(http, me)
     finally:
         event.remove(engine.sync_engine, "before_cursor_execute", listen)
-    assert len(seen) == 5, seen
+    assert len(seen) == 6, seen
 
 
 def new_user():

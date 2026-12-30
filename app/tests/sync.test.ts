@@ -9,6 +9,8 @@ vi.mock('expo-crypto', () => ({ randomUUID: () => 'press-1' }));
 vi.mock('../src/alarms', () => ({ resetAlarms: async () => { log.push('alarms'); } }));
 let settings = { url: 'https://x', key: 'old', account: 'ana' };
 vi.mock('../src/settings', () => ({ loadSettings: async () => settings, saveSettings: async (s: object) => { settings = { ...settings, ...s }; } }));
+vi.mock('../src/kept', () => ({ forgetPhotos: () => {} }));
+vi.mock('../src/calendar', () => ({ syncCalendar: async () => { log.push('calendar'); } }));
 vi.mock('../src/database', () => ({
   waiting: async () => [...outbox],
   addToOutbox: async (a: (typeof outbox)[0]) => { outbox.push(a); },
@@ -45,14 +47,14 @@ beforeEach(() => { log.length = 0; outbox = []; server = 'new'; settings = { url
 test('answers go out before the plan comes in', async () => {
   outbox = [{ id: 'p', block_id: 'b', action: 'done', at: '' }];
   await sync();
-  expect(log).toEqual(['send', 'fetch', 'replace', 'alarms']);
+  expect(log).toEqual(['send', 'fetch', 'replace', 'alarms', 'calendar']);
   expect(outbox).toEqual([]);
 });
 
 test('an unchanged plan is not written again', async () => {
   server = 'same';
   await sync();
-  expect(log).toEqual(['fetch', 'alarms']);
+  expect(log).toEqual(['fetch', 'alarms', 'calendar']);
 });
 
 test('a change during a sync gets a sync of its own', async () => {
@@ -65,7 +67,7 @@ test('a change during a sync gets a sync of its own', async () => {
 
 test('syncs take turns, and all who wait share one', async () => {
   await Promise.all([sync(), sync(), sync(), sync()]);
-  expect(log).toEqual(['fetch', 'replace', 'alarms', 'fetch', 'replace', 'alarms']);
+  expect(log).toEqual(['fetch', 'replace', 'alarms', 'calendar', 'fetch', 'replace', 'alarms', 'calendar']);
 });
 
 test('a press without internet waits in the outbox', async () => {
@@ -90,7 +92,7 @@ const press = { id: 'p', block_id: 'b', action: 'done', at: '' };
 test('another person never gets the presses of the last one', async () => {
   outbox = [press];
   await connectTo('https://x.example', 'bob’s');
-  expect(log).toEqual(['send', 'fetch', 'replace', 'alarms', 'clear', 'fetch', 'replace', 'alarms']);
+  expect(log).toEqual(['send', 'fetch', 'replace', 'alarms', 'calendar', 'clear', 'fetch', 'replace', 'alarms', 'calendar']);
   expect(settings).toMatchObject({ url: 'https://x.example', key: 'bob’s', account: 'bob' });
 });
 
@@ -104,7 +106,7 @@ test('and offline, they are thrown away, not sent under a new name', async () =>
 test('signing in again as the same person keeps them', async () => {
   outbox = [press];
   await connectTo('https://x.example', 'new');
-  expect(log).toEqual(['send', 'fetch', 'replace', 'alarms']);
+  expect(log).toEqual(['send', 'fetch', 'replace', 'alarms', 'calendar']);
 });
 
 test('a wrong key changes nothing', async () => {

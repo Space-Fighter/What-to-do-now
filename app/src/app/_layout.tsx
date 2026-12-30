@@ -73,6 +73,8 @@ export default function App() {
           <Stack.Screen name="connect" dangerouslySingular options={{ animation: 'fade' }} />
           <Stack.Screen name="own" options={{ animation: 'slide_from_right' }} />
         </Stack.Protected>
+        <Stack.Screen name="knows" options={{ animation: 'slide_from_right' }} />
+        <Stack.Screen name="photo" options={{ animation: 'slide_from_right' }} />
         <Stack.Screen name="signed-in" dangerouslySingular options={{ animation: 'fade' }} />
         <Stack.Screen name="alarm" dangerouslySingular options={{ gestureEnabled: false, animation: 'none' }} />
         <Stack.Screen name="wake" dangerouslySingular options={{ animation: 'fade' }} />

@@ -12,11 +12,14 @@ export type Settings = {
   needsNewKey: boolean;  // the server refused the key
   voice: string | null;  // 'natural:5' or a voice of the phone. null means: the best one
   fast: { hear: boolean; speak: boolean } | null;  // is this phone fast enough for the natural voice? null: not measured
-  voiceAsked: boolean;   // I saw the offer of the natural voice
+  voiceLater: boolean;   // I said "Not now" to the natural voice
   rate: number;          // speaking speed, 1 is normal
   sound: string;         // 'phone' is the phone's own alarm sound
   theme: Mode | 'system' | null;           // null means: as in frontend-controls.json
   scene: Partial<Record<Mode, string>>;    // the photo I chose for each mode
+  chatBox: string;       // the boxes in Talk: 'solid' follows the theme, 'glass', or a colour such as '#123a4a'
+  calendarRead: boolean; // plan around the events of my calendar
+  calendarInto: string;  // the calendar that gets a copy of my plan. '' means none
   wake: boolean;         // listen for "Okay DayGoof"
   wakeCharging: boolean; // but only while charging
   onboarded: boolean;    // the welcome is finished, or I skipped it
@@ -25,8 +28,8 @@ export type Settings = {
 
 const empty: Settings = {
   url: '', key: '', etag: '', lastSync: '', account: '', verifier: '',
-  needsNewKey: false, voice: null, fast: null, voiceAsked: false, rate: 1, sound: 'phone',
-  theme: null, scene: {}, wake: false, wakeCharging: false,
+  needsNewKey: false, voice: null, fast: null, voiceLater: false, rate: 1, sound: 'phone',
+  theme: null, scene: {}, chatBox: 'solid', calendarRead: false, calendarInto: '', wake: false, wakeCharging: false,
   onboarded: false, welcomeStep: 0,
 };
 

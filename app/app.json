@@ -26,7 +26,8 @@
         "microphonePermission": "DayGoof listens when you press the microphone.",
         "speechRecognitionPermission": "DayGoof turns what you say into text."
       }],
-      ["expo-image-picker", { "photosPermission": "DayGoof uses the photo that you choose as its background.", "cameraPermission": false }],
+      ["expo-image-picker", { "photosPermission": "DayGoof uses the photo that you choose as its background, or reads your timetable from it.", "cameraPermission": "DayGoof reads your timetable from the photo that you take." }],
+      ["expo-calendar", { "calendarPermission": "DayGoof plans around your events, and writes your plan into your calendar.", "remindersPermission": false }],
       "./plugins/alarm-screen", "./plugins/smaller-app", "./plugins/steady-app",
       "./plugins/late-link"
     ]

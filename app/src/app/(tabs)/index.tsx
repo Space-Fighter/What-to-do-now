@@ -8,6 +8,7 @@ import { BigButton, Card, quiet, toast, words } from '../../parts';
 import { Problems } from '../../Problems';
 import { isSample, startSampleDay } from '../../sample';
 import { Screen } from '../../Screen';
+import { VoiceOffer } from '../../VoiceOffer';
 import { saveSettings, useSettings } from '../../settings';
 import { keyProblem } from '../../shared';
 import { sync } from '../../sync';
@@ -101,6 +102,7 @@ export default function TodayScreen() {
   return (
     <Screen title="Today" note={note} refreshing={refreshing} onRefresh={refresh}>
       <Problems />
+      <VoiceOffer />
       <Hero blocks={blocks} />
       {blocks.map(b => <Task key={b.id} block={b} now={isNow(b, clock(now))} />)}
       {loaded?.length === 0 && (

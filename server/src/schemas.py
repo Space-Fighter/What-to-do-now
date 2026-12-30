@@ -119,6 +119,41 @@ class CommitmentIn(BaseModel):
 Choice = Annotated[str, Field(min_length=1, max_length=40)]
 
 
+class EventIn(BaseModel):
+    """One event of the phone's calendar."""
+    phone_id: str = Field(min_length=1, max_length=200)
+    title: str = Field(max_length=300)
+    day: Day
+    start: Time
+    end: Time
+    can_change: bool = False
+
+    @model_validator(mode="after")
+    def end_after_start(self):
+        if self.end <= self.start:
+            raise ValueError("end must be after start")
+        return self
+
+
+class CalendarIn(BaseModel):
+    """All events of the next weeks, and which wishes the phone has carried out."""
+    events: list[EventIn] = Field(max_length=1000)
+    done: list[UUID] = Field(default=[], max_length=1000)
+
+
+class MemoryIn(BaseModel):
+    """Something that I save by hand: a fact for every day, or a longer text."""
+    kind: Literal["fact", "file"]
+    text: str = Field(min_length=1, max_length=50_000)
+    title: str | None = Field(default=None, max_length=120)
+
+    @model_validator(mode="after")
+    def facts_are_short(self):
+        if self.kind == "fact" and len(self.text) > 200:
+            raise ValueError("a fact has at most 200 letters")
+        return self
+
+
 class Question(BaseModel):
     """One card. I can tap a choice, or say something else."""
     question: str = Field(min_length=1, max_length=120, description="short, as you would say it aloud")

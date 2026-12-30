@@ -59,13 +59,14 @@ export function moves(before: Block[], after: Block[]): Move[] {
   });
 }
 
+const CALENDAR = 'Changed your calendar';
 // What I see while it works. ask_me is missing, because the cards show themselves.
 const STEPS: Record<string, string> = {
   get_schedule: 'Read your day', get_fixed_times: 'Looked at your fixed times', search_memory: 'Searched my memory',
   get_progress: 'Looked at your progress', set_schedule: 'Drew up a plan', add_tasks: 'Added to your plan', update_block: 'Changed a task',
   delete_block: 'Took a task out', answer_task: 'Marked a task', shift_tasks: 'Moved tasks', swap_tasks: 'Swapped two tasks',
   undo_last_change: 'Took back a change', add_note: 'Made a note', remember_fact: 'Remembered it', add_fixed_times: 'Saved your fixed times',
-  save_document: 'Saved your text', forget: 'Forgot it',
+  save_document: 'Saved your text', forget: 'Forgot it', change_calendar_event: CALENDAR,
 };
 
 const LOOKS = new Set(['get_schedule', 'search_memory', 'get_fixed_times', 'get_progress']);
@@ -160,7 +161,8 @@ export async function ask(text: string, { aloud = false, onSpoken, again, skip, 
   if (open()) speaker?.end(last.text);
   else speaker?.stop();
   change(answerId, { text: last.text, state: undefined, changed: last.changed, needsYes: last.needsYes, choices: last.choices, ...shown });
-  if (last.changed && !skip) {  // the button already started a sync after a skip
+  if (steps.includes(CALENDAR)) await syncSurely().catch(() => {});  // the phone changes the calendar
+  else if (last.changed && !skip) {  // the button already started a sync after a skip
     await syncSurely().catch(() => {});  // new times also mean new alarms
     last.moves = moves(before, await blocksOf(today()));
     change(answerId, { moves: last.moves });

@@ -119,7 +119,18 @@ After Skip, DayGoof acts like a secretary with a boss: it argues once with a tru
 
 - [x] The app knows its server: `https://daygoof.com`. Before, the address was empty, so there were no sign-in buttons.
 - [x] "I run my own server" and the test ring are only in `DayGoof-testing.apk` (`testing` in `frontend-controls.json`). Both apps have the same id, so one takes the place of the other.
-- [ ] The owner: on the server, `/v1/auth/ways` says false for Google, Apple and email. Missing in `server/.env`: `ANTHROPIC_API_KEY`, and the keys of each way (`docs/setup/customers.md`).
+- [ ] The owner: on the server, `/v1/auth/ways` says false for Google, Apple and email. Missing: the newest server code, and the keys of each way in `server/.env` (`docs/setup/customers.md`). Sign-in needs no `ANTHROPIC_API_KEY`.
+
+## 2.6.0 (30 Dec)
+
+- [x] The new voices were hidden: a download that was offered once. Now Today, Talk and the welcome offer it until it is there, the old voices are folded away, and an old voice chosen earlier no longer stays after the download (`engine.ts`).
+- [x] Talk has solid boxes, dark or white like the theme. Settings, Look: solid, a colour, or liquid glass.
+- [x] "What DayGoof knows about me" (`app/knows.tsx`): week, facts, notes with their whole text, photos. Add and delete.
+- [x] A photo of a timetable or a notice (`app/photo.tsx`): the phone reads it (ML Kit, Vision on iPhone, `modules/daygoof-eyes`), ordinary code finds days and times (`timetable.ts`), I check it. The photo stays on the phone.
+- [x] Google Calendar through the phone's calendar, no Google key (`calendar.ts`, server `calendar_copy.py`, migration 0009, a new table only): events keep their time free, the plan is copied into a calendar, the assistant can move or remove an event.
+- [ ] Not tried on a real phone. The server on Oracle needs this version first, with `alembic upgrade head`.
+- [ ] Slides and drawings don't show 2.6.0 yet.
+- [ ] Customers get their AI from a model on the phone (the owner's decision). Tests of candidates were stopped, nothing is built.
 
 ## Next step
 

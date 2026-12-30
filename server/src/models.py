@@ -191,6 +191,28 @@ class Commitment(Base):
     deleted_at: Mapped[datetime | None]
 
 
+class CalendarEvent(Base):
+    """One event of the calendar on my phone, such as Google Calendar. It keeps its time free like a class.
+    The phone sends all events of the next weeks, so this is only a copy."""
+    __tablename__ = "calendar_events"
+    __table_args__ = (
+        CheckConstraint("end_time > start_time", name="event_end_after_start"),
+        CheckConstraint("wish in ('move', 'delete')", name="wish_is_known"),
+        UniqueConstraint("user_id", "phone_id", name="one_copy_of_each_event"),
+        Index("calendar_by_day", "user_id", "day"),
+    )
+
+    id: Mapped[RandomId]
+    user_id: Mapped[UserId]
+    phone_id: Mapped[str]  # what the phone calls it
+    title: Mapped[str]
+    day: Mapped[date]
+    start: Mapped[time] = mapped_column("start_time")
+    end: Mapped[time] = mapped_column("end_time")
+    can_change: Mapped[bool]
+    wish: Mapped[str | None]  # the assistant changed it here, and the phone hasn't done it in the calendar yet
+
+
 class Document(Base):
     """A text I sent or said: a note, a timetable, a syllabus."""
     __tablename__ = "documents"

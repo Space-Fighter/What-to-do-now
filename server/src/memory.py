@@ -7,10 +7,11 @@ from sqlalchemy import Text, and_, cast, func, or_, select, update
 from sqlalchemy.dialects.postgresql import TSQUERY
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from src import calendar_copy
 from src.db import Session
 from src.embed import embed
 from src.logs import log, note
-from src.models import Chunk, Commitment, Document, Fact
+from src.models import CalendarEvent, Chunk, Commitment, Document, Fact
 from src.schemas import CommitmentIn, PlanError
 
 MOST_FACTS = 20      # facts are in every prompt, so they must stay few
@@ -51,12 +52,15 @@ async def fixed_times(session: AsyncSession, user_id, day: date):
 
 
 async def fixed_times_between(session: AsyncSession, user_id, first: date, last: date):
-    """The fixed times of several days: {day: [commitment, ...]}. Days without any are left out."""
+    """What can't move on several days: my weekly times and the events of my calendar.
+    {day: [fixed time, ...]}. Days without any are left out."""
     rows = (await session.scalars(
         select(Commitment).where(Commitment.user_id == user_id, Commitment.deleted_at.is_(None))
         .order_by(Commitment.start))).all()
     days = [first + timedelta(days=i) for i in range((last - first).days + 1)]
-    return {d: found for d in days if (found := [f for f in rows if falls_on(f, d)])}
+    events = await calendar_copy.events_between(session, user_id, first, last)
+    of_day = lambda d: [f for f in rows if falls_on(f, d)] + [e for e in events if e.day == d]
+    return {d: sorted(found, key=lambda f: f.start) for d in days if (found := of_day(d))}
 
 
 def falls_on(fixed: Commitment, day: date) -> bool:
@@ -64,8 +68,9 @@ def falls_on(fixed: Commitment, day: date) -> bool:
             and (fixed.first_day or day) <= day <= (fixed.last_day or day))
 
 
-def fixed_as_json(f: Commitment) -> dict:
-    return {"id": str(f.id), "title": f.title, "start": f"{f.start:%H:%M}", "end": f"{f.end:%H:%M}"}
+def fixed_as_json(f: Commitment | CalendarEvent) -> dict:
+    return {"id": str(f.id), "title": f.title, "start": f"{f.start:%H:%M}", "end": f"{f.end:%H:%M}"} | (
+        {"from_calendar": True} if isinstance(f, CalendarEvent) else {})
 
 
 def is_same(task, fixed) -> bool:
@@ -87,6 +92,19 @@ async def save_commitments(session: AsyncSession, user_id, new: list[CommitmentI
     session.add_all(rows)
     await session.flush()
     return [{"id": str(r.id), "title": r.title} for r in rows]
+
+
+async def add_timetable(session: AsyncSession, user_id, new: list[CommitmentIn]):
+    """The same timetable twice does no harm: what is there already isn't saved again."""
+    rows = await session.scalars(select(Commitment).where(
+        Commitment.user_id == user_id, Commitment.deleted_at.is_(None)))
+    same = lambda c: (c.title.casefold(), c.weekday, c.start, c.end)
+    known, fresh = {same(r) for r in rows}, []
+    for c in new:
+        if same(c) not in known:
+            known.add(same(c))
+            fresh.append(c)
+    return await save_commitments(session, user_id, fresh)
 
 
 # ------------------------------------------------------------ texts: saving
@@ -224,6 +242,15 @@ async def read_all(session: AsyncSession, user_id):
             "weekday": f.weekday, "first_day": f.first_day, "last_day": f.last_day} for f in fixed],
         "texts": [dict(t._mapping) for t in texts],
     }
+
+
+async def read_text(session: AsyncSession, user_id, document: UUID) -> dict:
+    found = await session.scalar(select(Document).where(
+        Document.id == document, Document.user_id == user_id, Document.deleted_at.is_(None)))
+    if found is None:
+        raise PlanError("There is no such memory.")
+    return {"id": str(found.id), "kind": found.kind, "title": found.title, "text": found.body,
+            "last_day": found.last_day, "created_at": found.created_at}
 
 
 async def forget(session: AsyncSession, user_id, thing: UUID):

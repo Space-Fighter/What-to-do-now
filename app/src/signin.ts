@@ -6,6 +6,7 @@ import { Platform } from 'react-native';
 import { resetAlarms } from './alarms';
 import { ask, post, Refused } from './api';
 import { clearAll } from './database';
+import { forgetPhotos } from './kept';
 import { loadSettings, saveSettings } from './settings';
 import { SERVER } from './shared';
 import { connectTo, stopSync, sync, waitFor } from './sync';
@@ -59,6 +60,8 @@ async function empty() {
   await stopSync();
   await saveSettings({ url: '', key: '', etag: '', lastSync: '', account: '', needsNewKey: false, onboarded: false, welcomeStep: 4 });
   await clearAll();
+  forgetPhotos();
+  await saveSettings({ calendarRead: false, calendarInto: '' });
   await resetAlarms([]);
 }
 

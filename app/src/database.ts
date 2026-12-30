@@ -26,6 +26,8 @@ db.execSync(`
     id text primary key, block_id text, action text, at text);
   create table if not exists days (
     day text primary key, total integer, done integer, percent_done integer);
+  create table if not exists calendar_links (
+    block_id text primary key, event_id text, day text, looks text);
 `);
 
 export const blocksOf = (day: string) =>
@@ -76,6 +78,16 @@ export async function removeFromOutbox(ids: string[]) {
   }
 }
 
+// ---- which event in my calendar is the copy of which task
+
+/** `looks` is what the event says. If the task says something else now, the event is out of date. */
+export type Link = { block_id: string; event_id: string; day: string; looks: string };
+export const links = () => db.getAllAsync<Link>('select * from calendar_links');
+export const saveLink = (l: Link) =>
+  db.runAsync('insert or replace into calendar_links values (?, ?, ?, ?)', l.block_id, l.event_id, l.day, l.looks);
+export const removeLink = (blockId: string) => db.runAsync('delete from calendar_links where block_id = ?', blockId);
+export const blocksFrom = (day: string) => db.getAllAsync<Block>('select * from blocks where day >= ? order by day, start', day);
+
 // ---- past days, for the History screen
 
 export const pastDays = () =>
@@ -95,7 +107,7 @@ export async function replaceDays(days: Day[]) {
 
 /** For the next person on this phone. */
 export async function clearAll() {
-  await db.execAsync('delete from blocks; delete from outbox; delete from days');
+  await db.execAsync('delete from blocks; delete from outbox; delete from days; delete from calendar_links');
   saved();
 }
 

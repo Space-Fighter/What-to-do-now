@@ -55,9 +55,8 @@ async def is_customer(session: AsyncSession, user_id) -> bool:
 async def room(session: AsyncSession, user_id) -> int:
     """How much this customer may still spend today. I alone, on my own subscription, have no limit here."""
     if not paid():
-        if await is_customer(session, user_id):  # my subscription is for me alone, so customers bring their own
-            raise Spent("Ask your own Claude for that: open the Claude app and tell it there. "
-                        "If it isn't connected yet, open Settings, Your Claude. ")
+        if await is_customer(session, user_id):  # my subscription is for me alone
+            raise Spent("I can't understand free sentences here yet. ")
         return 0
     today = (await planner.local_now(session, user_id)).date()
     everybody = await session.scalar(

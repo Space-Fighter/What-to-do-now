@@ -6,6 +6,8 @@ import {
   setStatus, upcoming, waiting,
 } from './database';
 import { cleanAddress } from './address';
+import { syncCalendar } from './calendar';
+import { forgetPhotos } from './kept';
 import { isSample } from './sample';
 import { loadSettings, saveSettings } from './settings';
 import { today } from './time';
@@ -24,6 +26,7 @@ async function exchange() {
     await saveSettings({ etag: plan.etag });
   }
   await resetAlarms(await upcoming());
+  await syncCalendar().catch(() => {});  // it must never stop the alarms or the plan
 }
 
 let running: Promise<void> | null = null;
@@ -97,6 +100,8 @@ export async function connectTo(address: string, key: string, onWaiting = () => 
   if ((await loadSettings()).account !== id) {
     await sync().catch(() => {});  // the last presses still belong to the old account
     await clearAll();
+    forgetPhotos();
+    await saveSettings({ calendarRead: false, calendarInto: '' });
   }
   await stopSync();
   await saveSettings({ url, key, etag: '', account: id, needsNewKey: false });
