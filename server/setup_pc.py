@@ -102,7 +102,7 @@ def check_claude():
     if "CLAUDE_CODE_OAUTH_TOKEN=\n" in ENV.read_text(encoding="utf-8"):
         return "The chat doesn't work yet: run me again when you have the Claude key."
     print("\nAsking Claude for one word, to check the key.")
-    if ask("docker", "compose", "exec", "-T", "runner", "claude", "--print", "--tools", "", "Say: ok") is None:
+    if ask("docker", "compose", "exec", "-T", "runner", "claude", "--print", "Say: ok", "--tools", "") is None:
         return ("The chat doesn't work yet: Claude didn't accept the key. Delete it after CLAUDE_CODE_OAUTH_TOKEN= "
                 "in server/.env, and run me again.")
     return "The chat works: Claude answered."
