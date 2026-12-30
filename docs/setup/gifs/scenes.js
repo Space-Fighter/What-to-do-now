@@ -12,7 +12,7 @@ const DOTS = '••••••••••••••••';
 
 const phone = body => `<div class="phone"><div class="notch"></div>${body}</div>`;
 const page = (title, body) => phone(`<div class="bar"><span class="back">←</span>${title}</div>${body}`);
-const appRow = row(face(40), '<div><b>DayGoof</b><small>2.2.0</small></div>');
+const appRow = row(face(40), '<div><b>DayGoof</b><small>2.5.0</small></div>');
 const dialog = (icon, text, yes, no, press) => phone(`<div class="behind">${face(110)}</div><div class="shade"></div>
   <div class="dialog"><div class="icon">${icon}</div><p>${text}</p>${btn(yes, press, 'soft')}${btn(no, false, 'soft')}</div>`);
 
