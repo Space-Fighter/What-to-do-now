@@ -4,6 +4,7 @@ import { useSyncExternalStore } from 'react';
 import { BadKey, chat, fetchChat, Refused } from './api';
 import { blocksOf, type Block } from './database';
 import { loadSettings } from './settings';
+import { keyProblem } from './shared';
 import { sync } from './sync';
 import { today } from './time';
 import { Speaker } from './voice';
@@ -15,6 +16,7 @@ export type Line = {
 export type Move = { title: string; before: string; after: string };
 
 let lines: Line[] = [];
+let whose = '';  // the account these lines belong to
 const listeners = new Set<() => void>();
 
 function set(next: Line[]) {
@@ -30,7 +32,9 @@ export const useLines = () => useSyncExternalStore(
 
 /** The old messages are on the server. */
 export async function loadLines() {
-  if (!(await loadSettings()).url || lines.some(l => l.state)) return;
+  const { url, account } = await loadSettings();
+  if (whose !== account) { whose = account; set([]); }  // somebody else has signed in
+  if (!url || lines.some(l => l.state)) return;
   const old = await fetchChat();
   if (lines.some(l => l.state)) return;  // I began to talk while they were loading
   set(old.map((m): Line => ({ id: m.id, role: m.role, text: m.text, changed: m.changed, needsYes: m.needs_yes })));
@@ -69,7 +73,7 @@ export async function ask(text: string, { aloud = false, onSpoken, again }: Opti
   const before = await blocksOf(today());
 
   try {
-    if (!(await loadSettings()).url) throw new Refused('I need your server for this. Add its address in Settings.');
+    if (!(await loadSettings()).url) throw new Refused('Please sign in first. You find it in Settings.');
     await chat(id, text, e => {
       if (e.type === 'working') {
         if (!written) change(answerId, { text: `${WORKING[e.tool] ?? 'Changing your plan'}…` });
@@ -89,8 +93,8 @@ export async function ask(text: string, { aloud = false, onSpoken, again }: Opti
   } catch (e) {
     speaker?.stop();
     const why = e instanceof Refused ? e.message
-      : e instanceof BadKey ? 'Your key wasn’t accepted. Paste a new one in Settings.'
-      : 'I can’t reach your server. Your alarms still ring.';
+      : e instanceof BadKey ? keyProblem((await loadSettings()).url)
+      : 'I can’t reach DayGoof. Your alarms still ring.';
     set(lines.filter(l => l.id !== answerId).map((l): Line => (l.id === id ? { ...l, state: 'unsent' } : l))
       .concat({ id: answerId, role: 'assistant', text: why }));
     if (aloud) new Speaker(onSpoken).end(why);

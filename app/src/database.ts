@@ -86,6 +86,10 @@ export async function replaceDays(days: Day[]) {
   });
 }
 
+/** For the next person on this phone. */
+export const clearAll = () =>
+  db.execAsync('delete from blocks; delete from outbox; delete from days');
+
 // ---- live answers: the screen updates when the table does
 
 function useLive<T>(ask: () => Promise<T>, first: T, key: string): T {

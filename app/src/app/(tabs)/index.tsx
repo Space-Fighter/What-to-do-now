@@ -9,6 +9,7 @@ import { Problems } from '../../Problems';
 import { isSample, startSampleDay } from '../../sample';
 import { Screen } from '../../Screen';
 import { saveSettings, useSettings } from '../../settings';
+import { keyProblem } from '../../shared';
 import { sync } from '../../sync';
 import { clock, countdown, today, when } from '../../time';
 
@@ -90,8 +91,8 @@ export default function TodayScreen() {
 
   const sample = blocks.some(b => isSample(b.id));
   const note = sample ? 'A sample day, only on this phone'
-    : !settings.url ? 'Not connected yet'
-    : settings.needsNewKey ? 'Key not accepted. Paste a new one in Settings.'
+    : !settings.url ? 'Not signed in yet'
+    : settings.needsNewKey ? keyProblem(settings.url)
     : settings.lastSync ? `Last synced ${when(settings.lastSync)}` : 'Not synced yet. Pull down.';
 
   return (
@@ -105,9 +106,9 @@ export default function TodayScreen() {
           <Text style={[words(colors, 17), { fontFamily: font.strong }]}>No plan for today</Text>
           <Text style={[words(colors), { color: colors.soft }]}>
             {settings.url ? 'Open Talk and tell DayGoof about your day.'
-              : 'Connect me to your server, or try a sample day first. A sample task rings about two minutes later.'}
+              : 'Sign in, or try a sample day first. A sample task rings about two minutes later.'}
           </Text>
-          {!settings.url && <BigButton text="Connect me" icon="server" onPress={async () => { await saveSettings({ welcomeStep: 4 }); router.push('/welcome'); }} />}
+          {!settings.url && <BigButton text="Sign in" icon="person" onPress={async () => { await saveSettings({ welcomeStep: 4 }); router.push('/welcome'); }} />}
           {!settings.url && <BigButton text="Try a sample day" icon="alarm" onPress={startSampleDay} />}
         </Card>
       )}

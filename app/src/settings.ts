@@ -7,6 +7,8 @@ export type Settings = {
   key: string;           // my secret device key
   etag: string;          // the version of the plan that the phone has
   lastSync: string;      // when that was
+  account: string;       // whose plan this is
+  verifier: string;      // my secret while a sign-in is open in the browser
   needsNewKey: boolean;  // the server refused the key
   voice: string | null;  // null means: pick the best one
   rate: number;          // speaking speed, 1 is normal
@@ -20,7 +22,7 @@ export type Settings = {
 };
 
 const empty: Settings = {
-  url: '', key: '', etag: '', lastSync: '',
+  url: '', key: '', etag: '', lastSync: '', account: '', verifier: '',
   needsNewKey: false, voice: null, rate: 1, sound: 'phone',
   theme: null, scene: {}, wake: false, wakeCharging: false,
   onboarded: false, welcomeStep: 0,

@@ -4,11 +4,13 @@ import { Image, Platform, Pressable, ScrollView, Text, View } from 'react-native
 import { playSound, resetAlarms, snooze, SOUNDS, stopSound, testBlock } from '../../alarms';
 import { upcoming } from '../../database';
 import { accent, controls, font, PHOTOS, useLook } from '../../look';
+import { AccountCard } from '../../AccountCard';
 import { MemoryCard } from '../../MemoryCard';
 import { BigButton, Caption, Choices, Field, Fold, PlayRow, quiet, toast, Toggle, words } from '../../parts';
 import { Screen } from '../../Screen';
 import { Quiet } from '../../Steps';
 import { saveSettings, useSettings, type Settings } from '../../settings';
+import { SERVER } from '../../shared';
 import { connectTo } from '../../sync';
 import { hush, say, useVoices } from '../../voice';
 import { applyWake, canWake } from '../../wake';
@@ -87,6 +89,8 @@ export default function SettingsScreen() {
 
   return (
     <Screen title="Settings" note="Tap a card to open it">
+      <AccountCard />
+
       <Fold title="Alarm sound" icon="bell" note={SOUNDS.find(s => s.id === settings.sound)?.name ?? ''} open>
         {Platform.OS === 'ios' && (
           <Choices all={['phone']} now={settings.sound} name={() => 'The iPhone’s own alarm sound'} onChoose={sound => change({ sound })} />
@@ -134,12 +138,12 @@ export default function SettingsScreen() {
 
       <MemoryCard connected={!!settings.url} />
 
-      <Fold title="Server" icon="server" note={!settings.url ? 'Not connected yet' : settings.needsNewKey ? 'Key not accepted' : settings.lastSync ? 'Connected' : 'Not synced yet'}>
+      {settings.url !== SERVER && !!settings.url && <Fold title="My server" icon="server" note={settings.needsNewKey ? 'Key not accepted' : settings.lastSync ? 'Connected' : 'Not synced yet'}>
         <Field label="Server address" value={server.url} onChangeText={url => setServer(s => ({ ...s, url }))} placeholder="daygoof.onrender.com" keyboardType="url" />
         <Field label="Device key" value={server.key} onChangeText={key => setServer(s => ({ ...s, key }))} secureTextEntry />
         <BigButton text={connecting ? 'Connecting…' : 'Connect'} onPress={connect} />
         <Quiet text="Show me how, step by step" onPress={() => router.push({ pathname: '/setup', params: { kind: 'online' } })} />
-      </Fold>
+      </Fold>}
 
       <BigButton text="Ring a test alarm" icon="alarm" onPress={testAlarm} />
       <Quiet text="Show the welcome again" onPress={async () => { await saveSettings({ welcomeStep: 0 }); router.push('/welcome'); }} />

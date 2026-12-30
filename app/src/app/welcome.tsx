@@ -1,19 +1,18 @@
 import { router } from 'expo-router';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { AppState, BackHandler, Image, Platform, Pressable, Text, View } from 'react-native';
+import { AppState, BackHandler, Image, Platform, Text, View } from 'react-native';
 import { playSound, resetAlarms, snooze, SOUNDS, stopSound, takeTestAnswer, testBlock } from '../alarms';
 import { upcoming } from '../database';
-import guides from '../guides.json';
 import { Icon, type IconName } from '../Icon';
 import { accent, font, useLook } from '../look';
 import { Moving } from '../Moving';
 import { Card, PlayRow, quiet, toast, Toasts, Toggle, words } from '../parts';
 import { useProblems } from '../Problems';
 import { startSampleDay } from '../sample';
+import { SignIn } from '../SignIn';
 import { saveSettings, useSettings } from '../settings';
 import { Step } from '../Steps';
 import { applyWake, canWake } from '../wake';
-import type { Kind } from './setup';
 
 const LAST = 5;
 
@@ -36,7 +35,7 @@ export default function WelcomeScreen() {
     return () => pressed.remove();
   }, [step]);
 
-  const Page = [Hello, Sound, Allow, Ring, Connect, Ready][step];
+  const Page = [Hello, Sound, Allow, Ring, Account, Ready][step];
   return <><Page next={() => go(step + 1)} back={() => go(step - 1)} go={go} /><Toasts /></>;
 }
 
@@ -57,7 +56,7 @@ function Hello({ next, go }: PageProps) {
   ];
   return (
     <Step {...bar(0)} title="Hi, I’m DayGoof!" note="I look silly, but I get your day done."
-      main={{ text: 'Get started', onPress: next }} other={{ text: 'I already have a server', onPress: () => go(4) }}>
+      main={{ text: 'Get started', onPress: next }} other={{ text: 'I already have an account', onPress: () => go(4) }}>
       <Image source={require('../../assets/mascot.png')} accessible={false} resizeMode="contain" style={{ width: '100%', height: 210, marginBottom: 14 }} />
       <Card>
         {lines.map(([icon, text]) => (
@@ -199,42 +198,17 @@ function Ring({ next, back }: PageProps) {
   );
 }
 
-function Connect({ back, go }: PageProps) {
-  const { colors } = useLook();
-  const { url } = useSettings();
-  const ways: [Kind, IconName, string?][] = [['online', 'cloud', 'Best to start'], ['pc', 'server'], ['domain', 'globe']];
-
+function Account({ back, go }: PageProps) {
+  const { url, needsNewKey } = useSettings();
+  const inside = !!url && !needsNewKey;
   async function sample() {
     await startSampleDay();
     go(LAST);
   }
   return (
-    <Step {...bar(4)} title="Where should I think?" note="Claude plans your day on your own little server. Pick where it runs. I show you every step."
-      onBack={back} main={url ? { text: 'Next', onPress: () => go(LAST) } : undefined} other={{ text: 'Later. Show me a sample day', onPress: sample }}>
-      {ways.map(([kind, icon, tag]) => (
-        <Card key={kind} style={tag ? { borderColor: accent, borderWidth: 2 } : undefined}>
-          <Pressable onPress={() => router.push({ pathname: '/setup', params: { kind } })} accessibilityRole="button"
-            style={{ flexDirection: 'row', alignItems: 'center', gap: 14, minHeight: 58 }}>
-            <Icon name={icon} size={26} color={colors.text} />
-            <View style={{ flex: 1 }}>
-              {tag && <Text style={[words(colors, 12), { fontFamily: font.strong }]}>{tag}</Text>}
-              <Text style={[words(colors, 16), { fontFamily: font.strong }]}>{guides[kind].title}</Text>
-              <Text style={quiet(colors)}>{guides[kind].short}</Text>
-            </View>
-            <Icon name="next" color={colors.soft} />
-          </Pressable>
-        </Card>
-      ))}
-      <Card>
-        <Pressable onPress={() => router.push('/connect')} accessibilityRole="button" style={{ flexDirection: 'row', alignItems: 'center', gap: 14, minHeight: 48 }}>
-          <Icon name="check" size={26} color={colors.text} />
-          <View style={{ flex: 1 }}>
-            <Text style={[words(colors, 16), { fontFamily: font.strong }]}>My server already runs</Text>
-            <Text style={quiet(colors)}>Scan its code with the camera, or type it in here.</Text>
-          </View>
-          <Icon name="next" color={colors.soft} />
-        </Pressable>
-      </Card>
+    <Step {...bar(4)} title={inside ? 'You’re signed in' : 'Sign in'} note={inside ? 'Your plan is kept in your account.' : 'Then your plan is safe, also with a new phone. No password needed.'}
+      onBack={back} main={inside ? { text: 'Next', onPress: () => go(LAST) } : undefined} other={url ? undefined : { text: 'Later. Show me a sample day', onPress: sample }}>
+      {!inside && <SignIn onDone={() => go(LAST)} />}
     </Step>
   );
 }

@@ -113,7 +113,7 @@ async def account(authorization: Annotated[str | None, Header()] = None):
         today = (await local_now(session, user_id)).date()
         spent = await session.scalar(select(Usage.micros).where(Usage.user_id == user_id, Usage.day == today)) or 0
     most = usage.limit("DAILY_DOLLARS_EACH", "0.15")
-    return {"name": me.name, "email": me.email, "timezone": me.timezone,
+    return {"id": me.id, "name": me.name, "email": me.email, "timezone": me.timezone,
             "used_today": min(100, round(100 * spent / most)) if usage.paid() and most else None}
 
 

@@ -10,7 +10,7 @@ export class BadKey extends Error {}
 /** The server understood, but said no. Its words are meant for me. */
 export class Refused extends Error {}
 
-async function ask(path: string, options: RequestInit = {}) {
+export async function ask(path: string, options: RequestInit = {}) {
   const { url, key } = await loadSettings();
   const reply = await fetch(url + path, {
     ...options,
@@ -23,6 +23,31 @@ async function ask(path: string, options: RequestInit = {}) {
     throw new Error(`Server said ${reply.status}`);
   }
   return reply;
+}
+
+/** Without a key, for signing in. The server's own words say what went wrong. */
+export async function post(url: string, path: string, body: object) {
+  const reply = await fetch(url + path, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body),
+    signal: AbortSignal.timeout(30_000),
+  });
+  const answer = await reply.json().catch(() => null);
+  if (!reply.ok) throw new Refused(answer?.error?.message ?? `Server said ${reply.status}`);
+  return answer;
+}
+
+export type Account = { id: string; name: string; email: string | null; timezone: string; used_today: number | null };
+
+/** Whose key is it? Also with a key that isn't saved yet. */
+export async function fetchAccount(url: string, key: string): Promise<Account> {
+  const reply = await fetch(`${url}/v1/account`, {
+    headers: { Authorization: `Bearer ${key}` }, cache: 'no-store', signal: AbortSignal.timeout(20_000),
+  });
+  if (reply.status === 401) throw new BadKey('Token not accepted');
+  if (!reply.ok) throw new Error(`Server said ${reply.status}`);
+  return reply.json();
 }
 
 export async function fetchPlan(from: string): Promise<Plan> {

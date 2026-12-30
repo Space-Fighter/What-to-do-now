@@ -48,7 +48,7 @@ test('the answer is spoken while it is written, and then I can speak again', asy
 
 test('without a server it says what to do', async () => {
   url = '';
-  expect(await ask('Hello')).toMatchObject({ ok: false, text: 'I need your server for this. Add its address in Settings.' });
+  expect(await ask('Hello')).toMatchObject({ ok: false, text: 'Please sign in first. You find it in Settings.' });
 });
 
 test('the lock screen shows only what moved', () => {

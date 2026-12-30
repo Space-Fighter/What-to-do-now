@@ -10,8 +10,8 @@ const DAYS = ['', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 /** Everything DayGoof remembers about me. I can delete each part. */
 export function MemoryCard({ connected }: { connected: boolean }) {
   return (
-    <Fold title="What DayGoof remembers" icon="book" note={connected ? 'Look at it, or delete something' : 'Connect your server first'}>
-      {connected ? <Remembered /> : <Nothing text="The memory is on your server." />}
+    <Fold title="What DayGoof remembers" icon="book" note={connected ? 'Look at it, or delete something' : 'Sign in first'}>
+      {connected ? <Remembered /> : <Nothing text="Your memory is kept in your account." />}
     </Fold>
   );
 }
@@ -26,7 +26,7 @@ function Remembered() {
   const [memory, setMemory] = useState<Memory | null>(null);
   const [asked, setAsked] = useState(false);
 
-  const load = () => fetchMemory().then(setMemory).catch(() => toast('I can’t reach your server.'));
+  const load = () => fetchMemory().then(setMemory).catch(() => toast('I can’t reach DayGoof.'));
   if (!asked) { setAsked(true); load(); }
   if (!memory) return <Nothing text="Loading…" />;
 

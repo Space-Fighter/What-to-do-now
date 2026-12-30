@@ -7,7 +7,8 @@ let server: 'new' | 'same' | 'down' = 'new';
 
 vi.mock('expo-crypto', () => ({ randomUUID: () => 'press-1' }));
 vi.mock('../src/alarms', () => ({ resetAlarms: async () => { log.push('alarms'); } }));
-vi.mock('../src/settings', () => ({ loadSettings: async () => ({ url: 'https://x' }), saveSettings: async () => {} }));
+let settings = { url: 'https://x', key: 'old', account: 'ana' };
+vi.mock('../src/settings', () => ({ loadSettings: async () => settings, saveSettings: async (s: object) => { settings = { ...settings, ...s }; } }));
 vi.mock('../src/database', () => ({
   waiting: async () => [...outbox],
   addToOutbox: async (a: (typeof outbox)[0]) => { outbox.push(a); },
@@ -16,10 +17,15 @@ vi.mock('../src/database', () => ({
   replaceDays: async () => {},
   setStatus: async (id: string, status: string) => { log.push(`${id} ${status}`); },
   upcoming: async () => [],
+  clearAll: async () => { log.push('clear'); outbox = []; },
 }));
 vi.mock('../src/api', () => ({
   BadKey: class extends Error {},
   fetchHistory: async () => [],
+  fetchAccount: async (_url: string, key: string) => {
+    if (key === 'wrong') throw new (await import('../src/api')).BadKey();
+    return { id: key === 'bob’s' ? 'bob' : 'ana' };
+  },
   sendAnswers: async (all: typeof outbox) => {
     if (server === 'down') throw new Error('offline');
     log.push('send');
@@ -32,8 +38,9 @@ vi.mock('../src/api', () => ({
   },
 }));
 
-const { answer, sync } = await import('../src/sync');
-beforeEach(() => { log.length = 0; outbox = []; server = 'new'; });
+vi.stubGlobal('fetch', async () => ({ ok: true }));
+const { answer, connectTo, sync } = await import('../src/sync');
+beforeEach(() => { log.length = 0; outbox = []; server = 'new'; settings = { url: 'https://x', key: 'old', account: 'ana' }; });
 
 test('answers go out before the plan comes in', async () => {
   outbox = [{ id: 'p', block_id: 'b', action: 'done', at: '' }];
@@ -68,4 +75,31 @@ test('snooze leaves the task open', async () => {
   await answer('b', 'snooze');
   await sync();
   expect(log).not.toContain('b snooze');
+});
+
+const press = { id: 'p', block_id: 'b', action: 'done', at: '' };
+
+test('another person never gets the presses of the last one', async () => {
+  outbox = [press];
+  await connectTo('https://x.example', 'bob’s');
+  expect(log).toEqual(['send', 'fetch', 'replace', 'alarms', 'clear', 'fetch', 'replace', 'alarms']);
+  expect(settings).toMatchObject({ url: 'https://x.example', key: 'bob’s', account: 'bob' });
+});
+
+test('and offline, they are thrown away, not sent under a new name', async () => {
+  outbox = [press];
+  server = 'down';
+  await connectTo('https://x.example', 'bob’s');
+  expect(outbox).toEqual([]);
+});
+
+test('signing in again as the same person keeps them', async () => {
+  outbox = [press];
+  await connectTo('https://x.example', 'new');
+  expect(log).toEqual(['send', 'fetch', 'replace', 'alarms']);
+});
+
+test('a wrong key changes nothing', async () => {
+  await expect(connectTo('https://x.example', 'wrong')).rejects.toThrow('doesn’t know this key');
+  expect(settings.key).toBe('old');
 });
