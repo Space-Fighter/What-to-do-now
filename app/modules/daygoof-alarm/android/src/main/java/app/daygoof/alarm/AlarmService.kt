@@ -22,6 +22,7 @@ import android.os.VibrationEffect
 import android.os.Vibrator
 import android.speech.tts.TextToSpeech
 import android.speech.tts.UtteranceProgressListener
+import java.io.File
 import androidx.core.app.NotificationCompat
 import androidx.core.app.ServiceCompat
 
@@ -41,6 +42,7 @@ class AlarmService : Service() {
     .build()
   private var player: MediaPlayer? = null
   private var voice: TextToSpeech? = null
+  private var natural: MediaPlayer? = null
 
   companion object {
     /** The id of the alarm that is ringing now. */
@@ -127,6 +129,8 @@ class AlarmService : Service() {
     handler.removeCallbacksAndMessages(null)
     voice?.shutdown()
     voice = null
+    natural?.release()
+    natural = null
     player?.release()
     player = null
     (getSystemService(Context.VIBRATOR_SERVICE) as Vibrator).cancel()
@@ -134,7 +138,44 @@ class AlarmService : Service() {
 
   // ---------------------------------------------------------- the voice
 
+  /** The natural voice if its file is ready, else the phone's own voice. */
   private fun prepareVoice(alarm: Alarm) {
+    natural = alarm.spoken?.let(::open)
+    if (natural != null) handler.postDelayed({ speakNaturally(alarm) }, FIRST_WORDS_AFTER)
+    else preparePhoneVoice(alarm)
+  }
+
+  private fun open(name: String): MediaPlayer? {
+    val player = MediaPlayer()
+    return try {
+      player.setAudioAttributes(alarmSound)
+      // Right after a restart this folder is still locked. Then the phone's voice speaks.
+      player.setDataSource(File(File(filesDir, "spoken"), name).path)
+      player.prepare()
+      player
+    } catch (e: Exception) {
+      player.release()
+      null
+    }
+  }
+
+  private fun speakNaturally(alarm: Alarm) {
+    val file = natural ?: return
+    player?.setVolume(0.15f, 0.15f)
+    val again = {
+      if (natural === file) {
+        handler.removeCallbacksAndMessages(null)
+        player?.setVolume(1f, 1f)
+        handler.postDelayed({ speakNaturally(alarm) }, REPEAT_WORDS_AFTER)
+      }
+    }
+    file.setOnCompletionListener { again() }
+    file.setOnErrorListener { _, _, _ -> again(); true }
+    handler.postDelayed(again, LONGEST_SPEECH)
+    file.start()
+  }
+
+  private fun preparePhoneVoice(alarm: Alarm) {
     lateinit var engine: TextToSpeech
     engine = TextToSpeech(this) { status ->
       if (status != TextToSpeech.SUCCESS) return@TextToSpeech  // the ring goes on

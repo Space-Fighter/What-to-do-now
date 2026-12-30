@@ -17,6 +17,7 @@ import java.time.ZoneId
 data class Alarm(
   val id: String, val day: String, val time: String, val title: String,
   val sentence: String, val voice: String?, val rate: Float, val sound: String = PHONE_SOUND,
+  val spoken: String? = null,  // a file with the sentence in the natural voice
   val snoozedUntil: Long = 0,
 ) {
   fun ringAt(): Long =
@@ -26,14 +27,15 @@ data class Alarm(
 
   fun toJson(): JSONObject = JSONObject()
     .put("id", id).put("day", day).put("time", time).put("title", title)
-    .put("sentence", sentence).put("voice", voice).put("rate", rate.toDouble()).put("sound", sound)
+    .put("sentence", sentence).put("voice", voice).put("rate", rate.toDouble()).put("sound", sound).put("spoken", spoken)
     .put("snoozedUntil", snoozedUntil)
 
   companion object {
     fun fromJson(o: JSONObject) = Alarm(
       o.getString("id"), o.getString("day"), o.getString("time"), o.getString("title"),
       o.getString("sentence"), if (o.isNull("voice")) null else o.getString("voice"),
-      o.optDouble("rate", 1.0).toFloat(), o.optString("sound", PHONE_SOUND), o.optLong("snoozedUntil"))
+      o.optDouble("rate", 1.0).toFloat(), o.optString("sound", PHONE_SOUND),
+      if (o.isNull("spoken")) null else o.getString("spoken"), o.optLong("snoozedUntil"))
   }
 }
 

@@ -13,6 +13,7 @@ import {
 import { StyleSheet, useWindowDimensions, View, type StyleProp, type ViewStyle } from 'react-native';
 import { useDerivedValue, useSharedValue, type SharedValue } from 'react-native-reanimated';
 import { controls, glassSurface, PHOTOS, useLook, type GlassKind } from './look';
+import { ownPhotoUri } from './ownPhoto';
 import type { Mode } from './settings';
 
 const BEND = Skia.RuntimeEffect.Make(`
@@ -70,13 +71,22 @@ function saturation(s: number) {
 // Each photo is loaded once and shared by all screens.
 const photos = new Map<string, SkImage>();
 
+/** One colour is a very small picture, so the glass works on it too. */
+function plain(color: string) {
+  const surface = Skia.Surface.Make(2, 2)!;
+  surface.getCanvas().clear(Skia.Color(color));
+  surface.flush();
+  return surface.makeImageSnapshot();
+}
+
 /** The photo of this scene, or nothing while it loads. */
 function usePhoto(scene: string): SkImage | undefined {
   const [, redraw] = useState('');
+  if (scene.startsWith('solid:') && !photos.has(scene)) photos.set(scene, plain(scene.slice('solid:'.length)));
   useEffect(() => {
     if (photos.has(scene)) return;
     let here = true;
-    loadData(PHOTOS[scene], data => Skia.Image.MakeImageFromEncoded(data))
+    loadData(scene.startsWith('own:') ? ownPhotoUri(scene) : PHOTOS[scene], data => Skia.Image.MakeImageFromEncoded(data))
       .then(image => {
         if (image) photos.set(scene, image);
         if (here) redraw(scene);

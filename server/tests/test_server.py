@@ -83,7 +83,7 @@ def test_claude_sees_the_tools(world):
     tools = {t["name"]: t for t in rpc(http, me["agent"], "tools/list").json()["result"]["tools"]}
     assert set(tools) == {"get_schedule", "set_schedule", "update_block", "delete_block", "get_progress", "add_note",
                           "answer_task", "add_tasks", "shift_tasks", "swap_tasks", "undo_last_change", "remember_fact", "add_fixed_times",
-                          "get_fixed_times", "save_document", "search_memory", "forget"}
+                          "get_fixed_times", "save_document", "search_memory", "forget", "ask_me"}
     assert set(tools["get_progress"]["inputSchema"]["properties"]) == {"from", "to"}
 
 

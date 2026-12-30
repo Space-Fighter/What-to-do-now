@@ -1,9 +1,11 @@
 import { router, useFocusEffect } from 'expo-router';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { Image, Platform, Pressable, ScrollView, Text, View } from 'react-native';
 import { playSound, resetAlarms, snooze, SOUNDS, stopSound, testBlock } from '../../alarms';
 import { upcoming } from '../../database';
-import { accent, controls, font, PHOTOS, useLook } from '../../look';
+import { Icon } from '../../Icon';
+import { accent, controls, font, PHOTOS, sceneName, useLook } from '../../look';
+import { ownPhotoUri, pickPhoto } from '../../ownPhoto';
 import { AccountCard } from '../../AccountCard';
 import { MemoryCard } from '../../MemoryCard';
 import { BigButton, Caption, Choices, Field, Fold, PlayRow, quiet, toast, Toggle, words } from '../../parts';
@@ -12,7 +14,9 @@ import { Quiet } from '../../Steps';
 import { saveSettings, useSettings, type Settings } from '../../settings';
 import { SERVER } from '../../shared';
 import { connectTo } from '../../sync';
+import { getVoice, isNatural, NATURAL, Native, removeVoice, useDownload } from '../../engine';
 import { hush, say, useVoices } from '../../voice';
+import { VoiceProgress } from '../../VoiceOffer';
 import { applyWake, canWake } from '../../wake';
 
 /** The alarms carry the sound and the voice with them, so they are set again after a change. */
@@ -21,10 +25,21 @@ async function change(part: Partial<Settings>) {
   await resetAlarms(await upcoming());
 }
 
+function Tile({ name, chosen, onPress, children }: { name: string; chosen: boolean; onPress: () => void; children: ReactNode }) {
+  const { colors } = useLook();
+  return (
+    <Pressable onPress={onPress} accessibilityRole="radio" accessibilityState={{ checked: chosen }} style={{ width: 84 }}>
+      <View style={{ width: 84, height: 112, borderRadius: 12, borderWidth: 3, borderColor: chosen ? accent : colors.line, backgroundColor: colors.row, overflow: 'hidden', alignItems: 'center', justifyContent: 'center' }}>{children}</View>
+      <Text style={[words(colors, 13), { lineHeight: 17, textAlign: 'center', marginTop: 5 }]}>{name}</Text>
+    </Pressable>
+  );
+}
+
 export default function SettingsScreen() {
   const settings = useSettings();
   const { colors, mode, theme, scene } = useLook();
   const voices = useVoices();
+  const download = useDownload();
   const [playing, setPlaying] = useState('');
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   const [server, setServer] = useState({ url: '', key: '' });
@@ -78,13 +93,28 @@ export default function SettingsScreen() {
     }
   }
 
+  /** Each mode has its own background. */
+  const setScene = (to: string) => saveSettings({ scene: { ...settings.scene, [mode]: to } });
+
+  async function ownPhoto() {
+    try {
+      const others = Object.entries(settings.scene).filter(([m]) => m !== mode).map(([, s]) => s);
+      const picked = await pickPhoto(others.includes(scene) ? undefined : scene);
+      if (picked) await setScene(picked);
+    } catch {
+      toast('This picture can’t be read. Try another one.');
+    }
+  }
+
   async function testAlarm() {
     quietNow();
     await snooze(testBlock(), 1);
     toast('Lock your phone now. It rings in one minute.');
   }
 
-  const voice = voices.find(v => v.id === settings.voice);
+  const natural = download.step === 'ready' && !!settings.fast?.speak;
+  const mine = natural && isNatural(settings.voice) ? settings.voice ?? NATURAL[0].id : settings.voice;
+  const voice = [...NATURAL, ...voices].find(v => v.id === mine);
   const sounds = SOUNDS.filter(s => Platform.OS === 'android' || s.id !== 'phone');
 
   return (
@@ -102,9 +132,27 @@ export default function SettingsScreen() {
       </Fold>
 
       <Fold title="Voice" icon="mic" note={`${voice?.name ?? 'Your phone’s voice'}, speed ${settings.rate}`}>
+        {Native && <>
+          <Text style={words(colors, 14)}>Natural voices</Text>
+          {natural ? <View style={{ marginTop: 8 }}>
+            {NATURAL.map(v => (
+              <PlayRow key={v.id} name={v.name} chosen={v.id === mine} playing={playing === v.id}
+                onChoose={() => change({ voice: v.id })} onPlay={() => hearVoice(v.id)} />
+            ))}
+            <Text style={quiet(colors)}>These voices are made by a computer model on this phone. They are free and work without internet.</Text>
+          </View> : download.step === 'ready' && settings.fast ? (
+            <Text style={quiet(colors)}>This phone is too slow for them, so its own voice speaks.{settings.fast.hear ? ' The better ears work.' : ''}</Text>
+          ) : <>
+            <Text style={quiet(colors)}>{download.why || 'One download of 240 MB, best over Wi-Fi. They also bring better ears for talking.'}</Text>
+            <VoiceProgress />
+            {['none', 'failed', 'ready'].includes(download.step) && <BigButton text={download.step === 'failed' ? 'Try again' : 'Get the natural voices'} onPress={getVoice} />}
+          </>}
+          {download.step === 'ready' && <Quiet text="Remove them from this phone" onPress={removeVoice} />}
+          <Caption>The phone’s own voices</Caption>
+        </>}
         <ScrollView nestedScrollEnabled style={{ maxHeight: 318 }}>
           {voices.map(v => (
-            <PlayRow key={v.id} name={v.name} chosen={v.id === settings.voice} playing={playing === v.id}
+            <PlayRow key={v.id} name={v.name} chosen={v.id === mine} playing={playing === v.id}
               onChoose={() => change({ voice: v.id })} onPlay={() => hearVoice(v.id)} />
           ))}
           {voices.length === 0 && <Text style={quiet(colors)}>No English voice found. Install one in the phone’s settings, under text-to-speech.</Text>}
@@ -121,19 +169,29 @@ export default function SettingsScreen() {
         </> : <Text style={quiet(colors)}>Apple doesn’t let other apps listen for their own words.</Text>}
       </Fold>
 
-      <Fold title="Look" icon="moon" note={`${mode === 'dark' ? 'Dark' : 'Light'}, ${controls.scenes.find(s => s.id === scene)?.name}`}>
+      <Fold title="Look" icon="moon" note={`${mode === 'dark' ? 'Dark' : 'Light'}, ${sceneName(scene)}`}>
         <Choices all={['system', 'light', 'dark']} now={theme} name={t => t[0].toUpperCase() + t.slice(1)}
           onChoose={t => saveSettings({ theme: t as Settings['theme'] })} />
-        <Caption>Background</Caption>
+        <Caption>Pictures</Caption>
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 10, paddingTop: 8 }}>
+          <Tile name="My photo" chosen={scene.startsWith('own:')} onPress={ownPhoto}>
+            {scene.startsWith('own:') ? <Image source={{ uri: ownPhotoUri(scene) }} style={{ width: '100%', height: '100%' }} />
+              : <Icon name="plus" color={colors.text} />}
+          </Tile>
           {controls.scenes.map(s => (
-            <Pressable key={s.id} onPress={() => saveSettings({ scene: { ...settings.scene, [mode]: s.id } })}
-              accessibilityRole="radio" accessibilityState={{ checked: s.id === scene }} style={{ width: 84 }}>
-              <Image source={PHOTOS[s.id]} style={{ width: 84, height: 112, borderRadius: 12, borderWidth: 3, borderColor: s.id === scene ? accent : colors.line }} />
-              <Text style={[words(colors, 13), { lineHeight: 17, textAlign: 'center', marginTop: 5 }]}>{s.name}</Text>
-            </Pressable>
+            <Tile key={s.id} name={s.name} chosen={s.id === scene} onPress={() => setScene(s.id)}>
+              <Image source={PHOTOS[s.id]} resizeMethod="resize" style={{ width: '100%', height: '100%' }} />
+            </Tile>
           ))}
         </ScrollView>
+        <Caption>Colours</Caption>
+        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10, paddingTop: 8 }}>
+          {controls.solids[mode].map(s => (
+            <Pressable key={s.color} onPress={() => setScene(`solid:${s.color}`)} accessibilityRole="radio" accessibilityLabel={s.name}
+              accessibilityState={{ checked: scene === `solid:${s.color}` }}
+              style={{ width: 46, height: 46, borderRadius: 23, borderWidth: 3, backgroundColor: s.color, borderColor: scene === `solid:${s.color}` ? accent : colors.line }} />
+          ))}
+        </View>
       </Fold>
 
       <MemoryCard connected={!!settings.url} />

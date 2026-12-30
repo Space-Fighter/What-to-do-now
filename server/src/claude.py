@@ -84,6 +84,9 @@ async def run(job: Job) -> AsyncIterator[tuple[str, object]]:
                 # The whole reply goes back unchanged, with its thinking.
                 talk += [{"role": "assistant", "content": reply.content},
                          {"role": "user", "content": [await use(b) for b in reply.content if b.type == "tool_use"]}]
+                if turn.questions:  # I have to answer first, so another call would be wasted
+                    yield "result", Result("", step, total)
+                    return
             raise ModelDown("too many steps")
     except TimeoutError as e:
         raise ModelDown("too slow") from e

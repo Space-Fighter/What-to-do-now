@@ -25,8 +25,9 @@ class AlarmRecord : Record {
   @Field val voice: String? = null
   @Field val rate: Double = 1.0
   @Field val sound: String = PHONE_SOUND
+  @Field val spoken: String? = null
 
-  fun toAlarm() = Alarm(id, day, time, title, sentence, voice, rate.toFloat(), sound)
+  fun toAlarm() = Alarm(id, day, time, title, sentence, voice, rate.toFloat(), sound, spoken)
 }
 
 /** The bridge: these are the functions that TypeScript can call. */

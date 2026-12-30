@@ -214,3 +214,68 @@ def test_reading_claude_codes_output():
         list(gateway.read({"type": "result", "is_error": True, "result": "You've hit your session limit"}))
     with pytest.raises(gateway.ModelDown, match="too slow"):
         list(gateway.read({"type": "runner_error", "why": "too slow"}))
+
+
+# ------------------------------------------------------------ cards and plans that wait for my yes
+def test_cards_ask_and_cost_no_second_answer(world, claude, me):
+    http = world[0]
+    cards = [{"question": "How long will it take?", "choices": ["30 minutes", "1 hour"]},
+             {"question": "Must it be today?", "choices": ["Yes, today", "Any day"]}]
+    claude.steps = [("ask_me", {"questions": cards}), "This text comes too late."]
+    events = say(http, me, "add gym")
+    assert events[-1] == {"type": "done", "text": "How long will it take? Must it be today?", "needs_yes": False,
+                          "changed": False, "questions": cards}
+    assert not any(e.get("text") == "This text comes too late." for e in events)
+    old = http.get("/v1/chat", headers=phone(me["device"])).json()[-1]
+    assert old["questions"] == cards and old["plan"] == []
+
+    claude.steps = [("ask_me", {"questions": cards[:1]}), "Too late."]
+    assert say(http, me, "add gym")[-1]["choices"] == ["30 minutes", "1 hour"]
+
+
+def test_cards_only_work_inside_the_app(world, me):
+    assert "only work inside" in tool(world[0], me["agent"], "ask_me", questions=[{"question": "How long?", "choices": ["1", "2"]}])
+
+
+def show_plan(http, claude, me, titles=("Read", "Gym"), day="2031-05-05", version=0):
+    new = [{"start": f"{9 + i:02}:00", "end": f"{10 + i:02}:00", "title": t, "category": "other", "notes": None, "pinned": False}
+           for i, t in enumerate(titles)]
+    claude.steps = [("set_schedule", {"date": day, "blocks": new, "expected_version": version}), "A calm day. Do you want it?"]
+    return new, say(http, me, "plan my fifth of May")[-1]
+
+
+def test_a_new_plan_waits_until_i_accept_it(world, claude, me):
+    http = world[0]
+    new, reply = show_plan(http, claude, me)
+    assert reply["plan"] == [{"date": "2031-05-05", "version": 0, "blocks": new}]
+    assert reply["choices"] == ["Use this plan", "Change something"] and not reply["changed"]
+    assert tool(http, me["agent"], "get_schedule", date="2031-05-05")["blocks"] == []
+
+    claude.steps = []  # both answers need no AI
+    assert say(http, me, "Change something")[-1]["text"] == "What should I change?"
+    reply = say(http, me, "Use this plan")[-1]
+    assert reply["changed"] and reply["text"] == "Done. Your plan is saved. It begins with Read at 09:00."
+    assert [b["title"] for b in tool(http, me["agent"], "get_schedule", date="2031-05-05")["blocks"]] == ["Read", "Gym"]
+
+    claude.steps = ["Yes to what?"]
+    assert not say(http, me, "yes")[-1]["changed"]  # it can't be accepted twice
+    claude.steps = []
+    assert say(http, me, "undo")[-1]["changed"]
+    assert tool(http, me["agent"], "get_schedule", date="2031-05-05")["blocks"] == []
+
+
+def test_a_plan_with_a_mistake_is_never_shown(world, claude, me):
+    bad = [{"start": "09:00", "end": "11:00", "title": "A", "category": "other"}, {"start": "10:00", "end": "12:00", "title": "B", "category": "other"}]
+    claude.steps = [("set_schedule", {"date": "2031-05-05", "blocks": bad, "expected_version": 0}), "Hm."]
+    assert "plan" not in say(world[0], me, "plan my fifth of May")[-1]
+    assert "overlaps" in claude.replies[-1]
+
+
+def test_an_accepted_plan_for_a_changed_day_is_made_again(world, claude, me):
+    http = world[0]
+    show_plan(http, claude, me)
+    tool(http, me["agent"], "add_tasks", date="2031-05-05", tasks=[{"start": "20:00", "end": "21:00", "title": "Dinner", "category": "other"}])
+    claude.steps = ["Your day has changed, so I look again."]
+    assert not say(http, me, "yes")[-1]["changed"]
+    assert "proposed_plan" in claude.jobs[-1].prompt
+    assert [b["title"] for b in tool(http, me["agent"], "get_schedule", date="2031-05-05")["blocks"]] == ["Dinner"]

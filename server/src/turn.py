@@ -14,8 +14,11 @@ class Turn:
     needs_yes: bool = False  # the server refused one, so the answer is a question
     changed: bool = False    # the plan looks different now
     just_skipped: UUID | None = None  # my last answer was about this skipped task
+    offered: list[dict] = field(default_factory=list)  # the plan that I saw before and haven't accepted
     about: UUID | None = None  # and this answer still is
     choices: list[str] = field(default_factory=list)  # answers that I can tap
+    questions: list[dict] = field(default_factory=list)  # cards that ask me something
+    plan: list[dict] = field(default_factory=list)  # days that it wants to plan. Nothing of it is saved yet
     removed: list[str] = field(default_factory=list)  # titles of open tasks it took out or skipped, or wanted to
     presses: list[UUID] = field(default_factory=list)  # each Done and Skip that it saved
 

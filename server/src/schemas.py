@@ -116,6 +116,15 @@ class CommitmentIn(BaseModel):
         return self
 
 
+Choice = Annotated[str, Field(min_length=1, max_length=40)]
+
+
+class Question(BaseModel):
+    """One card. I can tap a choice, or say something else."""
+    question: str = Field(min_length=1, max_length=120, description="short, as you would say it aloud")
+    choices: list[Choice] = Field(min_length=2, max_length=4, description="the most likely answers, the best one first")
+
+
 class ChatIn(BaseModel):
     """One message to the assistant. The phone makes the id, so sending it twice does no harm."""
     id: UUID

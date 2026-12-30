@@ -1,6 +1,8 @@
 import * as Speech from 'expo-speech';
 import { useEffect, useState } from 'react';
+import { Native, numberOf, speaksNaturally } from './engine';
 import { loadSettings } from './settings';
+import { spokenForm } from './turns';
 
 const LANDS: Record<string, string> = {
   US: 'American', GB: 'British', IN: 'Indian', AU: 'Australian', IE: 'Irish', ZA: 'South African',
@@ -43,13 +45,60 @@ export function useVoices(): NamedVoice[] {
   return list;
 }
 
+// ---- what is spoken now
+
+const ECHO_LASTS = 400;
+const waiting = new Map<string, () => void>();  // the sentences that aren't finished
+let lately = '';   // what was spoken in this answer
+let silentSince = 0;
+let number = 0;
+let round = 0;     // "hush" starts a new one
+const listeners = new Set<(on: boolean) => void>();
+export const onSpeaking = (tell: (on: boolean) => void) => { listeners.add(tell); return () => { listeners.delete(tell); }; };
+
+export const isSpeaking = () => waiting.size > 0;
+/** Can the microphone hear the loudspeaker now? */
+export const isLoud = () => isSpeaking() || Date.now() - silentSince < ECHO_LASTS;
+/** The words that it may hear then. */
+export const spokenLately = () => lately;
+
+function finished(id: string) {
+  const done = waiting.get(id);
+  if (!done) return;
+  waiting.delete(id);
+  if (!waiting.size) { silentSince = Date.now(); listeners.forEach(tell => tell(false)); }
+  done();
+}
+Native?.addListener('said', e => finished(e.id));
+
 /** Says one sentence. Several calls wait for each other. */
 export async function say(text: string, done: () => void = () => {}, only?: string) {
+  const mine = round;
   const { voice, rate } = await loadSettings();
-  Speech.speak(text, { voice: only ?? voice ?? undefined, language: only ?? voice ? undefined : 'en-US', rate, onDone: done, onStopped: done, onError: done });
+  const chosen = only ?? voice;
+  const natural = await speaksNaturally(chosen);
+  const words = spokenForm(text);
+  if (mine !== round || !words) return done();
+  const id = `s${++number}`;
+  if (!isLoud()) lately = '';
+  lately = `${lately} ${words}`.slice(-1_500);
+  waiting.set(id, done);
+  listeners.forEach(tell => tell(true));
+  if (natural) return Native!.speak(id, words, numberOf(chosen), rate);
+  const own = chosen?.startsWith('natural:') ? null : chosen;
+  const end = () => finished(id);
+  Speech.speak(words, { voice: own ?? undefined, language: own ? undefined : 'en-US', rate, onDone: end, onStopped: end, onError: end });
 }
 
-export const hush = () => Speech.stop();
+export function hush() {
+  round++;
+  Native?.hush();
+  Speech.stop();
+  [...waiting.keys()].forEach(finished);
+}
+
+/** Quieter while I may be interrupting. */
+export const duck = (on: boolean) => { Native?.duck(on); };
 
 /** Cuts off the sentences that are complete. The rest waits for more words. */
 export function sentences(text: string): [ready: string[], rest: string] {
@@ -77,6 +126,13 @@ export class Speaker {
   restart() {
     this.rest = '';
     hush();
+  }
+
+  /** A short word while Claude still thinks. It doesn't count as the answer. */
+  meanwhile(word: string) {
+    if (this.spoke || this.closed) return;
+    this.open++;
+    say(word, () => { this.open--; this.check(); });
   }
 
   end(whole: string) {

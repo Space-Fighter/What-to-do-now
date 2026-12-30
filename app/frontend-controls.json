@@ -10,7 +10,7 @@
     "  blur      - how blurred the picture behind the glass is, in pixels. A small number shows the rainbow edges better.",
     "  saturate  - how strong its colours are. 1 = unchanged.",
     "dark and light: the colours of each mode. tintTop and tintBottom colour the glass, wash covers the photo, bar colours the bottom bar.",
-    "shape: corner sizes in pixels. scenes: the photos, from assets/scenes."
+    "shape: corner sizes in pixels. scenes: the pictures, from assets/scenes. solids: plain colours for the background of each mode."
   ],
   "theme": "system",
   "accent": "#10b981",
@@ -39,7 +39,25 @@
     { "id": "alps", "name": "Alps Drive" },
     { "id": "forest", "name": "Autumn Road" },
     { "id": "tunnel", "name": "Tunnel Run" },
-    { "id": "pass", "name": "Mountain Pass" }
+    { "id": "pass", "name": "Mountain Pass" },
+    { "id": "dawn", "name": "Dawn" },
+    { "id": "sea", "name": "Evening Sea" },
+    { "id": "dunes", "name": "Dunes" },
+    { "id": "mist", "name": "Misty Pines" },
+    { "id": "aurora", "name": "Northern Lights" },
+    { "id": "night", "name": "Milky Way" },
+    { "id": "waves", "name": "Paper Waves" },
+    { "id": "bloom", "name": "Soft Light" }
   ],
+  "solids": {
+    "dark": [
+      { "color": "#0b0f12", "name": "Black" }, { "color": "#1f2933", "name": "Graphite" }, { "color": "#123a4a", "name": "Deep Sea" },
+      { "color": "#173f35", "name": "Forest Green" }, { "color": "#2b2559", "name": "Night Violet" }, { "color": "#5a1f33", "name": "Wine" }
+    ],
+    "light": [
+      { "color": "#f4f1ea", "name": "Paper" }, { "color": "#cfe8dc", "name": "Mint" }, { "color": "#cfe0f5", "name": "Sky" },
+      { "color": "#f9d9c9", "name": "Peach" }, { "color": "#e2d8f5", "name": "Lavender" }, { "color": "#f7e6a8", "name": "Butter" }
+    ]
+  },
   "speeds": [0.8, 0.9, 1, 1.1, 1.2]
 }

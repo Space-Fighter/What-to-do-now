@@ -13,10 +13,24 @@ export const PHOTOS: Record<string, number> = {
   forest: require('../assets/scenes/forest.jpg'),
   tunnel: require('../assets/scenes/tunnel.jpg'),
   pass: require('../assets/scenes/pass.jpg'),
+  dawn: require('../assets/scenes/dawn.jpg'),
+  sea: require('../assets/scenes/sea.jpg'),
+  dunes: require('../assets/scenes/dunes.jpg'),
+  mist: require('../assets/scenes/mist.jpg'),
+  aurora: require('../assets/scenes/aurora.jpg'),
+  night: require('../assets/scenes/night.jpg'),
+  waves: require('../assets/scenes/waves.jpg'),
+  bloom: require('../assets/scenes/bloom.jpg'),
 };
 
 export const accent = controls.accent;
 export const onAccent = '#04150e';
+
+/** A scene is the name of a picture, "solid:#123a4a", or "own:" with the file of my photo. */
+export const sceneName = (scene: string) =>
+  scene.startsWith('own:') ? 'My photo'
+    : scene.startsWith('solid:') ? [...controls.solids.dark, ...controls.solids.light].find(s => `solid:${s.color}` === scene)?.name ?? 'One colour'
+    : controls.scenes.find(s => s.id === scene)?.name ?? '';
 
 /** Which mode, which colours, which photo. Screens over the lock screen are always dark. */
 export function useLook(always?: Mode) {
@@ -24,10 +38,12 @@ export function useLook(always?: Mode) {
   const phone = useColorScheme();
   const theme = settings.theme ?? controls.theme;
   const mode: Mode = theme === 'dark' || (theme === 'system' && phone === 'dark') ? 'dark' : 'light';
-  const chosen = settings.scene[mode] ?? controls[mode].scene;
-  const scene = chosen in PHOTOS ? chosen : controls[mode].scene;
-  const colors: Colors = controls[always ?? mode];
-  return { mode: always ?? mode, theme, colors, scene };
+  const shown = always ?? mode;
+  const chosen = settings.scene[shown] ?? controls[shown].scene;
+  const known = chosen in PHOTOS || chosen.startsWith('solid:') || chosen.startsWith('own:');
+  const scene = known ? chosen : controls[shown].scene;
+  const colors: Colors = controls[shown];
+  return { mode: shown, theme, colors, scene };
 }
 
 /** Poppins has one file for each weight. */

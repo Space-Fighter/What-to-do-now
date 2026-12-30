@@ -8,7 +8,7 @@ from pydantic import Field
 
 from src import memory, planner
 from src.db import Session
-from src.schemas import Answer, BlockChanges, BlockIn, CommitmentIn, Day, Time
+from src.schemas import Answer, BlockChanges, BlockIn, CommitmentIn, Day, PlanError, Question, Time
 from src.turn import current_turn
 
 mcp = MCPServer("daygoof")
@@ -36,10 +36,26 @@ async def set_schedule(
     its version as expected_version: if the day changed since, nothing is saved.
     Blocks already done or skipped are kept, but their time is free
     again: a new task may use it from now on. Times are HH:MM and must
-    not overlap. Split a task that passes midnight into two days."""
+    not overlap. Split a task that passes midnight into two days.
+    Inside my app, I see the new plan first, and it is saved when I accept it."""
+    turn = current_turn.get()
+    if turn and blocks and not turn.said_yes:
+        return await planner.show_schedule(turn, date, blocks, expected_version)
     async with Session.begin() as session:
         return await planner.save_schedule(
             session, current_user.get(), date, blocks, expected_version)
+
+
+@mcp.tool()
+async def ask_me(questions: Annotated[list[Question], Field(min_length=1, max_length=3)]) -> dict:
+    """Ask me something that you need to know, such as how long a task takes. I see cards with
+    choices to tap, and I can also answer in my own words. Ask everything in one call.
+    After it, write nothing more: my answers come as my next message. Only works inside my app."""
+    turn = current_turn.get()
+    if turn is None:
+        raise PlanError("Cards only work inside the DayGoof app. Ask me in this chat instead.")
+    turn.questions = [q.model_dump() for q in questions]
+    return {"shown": True, "next": "Stop here and wait for my answers."}
 
 
 @mcp.tool()

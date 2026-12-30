@@ -84,7 +84,8 @@ async def look(user_id, last) -> After:
         days={f"{d.day}": {b.title: (f"{b.start:%H:%M}", f"{b.end:%H:%M}") for b in d.blocks} for d in days if d.blocks},
         status={b.title: b.status for d in days if f"{d.day}" == TODAY for b in d.blocks},
         facts=[f["fact"] for f in known["facts"]], fixed=known["fixed_times"], notes=list(notes),
-        reply=last["text"], needs_yes=last["needs_yes"])
+        reply=last["text"], needs_yes=last["needs_yes"],
+        questions=last.get("questions", []), shown=last.get("plan", []))
 
 
 async def ask(case: Case, places: asyncio.Semaphore):

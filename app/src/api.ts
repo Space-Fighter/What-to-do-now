@@ -81,15 +81,21 @@ export async function fetchHistory(): Promise<Day[]> {
 
 // ---- the assistant
 
+/** One card. I tap a choice, or say something else. */
+export type Question = { question: string; choices: string[] };
+/** A day that I haven't accepted yet. */
+export type DayPlan = { date: string; blocks: { start: string; end: string; title: string; notes: string | null }[] };
+
 export type ChatEvent =
   | { type: 'working'; tool: string }
   | { type: 'text'; text: string }
   | { type: 'restart' }
-  | { type: 'done'; text: string; needs_yes: boolean; changed: boolean; choices?: string[] }
+  | { type: 'done'; text: string; needs_yes: boolean; changed: boolean; choices?: string[]; questions?: Question[]; plan?: DayPlan[] }
   | { type: 'failed'; text: string };
 
 export type OldMessage = {
   id: string; role: 'me' | 'assistant'; text: string; changed: boolean; needs_yes: boolean; choices?: string[]; at: string;
+  questions?: Question[]; plan?: DayPlan[];
 };
 
 /** Cuts a stream into events. A piece from the network can end in the middle of one. */

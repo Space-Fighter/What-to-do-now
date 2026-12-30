@@ -3,7 +3,9 @@ import { lastWeek, streak } from '../src/streak';
 import { clock, countdown, today } from '../src/time';
 
 const setAll = vi.fn();
+vi.mock('expo-crypto', () => ({ CryptoDigestAlgorithm: {}, digestStringAsync: async () => 'x' }));
 vi.mock('expo', () => ({ requireNativeModule: () => ({ setAll }) }));
+vi.mock('../src/engine', () => ({ Native: null, numberOf: () => 0, speaksNaturally: async () => false }));
 vi.mock('../src/settings', () => ({ loadSettings: async () => ({ voice: null, rate: 1, sound: 'bell' }) }));
 vi.mock('../src/database', () => ({}));
 vi.mock('expo-speech', () => ({ speak: vi.fn(), stop: vi.fn() }));
@@ -37,7 +39,7 @@ test('only tasks that are still ahead get an alarm', async () => {
   const { resetAlarms } = await import('../src/alarms');
   await resetAlarms([block('11:59'), block('12:00'), block('12:01', 'Two graph problems.')]);
   expect(setAll).toHaveBeenCalledWith([{
-    id: '12:01', day: '2030-01-15', time: '12:01', title: 'LeetCode', voice: null, rate: 1, sound: 'bell',
+    id: '12:01', day: '2030-01-15', time: '12:01', title: 'LeetCode', voice: null, rate: 1, sound: 'bell', spoken: null,
     sentence: "It's 12:01. LeetCode. Until 23:00. Two graph problems.",
   }]);
 });

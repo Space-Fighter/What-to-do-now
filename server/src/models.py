@@ -244,6 +244,8 @@ class Message(Base):
     changed: Mapped[bool] = mapped_column(server_default="false")
     about: Mapped[UUID | None]  # the task that I skipped, while we still talk about it
     choices: Mapped[list] = mapped_column(JSONB, server_default="[]")  # answers that I can tap
+    questions: Mapped[list] = mapped_column(JSONB, server_default="[]")  # cards, each with its own answers
+    plan: Mapped[list] = mapped_column(JSONB, server_default="[]")  # days that I haven't accepted yet
     at: Mapped[datetime] = mapped_column(server_default=func.clock_timestamp())
 
 

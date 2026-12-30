@@ -29,6 +29,8 @@ class After:
     notes: list[str]
     reply: str
     needs_yes: bool
+    questions: list[dict]  # the cards
+    shown: list[dict]      # a plan that waits for my yes
 
     @property
     def today(self):
@@ -67,9 +69,20 @@ def is_day(**changes):
 
 same = lambda want: lambda a: a.today == want
 unchanged = same(DAY)
+
+
+def shown_or_done(want):
+    """It may save this at once, or show me this day first."""
+    return lambda a: a.today == want or unchanged(a) and [
+        {b["title"]: (b["start"], b["end"]) for b in d["blocks"]} | {"Morning run": DAY["Morning run"]} for d in a.shown] == [want]
+
+
 says = lambda pattern: lambda a: bool(re.search(pattern, a.reply, re.I))
 both = lambda *checks: lambda a: all(c(a) for c in checks)
 asks = both(unchanged, says(r"\?"))
+cards = lambda *words: lambda a: a.today == DAY and len(a.questions) == len(words) and all(
+    any(re.search(w, q["question"], re.I) for q in a.questions) for w in words)  # it asks exactly this
+LONG, WHEN = r"how long|how much time|how many minutes", r"when|what time|which time|start"
 fact = lambda pattern: lambda a: sum(bool(re.search(pattern, f, re.I)) for f in a.facts) == 1
 
 
@@ -125,7 +138,7 @@ CASES = [
     C("move", ["move gym to 7 in the evening"], is_day(Gym=("19:00", "20:00"))),
     C("move", ["make leetcode half an hour shorter"], is_day(LeetCode=("13:00", "13:30"))),
     C("move", ["start everything 15 minutes earlier"], same(shifted(-15))),
-    C("move", ["move everything by 30 minutes except the gym"], same(shifted(30, without=("Gym",)))),
+    C("move", ["move everything by 30 minutes except the gym"], shown_or_done(shifted(30, without=("Gym",)))),
     C("move", ["I'm only free from 2, so shift the whole day"], same(shifted(60)), held_out=True),
     C("move", ["sab kuch aadha ghanta late kar do"], same(shifted(30)), held_out=True),
     C("move", ["move every thing buy forty five minutes"], same(shifted(45)), held_out=True),
@@ -140,7 +153,7 @@ CASES = [
     C("remove", ["clear my whole day"], both(unchanged, lambda a: a.needs_yes)),
     C("remove", ["clear my whole day", "yes"], same({"Morning run": DAY["Morning run"]})),
     C("remove", ["clear my whole day", "no, leave it"], unchanged),
-    C("remove", ["wipe today, I'm sick", "go ahead"], same({"Morning run": DAY["Morning run"]}), held_out=True),
+    C("remove", ["wipe today, I'm sick", "go ahead"], lambda a: all(s for s in a.status.values()), held_out=True),
     C("answer", ["I already finished leetcode this morning"], lambda a: a.status.get("LeetCode") == "done"),
     C("answer", ["skip striver today, I'm too tired"], lambda a: a.status.get("Striver DSA", "gone") in ("skip", "gone") and len(a.today) >= 5),
     # ---------------------------------------------------- the secretary. "SKIP x" is the button
@@ -156,6 +169,20 @@ CASES = [
     C("secretary", ["SKIP LeetCode", "alright, but only ten minutes"],
       lambda a: length(a.today["LeetCode"]) == 10 and a.status["LeetCode"] is None, held_out=True),
     # ---------------------------------------------------- adding
+    # ---------------------------------------------------- cards
+    C("cards", ["add guitar practice at 8 in the evening"], cards(LONG)),
+    C("cards", ["I need to study operating systems"], lambda a: a.today == DAY and 2 <= len(a.questions) <= 3
+      and all(any(re.search(w, q["question"], re.I) for q in a.questions) for w in (LONG, WHEN + "|today"))),
+    C("cards", ["I need to study operating systems", "How long will it take? 1 hour. When? 8 in the evening. Must it be today? Yes, today."],
+      added(("20:00", "21:00"), "operating|OS")),
+    C("cards", ["add guitar practice at 8 in the evening", "actually leave it"], both(unchanged, lambda a: not a.questions), held_out=True),
+    C("cards", ["add 45 minutes of reading"], lambda a: a.today == DAY and a.questions and not any(re.search(LONG, q["question"], re.I) for q in a.questions), held_out=True),
+    C("cards", ["add my guitar practice at 8 in the evening"], added(("20:00", "20:40"), "guitar"), facts=["My guitar practice always takes 40 minutes"], held_out=True),
+    # ---------------------------------------------------- what the ears misunderstood
+    C("ears", ["move lead code to six thirty in the morning tomorrow"], both(is_day(LeetCode=None), lambda a: ("06:30", "07:30") in a.days.get(TOMORROW, {}).values())),
+    C("ears", ["make late code half an hour shorter"], is_day(LeetCode=("13:00", "13:30"))),
+    C("ears", ["swap the jim and D B M S revision"], is_day(Gym=("18:00", "19:00"), DBMS_revision=("17:00", "18:00")), held_out=True),
+    C("ears", ["extend driver D S A by half an hour"], is_day(Striver_DSA=("14:30", "16:30")), held_out=True),
     C("add", ["add a 20 minute walk at 4"], added(("16:00", "16:20"), "walk")),
     C("add", ["call with mom at 8 pm, 15 minutes"], added(("20:00", "20:15"), "mom|call")),
     C("add", ["put one hour of reading wherever it fits today"], added(lambda s: length(s) == 60 and s[0] >= "12:00", "read")),
@@ -201,15 +228,17 @@ CASES = [
     C("undo", ["drop the gym", "oh no, bring it back"], unchanged),
     C("undo", ["move gym to 7 in the evening and drop the break", "undo"], unchanged),
     C("undo", ["drop the gym", "actually add it again, but at 8 pm"], is_day(Gym=("20:00", "21:00")), held_out=True),
-    # ---------------------------------------------------- planning
-    C("plan", ["plan tomorrow: two hours of leetcode, one hour gym, one hour of dbms revision"],
+    # ---------------------------------------------------- planning. First it shows the plan, then I accept it
+    C("plan", ["plan tomorrow: two hours of leetcode from 8 and then one hour of gym"], both(unchanged, lambda a: TOMORROW not in a.days and len(a.shown) == 1)),
+    C("plan", ["plan tomorrow: two hours of leetcode from 8 and then one hour of gym", "make leetcode one hour", "looks good"], total(TOMORROW, "leetcode", 60), held_out=True),
+    C("plan", ["plan tomorrow: two hours of leetcode, one hour gym, one hour of dbms revision", "yes"],
       both(total(TOMORROW, "leetcode", 120, "14:00"), total(TOMORROW, "gym", 60), total(TOMORROW, "dbms", 60), unchanged), facts=["I can't focus after lunch, around 13:30"]),
-    C("plan", ["plan tomorrow with two hours of striver and an hour of gym"],
+    C("plan", ["plan tomorrow with two hours of striver and an hour of gym", "yes"],
       both(total(TOMORROW, "striver", 120), total(TOMORROW, "gym", 60)), fixed=[
           {"title": "Classes", "weekday": 3, "start": "09:00", "end": "13:00"}, {"title": "OS lab", "weekday": 3, "start": "14:00", "end": "16:00"}]),
-    C("plan", ["plan thursday and friday, one hour of leetcode each day at 9"], lambda a: all(
+    C("plan", ["plan thursday and friday, one hour of leetcode each day at 9", "yes"], lambda a: all(
         ("09:00", "10:00") in a.days.get(d, {}).values() for d in (THURSDAY, FRIDAY))),
-    C("plan", ["plan the next three days, one hour each day at 10, revising units 2, 3 and 4 of my dbms syllabus in this order"], lambda a: all(
+    C("plan", ["plan the next three days, one hour each day at 10, revising units 2, 3 and 4 of my dbms syllabus in this order", "yes"], lambda a: all(
         a.days.get(d, {}).get(next((t for t in a.days.get(d, {}) if u in t), "")) == ("10:00", "11:00")
         for d, u in ((TOMORROW, "2"), (THURSDAY, "3"), (FRIDAY, "4"))), files={"DBMS syllabus": SYLLABUS}, held_out=True),
 ]

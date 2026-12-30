@@ -6,29 +6,24 @@ import { Pressable, ScrollView, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { leaveIfLocked } from '../alarms';
 import { ask, type Move } from '../assistant';
-import { useEars } from '../ears';
+import { useConversation, type Turn } from '../conversation';
 import { Glass, Scene } from '../Glass';
 import { Icon } from '../Icon';
 import { accent, controls, font, halo, onAccent } from '../look';
 import { quiet, words } from '../parts';
 import { Pulse } from '../Pulse';
 import { clock, longDay } from '../time';
-import { hush } from '../voice';
-import { listenAgain, pauseWake } from '../wake';
 
 const colors = controls.dark;
-type Phase = 'listening' | 'thinking' | 'answered' | 'more';
-const PHASES: Record<Phase, string> = {
-  listening: 'Listening', thinking: 'One moment', answered: 'DayGoof', more: 'Anything else? Listening for a moment',
-};
+const PHASES = { off: 'DayGoof', resting: 'DayGoof', listening: 'Listening', thinking: 'One moment', speaking: 'DayGoof' };
 
 const PATIENCE = 12_000;  // a sleeping server must not keep me waiting after a Skip
-const UNTOUCHED = 20_000;
+const UNTOUCHED = 20_000;  // the buttons stay for a while. Then my last word counts
+const SILENCE = 10_000;
 
 /** Opens when the phone hears "Okay DayGoof", also over the lock screen. After a Skip, the secretary argues here. */
 export default function WakeScreen() {
   const { top, bottom } = useSafeAreaInsets();
-  const [phase, setPhase] = useState<Phase>('listening');
   const [said, setSaid] = useState('');
   const [reply, setReply] = useState('');
   const [moved, setMoved] = useState<Move[]>([]);
@@ -37,68 +32,52 @@ export default function WakeScreen() {
   const { skip, title } = useLocalSearchParams<{ skip?: string; title?: string }>();
   const open = useRef(true);
   const offered = useRef(false);  // there are buttons to tap
-  const round = useRef(0);  // which message this is, so the voice of an older one changes nothing
+  const answered = useRef(false);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   useKeepAwake();
 
-  const ears = useEars(talk, problem => {
-    if (!problem && !offered.current) return close();  // I said nothing more
-    if (!problem) return rest();
-    setReply(problem);
-    setPhase('answered');
+  const talk = useConversation({
+    send: answer,
+    patience: () => (offered.current ? UNTOUCHED : SILENCE),
+    ended: (why, words) => {
+      if (why === 'me') return;
+      if (why !== 'problem') return close();
+      setReply(words);  // no microphone, so the text stays until I close it
+    },
   });
 
   useEffect(() => {
-    const start = setTimeout(() => {
-      if (!skip) return ears.listen();  // the listener needs a moment to let go of the microphone
-      pauseWake().catch(() => {});
-      talk(`Skip ${title}`, skip);
-    }, skip ? 0 : 250);
+    talk.start(skip ? { askMe: false, opening: `Skip ${title}` } : {});
     return () => {
       open.current = false;
-      clearTimeout(start);
       clearTimeout(timer.current);
-      ears.cancel();
-      hush();
-      listenAgain().catch(() => {});
     };
   }, []);
 
-  /** The buttons stay for a while. Then the screen closes, and my last word counts. */
-  function rest() {
-    setPhase('answered');
-    clearTimeout(timer.current);
-    timer.current = setTimeout(close, UNTOUCHED);
-  }
-
-  async function talk(text: string, skipped?: string) {
-    const mine = ++round.current;
-    clearTimeout(timer.current);
+  /** Sends one message and shows what comes back. The voice speaks it at the same time. */
+  async function answer(text: string, turn: Turn) {
+    const skipped = skip && !answered.current ? skip : undefined;
+    answered.current = true;
     if (skipped) timer.current = setTimeout(close, PATIENCE);
     setSaid(text);
     setChoices([]);
     offered.current = false;
     setReply('');
     setMoved([]);
-    setPhase('thinking');
-    const current = () => open.current && mine === round.current;
-    const answer = await ask(text, { aloud: true, skip: skipped, open: current, onSpoken: async reply => {
-      if (!current()) return;
-      clearTimeout(timer.current);
-      if (skip && !reply.text.endsWith('?')) return close();  // all is said, so back to my day
-      if (!skip) ears.listen();
-      else if (!(await ears.listenIfAllowed())) return rest();
-      if (current()) setPhase('more');
+    setCanUndo(false);
+    const reply = await ask(text, { aloud: true, skip: skipped, open: turn.open, onSpoken: spoken => {
+      if (!turn.open()) return;
+      if (skip && !spoken.text.endsWith('?')) return close();  // all is said, so back to my day
+      turn.onSpoken();
     } });
-    if (!current()) return;
-    if (skipped && !answer.ok) return close();
-    if (skipped) clearTimeout(timer.current);
-    setChoices(answer.choices);
-    offered.current = answer.choices.length > 0;
-    setReply(answer.text);
-    setMoved(answer.moves.slice(0, 4));
-    setCanUndo(answer.changed && !answer.choices.length && !/^undo/i.test(text));
-    setPhase(now => (now === 'thinking' ? 'answered' : now));
+    clearTimeout(timer.current);
+    if (!open.current) return;
+    if (skipped && !reply.ok) return close();
+    setChoices(reply.choices);
+    offered.current = reply.choices.length > 0;
+    setReply(reply.text);
+    setMoved(reply.plan.length ? reply.plan[0].blocks.map(b => ({ title: b.title, before: '', after: b.start })) : reply.moves.slice(0, 4));
+    setCanUndo(reply.changed && !reply.choices.length && !/^undo/i.test(text));
   }
 
   function close() {
@@ -122,19 +101,19 @@ export default function WakeScreen() {
 
         <Glass fixed always="dark" kind="bottomBar" radius={30} style={{ paddingVertical: 20, paddingHorizontal: 18, backgroundColor: colors.bar, maxHeight: '68%' }}>
           <View style={{ alignSelf: 'center', marginBottom: 12 }}>
-            <Pulse on={ears.hearing || phase === 'thinking'}>
-              <Pressable onPress={ears.listen} disabled={phase === 'thinking'} accessibilityRole="button" accessibilityLabel="Speak"
+            <Pulse on={talk.phase === 'listening' || talk.phase === 'thinking'}>
+              <Pressable onPress={() => { talk.start(); }} disabled={talk.phase !== 'off'} accessibilityRole="button" accessibilityLabel="Speak"
                 style={{ width: 72, height: 72, borderRadius: 36, backgroundColor: accent, alignItems: 'center', justifyContent: 'center' }}>
                 <Icon name="mic" size={28} color={onAccent} />
               </Pressable>
             </Pulse>
           </View>
-          <Text accessibilityLiveRegion="polite" style={[quiet(colors), { textAlign: 'center' }]}>{PHASES[phase]}</Text>
-          <Text style={[words(colors, 20), { fontFamily: font.strong, textAlign: 'center', marginTop: 4 }]}>{ears.heard || said}</Text>
+          <Text accessibilityLiveRegion="polite" style={[quiet(colors), { textAlign: 'center' }]}>{PHASES[talk.phase]}</Text>
+          <Text style={[words(colors, 20), { fontFamily: font.strong, textAlign: 'center', marginTop: 4 }]}>{talk.words || said}</Text>
           <ScrollView style={{ flexGrow: 0 }}>
             {!!reply && <Text style={[words(colors, 16), { marginTop: 8 }]}>{reply}</Text>}
             {moved.map(m => (
-              <View key={m.title} style={{ flexDirection: 'row', justifyContent: 'space-between', gap: 10, marginTop: 6, paddingVertical: 9, paddingHorizontal: 12, borderRadius: 12, borderWidth: 1, borderColor: colors.line, backgroundColor: colors.row }}>
+              <View key={`${m.title}${m.after}`} style={{ flexDirection: 'row', justifyContent: 'space-between', gap: 10, marginTop: 6, paddingVertical: 9, paddingHorizontal: 12, borderRadius: 12, borderWidth: 1, borderColor: colors.line, backgroundColor: colors.row }}>
                 <Text style={[words(colors, 14), { flex: 1 }]}>{m.title}</Text>
                 <Text style={words(colors, 14)}>
                   {!!m.before && <Text style={{ color: colors.soft, textDecorationLine: 'line-through' }}>{m.before}</Text>}
@@ -146,7 +125,7 @@ export default function WakeScreen() {
           {choices.length > 0 && (
             <View style={{ gap: 8, marginTop: 14 }}>
               {choices.map((choice, i) => (
-                <Pressable key={choice} onPress={() => { ears.cancel(); hush(); talk(choice); }} accessibilityRole="button"
+                <Pressable key={choice} onPress={() => talk.say(choice)} accessibilityRole="button"
                   style={[button, { flex: 0 }, i === 0 && { backgroundColor: accent, borderColor: accent }]}>
                   <Text style={[words(colors), { fontFamily: font.strong }, i === 0 && { color: onAccent }]}>{choice}</Text>
                 </Pressable>
@@ -154,7 +133,7 @@ export default function WakeScreen() {
             </View>
           )}
           <View style={{ flexDirection: 'row', gap: 10, marginTop: 14 }}>
-            {canUndo && <Pressable onPress={() => { ears.cancel(); hush(); talk('Undo'); }} accessibilityRole="button" style={button}><Text style={[words(colors), { fontFamily: font.strong }]}>Undo</Text></Pressable>}
+            {canUndo && <Pressable onPress={() => talk.say('Undo')} accessibilityRole="button" style={button}><Text style={[words(colors), { fontFamily: font.strong }]}>Undo</Text></Pressable>}
             <Pressable onPress={close} accessibilityRole="button" style={button}><Text style={[words(colors), { fontFamily: font.strong }]}>Close</Text></Pressable>
           </View>
         </Glass>

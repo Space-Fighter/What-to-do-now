@@ -1,7 +1,10 @@
+import { CryptoDigestAlgorithm, digestStringAsync } from 'expo-crypto';
 import { requireNativeModule } from 'expo';
 import type { Block } from './database';
+import { Native as Voice, numberOf, speaksNaturally } from './engine';
 import { loadSettings } from './settings';
 import { clock, today } from './time';
+import { spokenForm } from './turns';
 
 /** For the button in Settings. It isn't part of the plan, so it is never sent to the server. */
 export const testBlock = (): Block => ({
@@ -17,6 +20,7 @@ export const takeTestAnswer = () => { const it = rang; rang = false; return it; 
 type Alarm = {
   id: string; day: string; time: string; title: string;
   sentence: string; voice: string | null; rate: number; sound: string;
+  spoken: string | null;  // a sound file with the sentence in the natural voice
 };
 
 // Written in Kotlin and Swift: see modules/daygoof-alarm.
@@ -56,19 +60,40 @@ export function sentenceFor(b: Block): string {
   return b.notes ? `${words} ${b.notes}` : words;
 }
 
+/** The same words in the same voice always have the same file. */
+const fileFor = async (sentence: string, voice: string | null, rate: number) =>
+  `${(await digestStringAsync(CryptoDigestAlgorithm.SHA256, `${numberOf(voice)} ${rate} ${spokenForm(sentence)}`)).slice(0, 24)}.wav`;
+
+const SOON = 12;
+let speaking: Promise<unknown> = Promise.resolve();
+
+/** Speaks the next sentences into files now. When an alarm rings, there is no time for that. Without a file, the phone's voice speaks. */
+function prepare(alarms: Alarm[], all = false) {
+  speaking = speaking.then(async () => {
+    for (const a of alarms.filter(a => a.spoken).slice(0, SOON)) await Voice!.record(a.spoken!, spokenForm(a.sentence), numberOf(a.voice), a.rate);
+    if (all) await Voice?.keepRecords(alarms.flatMap(a => a.spoken ?? []));
+  }).catch(() => {});
+}
+
 async function toAlarm(b: Block): Promise<Alarm> {
   const { voice, rate, sound } = await loadSettings();
+  const sentence = sentenceFor(b);
   return {
     id: b.id, day: b.day, time: b.start, title: b.title,
-    sentence: sentenceFor(b), voice, rate, sound,
+    sentence, voice, rate, sound,
+    spoken: (await speaksNaturally(voice)) ? await fileFor(sentence, voice, rate) : null,
   };
 }
 
 export async function resetAlarms(blocks: Block[]) {
-  const ahead = blocks.filter(isAhead);
-  await Native.setAll(await Promise.all(ahead.map(toAlarm)));
+  const ahead = blocks.filter(isAhead).sort((a, b) => `${a.day}${a.start}`.localeCompare(`${b.day}${b.start}`));
+  const alarms = await Promise.all(ahead.map(toAlarm));
+  await Native.setAll(alarms);  // first, so nothing can stop the ring
+  prepare(alarms, true);
 }
 
 export async function snooze(b: Block, minutes: number) {
-  await Native.snooze(await toAlarm(b), minutes);
+  const alarm = await toAlarm(b);
+  await Native.snooze(alarm, minutes);
+  prepare([alarm]);
 }

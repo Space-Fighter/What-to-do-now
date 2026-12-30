@@ -26,6 +26,7 @@ const DRAWINGS = {
   back: <Path d="M19 12H5M11 6l-6 6 6 6" />,
   cloud: <Path d="M7 19a5 5 0 0 1-.500-9.970A6.500 6.500 0 0 1 19 11.500 3.800 3.800 0 0 1 18.200 19z" />,
   globe: <><Circle cx={12} cy={12} r={9} /><Path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" /></>,
+  plus: <Path d="M12 5v14M5 12h14" />,
   next: <Path d="m9 6 6 6-6 6" />,
   send: <Path d="M12 15V3M7 8l5-5 5 5M5 13v7h14v-7" />,
   stop: <Rect x={5} y={5} width={14} height={14} rx={2} />,

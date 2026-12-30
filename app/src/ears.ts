@@ -1,60 +1,66 @@
-import { ExpoSpeechRecognitionModule as Ears, useSpeechRecognitionEvent } from 'expo-speech-recognition';
-import { useRef, useState } from 'react';
+import { ExpoSpeechRecognitionModule as Phone } from 'expo-speech-recognition';
+import { blocksOf } from './database';
+import { hearsWell, mayListen, Native } from './engine';
+import { today } from './time';
+
+export type EarEvent = 'began' | 'words' | 'heard' | 'nothing' | 'closed' | 'problem';
+type Tell = (event: EarEvent, text: string) => void;
+export type Ears = {
+  handsFree: boolean;  // stays open while DayGoof speaks, so I can interrupt
+  start: () => void;
+  stop: () => void;
+};
 
 const language = () => {
   const mine = Intl.DateTimeFormat().resolvedOptions().locale;
   return /^en-[A-Z]{2}$/.test(mine) ? mine : 'en-US';
 };
 
-/** Turns speech into text, with the phone's own speech recognition. */
-export function useEars(onText: (text: string) => void, onProblem: (words: string) => void) {
-  const [hearing, setHearing] = useState(false);
-  const [heard, setHeard] = useState('');
-  const mine = useRef(false);  // another screen may be listening
-  const last = useRef('');
+/** The good ears if the phone has them, else the phone's own speech recognition. */
+export async function openEars(tell: Tell, askMe: boolean): Promise<{ ears: Ears | null; problem: string }> {
+  const no = { ears: null, problem: 'Please allow the microphone in the phone’s settings.' };
+  if (await hearsWell()) return (await mayListen(askMe)) ? { ears: await ownEars(tell), problem: '' } : no;
+  if (!Phone.isRecognitionAvailable()) return { ears: null, problem: 'This phone has no speech recognition. You can type instead.' };
+  const { granted } = await (askMe ? Phone.requestPermissionsAsync() : Phone.getPermissionsAsync());
+  return granted ? { ears: await phoneEars(tell), problem: '' } : no;
+}
 
-  useSpeechRecognitionEvent('result', e => {
-    if (!mine.current) return;
-    last.current = e.results[0]?.transcript ?? last.current;
-    setHeard(last.current);
-  });
-  useSpeechRecognitionEvent('error', e => {
-    if (!mine.current || last.current) return;
-    if (e.error === 'no-speech' || e.error === 'speech-timeout' || e.error === 'aborted') return onProblem('');
-    onProblem(e.error === 'network' ? 'Your phone needs internet to understand speech.' : 'I couldn’t listen. You can type instead.');
-  });
-  useSpeechRecognitionEvent('end', () => {
-    if (!mine.current) return;
-    mine.current = false;
-    setHearing(false);
-    setHeard('');
-    if (last.current.trim()) onText(last.current.trim());
-  });
+async function ownEars(tell: Tell): Promise<Ears> {
+  const line = Native!.addListener('ears', e => tell(e.event as EarEvent, e.text));
+  await Native!.listen();
+  return { handsFree: true, start: () => {}, stop: () => { line.remove(); Native!.stopListening().catch(() => {}); } };
+}
 
-  async function listen() {
-    if (mine.current) return Ears.stop();
-    if (!Ears.isRecognitionAvailable()) return onProblem('This phone has no speech recognition. You can type instead.');
-    if (!(await Ears.requestPermissionsAsync()).granted) return onProblem('Please allow the microphone in the phone’s settings.');
-    mine.current = true;
-    last.current = '';
-    setHeard('');
-    setHearing(true);
-    Ears.start({ lang: language(), interimResults: true, continuous: false });
-  }
-
-  /** Listens only if I allowed it before, so nobody is asked at a bad moment. */
-  async function listenIfAllowed() {
-    const allowed = Ears.isRecognitionAvailable() && (await Ears.getPermissionsAsync()).granted;
-    if (allowed) await listen();
-    return allowed;
-  }
-
-  function cancel() {
-    if (!mine.current) return;
-    mine.current = false;
-    setHearing(false);
-    Ears.abort();
-  }
-
-  return { hearing, heard, listen, listenIfAllowed, cancel };
+/** These ears hear one sentence and close. The conversation opens them again. */
+async function phoneEars(tell: Tell): Promise<Ears> {
+  const titles = (await blocksOf(today()).catch(() => [])).map(b => b.title);
+  let open = false;
+  let last = '';
+  let broken = '';
+  const lines = [
+    Phone.addListener('result', e => { if (open) { last = e.results[0]?.transcript ?? last; tell('words', last); } }),
+    Phone.addListener('speechstart', () => { if (open) tell('began', ''); }),
+    Phone.addListener('error', e => {
+      if (/^(no-speech|speech-timeout|aborted)$/.test(e.error)) return;
+      broken = e.error === 'network' ? 'Your phone needs internet to understand speech.' : 'I couldn’t listen. You can type instead.';
+    }),
+    Phone.addListener('end', () => {
+      if (!open) return;
+      open = false;
+      if (last.trim()) tell('heard', last.trim());
+      else if (broken) tell('problem', broken);
+      else tell('nothing', '');
+    }),
+  ];
+  return {
+    handsFree: false,
+    start: () => {
+      if (open) return;
+      open = true;
+      last = broken = '';
+      // My task names help it to write "LeetCode" and not "leaked code".
+      Phone.start({ lang: language(), interimResults: true, continuous: false, contextualStrings: [...new Set(titles)].slice(0, 50) });
+    },
+    stop: () => { if (open) { open = false; Phone.abort(); } },
+  };
 }

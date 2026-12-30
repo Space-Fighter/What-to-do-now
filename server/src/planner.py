@@ -10,6 +10,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import joinedload, selectinload
 
 from src import memory
+from src.db import Session
 from src.models import ApiToken, Block, Document, PlanChange, ProgressLog, Schedule, User
 from src.schemas import Answer, BlockChanges, BlockIn, BlockOut, PlanError
 from src.turn import current_turn
@@ -151,6 +152,43 @@ async def save_schedule(session: AsyncSession, user_id, day: date, blocks: list[
     if warning := starts_soon(await local_now(session, user_id), day, new):
         saved["warning"] = warning
     return saved
+
+
+class Trial(Exception):
+    """Ends a transaction on purpose, so nothing of it is saved."""
+
+
+async def show_schedule(turn, day: date, blocks: list[BlockIn], expected_version: int):
+    """Checks a new plan with all the rules, but saves nothing. I see it first, and decide."""
+    before = len(turn.removed)
+    try:
+        async with Session.begin() as session:
+            saved = await save_schedule(session, turn.user_id, day, blocks, expected_version)
+            raise Trial
+    except Trial:
+        del turn.removed[before:]
+    new = {"date": day.isoformat(), "version": expected_version,
+           "blocks": [b.model_dump(mode="json") for b in sorted(blocks, key=lambda b: b.start)]}
+    turn.plan = sorted([d for d in turn.plan if d["date"] != new["date"]] + [new], key=lambda d: d["date"])
+    return {"date": new["date"], "saved": False, "next": "I see this plan now, and nothing is saved until I accept it. "
+            "Don't read it out. Say in one sentence what is special about it, and ask whether I want it."
+            } | ({"warning": saved["warning"]} if "warning" in saved else {})
+
+
+async def use_plan(turn, plan: list[dict]) -> str | None:
+    """I accepted it. All days are saved, or none. None means: my days have changed since, so it needs a new plan."""
+    turn.said_yes = True  # I saw what goes away
+    try:
+        async with Session.begin() as session:
+            for d in plan:
+                await save_schedule(session, turn.user_id, date.fromisoformat(d["date"]),
+                                    [BlockIn.model_validate(b) for b in d["blocks"]], d["version"])
+    except PlanError:
+        turn.said_yes = False
+        return None
+    first = plan[0]["blocks"][0]
+    days = "Your plan is" if len(plan) == 1 else f"All {len(plan)} days are"
+    return f"Done. {days} saved. It begins with {first['title']} at {first['start']}."
 
 
 def change(block: Block, values: dict):

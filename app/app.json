@@ -3,7 +3,7 @@
     "name": "DayGoof",
     "slug": "daygoof",
     "scheme": "daygoof",
-    "version": "2.4.0",
+    "version": "2.5.0",
     "orientation": "portrait",
     "userInterfaceStyle": "automatic",
     "icon": "./assets/icon.png",
@@ -16,7 +16,7 @@
     },
     "android": {
       "package": "app.daygoof",
-      "versionCode": 6,
+      "versionCode": 7,
       "adaptiveIcon": { "foregroundImage": "./assets/icon-front.png", "backgroundColor": "#123A4A" }
     },
     "plugins": [
@@ -26,6 +26,7 @@
         "microphonePermission": "DayGoof listens when you press the microphone.",
         "speechRecognitionPermission": "DayGoof turns what you say into text."
       }],
+      ["expo-image-picker", { "photosPermission": "DayGoof uses the photo that you choose as its background.", "cameraPermission": false }],
       "./plugins/alarm-screen", "./plugins/smaller-app", "./plugins/steady-app",
       "./plugins/late-link"
     ]

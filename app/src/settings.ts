@@ -10,7 +10,9 @@ export type Settings = {
   account: string;       // whose plan this is
   verifier: string;      // my secret while a sign-in is open in the browser
   needsNewKey: boolean;  // the server refused the key
-  voice: string | null;  // null means: pick the best one
+  voice: string | null;  // 'natural:5' or a voice of the phone. null means: the best one
+  fast: { hear: boolean; speak: boolean } | null;  // is this phone fast enough for the natural voice? null: not measured
+  voiceAsked: boolean;   // I saw the offer of the natural voice
   rate: number;          // speaking speed, 1 is normal
   sound: string;         // 'phone' is the phone's own alarm sound
   theme: Mode | 'system' | null;           // null means: as in frontend-controls.json
@@ -23,7 +25,7 @@ export type Settings = {
 
 const empty: Settings = {
   url: '', key: '', etag: '', lastSync: '', account: '', verifier: '',
-  needsNewKey: false, voice: null, rate: 1, sound: 'phone',
+  needsNewKey: false, voice: null, fast: null, voiceAsked: false, rate: 1, sound: 'phone',
   theme: null, scene: {}, wake: false, wakeCharging: false,
   onboarded: false, welcomeStep: 0,
 };

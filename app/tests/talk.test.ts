@@ -4,22 +4,24 @@ import type { ChatEvent } from '../src/api';
 const spoken: { text: string; onDone: () => void }[] = [];
 let events: ChatEvent[] = [];
 let url = 'https://x';
+let told: (text: string) => void = () => {};
 
 vi.mock('expo-crypto', () => ({ randomUUID: () => `id-${Math.random()}` }));
 vi.mock('expo/fetch', () => ({ fetch: vi.fn() }));
 vi.mock('expo-speech', () => ({ stop: vi.fn(), speak: (text: string, o: { onDone: () => void }) => { spoken.push({ text, ...o }); } }));
+vi.mock('../src/engine', () => ({ Native: null, numberOf: () => 0, speaksNaturally: async () => false }));
 vi.mock('../src/settings', () => ({ loadSettings: async () => ({ url, voice: null, rate: 1 }) }));
 vi.mock('../src/sync', () => ({ syncSurely: async () => {} }));
 vi.mock('../src/database', () => ({ blocksOf: async () => [] }));
 vi.mock('../src/api', async original => ({
   ...(await original<object>()),
-  chat: async (_id: string, _text: string, tell: (e: ChatEvent) => void) => events.forEach(tell),
+  chat: async (_id: string, text: string, tell: (e: ChatEvent) => void) => { told(text); events.forEach(tell); },
 }));
 
 const { readEvents } = await import('../src/api');
-const { ask, moves } = await import('../src/assistant');
+const { ask, lineNow, moves } = await import('../src/assistant');
 const { nameVoices, sentences } = await import('../src/voice');
-beforeEach(() => { spoken.length = 0; events = []; url = 'https://x'; });
+beforeEach(() => { told = () => {}; spoken.length = 0; events = []; url = 'https://x'; });
 
 test('an event that arrives in two pieces is read once', () => {
   const [first, rest] = readEvents('data: {"type":"text","text":"Hi"}\n\ndata: {"type":"te');
@@ -95,4 +97,39 @@ test('voices get readable names, the best first', () => {
     voice('en-us-x-iol-local', 'en-US', 'Default'), voice('en-us-x-tpf-local', 'en-US', 'Enhanced'),
     voice('Daniel-id', 'en-GB', 'Default', 'Daniel'), voice('Anna-id', 'de-DE', 'Default', 'Anna'),
   ] as never).map(v => v.name)).toEqual(['Daniel, British', 'American 1', 'American 2']);
+});
+
+test('all cards are answered on the phone, and Claude gets one message', async () => {
+  const sent: string[] = [];
+  events = [{ type: 'done', text: 'How long? When?', needs_yes: false, changed: false, questions: [
+    { question: 'How long will it take?', choices: ['30 minutes', '1 hour'] }, { question: 'When?', choices: ['After dinner', 'Now'] }] }];
+  const first = await ask('Add gym', { aloud: true });
+  expect(first).toMatchObject({ text: 'How long will it take?', choices: ['30 minutes', '1 hour'] });
+  told = text => { sent.push(text); };
+  const second = await ask('1 hour', { aloud: true });
+  expect(second).toMatchObject({ text: 'When?', choices: ['After dinner', 'Now'], ok: true });
+  expect(sent).toEqual([]);
+  events = [{ type: 'done', text: 'Gym is at 20:00.', needs_yes: false, changed: false }];
+  await ask('After dinner');
+  expect(sent).toEqual(['How long will it take? 1 hour. When? After dinner.']);
+  await ask('Thanks');
+  expect(sent[1]).toBe('Thanks');
+});
+
+test('a long answer to a card says it all', async () => {
+  const sent: string[] = [];
+  events = [{ type: 'done', text: 'x', needs_yes: false, changed: false, questions: [
+    { question: 'How long?', choices: ['a', 'b'] }, { question: 'When?', choices: ['c', 'd'] }] }];
+  await ask('Add gym');
+  told = text => { sent.push(text); };
+  events = [{ type: 'done', text: 'Done.', needs_yes: false, changed: false }];
+  await ask('one hour tomorrow at six, and drop the break');
+  expect(sent).toEqual(['How long? one hour tomorrow at six, and drop the break.']);
+});
+
+test('its steps stay under the answer, and it says a short word while it works', async () => {
+  events = [{ type: 'working', tool: 'shift_tasks' }, { type: 'done', text: 'Moved.', needs_yes: false, changed: false }];
+  await ask('Move all', { aloud: true });
+  await vi.waitFor(() => expect(spoken.map(s => s.text)).toEqual(['Okay.', 'Moved.']));
+  expect(lineNow()).toMatchObject({ text: 'Moved.', steps: ['Moved tasks'] });
 });

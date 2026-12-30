@@ -1,0 +1,20 @@
+plugins {
+  id 'com.android.library'
+  id 'expo-module-gradle-plugin'
+}
+
+group = 'app.daygoof.voice'
+version = '1.0.0'
+
+android {
+  namespace "app.daygoof.voice"
+  defaultConfig {
+    versionCode 1
+    versionName "1.0.0"
+  }
+}
+
+dependencies {
+  implementation project(':daygoof-wake')  // it brings sherpa-onnx, which runs the models
+  implementation 'org.apache.commons:commons-compress:1.21'  // the models come as .tar.bz2
+}
