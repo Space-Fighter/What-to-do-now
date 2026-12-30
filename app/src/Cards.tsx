@@ -69,7 +69,7 @@ export function PlanCard({ plan, send }: { plan: DayPlan[]; send?: (words: strin
             <Text style={[words(colors), { fontFamily: font.strong, color: onAccent }]}>Use this plan</Text>
           </Pressable>
           <Pressable onPress={() => send('Change something')} accessibilityRole="button" style={[button, { borderWidth: 1, borderColor: colors.line }]}>
-            <Text style={words(colors)}>Change something</Text>
+            <Text style={words(colors)}>Change it</Text>
           </Pressable>
         </View>
       )}

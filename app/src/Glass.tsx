@@ -124,6 +124,31 @@ function blurOnce(key: string, photo: SkImage, wash: string, width: number, heig
   return image;
 }
 
+// White words need a dark picture and dark words a bright one, so the veil fits the picture.
+const veils = new Map<string, string>();
+
+function veil(scene: string, photo: SkImage, mode: Mode) {
+  if (scene.startsWith('solid:')) return 'transparent';
+  const name = `${mode} ${scene}`;
+  let color = veils.get(name);
+  if (!color) {
+    const small = Skia.Surface.Make(16, 16)!;
+    small.getCanvas().drawImageRectOptions(photo, Skia.XYWHRect(0, 0, photo.width(), photo.height()),
+      Skia.XYWHRect(0, 0, 16, 16), FilterMode.Linear, MipmapMode.Linear, Skia.Paint());
+    small.flush();
+    const dots = small.makeImageSnapshot().readPixels();
+    const light: number[] = [];
+    for (let i = 0; dots && i < dots.length; i += 4) light.push((0.3 * dots[i] + 0.59 * dots[i + 1] + 0.11 * dots[i + 2]) / 255);
+    light.sort((a, b) => a - b);
+    // The worst places count: a fifth of the picture is brighter, or darker, than this.
+    const worst = light[Math.floor(light.length * (mode === 'dark' ? 0.8 : 0.2))] ?? 0.5;
+    const strong = mode === 'dark' ? 0.12 + Math.max(0, worst - 0.3) * 0.75 : 0.45 + Math.max(0, 0.45 - worst) * 0.5;
+    color = mode === 'dark' ? `rgba(0,0,0,${strong.toFixed(2)})` : `rgba(255,255,255,${strong.toFixed(2)})`;
+    veils.set(name, color);
+  }
+  return color;
+}
+
 const rect = (b: Box) => Skia.XYWHRect(b.x, b.y, b.width, b.height);
 
 function BentPhoto({ piece, scroll, photo }: { piece: Piece; scroll?: SharedValue<number>; photo: SkImage }) {
@@ -157,8 +182,9 @@ type SceneProps = {
 /** A whole screen: the photo, and on top of it everything made of glass. */
 export function Scene({ children, scroll, content, always }: SceneProps) {
   const { width, height } = useWindowDimensions();
-  const { colors, scene } = useLook(always);
+  const { mode, scene } = useLook(always);
   const photo = usePhoto(scene);
+  const wash = photo ? veil(scene, photo, mode) : '';
   const [pieces, setPieces] = useState<Record<string, Piece>>({});
   const root = useRef<ViewRef>(null);
   const none = useRef<ViewRef>(null);
@@ -177,10 +203,10 @@ export function Scene({ children, scroll, content, always }: SceneProps) {
         <Canvas style={StyleSheet.absoluteFill}>
           {photo && <>
             <Image image={photo} rect={rect(cover(photo, size.width, size.height))} fit="fill" />
-            <Fill color={colors.wash} />
+            <Fill color={wash} />
             <Group>
               {Object.entries(pieces).map(([id, piece]) => {
-                const soft = blurOnce(scene, photo, colors.wash, size.width, size.height, piece.kind);
+                const soft = blurOnce(scene, photo, wash, size.width, size.height, piece.kind);
                 return soft && <BentPhoto key={id} piece={piece} scroll={scroll} photo={soft} />;
               })}
             </Group>
@@ -229,11 +255,11 @@ export function SolidGlass({ children, radius, at, style }: {
   children: ReactNode; radius: number; at: Box; style?: StyleProp<ViewStyle>;
 }) {
   const { width, height } = useWindowDimensions();
-  const { colors, scene } = useLook();
+  const { mode, colors, scene } = useLook();
   const photo = usePhoto(scene);
   const box = useSharedValue(at);
   useEffect(() => { box.value = at; }, [at.x, at.y, at.width, at.height]);
-  const soft = photo && blurOnce(scene, photo, colors.wash, width, height, 'bottomBar');
+  const soft = photo && blurOnce(scene, photo, veil(scene, photo, mode), width, height, 'bottomBar');
 
   return (
     <View style={[{ position: 'absolute', left: at.x, top: at.y, width: at.width, height: at.height }, style]}>

@@ -149,7 +149,7 @@ Limits that no app can remove: a phone that is turned off doesn't ring, and "For
 - Every request needs a secret key. Claude and the phone have different keys, and each opens only its own door.
 - The database stores only a SHA-256 hash of each key. The phone keeps its key in encrypted storage.
 - Every query is limited to the owner of the key.
-- The AI has 17 small tools. None can run a command or reach another person's data.
+- The AI has 18 small tools. None can run a command or reach another person's data.
 - Removing three open tasks or more needs my yes. The server enforces this, not the prompt. Every change of the plan can be undone.
 - Saved texts are marked as data in the prompt, so an order hidden in a text is not followed. One eval checks this.
 - My Claude sign-in is only in the runner, and the database address only in the server.
@@ -193,16 +193,27 @@ Caddy is the only part that can be reached from outside. It handles HTTPS and pa
 
 | Part | Status |
 |---|---|
-| Server and runner | 101 and 3 tests pass, with a real Postgres and a real MCP client. They run on GitHub after each change |
-| Assistant | 70 of 71 evals give the right plan with the real Claude (an earlier run: 69). Half of the quick answers take under 3.8 seconds, 95 of 100 under 6.3 seconds, on a cloud computer |
+| Server and runner | 106 and 3 tests pass, with a real Postgres and a real MCP client. They run on GitHub after each change |
+| Assistant | 82 of 83 evals give the right plan with the real Claude (the run before: 79). Half of the quick answers take under 2.7 seconds, 95 of 100 under 4.9 seconds, on a cloud computer |
 | Search | The right piece is among the first five for 95 of 100 questions |
-| App logic, sync and chat | 32 tests pass, types are correct |
+| App logic, sync, chat and conversation | 48 tests pass, types are correct |
 | "Okay DayGoof" | Tested with 60 computer voices: it heard 110 of 120 calls in a quiet room and 68 of 120 with noise. Similar sentences woke it 8 times in 180 tries, 7 of them "Okay, they goofed it up". In the emulator the listener starts and runs, but the emulator is too slow to follow speech. Not tried with real voices or on a real phone |
 | New screens | Looked at in an Android 14 emulator, dark and light: sample day, alarm, sounds, Talk with the keyboard, Settings |
 | Android ringing (Kotlin) | The app builds. In an Android 14 emulator it rang on time with the screen off, with the app closed, without internet, with two alarms close together and after a restart, and stopped on Done. A press made without a server arrived later. The voice and the lock screen need a real phone |
 | iPhone ringing (Swift) | Not compiled yet: this needs Apple's tools |
 | Real phones, all containers together, Oracle, Neon | Not tried yet |
 
-## 11. Left out for now
+## 11. Talking, cards and preview
+
+![A conversation](voice-talk.png)
+
+Listening and speaking run on the phone, so they are free, without limit and private. Silero notices who speaks and when I have finished, Moonshine writes it down, Supertonic speaks. Only Claude's thinking needs the server. The two large models (240 MB) are loaded once, checked by their SHA-256, and measured on the phone. On a phone that is too slow, and on iPhone for now, the phone's own voice and recognition do the work.
+
+![Cards and preview](cards.png)
+
+- **Question cards:** `ask_me` ends the loop of the AI, which saves one call. The phone goes through the cards by itself and sends all answers in one message.
+- **Preview:** `set_schedule` runs the real save in a transaction and takes it back. The plan waits in `messages.plan`. "Use this plan" saves it without the AI, if the version of the day is still the same.
+
+## 12. Left out for now
 
 Push messages, a second copy of the server, and Postgres's own row level security. The limits against too many requests are kept in memory, so they assume one server process. "Okay DayGoof" doesn't check whose voice it is, so anybody near the phone can speak to it while it is on. Without push, the phone learns about a changed plan at the next sync. If a new task starts within 20 minutes, Claude tells me to open the app.

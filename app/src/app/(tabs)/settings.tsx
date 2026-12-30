@@ -139,7 +139,7 @@ export default function SettingsScreen() {
               <PlayRow key={v.id} name={v.name} chosen={v.id === mine} playing={playing === v.id}
                 onChoose={() => change({ voice: v.id })} onPlay={() => hearVoice(v.id)} />
             ))}
-            <Text style={quiet(colors)}>These voices are made by a computer model on this phone. They are free and work without internet.</Text>
+            <Text style={quiet(colors)}>These voices are made by an AI on this phone. They are free and work without internet.</Text>
           </View> : download.step === 'ready' && settings.fast ? (
             <Text style={quiet(colors)}>This phone is too slow for them, so its own voice speaks.{settings.fast.hear ? ' The better ears work.' : ''}</Text>
           ) : <>
@@ -185,11 +185,11 @@ export default function SettingsScreen() {
           ))}
         </ScrollView>
         <Caption>Colours</Caption>
-        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10, paddingTop: 8 }}>
+        <View style={{ flexDirection: 'row', gap: 8, paddingTop: 8 }}>
           {controls.solids[mode].map(s => (
             <Pressable key={s.color} onPress={() => setScene(`solid:${s.color}`)} accessibilityRole="radio" accessibilityLabel={s.name}
               accessibilityState={{ checked: scene === `solid:${s.color}` }}
-              style={{ width: 46, height: 46, borderRadius: 23, borderWidth: 3, backgroundColor: s.color, borderColor: scene === `solid:${s.color}` ? accent : colors.line }} />
+              style={{ flex: 1, maxWidth: 52, aspectRatio: 1, borderRadius: 26, borderWidth: 3, backgroundColor: s.color, borderColor: scene === `solid:${s.color}` ? accent : colors.line }} />
           ))}
         </View>
       </Fold>

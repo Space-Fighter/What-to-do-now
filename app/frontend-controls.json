@@ -9,7 +9,7 @@
     "  mapBlur   - small = a hard edge, large = a soft dome.",
     "  blur      - how blurred the picture behind the glass is, in pixels. A small number shows the rainbow edges better.",
     "  saturate  - how strong its colours are. 1 = unchanged.",
-    "dark and light: the colours of each mode. tintTop and tintBottom colour the glass, wash covers the photo, bar colours the bottom bar.",
+    "dark and light: the colours of each mode. tintTop and tintBottom colour the glass, bar colours the bottom bar.",
     "shape: corner sizes in pixels. scenes: the pictures, from assets/scenes. solids: plain colours for the background of each mode."
   ],
   "theme": "system",
@@ -24,14 +24,14 @@
     "text": "#ffffff", "soft": "rgba(255,255,255,0.66)",
     "tintTop": "rgba(255,255,255,0.10)", "tintBottom": "rgba(0,0,0,0.30)",
     "highlight": "rgba(255,255,255,0.35)", "rim": "rgba(255,255,255,0.12)", "shadow": "rgba(0,0,0,0.45)",
-    "row": "rgba(255,255,255,0.06)", "line": "rgba(255,255,255,0.14)", "wash": "rgba(0,0,0,0.12)", "bar": "rgba(12,18,22,0.62)",
+    "row": "rgba(255,255,255,0.06)", "line": "rgba(255,255,255,0.14)", "bar": "rgba(12,18,22,0.62)",
     "scene": "desert"
   },
   "light": {
     "text": "#111511", "soft": "rgba(17,21,17,0.78)",
     "tintTop": "rgba(255,255,255,0.70)", "tintBottom": "rgba(255,255,255,0.56)",
     "highlight": "rgba(255,255,255,0.95)", "rim": "rgba(255,255,255,0.55)", "shadow": "rgba(20,40,20,0.18)",
-    "row": "rgba(255,255,255,0.40)", "line": "rgba(17,21,17,0.14)", "wash": "rgba(255,255,255,0.45)", "bar": "rgba(255,255,255,0.72)",
+    "row": "rgba(255,255,255,0.40)", "line": "rgba(17,21,17,0.14)", "bar": "rgba(255,255,255,0.72)",
     "scene": "alps"
   },
   "scenes": [
