@@ -78,6 +78,10 @@ async function check() {
   }
 }
 
+// The app was closed before the test ended. It is offered again, not started alone: if the test itself
+// had crashed the app, the app would crash at each start.
+if (Native?.ready()) loadSettings().then(s => { if (!s.fast && now.step === 'ready') set({ step: 'none', part: 0 }); });
+
 Native?.addListener('fetched', e => {
   if (e.step === 'ready') check();
   else if (e.step === 'failed') set({ step: e.why === 'Stopped' ? 'none' : 'failed', part: 0, why: e.why });

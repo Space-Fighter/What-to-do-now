@@ -47,6 +47,7 @@ class DayGoofVoiceModule : Module() {
       if (!fetching) {
         fetching = true
         thread(name = "voice-fetch") {
+          android.os.Process.setThreadPriority(5)  // Unpacking is heavy. The screen goes first.
           val problem = runCatching { models.fetch { bytes, step -> sendEvent("fetched", mapOf("bytes" to bytes.toDouble(), "step" to step)) } }
             .exceptionOrNull()
           fetching = false

@@ -2,7 +2,7 @@
 import { activateKeepAwakeAsync, deactivateKeepAwake } from 'expo-keep-awake';
 import { useEffect, useRef, useState } from 'react';
 import { openEars, type Ears, type EarEvent } from './ears';
-import { isEcho, isFiller, isGoodbye, unfinished } from './turns';
+import { isEcho, isFiller, isGoodbye, unfinished, unloop } from './turns';
 import * as voice from './voice';
 import { listenAgain, pauseWake } from './wake';
 
@@ -201,7 +201,7 @@ export function useConversation(use: Omit<Options, 'show' | 'mouth'>) {
     keep.current = setInterval(() => { pauseWake().catch(() => {}); }, 45_000);
     activateKeepAwakeAsync('talk').catch(() => {});
     if (opening) talk.current!.start(null, opening);
-    const { ears, problem } = await openEars((event, text) => talk.current!.hear(event, text), askMe);
+    const { ears, problem } = await openEars((event, text) => talk.current!.hear(event, unloop(text)), askMe);
     if (opening) { if (ears) talk.current!.attach(ears); return; }
     talk.current!.start(ears);
     if (!ears) talk.current!.end('problem', problem);

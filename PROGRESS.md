@@ -108,7 +108,7 @@ After Skip, DayGoof acts like a secretary with a boss: it argues once with a tru
 1. [x] Voice conversation on Android: tap once and talk, interrupt at any time. Silero, Moonshine base and Supertonic 3 run on the phone, free and private, after one download of 240 MB (`modules/daygoof-voice`, `engine.ts`, `ears.ts`, `conversation.ts`). A slow phone, and iPhone for now, uses its own voice and ears. Licences: `docs/setup/voices.md`.
    - If accents are a problem on a real phone: Deepgram Flux for listening ($0.0065 a minute, from search results). Most natural, but paid: Gemini Live.
 2. [x] Today shows a new task at once (`database.ts`, `sync.ts`).
-3. [x] Like Claude Code for scheduling: question cards (`ask_me`), preview of a new day (`planner.show_schedule`, migration 0008), visible steps, undo. Evals 82 of 83. 106 server tests, 48 app tests.
+3. [x] Like Claude Code for scheduling: question cards (`ask_me`), preview of a new day (`planner.show_schedule`, migration 0008), visible steps, undo. Evals 82 of 83. 106 server tests, 49 app tests.
 4. [x] Backgrounds: 13 pictures, 12 solid colours, an own photo. The veil over a picture fits its brightness, so words stay readable.
 - [x] Slides (381) and the drawings `voice-talk` and `cards`, live deck updated.
 

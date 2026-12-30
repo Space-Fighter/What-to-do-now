@@ -7,7 +7,7 @@ vi.mock('../src/voice', () => ({}));
 vi.mock('react', () => ({}));
 
 const { Conversation } = await import('../src/conversation');
-const { isEcho, isFiller, isGoodbye, spokenForm, unfinished } = await import('../src/turns');
+const { isEcho, isFiller, isGoodbye, spokenForm, unfinished, unloop } = await import('../src/turns');
 
 let sent: string[]; let turns: { open: () => boolean; onSpoken: () => void }[]; let answers: (() => void)[];
 let ended: string[]; let seen: string[]; let speaking: boolean; let lately: string;
@@ -134,4 +134,11 @@ test('times and signs are spoken as a person says them', () => {
   expect(spokenForm('**LeetCode** 14:30–15:00.')).toBe('LeetCode 2:30 PM to 3 PM.');
   expect(spokenForm('It’s 09:05. - Gym at 00:00')).toBe('It’s 9:05 AM. - Gym at 12 AM');
   expect(spokenForm('- Gym at 6:00 PM ✅')).toBe('Gym at 6:00 PM');
+});
+
+test('a model that got stuck says each thing once', () => {
+  expect(unloop('Move gym to 7 move gym to 7 move gym to 7 move')).toBe('Move gym to 7');
+  expect(unloop('Move gym to 7 and drop drop drop drop drop')).toBe('Move gym to 7 and drop');
+  for (const mine of ['No, no, no, don’t do that', 'Move gym to seven and gym clothes to eight', 'Very, very good', ''])
+    expect(unloop(mine)).toBe(mine);
 });

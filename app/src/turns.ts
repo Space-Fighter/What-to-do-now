@@ -34,3 +34,8 @@ export const spokenForm = (text: string) => text
   .replace(/\b([01]?\d|2[0-3]):([0-5]\d)\b(?!\s*[ap]\.?m)/gi, (_, h: string, m: string) =>
     `${Number(h) % 12 || 12}${m === '00' ? '' : `:${m}`} ${Number(h) < 12 ? 'AM' : 'PM'}`)
   .replace(/\p{Extended_Pictographic}/gu, '').replace(/\s*[–—]\s*/g, ', ').replace(/\s+/g, ' ').trim();
+
+/** While I'm still speaking, the model can get stuck: "move gym to 7 move gym to 7 move gym to 7 move". */
+export const unloop = (text: string) =>
+  text.replace(/(?<!\S)(\S.{1,60}?)(?:[\s,.]+\1(?!\w)){2,}(.*)$/i, (all, once: string, rest: string) =>
+    once.toLowerCase().startsWith(rest.trim().toLowerCase()) ? once : all);
