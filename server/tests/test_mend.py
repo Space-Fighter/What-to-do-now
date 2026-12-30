@@ -41,3 +41,17 @@ def test_every_week_and_plans():
 def test_lasting_things_are_facts():
     assert mend([{"cmd": "note", "text": "x"}], "I never sleep before one")[0]["cmd"] == "fact"
     assert mend([{"cmd": "note", "text": "x"}], "I slept badly")[0]["cmd"] == "note"
+
+
+def test_what_needs_no_model():
+    lessons = mend([{"cmd": "done", "task": "Tea"}], "my timetable\nMon 9:00-10:00 Maths\nThursday 14:00 - 16:00 DBMS lab")
+    assert [(c["title"], c["weekday"], c["at"], c["until"]) for c in lessons] == [
+        ("Maths", "monday", "09:00", "10:00"), ("DBMS lab", "thursday", "14:00", "16:00")]
+    assert mend([add()], "I can never focus after lunch") == [{"cmd": "fact", "text": "I can never focus after lunch"}]
+
+
+def test_nothing_happens_twice():
+    shift = {"cmd": "shift", "minutes": 30, "from": "", "except": ["Gym"]}
+    assert mend([shift, shift, shift | {"from": "14:00"}], "all half an hour later", "", ["Gym", "Tea"]) == [shift | {"except": []}]
+    assert mend([shift], "all half an hour later but not the gym", "", ["Gym", "Tea"])[0]["except"] == ["Gym"]
+    assert mend([add(at="22:00")], "exam from 10 to 1")[0] == add(at="10:00", minutes=180)

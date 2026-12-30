@@ -8,7 +8,7 @@ from uuid import UUID
 from pydantic import BaseModel, Field
 
 from src import planner, tools
-from src.mend import UNCLEAR, mend
+from src.mend import MUST, UNCLEAR, mend
 from src.schemas import BlockChanges, BlockIn, CommitmentIn, PlanError
 from src.turn import Turn
 
@@ -117,6 +117,7 @@ def see(context: dict, text: str) -> str:
         if before and minute(b["start"]) > minute(before):
             lines.insert(-1, f"{before}-{b['start']} free, {minute(b['start']) - minute(before)} minutes")
         before = max(before, b["end"])
+    lines.append(f"{sum(not b.get('status') for b in context['today']['blocks'])} tasks are still open.")
     lines += [f"Fixed: {f['start']}-{f['end']} {f['title']}" for f in context["today"]["fixed_times"]]
     lines += [f"Removed: {d['start']}-{d['end']} {d['title']}" for d in context.get("dropped", [])]
     lines += [f"Fact: {f['fact'] if isinstance(f, dict) else f}" for f in context["facts"]]
@@ -283,8 +284,10 @@ class Hands:
 
     async def do_add(self, title, day, at, minutes):
         day, ask = which_day(day, self.day), []
-        if minutes <= 0:  # I took it out a moment ago, so I know how long it takes
-            minutes = next((minute(d["end"]) - minute(d["start"]) for d in self.context.get("dropped", []) if d["title"].lower() == title.lower()), 0)
+        gone = next((d for d in self.context.get("dropped", []) if d["title"].lower() == title.lower()), None)
+        if gone and not re.search(r"\b(hours?|min\w*)\b", self.text, re.I):  # I took it out a moment ago, so I know how long it takes
+            minutes = minute(gone["end"]) - minute(gone["start"])
+            at = at or gone["start"]
         if minutes <= 0:
             ask.append({"question": f"How long will {title} take?"[:120], "choices": ["30 minutes", "1 hour", "2 hours"]})
         if not at:
@@ -371,6 +374,8 @@ async def carry_out(turn: Turn, context: dict, text: str, answer: dict) -> str:
     try:
         hands = Hands(turn, context, text)
         seen = "\n".join([*context["conversation"][-4:], *(m["text"] for m in context["memories"][:2]), *context["recent_notes"]])
+        if not answer.get("do") and "don't know" in answer.get("say", "") and (m := MUST.fullmatch(text.strip())):
+            answer = {"do": [{"cmd": "add", "title": m[1][:1].upper() + m[1][1:], "day": "today", "at": "", "minutes": 0}]}
         do = mend(answer.get("do", []), text, seen, [b["title"] for b in hands.open()])
         return await hands.run(do) or answer.get("say") or "Okay."
     except (PlanError, ValueError, KeyError, IndexError, TypeError, AttributeError) as e:

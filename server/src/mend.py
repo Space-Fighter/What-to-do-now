@@ -10,6 +10,10 @@ ANYWHERE = re.compile(r"\b(wherever|anywhere|any ?time|whenever|(where|when) it 
 WEEKLY = re.compile(rf"\b(every|each) ({'|'.join(DAYS)}|week)|\b({'|'.join(DAYS)})s\b|\bweekly\b|\btimetable\b", re.I)
 LASTING = re.compile(r"\b(never|always|usually|generally|from now on|every day|best time)\b", re.I)
 UNCLEAR = re.compile(r"(please )?(move|swap|change|shift|shorten) (it|them|that|this|those)( please)?[.!]?", re.I)
+ABOUT_ME = re.compile(r"(btw |by the way )?i (can |do )?(never|always|usually)\b(?!.*\b(today|tomorrow)\b)", re.I)
+MUST = re.compile(r"i (?:need|have|want|must|should|also| )+(?:to )?(\w.{2,60}?)[.!]?", re.I)
+BUT = re.compile(r"\b(except|but|without|not|leave|keep|stays?|only|other than)\b", re.I)
+LESSON = re.compile(rf"\s*({'|'.join(d[:3] for d in DAYS)})\w*[ ,:]+(\d?\d[:.]\d\d) ?(?:-|–|to) ?(\d?\d[:.]\d\d)[ ,:]+(\S.*?)\s*", re.I)
 PLAN = re.compile(r"\s*(please |can you |could you )?(plan|make (me )?a plan)\b", re.I)
 SPAN = re.compile(rf"\b(?:from|between) (?:{HOUR}) (?:to|till|until|and) (?:{HOUR})", re.I)
 
@@ -32,14 +36,30 @@ def minutes_between(text: str) -> int | None:
     return (end - begin) % 720 or None
 
 
+def timetable(text: str) -> list[dict]:
+    """Lines such as "Mon 09:00-10:00 Physics" have only one meaning, so no AI has to copy them."""
+    found = [m for line in text.splitlines() if (m := LESSON.fullmatch(line))]
+    at = lambda t: t.replace(".", ":").zfill(5)
+    return [{"cmd": "weekly", "title": title, "weekday": next(d for d in DAYS if d.startswith(day.lower())), "at": at(a), "until": at(b)}
+            for day, a, b, title in (m.groups() for m in found)] if len(found) > 1 else []
+
+
 def mend(commands: list[dict], text: str, seen: str = "", open_tasks: list[str] = ()) -> list[dict]:
     """text: what I say now. seen: what I said just before, and my files, which can also tell a time."""
-    commands = [dict(c) for c in commands]
+    if lessons := timetable(text):
+        return lessons[:14]
+    if ABOUT_ME.match(text):
+        return [{"cmd": "fact", "text": text}]
+    commands = [dict(c) for i, c in enumerate(commands) if c not in commands[:i]]  # it sometimes says the same thing twice
+    first = {c["minutes"]: c for c in reversed(commands) if c.get("cmd") == "shift"}
+    commands = [c for c in commands if c.get("cmd") != "shift" or c is first[c["minutes"]]]
     known = f"{text}\n{seen}"
     invented = lambda at: at not in ("", "any", "now") and not was_said(at, known) and not AS_BEFORE.search(text)
     adds = [c for c in commands if c.get("cmd") == "add"]
     if len(adds) == 1 and (span := minutes_between(text)):
         adds[0]["minutes"] = span
+        if re.fullmatch(r"1[2-9]:\d\d|2\d:\d\d", at := adds[0]["at"]) and int(at[:2]) * 60 + span >= 24 * 60:
+            adds[0]["at"] = f"{int(at[:2]) - 12:02}{at[2:]}"  # "from 10 to 1" begins in the morning
     if len(adds) == 1 and (nth := re.search(r"\b(\d{1,2})(st|nd|rd|th)\b", text)):
         adds[0]["day"] = str(int(nth[1]))
     if adds and WEEKLY.search(text):
@@ -79,8 +99,8 @@ def mend(commands: list[dict], text: str, seen: str = "", open_tasks: list[str] 
                 n = NUMBERS.get(m[1].lower()) or int(m[1]) if not m[1].isdigit() else int(m[1])
                 if abs(c["minutes"]) == n:
                     c["minutes"] *= 60
-            if not set(open_tasks) - set(c.get("except", [])):
-                c["except"] = []  # all tasks but all tasks is nothing
+            if not BUT.search(text) or not set(open_tasks) - set(c.get("except", [])):
+                c["except"] = []  # I named no exception, or it named all of them
         elif kind == "note" and LASTING.search(text):
             c["cmd"] = "fact"
     return commands
