@@ -115,6 +115,12 @@ After Skip, DayGoof acts like a secretary with a boss: it argues once with a tru
 - [x] The mascot has no ears any more: app, icon, guide films, slides (`docs/logo/make.py`).
 - [x] APK 2.5.0 in `downloads/`. In the emulator: question cards, the voice models load, Talk opens the microphone in call mode and closes after silence. Not tested: a spoken talk on a real phone, Parakeet inside the app on a phone (its Kotlin code ran on a computer), the natural alarm voice, an own photo.
 
+## 2.5.1 (30 Dec)
+
+- [x] The app knows its server: `https://daygoof.com`. Before, the address was empty, so there were no sign-in buttons.
+- [x] "I run my own server" and the test ring are only in `DayGoof-testing.apk` (`testing` in `frontend-controls.json`). Both apps have the same id, so one takes the place of the other.
+- [ ] The owner: on the server, `/v1/auth/ways` says false for Google, Apple and email. Missing in `server/.env`: `ANTHROPIC_API_KEY`, and the keys of each way (`docs/setup/customers.md`).
+
 ## Next step
 
 With the owner:

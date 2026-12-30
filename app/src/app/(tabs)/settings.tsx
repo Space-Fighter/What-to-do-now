@@ -12,7 +12,7 @@ import { BigButton, Caption, Choices, Field, Fold, PlayRow, quiet, toast, Toggle
 import { Screen } from '../../Screen';
 import { Quiet } from '../../Steps';
 import { saveSettings, useSettings, type Settings } from '../../settings';
-import { SERVER } from '../../shared';
+import { SERVER, TESTING } from '../../shared';
 import { connectTo } from '../../sync';
 import { getVoice, isNatural, NATURAL, Native, removeVoice, useDownload } from '../../engine';
 import { hush, say, useVoices } from '../../voice';
@@ -196,14 +196,14 @@ export default function SettingsScreen() {
 
       <MemoryCard connected={!!settings.url} />
 
-      {settings.url !== SERVER && !!settings.url && <Fold title="My server" icon="server" note={settings.needsNewKey ? 'Key not accepted' : settings.lastSync ? 'Connected' : 'Not synced yet'}>
+      {TESTING && settings.url !== SERVER && !!settings.url && <Fold title="My server" icon="server" note={settings.needsNewKey ? 'Key not accepted' : settings.lastSync ? 'Connected' : 'Not synced yet'}>
         <Field label="Server address" value={server.url} onChangeText={url => setServer(s => ({ ...s, url }))} placeholder="daygoof.onrender.com" keyboardType="url" />
         <Field label="Device key" value={server.key} onChangeText={key => setServer(s => ({ ...s, key }))} secureTextEntry />
         <BigButton text={connecting ? 'Connecting…' : 'Connect'} onPress={connect} />
         <Quiet text="Show me how, step by step" onPress={() => router.push({ pathname: '/setup', params: { kind: 'online' } })} />
       </Fold>}
 
-      <BigButton text="Ring a test alarm" icon="alarm" onPress={testAlarm} />
+      {TESTING && <BigButton text="Ring a test alarm" icon="alarm" onPress={testAlarm} />}
       <Quiet text="Show the welcome again" onPress={async () => { await saveSettings({ welcomeStep: 0 }); router.push('/welcome'); }} />
     </Screen>
   );

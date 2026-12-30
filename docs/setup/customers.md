@@ -1,5 +1,8 @@
 # Opening DayGoof for customers
 
+**Our server:** `https://daygoof.com`, on Oracle. There the keys go into the file `server/.env`. After a change: `docker compose up -d` in the folder `server`.
+**Our two apps:** `downloads/DayGoof.apk` is for customers. `downloads/DayGoof-testing.apk` is for us (`"testing": true` in `app/frontend-controls.json`): it also has the test ring and "I run my own server".
+
 Steps 1 to 4 are enough to begin. The app shows only the buttons that are set up.
 Every key goes into the server's settings (Render: your service, then **Environment**). Never put a key into the app, into GitHub or into a chat.
 

@@ -5,7 +5,7 @@ import { fetchAccount, type Account } from './api';
 import { accent, font, useLook } from './look';
 import { BigButton, Fold, quiet, toast, words } from './parts';
 import { saveSettings, useSettings } from './settings';
-import { SERVER } from './shared';
+import { SERVER, TESTING } from './shared';
 import { deleteAccount, signOut } from './signin';
 import { Quiet } from './Steps';
 
@@ -17,8 +17,9 @@ async function toSignIn() {
 /** Who I am here, how much of today's thinking is used, and the way out. */
 export function AccountCard() {
   const { url, needsNewKey } = useSettings();
-  if (url && url !== SERVER) return null;  // my own server has no accounts
-  if (!url) return (
+  const other = url !== SERVER;
+  if (url && other && TESTING) return null;  // my own server has no accounts
+  if (other) return (
     <Fold title="Account" icon="person" note="Not signed in" open>
       <BigButton text="Sign in" onPress={toSignIn} />
     </Fold>

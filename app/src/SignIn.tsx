@@ -4,7 +4,7 @@ import { ActivityIndicator, Pressable, Text, View } from 'react-native';
 import { Brand, Icon } from './Icon';
 import { accent, font, useLook } from './look';
 import { BigButton, Card, Field, quiet, words } from './parts';
-import { SERVER } from './shared';
+import { SERVER, TESTING } from './shared';
 import { checkCode, openProvider, sendCode, ways, type Ways } from './signin';
 import { Quiet } from './Steps';
 
@@ -81,6 +81,6 @@ export function SignIn({ onDone }: { onDone: () => void }) {
       {SERVER && !offer && !busy && <BigButton text="Try again" onPress={look} />}
       <Text style={[quiet(colors), { marginTop: 10 }]}>To plan your day, I send what you tell me to Claude, an AI by Anthropic.</Text>
     </Card>
-    <Quiet text="I run my own server" onPress={() => router.push('/own')} />
+    {TESTING && <Quiet text="I run my own server" onPress={() => router.push('/own')} />}
   </>;
 }

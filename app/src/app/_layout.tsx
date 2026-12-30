@@ -13,6 +13,7 @@ import { startBackgroundSync } from '../background';
 import { loadSettings } from '../settings';
 import { sync } from '../sync';
 import { useLook } from '../look';
+import { TESTING } from '../shared';
 import { applyWake, takeWoken } from '../wake';
 
 // Older iPhones: also ring when the app is already open.
@@ -67,9 +68,11 @@ export default function App() {
       <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: '#1a2226' } }}>
         <Stack.Screen name="(tabs)" />
         <Stack.Screen name="welcome" dangerouslySingular options={{ animation: 'fade' }} />
-        <Stack.Screen name="setup" options={{ animation: 'slide_from_right' }} />
-        <Stack.Screen name="connect" dangerouslySingular options={{ animation: 'fade' }} />
-        <Stack.Screen name="own" options={{ animation: 'slide_from_right' }} />
+        <Stack.Protected guard={TESTING}>
+          <Stack.Screen name="setup" options={{ animation: 'slide_from_right' }} />
+          <Stack.Screen name="connect" dangerouslySingular options={{ animation: 'fade' }} />
+          <Stack.Screen name="own" options={{ animation: 'slide_from_right' }} />
+        </Stack.Protected>
         <Stack.Screen name="signed-in" dangerouslySingular options={{ animation: 'fade' }} />
         <Stack.Screen name="alarm" dangerouslySingular options={{ gestureEnabled: false, animation: 'none' }} />
         <Stack.Screen name="wake" dangerouslySingular options={{ animation: 'fade' }} />

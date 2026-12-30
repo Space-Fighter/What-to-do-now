@@ -11,10 +11,13 @@ import { useProblems } from '../Problems';
 import { startSampleDay } from '../sample';
 import { SignIn } from '../SignIn';
 import { saveSettings, useSettings } from '../settings';
+import { SERVER, TESTING } from '../shared';
 import { Step } from '../Steps';
 import { applyWake, canWake } from '../wake';
 
 const LAST = 5;
+const RING = 3;  // the test ring is only in the app for us
+const bar = (step: number) => TESTING ? { step, of: LAST } : { step: step > RING ? step - 1 : step, of: LAST - 1 };
 
 const ALLOW: Record<string, { gif: string; title: string; why: string; button: string }> = {
   notifications: { gif: 'allow-notifications', title: 'Let alarms appear', why: 'Without this, your phone hides them. DayGoof sends no ads.', button: 'Allow' },
@@ -26,8 +29,8 @@ const ALLOW: Record<string, { gif: string; title: string; why: string; button: s
 /** The first minutes with the app. Each page asks for one thing, and every page can be skipped. */
 export default function WelcomeScreen() {
   const { welcomeStep } = useSettings();
-  const step = Math.min(welcomeStep, LAST);
-  const go = (to: number) => { saveSettings({ welcomeStep: to }); };
+  const step = !TESTING && welcomeStep === RING ? RING + 1 : Math.min(welcomeStep, LAST);
+  const go = (to: number) => { saveSettings({ welcomeStep: TESTING || to !== RING ? to : to > step ? RING + 1 : RING - 1 }); };
 
   useEffect(() => {
     if (step === 0) return;
@@ -40,7 +43,6 @@ export default function WelcomeScreen() {
 }
 
 type PageProps = { next: () => void; back: () => void; go: (step: number) => void };
-const bar = (step: number) => ({ step, of: LAST });
 
 async function finish(to: '/' | '/talk' = '/') {
   await saveSettings({ onboarded: true });
@@ -200,7 +202,7 @@ function Ring({ next, back }: PageProps) {
 
 function Account({ back, go }: PageProps) {
   const { url, needsNewKey } = useSettings();
-  const inside = !!url && !needsNewKey;
+  const inside = !!url && !needsNewKey && (TESTING || url === SERVER);
   async function sample() {
     await startSampleDay();
     go(LAST);

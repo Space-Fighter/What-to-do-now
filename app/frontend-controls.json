@@ -1,5 +1,6 @@
 {
-  "server": "",
+  "server": "https://daygoof.com",
+  "testing": false,
   "_readme": [
     "Every look setting of DayGoof is here. Change a value, save, and build the app again.",
     "server: the address of the one server for all customers, such as https://daygoof.com. Empty = accounts are not open yet.",
