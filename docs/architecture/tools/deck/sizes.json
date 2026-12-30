@@ -13,11 +13,12 @@
 "t-traces": 26,
 "t-sign_ins": 26,
 "f-models": 24,
-"f-planner": 26,
+"f-planner": 24,
 "p-upsert": 26,
 "n-plus-one": 26,
 "claude-code": 26,
 "confirm": 26,
+"evals-results": 26,
 "p-faiss": 26,
 "worker": 26,
 "who-pays": 26,
@@ -28,6 +29,8 @@
 "A6": 26,
 "A10": 26,
 "A11": 26,
-"A19": 24,
-"order": 26
+"barge-in": 26,
+"A27": 26,
+"A19": 26,
+"order": 24
 }

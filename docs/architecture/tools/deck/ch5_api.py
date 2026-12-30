@@ -37,9 +37,10 @@ slide("api-map-customers", "All endpoints for signing in and for the account", '
     ["DELETE /v1/account", "[[e-delete-account|Deletes]] everything about me", "All that belong to a customer"]], 1728) + "</div>",
     "The first six need no key, because the phone has none yet. The last three need the device key.",
     "The first six need no key, because the phone has none yet. The ideas behind them are in [[ch-customers|chapter 8]].")
-slide("tool-map", "All 17 tools behind /mcp", '<div class="cols">' + table([("Tool", 400, "teal")] + W[1:], [
+slide("tool-map", "All 18 tools behind /mcp", '<div class="cols">' + table([("Tool", 400, "teal")] + W[1:], [
     ["get_schedule", "[[e-get_schedule|Reads]] one day with everything that matters", "None"],
-    ["set_schedule", "[[e-set_schedule|Saves]] a whole day", "schedules, blocks, plan_changes"],
+    ["ask_me", "[[e-ask_me|Shows]] me question cards", "None"],
+    ["set_schedule", "[[e-set_schedule|Plans]] a whole day, and saves it when I agree", "schedules, blocks, plan_changes"],
     ["add_tasks", "[[e-add_tasks|Adds]] tasks to a day", "schedules, blocks, plan_changes"],
     ["update_block, delete_block", "[[e-update_block|Change]] or [[e-delete_block|remove]] one task", "schedules, blocks, plan_changes"],
     ["shift_tasks, swap_tasks", "[[e-shift_tasks|Move]] all open tasks, or [[e-swap_tasks|swap]] two", "schedules, blocks, plan_changes"],

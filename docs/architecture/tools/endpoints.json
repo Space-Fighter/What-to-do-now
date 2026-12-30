@@ -76,7 +76,7 @@
   ],
   "send": "{ \"id\": \"91be5f...\",\n  \"text\": \"Skip LeetCode\",\n  \"skip\": \"a88d17...\" }",
   "back": "data: {\"type\": \"done\",\n  \"text\": \"LeetCode is skipped. But ...\",\n  \"changed\": true,\n  \"choices\": [\"15 minutes now\", ...]}\n\n409  I am still working on this message",
-  "says": "With an AI answer, events of the types working and text come first. The field skip is only there when I pressed that button. The word data: and the empty line are the rules of [[sse|server-sent events]].",
+  "says": "With an AI answer, events of the types working and text come first. The end can also bring questions or a plan, which the phone draws as [[cards|cards]]. The field skip is only there when I pressed that button.",
   "tag": "S17",
   "take": [
    "    async def stream():",
@@ -96,7 +96,7 @@
    "read_chat() in src/chat.py reads the messages."
   ],
   "send": "GET /v1/chat?limit=50\nAuthorization: Bearer <device key>",
-  "back": "[ { \"id\": \"91be5f...\", \"role\": \"me\",\n    \"text\": \"Move everything by 30 minutes\",\n    \"changed\": false, \"needs_yes\": false,\n    \"at\": \"2026-12-28T14:05:00+05:30\" } ]",
+  "back": "[ { \"id\": \"91be5f...\", \"role\": \"me\",\n    \"text\": \"Move everything by 30 minutes\",\n    \"changed\": false, \"needs_yes\": false,\n    \"questions\": [], \"plan\": [],\n    \"at\": \"2026-12-28T14:05:00+05:30\" } ]",
   "says": "It asks for the newest 50, because a limit needs the newest first. Then it turns the list around, because people read a chat from top to bottom.",
   "tag": "S17",
   "take": [
@@ -380,6 +380,28 @@
   "src": "src/accounts.py"
  },
  {
+  "name": "ask_me",
+  "door": "claude",
+  "does": "Shows me one to three question cards with choices to tap.",
+  "caller": "The AI, when it doesn't know something important, such as how long a task takes.",
+  "tables": "None directly. chat.py saves the questions in messages, together with the answer.",
+  "path": [
+   "The tool in src/tools.py receives the questions.",
+   "It puts them into the turn of this message.",
+   "claude.py ends the loop, so the AI isn't called again.",
+   "chat.py sends them to the phone in the event done."
+  ],
+  "send": "{ \"questions\": [ {\n    \"question\": \"How long will it take?\",\n    \"choices\": [\"30 minutes\", \"1 hour\"] } ] }",
+  "back": "{ \"shown\": true,\n  \"next\": \"Stop here and wait...\" }\n\nor: \"Cards only work inside the DayGoof app...\"",
+  "says": "The tool changes nothing in the plan. It only tells our own server what to show. See [[cards|the idea]].",
+  "tag": "S39",
+  "take": [
+   "    turn.questions =",
+   "    return {\"shown\""
+  ],
+  "src": "src/tools.py"
+ },
+ {
   "name": "get_schedule",
   "door": "claude",
   "does": "Reads one day and everything that matters for planning it.",
@@ -402,12 +424,13 @@
  {
   "name": "set_schedule",
   "door": "claude",
-  "does": "Saves a whole day, but only if nobody changed that day since the AI read it.",
+  "does": "Plans a whole day. In the app I see the plan first. Claude's own app saves it at once, but only if nobody changed that day since.",
   "caller": "The AI, for a new or a completely rebuilt day.",
   "tables": "It writes to schedules, blocks and plan_changes. It reads progress_log and commitments, so finished tasks are kept and fixed times stay free.",
   "path": [
    "The tool in src/tools.py receives the plan.",
    "BlockIn in src/schemas.py checks its shape.",
+   "In the app, show_schedule() tries it and saves nothing.",
    "save_schedule() in src/planner.py saves it."
   ],
   "send": "{ \"date\": \"2026-12-28\", \"expected_version\": 7,\n  \"blocks\": [ { \"start\": \"09:00\", \"end\": \"10:30\",\n    \"title\": \"Two array problems\",\n    \"category\": \"leetcode\" } ] }",

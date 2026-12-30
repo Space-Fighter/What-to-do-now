@@ -1,0 +1,1607 @@
+{
+ "type": "excalidraw",
+ "version": 2,
+ "source": "excalidraw-architecture skill",
+ "elements": [
+  {
+   "id": "cards.frame",
+   "type": "frame",
+   "x": 0,
+   "y": 0,
+   "width": 1640,
+   "height": 960,
+   "angle": 0,
+   "strokeColor": "#bbbbbb",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": null,
+   "roundness": null,
+   "seed": 94113451,
+   "version": 1,
+   "versionNonce": 658794151,
+   "isDeleted": false,
+   "boundElements": null,
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   },
+   "name": "1 · Asking and showing before doing"
+  },
+  {
+   "id": "cards.title",
+   "type": "text",
+   "x": 40,
+   "y": 28,
+   "width": 611.3199999999999,
+   "height": 42.5,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "cards.frame",
+   "roundness": null,
+   "seed": 458377744,
+   "version": 1,
+   "versionNonce": 1061160555,
+   "isDeleted": false,
+   "boundElements": null,
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   },
+   "text": "Asking and showing before doing",
+   "originalText": "Asking and showing before doing",
+   "fontSize": 34,
+   "fontFamily": 1,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "containerId": null,
+   "lineHeight": 1.25,
+   "autoResize": true
+  },
+  {
+   "id": "cards.subtitle",
+   "type": "text",
+   "x": 40,
+   "y": 78,
+   "width": 876.9599999999999,
+   "height": 22.5,
+   "angle": 0,
+   "strokeColor": "#495057",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "cards.frame",
+   "roundness": null,
+   "seed": 972293455,
+   "version": 1,
+   "versionNonce": 363603238,
+   "isDeleted": false,
+   "boundElements": null,
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   },
+   "text": "Two ways in which the assistant lets me decide. Yellow is Claude, green needs no AI.",
+   "originalText": "Two ways in which the assistant lets me decide. Yellow is Claude, green needs no AI.",
+   "fontSize": 18,
+   "fontFamily": 1,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "containerId": null,
+   "lineHeight": 1.25,
+   "autoResize": true
+  },
+  {
+   "id": "cards.q",
+   "type": "rectangle",
+   "x": 30,
+   "y": 190,
+   "width": 1580,
+   "height": 300,
+   "angle": 0,
+   "strokeColor": "#495057",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "dashed",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "cards.frame",
+   "roundness": {
+    "type": 3
+   },
+   "seed": 696129679,
+   "version": 1,
+   "versionNonce": 577940453,
+   "isDeleted": false,
+   "boundElements": [],
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   }
+  },
+  {
+   "id": "cards.q:title",
+   "type": "text",
+   "x": 44,
+   "y": 152,
+   "width": 565.5,
+   "height": 31.25,
+   "angle": 0,
+   "strokeColor": "#495057",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "cards.frame",
+   "roundness": null,
+   "seed": 1455448092,
+   "version": 1,
+   "versionNonce": 1598202050,
+   "isDeleted": false,
+   "boundElements": null,
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   },
+   "text": "1. Something is missing: question cards",
+   "originalText": "1. Something is missing: question cards",
+   "fontSize": 25,
+   "fontFamily": 1,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "containerId": null,
+   "lineHeight": 1.25,
+   "autoResize": true
+  },
+  {
+   "id": "cards.a1",
+   "type": "rectangle",
+   "x": 55,
+   "y": 270,
+   "width": 270,
+   "height": 150,
+   "angle": 0,
+   "strokeColor": "#a61e4d",
+   "backgroundColor": "#fcc2d7",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "cards.frame",
+   "roundness": {
+    "type": 3
+   },
+   "seed": 1522433124,
+   "version": 1,
+   "versionNonce": 2067097274,
+   "isDeleted": false,
+   "boundElements": [
+    {
+     "type": "text",
+     "id": "cards.a1:label"
+    },
+    {
+     "type": "arrow",
+     "id": "cards._1"
+    }
+   ],
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   }
+  },
+  {
+   "id": "cards.a1:label",
+   "type": "text",
+   "x": 124.75,
+   "y": 298.125,
+   "width": 130.5,
+   "height": 93.75,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "cards.frame",
+   "roundness": null,
+   "seed": 1919074410,
+   "version": 1,
+   "versionNonce": 548618982,
+   "isDeleted": false,
+   "boundElements": null,
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   },
+   "text": "\"Add gym\"\nHow long?\nWhen?",
+   "originalText": "\"Add gym\"\nHow long?\nWhen?",
+   "fontSize": 25,
+   "fontFamily": 1,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "containerId": "cards.a1",
+   "lineHeight": 1.25,
+   "autoResize": true
+  },
+  {
+   "id": "cards.a2",
+   "type": "rectangle",
+   "x": 445,
+   "y": 270,
+   "width": 270,
+   "height": 150,
+   "angle": 0,
+   "strokeColor": "#e67700",
+   "backgroundColor": "#ffec99",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "cards.frame",
+   "roundness": {
+    "type": 3
+   },
+   "seed": 1136078299,
+   "version": 1,
+   "versionNonce": 1510097146,
+   "isDeleted": false,
+   "boundElements": [
+    {
+     "type": "text",
+     "id": "cards.a2:label"
+    },
+    {
+     "type": "arrow",
+     "id": "cards._1"
+    },
+    {
+     "type": "arrow",
+     "id": "cards._2"
+    }
+   ],
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   }
+  },
+  {
+   "id": "cards.a2:label",
+   "type": "text",
+   "x": 485.75,
+   "y": 298.125,
+   "width": 188.5,
+   "height": 93.75,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "cards.frame",
+   "roundness": null,
+   "seed": 1133173495,
+   "version": 1,
+   "versionNonce": 1489763518,
+   "isDeleted": false,
+   "boundElements": null,
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   },
+   "text": "ask_me\nall questions\nin one call",
+   "originalText": "ask_me\nall questions\nin one call",
+   "fontSize": 25,
+   "fontFamily": 1,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "containerId": "cards.a2",
+   "lineHeight": 1.25,
+   "autoResize": true
+  },
+  {
+   "id": "cards.a3",
+   "type": "rectangle",
+   "x": 835,
+   "y": 270,
+   "width": 270,
+   "height": 150,
+   "angle": 0,
+   "strokeColor": "#2f9e44",
+   "backgroundColor": "#b2f2bb",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "cards.frame",
+   "roundness": {
+    "type": 3
+   },
+   "seed": 883957073,
+   "version": 1,
+   "versionNonce": 1892732211,
+   "isDeleted": false,
+   "boundElements": [
+    {
+     "type": "text",
+     "id": "cards.a3:label"
+    },
+    {
+     "type": "arrow",
+     "id": "cards._2"
+    },
+    {
+     "type": "arrow",
+     "id": "cards._3"
+    }
+   ],
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   }
+  },
+  {
+   "id": "cards.a3:label",
+   "type": "text",
+   "x": 861.25,
+   "y": 298.125,
+   "width": 217.49999999999997,
+   "height": 93.75,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "cards.frame",
+   "roundness": null,
+   "seed": 1711132994,
+   "version": 1,
+   "versionNonce": 1240512717,
+   "isDeleted": false,
+   "boundElements": null,
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   },
+   "text": "The phone shows\none card after\nthe other",
+   "originalText": "The phone shows\none card after\nthe other",
+   "fontSize": 25,
+   "fontFamily": 1,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "containerId": "cards.a3",
+   "lineHeight": 1.25,
+   "autoResize": true
+  },
+  {
+   "id": "cards.a4",
+   "type": "rectangle",
+   "x": 1290,
+   "y": 270,
+   "width": 295,
+   "height": 150,
+   "angle": 0,
+   "strokeColor": "#e67700",
+   "backgroundColor": "#ffec99",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "cards.frame",
+   "roundness": {
+    "type": 3
+   },
+   "seed": 718571757,
+   "version": 1,
+   "versionNonce": 735034999,
+   "isDeleted": false,
+   "boundElements": [
+    {
+     "type": "text",
+     "id": "cards.a4:label"
+    },
+    {
+     "type": "arrow",
+     "id": "cards._3"
+    }
+   ],
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   }
+  },
+  {
+   "id": "cards.a4:label",
+   "type": "text",
+   "x": 1328.75,
+   "y": 298.125,
+   "width": 217.49999999999997,
+   "height": 93.75,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "cards.frame",
+   "roundness": null,
+   "seed": 542830545,
+   "version": 1,
+   "versionNonce": 1652330162,
+   "isDeleted": false,
+   "boundElements": null,
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   },
+   "text": "Claude gets all\nanswers in\none message",
+   "originalText": "Claude gets all\nanswers in\none message",
+   "fontSize": 25,
+   "fontFamily": 1,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "containerId": "cards.a4",
+   "lineHeight": 1.25,
+   "autoResize": true
+  },
+  {
+   "id": "cards._1",
+   "type": "arrow",
+   "x": 325.0,
+   "y": 345.0,
+   "width": 120.0,
+   "height": 0.0,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "cards.frame",
+   "roundness": {
+    "type": 2
+   },
+   "seed": 461072159,
+   "version": 1,
+   "versionNonce": 1080021460,
+   "isDeleted": false,
+   "boundElements": [],
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   },
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     120.0,
+     0.0
+    ]
+   ],
+   "lastCommittedPoint": null,
+   "startBinding": {
+    "elementId": "cards.a1",
+    "focus": 0,
+    "gap": 6
+   },
+   "endBinding": {
+    "elementId": "cards.a2",
+    "focus": 0,
+    "gap": 6
+   },
+   "startArrowhead": null,
+   "endArrowhead": "arrow"
+  },
+  {
+   "id": "cards._2",
+   "type": "arrow",
+   "x": 715.0,
+   "y": 345.0,
+   "width": 120.0,
+   "height": 0.0,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "cards.frame",
+   "roundness": {
+    "type": 2
+   },
+   "seed": 41039526,
+   "version": 1,
+   "versionNonce": 287276676,
+   "isDeleted": false,
+   "boundElements": [],
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   },
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     120.0,
+     0.0
+    ]
+   ],
+   "lastCommittedPoint": null,
+   "startBinding": {
+    "elementId": "cards.a2",
+    "focus": 0,
+    "gap": 6
+   },
+   "endBinding": {
+    "elementId": "cards.a3",
+    "focus": 0,
+    "gap": 6
+   },
+   "startArrowhead": null,
+   "endArrowhead": "arrow"
+  },
+  {
+   "id": "cards._3",
+   "type": "arrow",
+   "x": 1105.0,
+   "y": 345.0,
+   "width": 185.0,
+   "height": 0.0,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "cards.frame",
+   "roundness": {
+    "type": 2
+   },
+   "seed": 1970603572,
+   "version": 1,
+   "versionNonce": 909323116,
+   "isDeleted": false,
+   "boundElements": [
+    {
+     "type": "text",
+     "id": "cards._3:label"
+    }
+   ],
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   },
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     185.0,
+     0.0
+    ]
+   ],
+   "lastCommittedPoint": null,
+   "startBinding": {
+    "elementId": "cards.a3",
+    "focus": 0,
+    "gap": 6
+   },
+   "endBinding": {
+    "elementId": "cards.a4",
+    "focus": 0,
+    "gap": 6
+   },
+   "startArrowhead": null,
+   "endArrowhead": "arrow"
+  },
+  {
+   "id": "cards._3:label",
+   "type": "text",
+   "x": 1162.7,
+   "y": 330.0,
+   "width": 69.6,
+   "height": 30.0,
+   "angle": 0,
+   "strokeColor": "#495057",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "cards.frame",
+   "roundness": null,
+   "seed": 1975160848,
+   "version": 1,
+   "versionNonce": 941224048,
+   "isDeleted": false,
+   "boundElements": null,
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   },
+   "text": "I tap",
+   "originalText": "I tap",
+   "fontSize": 24,
+   "fontFamily": 1,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "containerId": "cards._3",
+   "lineHeight": 1.25,
+   "autoResize": true
+  },
+  {
+   "id": "cards.p",
+   "type": "rectangle",
+   "x": 30,
+   "y": 540,
+   "width": 1580,
+   "height": 300,
+   "angle": 0,
+   "strokeColor": "#495057",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "dashed",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "cards.frame",
+   "roundness": {
+    "type": 3
+   },
+   "seed": 1584998429,
+   "version": 1,
+   "versionNonce": 357570762,
+   "isDeleted": false,
+   "boundElements": [],
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   }
+  },
+  {
+   "id": "cards.p:title",
+   "type": "text",
+   "x": 44,
+   "y": 502,
+   "width": 739.5,
+   "height": 31.25,
+   "angle": 0,
+   "strokeColor": "#495057",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "cards.frame",
+   "roundness": null,
+   "seed": 1891068849,
+   "version": 1,
+   "versionNonce": 352580055,
+   "isDeleted": false,
+   "boundElements": null,
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   },
+   "text": "2. A whole new day: first the plan, then the change",
+   "originalText": "2. A whole new day: first the plan, then the change",
+   "fontSize": 25,
+   "fontFamily": 1,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "containerId": null,
+   "lineHeight": 1.25,
+   "autoResize": true
+  },
+  {
+   "id": "cards.b1",
+   "type": "rectangle",
+   "x": 55,
+   "y": 620,
+   "width": 270,
+   "height": 150,
+   "angle": 0,
+   "strokeColor": "#a61e4d",
+   "backgroundColor": "#fcc2d7",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "cards.frame",
+   "roundness": {
+    "type": 3
+   },
+   "seed": 1905471393,
+   "version": 1,
+   "versionNonce": 453397863,
+   "isDeleted": false,
+   "boundElements": [
+    {
+     "type": "text",
+     "id": "cards.b1:label"
+    },
+    {
+     "type": "arrow",
+     "id": "cards._4"
+    }
+   ],
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   }
+  },
+  {
+   "id": "cards.b1:label",
+   "type": "text",
+   "x": 132.0,
+   "y": 663.75,
+   "width": 115.99999999999999,
+   "height": 62.5,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "cards.frame",
+   "roundness": null,
+   "seed": 2095957900,
+   "version": 1,
+   "versionNonce": 1786803412,
+   "isDeleted": false,
+   "boundElements": null,
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   },
+   "text": "\"Plan my\nevening\"",
+   "originalText": "\"Plan my\nevening\"",
+   "fontSize": 25,
+   "fontFamily": 1,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "containerId": "cards.b1",
+   "lineHeight": 1.25,
+   "autoResize": true
+  },
+  {
+   "id": "cards.b2",
+   "type": "rectangle",
+   "x": 445,
+   "y": 620,
+   "width": 270,
+   "height": 150,
+   "angle": 0,
+   "strokeColor": "#e67700",
+   "backgroundColor": "#ffec99",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "cards.frame",
+   "roundness": {
+    "type": 3
+   },
+   "seed": 1754955292,
+   "version": 1,
+   "versionNonce": 1547268803,
+   "isDeleted": false,
+   "boundElements": [
+    {
+     "type": "text",
+     "id": "cards.b2:label"
+    },
+    {
+     "type": "arrow",
+     "id": "cards._4"
+    },
+    {
+     "type": "arrow",
+     "id": "cards._5"
+    }
+   ],
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   }
+  },
+  {
+   "id": "cards.b2:label",
+   "type": "text",
+   "x": 493.0,
+   "y": 648.125,
+   "width": 174.0,
+   "height": 93.75,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "cards.frame",
+   "roundness": null,
+   "seed": 1292229911,
+   "version": 1,
+   "versionNonce": 455674783,
+   "isDeleted": false,
+   "boundElements": null,
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   },
+   "text": "set_schedule\nClaude sends\nthe new day",
+   "originalText": "set_schedule\nClaude sends\nthe new day",
+   "fontSize": 25,
+   "fontFamily": 1,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "containerId": "cards.b2",
+   "lineHeight": 1.25,
+   "autoResize": true
+  },
+  {
+   "id": "cards.b3",
+   "type": "rectangle",
+   "x": 835,
+   "y": 620,
+   "width": 270,
+   "height": 150,
+   "angle": 0,
+   "strokeColor": "#2f9e44",
+   "backgroundColor": "#b2f2bb",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "cards.frame",
+   "roundness": {
+    "type": 3
+   },
+   "seed": 530402958,
+   "version": 1,
+   "versionNonce": 1565337053,
+   "isDeleted": false,
+   "boundElements": [
+    {
+     "type": "text",
+     "id": "cards.b3:label"
+    },
+    {
+     "type": "arrow",
+     "id": "cards._5"
+    },
+    {
+     "type": "arrow",
+     "id": "cards._6"
+    }
+   ],
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   }
+  },
+  {
+   "id": "cards.b3:label",
+   "type": "text",
+   "x": 846.75,
+   "y": 648.125,
+   "width": 246.49999999999997,
+   "height": 93.75,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "cards.frame",
+   "roundness": null,
+   "seed": 1802688164,
+   "version": 1,
+   "versionNonce": 1881398907,
+   "isDeleted": false,
+   "boundElements": null,
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   },
+   "text": "Trial: save it\nwith all rules,\nthen take it back",
+   "originalText": "Trial: save it\nwith all rules,\nthen take it back",
+   "fontSize": 25,
+   "fontFamily": 1,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "containerId": "cards.b3",
+   "lineHeight": 1.25,
+   "autoResize": true
+  },
+  {
+   "id": "cards.b4",
+   "type": "rectangle",
+   "x": 1290,
+   "y": 620,
+   "width": 295,
+   "height": 150,
+   "angle": 0,
+   "strokeColor": "#2f9e44",
+   "backgroundColor": "#b2f2bb",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "cards.frame",
+   "roundness": {
+    "type": 3
+   },
+   "seed": 33151792,
+   "version": 1,
+   "versionNonce": 232062538,
+   "isDeleted": false,
+   "boundElements": [
+    {
+     "type": "text",
+     "id": "cards.b4:label"
+    },
+    {
+     "type": "arrow",
+     "id": "cards._6"
+    }
+   ],
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   }
+  },
+  {
+   "id": "cards.b4:label",
+   "type": "text",
+   "x": 1321.5,
+   "y": 648.125,
+   "width": 231.99999999999997,
+   "height": 93.75,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "cards.frame",
+   "roundness": null,
+   "seed": 785770541,
+   "version": 1,
+   "versionNonce": 1205426487,
+   "isDeleted": false,
+   "boundElements": null,
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   },
+   "text": "\"Use this plan\"\nreally saves it,\nwithout Claude",
+   "originalText": "\"Use this plan\"\nreally saves it,\nwithout Claude",
+   "fontSize": 25,
+   "fontFamily": 1,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "containerId": "cards.b4",
+   "lineHeight": 1.25,
+   "autoResize": true
+  },
+  {
+   "id": "cards._4",
+   "type": "arrow",
+   "x": 325.0,
+   "y": 695.0,
+   "width": 120.0,
+   "height": 0.0,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "cards.frame",
+   "roundness": {
+    "type": 2
+   },
+   "seed": 1796314002,
+   "version": 1,
+   "versionNonce": 1836779773,
+   "isDeleted": false,
+   "boundElements": [],
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   },
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     120.0,
+     0.0
+    ]
+   ],
+   "lastCommittedPoint": null,
+   "startBinding": {
+    "elementId": "cards.b1",
+    "focus": 0,
+    "gap": 6
+   },
+   "endBinding": {
+    "elementId": "cards.b2",
+    "focus": 0,
+    "gap": 6
+   },
+   "startArrowhead": null,
+   "endArrowhead": "arrow"
+  },
+  {
+   "id": "cards._5",
+   "type": "arrow",
+   "x": 715.0,
+   "y": 695.0,
+   "width": 120.0,
+   "height": 0.0,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "cards.frame",
+   "roundness": {
+    "type": 2
+   },
+   "seed": 471245576,
+   "version": 1,
+   "versionNonce": 1151235379,
+   "isDeleted": false,
+   "boundElements": [],
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   },
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     120.0,
+     0.0
+    ]
+   ],
+   "lastCommittedPoint": null,
+   "startBinding": {
+    "elementId": "cards.b2",
+    "focus": 0,
+    "gap": 6
+   },
+   "endBinding": {
+    "elementId": "cards.b3",
+    "focus": 0,
+    "gap": 6
+   },
+   "startArrowhead": null,
+   "endArrowhead": "arrow"
+  },
+  {
+   "id": "cards._6",
+   "type": "arrow",
+   "x": 1105.0,
+   "y": 695.0,
+   "width": 185.0,
+   "height": 0.0,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "cards.frame",
+   "roundness": {
+    "type": 2
+   },
+   "seed": 85979839,
+   "version": 1,
+   "versionNonce": 601858867,
+   "isDeleted": false,
+   "boundElements": [
+    {
+     "type": "text",
+     "id": "cards._6:label"
+    }
+   ],
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   },
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     185.0,
+     0.0
+    ]
+   ],
+   "lastCommittedPoint": null,
+   "startBinding": {
+    "elementId": "cards.b3",
+    "focus": 0,
+    "gap": 6
+   },
+   "endBinding": {
+    "elementId": "cards.b4",
+    "focus": 0,
+    "gap": 6
+   },
+   "startArrowhead": null,
+   "endArrowhead": "arrow"
+  },
+  {
+   "id": "cards._6:label",
+   "type": "text",
+   "x": 1141.82,
+   "y": 680.0,
+   "width": 111.35999999999999,
+   "height": 30.0,
+   "angle": 0,
+   "strokeColor": "#495057",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "cards.frame",
+   "roundness": null,
+   "seed": 662880171,
+   "version": 1,
+   "versionNonce": 345193897,
+   "isDeleted": false,
+   "boundElements": null,
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   },
+   "text": "I see it",
+   "originalText": "I see it",
+   "fontSize": 24,
+   "fontFamily": 1,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "containerId": "cards._6",
+   "lineHeight": 1.25,
+   "autoResize": true
+  },
+  {
+   "id": "cards._7",
+   "type": "text",
+   "x": 30,
+   "y": 870,
+   "width": 1447.6799999999998,
+   "height": 60.0,
+   "angle": 0,
+   "strokeColor": "#495057",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "cards.frame",
+   "roundness": null,
+   "seed": 1914225197,
+   "version": 1,
+   "versionNonce": 514674491,
+   "isDeleted": false,
+   "boundElements": null,
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   },
+   "text": "The loop of the AI ends as soon as the cards are shown, so nothing is paid for a text that nobody needs.\nIf my day changes before I accept, the version differs, and Claude plans again.",
+   "originalText": "The loop of the AI ends as soon as the cards are shown, so nothing is paid for a text that nobody needs.\nIf my day changes before I accept, the version differs, and Claude plans again.",
+   "fontSize": 24,
+   "fontFamily": 1,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "containerId": null,
+   "lineHeight": 1.25,
+   "autoResize": true
+  },
+  {
+   "id": "cards.tag:S39:7",
+   "type": "rectangle",
+   "x": 649,
+   "y": 251,
+   "width": 58,
+   "height": 34,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "#1e1e1e",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "strokeStyle": "solid",
+   "roughness": 0,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "cards.frame",
+   "roundness": {
+    "type": 3
+   },
+   "seed": 597162091,
+   "version": 1,
+   "versionNonce": 2032650984,
+   "isDeleted": false,
+   "boundElements": [
+    {
+     "type": "text",
+     "id": "cards.tag:S39:7:label"
+    }
+   ],
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true,
+    "tag": "S39"
+   }
+  },
+  {
+   "id": "cards.tag:S39:7:label",
+   "type": "text",
+   "x": 660.675,
+   "y": 254.875,
+   "width": 34.650000000000006,
+   "height": 26.25,
+   "angle": 0,
+   "strokeColor": "#ffffff",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "cards.frame",
+   "roundness": null,
+   "seed": 387003546,
+   "version": 1,
+   "versionNonce": 561541169,
+   "isDeleted": false,
+   "boundElements": null,
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   },
+   "text": "S39",
+   "originalText": "S39",
+   "fontSize": 21,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "containerId": "cards.tag:S39:7",
+   "lineHeight": 1.25,
+   "autoResize": true
+  },
+  {
+   "id": "cards.tag:A29:8",
+   "type": "rectangle",
+   "x": 1039,
+   "y": 251,
+   "width": 58,
+   "height": 34,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "#1e1e1e",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "strokeStyle": "solid",
+   "roughness": 0,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "cards.frame",
+   "roundness": {
+    "type": 3
+   },
+   "seed": 297027197,
+   "version": 1,
+   "versionNonce": 2079190373,
+   "isDeleted": false,
+   "boundElements": [
+    {
+     "type": "text",
+     "id": "cards.tag:A29:8:label"
+    }
+   ],
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true,
+    "tag": "A29"
+   }
+  },
+  {
+   "id": "cards.tag:A29:8:label",
+   "type": "text",
+   "x": 1050.675,
+   "y": 254.875,
+   "width": 34.650000000000006,
+   "height": 26.25,
+   "angle": 0,
+   "strokeColor": "#ffffff",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "cards.frame",
+   "roundness": null,
+   "seed": 2013352518,
+   "version": 1,
+   "versionNonce": 1208565738,
+   "isDeleted": false,
+   "boundElements": null,
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   },
+   "text": "A29",
+   "originalText": "A29",
+   "fontSize": 21,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "containerId": "cards.tag:A29:8",
+   "lineHeight": 1.25,
+   "autoResize": true
+  },
+  {
+   "id": "cards.tag:S40:9",
+   "type": "rectangle",
+   "x": 1039,
+   "y": 601,
+   "width": 58,
+   "height": 34,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "#1e1e1e",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "strokeStyle": "solid",
+   "roughness": 0,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "cards.frame",
+   "roundness": {
+    "type": 3
+   },
+   "seed": 1445582428,
+   "version": 1,
+   "versionNonce": 1529142402,
+   "isDeleted": false,
+   "boundElements": [
+    {
+     "type": "text",
+     "id": "cards.tag:S40:9:label"
+    }
+   ],
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true,
+    "tag": "S40"
+   }
+  },
+  {
+   "id": "cards.tag:S40:9:label",
+   "type": "text",
+   "x": 1050.675,
+   "y": 604.875,
+   "width": 34.650000000000006,
+   "height": 26.25,
+   "angle": 0,
+   "strokeColor": "#ffffff",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "cards.frame",
+   "roundness": null,
+   "seed": 156361447,
+   "version": 1,
+   "versionNonce": 1094530123,
+   "isDeleted": false,
+   "boundElements": null,
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   },
+   "text": "S40",
+   "originalText": "S40",
+   "fontSize": 21,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "containerId": "cards.tag:S40:9",
+   "lineHeight": 1.25,
+   "autoResize": true
+  }
+ ],
+ "appState": {
+  "viewBackgroundColor": "#ffffff",
+  "gridSize": null
+ },
+ "files": {}
+}

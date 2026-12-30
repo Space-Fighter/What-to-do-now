@@ -177,11 +177,10 @@ C("S15", SV + "src/memory.py", "Searching by meaning and by words", ("build_prom
    ("best = sorted", "The most points win.")])
 
 C("S16", SV + "src/chat.py", "One message, from start to end", ("talk()", "chat.py", "gateway.py, planner.py"),
-  [("    async with waiting_for", "    async with waiting_for"), ("                if skip:", "turn.needs_yes and turn.changed"), ("                    await planner.take_back", "turn.changed = False"), ("        async with Session.begin() as session:\n            session.add(Message(id=uuid4(), user_id=turn.user_id, role=\"assistant\"", "            session.add(trace)")],
+  [("    async with waiting_for", "    async with waiting_for"), ("                if skip:", "await shortcut("), ("            reply = await ask_claude", "turn.needs_yes and turn.changed"), ("                    await planner.take_back", "turn.changed = False"), ("            session.add(Message(id=uuid4(), user_id=turn.user_id, role=\"assistant\"", "            session.add(trace)")],
   [("waiting_for", "One message at a time for each person, in order."),
    ("push_back", "I pressed Skip, so [[secretary|the secretary]] argues once."),
    ("shortcut(", "First the way without AI."),
-   ("except PlanError", "A broken rule is an answer too."),
    ("ask_claude", "Only if that found nothing, the AI works."),
    ("turn.needs_yes and turn.changed", "The server had to ask, but something was already changed."),
    ("take_back", "Then all of it is taken back until I say yes."),
@@ -280,13 +279,12 @@ C("S24", SV + "evals/run.py", "Asking the real AI, and checking the plan", ("I s
   [("Why?", "See [[evals|the idea]].")])
 
 C("A1", AP + "src/database.ts", "The phone's own copy", ("sync.ts and the screens", "database.ts", "SQLite on the phone"),
-  [("export async function replaceAll", "^}"), ("function useLive", "addDatabaseChangeListener")],
+  [("  await db.withExclusive", "  });"), ("      const mine = ++newest", "ask().then"), ("    const listener = SQLite.add", "    const listener")],
   [("withExclusiveTransaction", "All or nothing, as on the server."),
    ("execAsync(WAIT)", "If someone else is writing, wait up to 5 seconds. Without this, the sync gave up with “database is locked”."),
    ("delete from blocks", "Throws the old copy away..."),
    ("insert into blocks", "...and writes the new one. Each ? is filled in safely."),
-   ("useState", "The answer that the screen shows."),
-   ("ask().then", "Asks the question again and stores the answer."),
+   ("ask().then", "A screen asks its question again. Only the newest answer counts."),
    ("addDatabaseChangeListener", "Runs `load` each time the database changes, so the screen updates by itself.")])
 
 C("A2", AP + "src/api.ts", "Asking the server for the plan", ("sync.ts", "api.ts", "GET /v1/sync"),
@@ -300,14 +298,15 @@ C("A2", AP + "src/api.ts", "Asking the server for the plan", ("sync.ts", "api.ts
    ("days.flatMap", "The server sends days with tasks inside. The phone wants one flat list.")])
 
 C("A3", AP + "src/sync.ts", "Send, fetch, set the alarms", ("app opened, button, background", "sync.ts", "api, database, alarms"),
-  [("async function exchange", "^}"), ("let running", "let running"), ("export function sync", "^}")],
+  [("  const answers = await waiting", "  }"), ("  const plan = await fetchPlan", "await resetAlarms"), ("  if (!running)", "return next")],
   [("await waiting()", "The presses that the server doesn't know yet."),
    ("sendAnswers", "Sends them first."),
    ("removeFromOutbox", "Removes only those that the server confirmed."),
    ("fetchPlan", "Then asks for the plan."),
    ("showAnswer", "A press made during this sync must not disappear."),
    ("resetAlarms", "Gives the phone the new alarm times."),
-   ("running ??=", "If a sync is already running, join it and don't start another.")])
+   ("if (!running)", "Nobody syncs at the moment, so start."),
+   ("next ??=", "Someone does. It may have fetched the plan before my newest change, so one more sync comes after it.")])
 
 C("A4", AP + "src/background.ts", "Syncing while the app is closed", ("the phone's system", "background.ts", "sync.ts"),
   [("TaskManager.defineTask", "^}"), ("export async function startBackground", "^}")],
@@ -404,16 +403,15 @@ C("A12", AP + "src/streak.ts", "Counting my streak", ("history.tsx", "streak.ts"
    ("return firstMiss", "Everything before that day is the streak. No bad day at all (-1): every day counts.")],
   [("Why it has its own file", "It needs no phone and no internet, so a test can check it in a moment. See [[testing|how we test]].")])
 
-C("A13", AP + "src/ears.ts", "From my voice to a text", ("Talk and the lock screen", "ears.ts", "the phone's speech recognition"),
-  [("useSpeechRecognitionEvent('result'", "^  });"), ("useSpeechRecognitionEvent('end'", "^  });"), ("async function listen", "return Ears.stop()"), ("requestPermissionsAsync", "onProblem"), ("setHearing(true)", "Ears.start")],
-  [("'result'", "Comes many times while I speak, each time with a better guess."),
-   ("!mine.current", "Two screens can listen for these events. Only the one that started reacts."),
-   ("setHeard", "Shows the words on the screen while I speak."),
-   ("'end'", "I was silent for a moment, so the phone thinks I have finished."),
-   ("onText(", "Hands over the final text. From here on it is the same as typing."),
-   ("return Ears.stop()", "A second tap means: I have finished."),
+C("A13", AP + "src/ears.ts", "Which ears does this phone have?", ("conversation.ts", "ears.ts", "Kotlin, or the phone's speech recognition"),
+  [("export async function openEars", "^}"), ("async function ownEars", "^}")],
+  [("askMe: boolean", "The screen after “Okay DayGoof” may not ask for the microphone, because the phone is locked."),
+   ("hearsWell()", "Is our own model here, and is this phone fast enough for it?"),
+   ("isRecognitionAvailable", "Otherwise the phone's own recognition. Some phones have none, so I can only type."),
    ("requestPermissions", "Asks for the microphone, but only when I first use it."),
-   ("Ears.start", "Starts to listen.")])
+   ("Native!.addListener", "From now on, Kotlin reports what it hears: began, words, heard."),
+   ("Native!.listen()", "Opens the microphone for the whole conversation."),
+   ("handsFree: true", "It stays open while DayGoof speaks, so I can interrupt.")])
 
 C("A14", AP + "src/api.ts", "Reading the answer in pieces", ("assistant.ts", "api.ts", "POST /v1/chat"),
   [("export function readEvents", "^}"), ("const reply = await streamingFetch", "body:"), ("const reader", "forEach(onEvent)")],
@@ -439,15 +437,13 @@ C("A15", AP + "src/voice.ts", "Speaking before the answer is complete", ("assist
    ("this.open--", "One is finished. When none is left, the phone can listen to me again.")])
 
 C("A16", AP + "src/assistant.ts", "One message and its answer", ("Talk and the lock screen", "assistant.ts", "api.ts, voice.ts, sync.ts"),
-  [("const id = again", "const id = again"), ("await chat(id, text", "speaker?.restart"), ("const done", "const done"), ("await sync()", "moves(before")],
+  [("const id = again", "const id = again"), ("await chat(id, text", "steps.push"), ("speaker?.meanwhile", "speaker?.meanwhile"), ("written += e.text", "written += e.text"), ("if (last.changed", "change(answerId, { moves")],
   [("again ?? randomUUID", "A new id for a new message. If I tap “try again”, the old id is used."),
    ("await chat(", "Sends it. The function inside runs once for each event."),
-   ("'working'", "Shows what the assistant is doing: “Changing your plan…”."),
+   ("steps.push", "One more line of what it did: “Moved tasks”."),
+   ("meanwhile", "A short “Okay” while the AI is still working."),
    ("written += e.text", "Adds the new words to the answer on the screen."),
-   ("speaker?.add", "Speaks them too, if I asked with my voice."),
-   ("'restart'", "Those words weren't the answer, so throw them away."),
-   ("const done", "The end: the whole answer, and if the plan changed."),
-   ("await sync()", "A changed plan also needs new alarms, so sync at once."),
+   ("await syncSurely()", "A changed plan also needs new alarms, so sync at once. If the network fails, try twice more."),
    ("moves(before", "Compares the day before and after: “LeetCode 14:00 to 14:30”.")])
 
 C("A17", WK + "WakeService.kt", "Who has the microphone?", ("Settings switches it on", "WakeService.kt", "the model, then the screen"),
@@ -474,18 +470,16 @@ C("A18", WK + "WakeService.kt", "The small model that listens", ("WakeService", 
    ("keywordsFile", "The phrase, in several spellings."),
    ("keywordsScore", "These two numbers decide how easily it wakes up.")])
 
-C("A19", AP + "src/app/wake.tsx", "The conversation on the lock screen", ("“Okay DayGoof” opens it", "wake.tsx", "ears.ts, assistant.ts"),
-  [("const ears = useEars", "return close()"), ("const start = setTimeout", "skip ? 0 : 250"), ("listenAgain()", "listenAgain()"), ("const answer = await ask", "const answer = await ask"), ("if (skip && !reply", "if (!skip) ears.listen"), ("setChoices(answer.choices)", "setChoices(answer.choices)"), ("setMoved(answer", "setCanUndo")],
-  [("useEars(talk", "When my sentence is complete, `talk` runs."),
+C("A19", AP + "src/app/wake.tsx", "The conversation on the lock screen", ("“Okay DayGoof” opens it", "wake.tsx", "conversation.ts, assistant.ts"),
+  [("    send: answer", "return close()"), ("talk.start(skip", "talk.start(skip"), ("      if (skip && !spoken", "turn.onSpoken()"), ("if (skipped && !reply", "setCanUndo(reply")],
+  [("send: answer", "When my sentence is complete, `answer` runs."),
+   ("patience", "How long it waits for me. Longer if there are buttons to tap."),
    ("return close()", "I said nothing more, so the screen closes."),
-   ("return ears.listen()", "Starts to listen after a quarter of a second. The other listener needs a moment to let go of the microphone."),
    ("`Skip ${title}`", "I came here with the Skip button. So the secretary speaks first, not me."),
-   ("listenAgain()", "However this screen closes, the phone listens for “Okay DayGoof” again."),
-   ("await ask(", "The same function as in Talk, but the answer is spoken."),
    ("endsWith", "After a Skip: no question any more, so the screen closes."),
-   ("ears.listen()", "The answer has been spoken. Now it listens for my next sentence."),
+   ("turn.onSpoken()", "The answer has been spoken. Now it listens for my next sentence."),
    ("setChoices", "The answers that I can tap instead of speaking."),
-   ("setMoved", "Shows at most four tasks that moved."),
+   ("setMoved", "Shows a new plan, or at most four tasks that moved."),
    ("setCanUndo", "If the plan changed, there is a button that undoes it.")])
 
 C("A20", AP + "src/Glass.tsx", "The glass, calculated on the graphics chip", ("every screen", "Glass.tsx", "Skia"),
@@ -694,3 +688,83 @@ C("S38", SV + "src/planner.py", "Opening a skipped task again", ("settle(), answ
    ("check_free(", "Did I give its time to something else meanwhile? Then this refuses."),
    ("action=\"reopen\"", "A new row. The old Skip stays in the history, because it happened."),
    ("after_presses", "The newest press counts. The phone's clock may be ahead, so this makes sure that ours is the newest.")])
+
+C("A26", AP + "src/conversation.ts", "What to do with a sound", ("ears.ts", "Conversation.hear()", "assistant.ts, voice.ts"),
+  [("    const over = this.mouth.isSpeaking()", "const echo"), ("      this.over = this.mouth.isLoud()", "duck(true)"), ("      if (over) this.interrupt()", "if (over) this.interrupt()"), ("    this.mouth.duck(false);", "else this.send(whole);")],
+  [("isSpeaking()", "Is DayGoof speaking right now?"),
+   ("isEcho(", "Are these its own words, which the microphone heard?"),
+   ("duck(true)", "Somebody began to speak. DayGoof gets quieter, in case it is me."),
+   ("this.interrupt()", "Two real words of mine: the voice stops at once."),
+   ("isFiller(text)", "Only “um”, or its echo. Then go on as before."),
+   ("isGoodbye(whole)", "“That's all” ends the conversation. No AI is needed for that."),
+   ("this.sending", "The AI is still busy with my last message. So this one waits its turn."),
+   ("unfinished(whole)", "“Move it to…” isn't finished. Wait a moment for the rest."),
+   ("this.send(whole)", "The sentence is complete, so it goes to the assistant.")])
+
+C("A27", "app/modules/daygoof-voice/android/src/main/java/app/daygoof/voice/Turn.kt", "Where my sentence begins and ends", ("Ears.kt, every 32 ms", "Turn.next()", "Ears.kt"),
+  [("  fun next(", "^  }")],
+  [("chance: Float", "How likely it is that somebody speaks, from 0 to 1. It comes from Silero."),
+   ("0.75f", "While DayGoof speaks, it must be much surer that it is me."),
+   ("< if (overVoice) 250", "And for a longer time: 250 instead of 96 milliseconds."),
+   ("Step.BEGAN", "Now it counts as speaking."),
+   ("quietFor =", "Counts the silence. Each sound of mine sets it back to 0."),
+   ("asked = false", "I went on after a breath, so the early text is thrown away."),
+   ("Step.DROPPED", "It was too short for a word."),
+   ("Step.ENDED", "0.64 seconds of silence, or 25 seconds of speaking."),
+   ("Step.ASK", "0.32 seconds: begin to understand already now."),
+   ("Step.PEEK", "Every 0.9 seconds, look at the words so far. I see them on the screen.")])
+
+C("A28", "app/modules/daygoof-voice/android/src/main/java/app/daygoof/voice/Mouth.kt", "Two threads, so there is no pause between sentences", ("voice.ts, one sentence at a time", "Mouth.kt", "the loudspeaker"),
+  [("  private val toMake", "loudness = 1f"), ("  init {", "^  }"), ("  fun speak(", "fun hush()")],
+  [("toMake", "The sentences that still have to be turned into sound."),
+   ("toPlay", "Finished sounds. At most three wait here, so nothing is made for nothing."),
+   ("round = 0", "The number of the current answer."),
+   ("\"voice-make\"", "Thread 1 only makes sound."),
+   ("toMake.take()", "Takes the next sentence, or sleeps until there is one."),
+   ("words.round != round", "It belongs to an answer that I interrupted. Don't make it."),
+   ("engine.speak(", "The model makes the sound."),
+   ("toPlay.put(", "Gives it to the other thread. Waits here if three are ready."),
+   ("\"voice-play\"", "Thread 2 only plays. So sentence 2 is made while I hear sentence 1."),
+   ("fun hush()", "One step up, and everything older is worthless.")])
+
+C("A29", AP + "src/assistant.ts", "The cards are answered on the phone", ("a tap, or my voice", "ask()", "the next card, or the server"),
+  [("  const cards = !again", "    text = answers")],
+  [("openCards()", "Are there cards that still wait for an answer?"),
+   ("const answers", "My answers so far, and the new one."),
+   ("const next", "The next question, if there is one."),
+   ("const alone", "More than seven words say more than this one answer. Then the other cards are skipped."),
+   ("change(cards.id", "The screen shows the next card at once."),
+   ("new Speaker", "If I am talking, the next question is spoken."),
+   ("return reply", "Finished. The server doesn't know about this step."),
+   ("text = answers.map", "The last card is answered: one message with all questions and answers.")])
+
+C("A30", AP + "src/ownPhoto.ts", "My own photo as the background", ("settings.tsx", "pickPhoto()", "Glass.tsx"),
+  [("export async function pickPhoto", "^}")],
+  [("launchImageLibraryAsync", "Opens the phone's own window with my photos."),
+   ("picked.canceled", "I went back without choosing."),
+   ("MakeImageFromEncoded", "Reads the photo. If this fails, Settings tells me."),
+   ("Math.min(1", "How much smaller it must be. A small photo stays as it is."),
+   ("drawImageRectOptions", "Draws the photo into the smaller picture."),
+   ("Date.now()", "A new name each time. With the same name, the old picture would still be shown from memory."),
+   ("JPEG, 88", "Saves it as a JPEG with 88 of 100 for quality."),
+   ("delete()", "The photo that I had before isn't needed any more.")])
+
+C("S39", SV + "src/tools.py", "The tool that shows cards", ("Claude", "ask_me()", "turn.py, then the phone"),
+  [("async def ask_me", "return {\"shown\"")],
+  [("max_length=3", "At most three questions. The library refuses more, before our code runs."),
+   ("\"\"\"Ask me", "Claude reads this text. It decides when Claude uses the tool."),
+   ("After it, write nothing", "The AI must stop here. My answers are the next message."),
+   ("current_turn.get()", "Which message of the chat is this?"),
+   ("raise PlanError", "Claude's own app has no cards from us, so there it asks in words."),
+   ("turn.questions =", "chat.py sends them to the phone, and ends the loop of the AI.")])
+
+C("S40", SV + "src/planner.py", "A trial run that saves nothing", ("the tool set_schedule", "show_schedule()", "turn.py, then the phone"),
+  [("class Trial(Exception)", "class Trial(Exception)"), ("    before = len(turn.removed)", "turn.plan = sorted")],
+  [("class Trial", "An error that isn't a mistake. It only ends the transaction."),
+   ("len(turn.removed)", "Remembers how many tasks this message had removed before."),
+   ("Session.begin()", "Starts a transaction: everything inside counts, or nothing."),
+   ("await save_schedule", "The real function with all its checks. A broken rule comes out here."),
+   ("raise Trial", "All was fine, so end with an error. The database takes everything back."),
+   ("except Trial", "We expected it."),
+   ("new = {", "What I will see: the day, its version and its tasks."),
+   ("turn.plan = sorted", "Several days can wait at once. A new version of a day replaces the old one.")])

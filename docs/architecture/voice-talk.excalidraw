@@ -1,0 +1,1955 @@
+{
+ "type": "excalidraw",
+ "version": 2,
+ "source": "excalidraw-architecture skill",
+ "elements": [
+  {
+   "id": "voice-talk.frame",
+   "type": "frame",
+   "x": 0,
+   "y": 0,
+   "width": 1640,
+   "height": 960,
+   "angle": 0,
+   "strokeColor": "#bbbbbb",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": null,
+   "roundness": null,
+   "seed": 1854061217,
+   "version": 1,
+   "versionNonce": 93526631,
+   "isDeleted": false,
+   "boundElements": null,
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   },
+   "name": "1 · A conversation, and who does what"
+  },
+  {
+   "id": "voice-talk.title",
+   "type": "text",
+   "x": 40,
+   "y": 28,
+   "width": 650.76,
+   "height": 42.5,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "voice-talk.frame",
+   "roundness": null,
+   "seed": 1884094010,
+   "version": 1,
+   "versionNonce": 303756182,
+   "isDeleted": false,
+   "boundElements": null,
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   },
+   "text": "A conversation, and who does what",
+   "originalText": "A conversation, and who does what",
+   "fontSize": 34,
+   "fontFamily": 1,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "containerId": null,
+   "lineHeight": 1.25,
+   "autoResize": true
+  },
+  {
+   "id": "voice-talk.subtitle",
+   "type": "text",
+   "x": 40,
+   "y": 78,
+   "width": 1127.52,
+   "height": 22.5,
+   "angle": 0,
+   "strokeColor": "#495057",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "voice-talk.frame",
+   "roundness": null,
+   "seed": 1672792797,
+   "version": 1,
+   "versionNonce": 972131338,
+   "isDeleted": false,
+   "boundElements": null,
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   },
+   "text": "Everything blue and green runs on my phone, without internet and without cost. Only the middle needs Claude.",
+   "originalText": "Everything blue and green runs on my phone, without internet and without cost. Only the middle needs Claude.",
+   "fontSize": 18,
+   "fontFamily": 1,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "containerId": null,
+   "lineHeight": 1.25,
+   "autoResize": true
+  },
+  {
+   "id": "voice-talk.in",
+   "type": "rectangle",
+   "x": 30,
+   "y": 190,
+   "width": 1160,
+   "height": 230,
+   "angle": 0,
+   "strokeColor": "#1971c2",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "dashed",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "voice-talk.frame",
+   "roundness": {
+    "type": 3
+   },
+   "seed": 1843496915,
+   "version": 1,
+   "versionNonce": 19576517,
+   "isDeleted": false,
+   "boundElements": [],
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   }
+  },
+  {
+   "id": "voice-talk.in:title",
+   "type": "text",
+   "x": 44,
+   "y": 152,
+   "width": 522.0,
+   "height": 31.25,
+   "angle": 0,
+   "strokeColor": "#1971c2",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "voice-talk.frame",
+   "roundness": null,
+   "seed": 197895576,
+   "version": 1,
+   "versionNonce": 1385269026,
+   "isDeleted": false,
+   "boundElements": null,
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   },
+   "text": "Listening: the microphone stays open",
+   "originalText": "Listening: the microphone stays open",
+   "fontSize": 25,
+   "fontFamily": 1,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "containerId": null,
+   "lineHeight": 1.25,
+   "autoResize": true
+  },
+  {
+   "id": "voice-talk.mic",
+   "type": "rectangle",
+   "x": 55,
+   "y": 250,
+   "width": 230,
+   "height": 140,
+   "angle": 0,
+   "strokeColor": "#1971c2",
+   "backgroundColor": "#a5d8ff",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "voice-talk.frame",
+   "roundness": {
+    "type": 3
+   },
+   "seed": 641839884,
+   "version": 1,
+   "versionNonce": 197911888,
+   "isDeleted": false,
+   "boundElements": [
+    {
+     "type": "text",
+     "id": "voice-talk.mic:label"
+    },
+    {
+     "type": "arrow",
+     "id": "voice-talk._1"
+    },
+    {
+     "type": "arrow",
+     "id": "voice-talk._8"
+    }
+   ],
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   }
+  },
+  {
+   "id": "voice-talk.mic:label",
+   "type": "text",
+   "x": 83.0,
+   "y": 288.75,
+   "width": 174.0,
+   "height": 62.5,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "voice-talk.frame",
+   "roundness": null,
+   "seed": 2121180562,
+   "version": 1,
+   "versionNonce": 1963362046,
+   "isDeleted": false,
+   "boundElements": null,
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   },
+   "text": "Microphone\nin call mode",
+   "originalText": "Microphone\nin call mode",
+   "fontSize": 25,
+   "fontFamily": 1,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "containerId": "voice-talk.mic",
+   "lineHeight": 1.25,
+   "autoResize": true
+  },
+  {
+   "id": "voice-talk.vad",
+   "type": "rectangle",
+   "x": 345,
+   "y": 250,
+   "width": 240,
+   "height": 140,
+   "angle": 0,
+   "strokeColor": "#1971c2",
+   "backgroundColor": "#a5d8ff",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "voice-talk.frame",
+   "roundness": {
+    "type": 3
+   },
+   "seed": 1620041778,
+   "version": 1,
+   "versionNonce": 602874205,
+   "isDeleted": false,
+   "boundElements": [
+    {
+     "type": "text",
+     "id": "voice-talk.vad:label"
+    },
+    {
+     "type": "arrow",
+     "id": "voice-talk._1"
+    },
+    {
+     "type": "arrow",
+     "id": "voice-talk._2"
+    }
+   ],
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   }
+  },
+  {
+   "id": "voice-talk.vad:label",
+   "type": "text",
+   "x": 356.25,
+   "y": 273.125,
+   "width": 217.49999999999997,
+   "height": 93.75,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "voice-talk.frame",
+   "roundness": null,
+   "seed": 1186552841,
+   "version": 1,
+   "versionNonce": 1863418940,
+   "isDeleted": false,
+   "boundElements": null,
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   },
+   "text": "Silero, Turn.kt\nwho speaks,\nand until when?",
+   "originalText": "Silero, Turn.kt\nwho speaks,\nand until when?",
+   "fontSize": 25,
+   "fontFamily": 1,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "containerId": "voice-talk.vad",
+   "lineHeight": 1.25,
+   "autoResize": true
+  },
+  {
+   "id": "voice-talk.moon",
+   "type": "rectangle",
+   "x": 645,
+   "y": 250,
+   "width": 220,
+   "height": 140,
+   "angle": 0,
+   "strokeColor": "#1971c2",
+   "backgroundColor": "#a5d8ff",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "voice-talk.frame",
+   "roundness": {
+    "type": 3
+   },
+   "seed": 1204029528,
+   "version": 1,
+   "versionNonce": 1985755749,
+   "isDeleted": false,
+   "boundElements": [
+    {
+     "type": "text",
+     "id": "voice-talk.moon:label"
+    },
+    {
+     "type": "arrow",
+     "id": "voice-talk._2"
+    },
+    {
+     "type": "arrow",
+     "id": "voice-talk._3"
+    }
+   ],
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   }
+  },
+  {
+   "id": "voice-talk.moon:label",
+   "type": "text",
+   "x": 660.75,
+   "y": 288.75,
+   "width": 188.5,
+   "height": 62.5,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "voice-talk.frame",
+   "roundness": null,
+   "seed": 1906815752,
+   "version": 1,
+   "versionNonce": 462808376,
+   "isDeleted": false,
+   "boundElements": null,
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   },
+   "text": "Moonshine\nsound to text",
+   "originalText": "Moonshine\nsound to text",
+   "fontSize": 25,
+   "fontFamily": 1,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "containerId": "voice-talk.moon",
+   "lineHeight": 1.25,
+   "autoResize": true
+  },
+  {
+   "id": "voice-talk.conv",
+   "type": "rectangle",
+   "x": 925,
+   "y": 250,
+   "width": 240,
+   "height": 140,
+   "angle": 0,
+   "strokeColor": "#1971c2",
+   "backgroundColor": "#a5d8ff",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "voice-talk.frame",
+   "roundness": {
+    "type": 3
+   },
+   "seed": 762107509,
+   "version": 1,
+   "versionNonce": 1039785263,
+   "isDeleted": false,
+   "boundElements": [
+    {
+     "type": "text",
+     "id": "voice-talk.conv:label"
+    },
+    {
+     "type": "arrow",
+     "id": "voice-talk._3"
+    },
+    {
+     "type": "arrow",
+     "id": "voice-talk._4"
+    },
+    {
+     "type": "arrow",
+     "id": "voice-talk._10"
+    }
+   ],
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   }
+  },
+  {
+   "id": "voice-talk.conv:label",
+   "type": "text",
+   "x": 936.25,
+   "y": 273.125,
+   "width": 217.49999999999997,
+   "height": 93.75,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "voice-talk.frame",
+   "roundness": null,
+   "seed": 2012565893,
+   "version": 1,
+   "versionNonce": 1203059363,
+   "isDeleted": false,
+   "boundElements": null,
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   },
+   "text": "conversation.ts\nfinished? echo?\nonly \"um\"?",
+   "originalText": "conversation.ts\nfinished? echo?\nonly \"um\"?",
+   "fontSize": 25,
+   "fontFamily": 1,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "containerId": "voice-talk.conv",
+   "lineHeight": 1.25,
+   "autoResize": true
+  },
+  {
+   "id": "voice-talk.ai",
+   "type": "rectangle",
+   "x": 1340,
+   "y": 440,
+   "width": 270,
+   "height": 170,
+   "angle": 0,
+   "strokeColor": "#e67700",
+   "backgroundColor": "#ffec99",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "voice-talk.frame",
+   "roundness": {
+    "type": 3
+   },
+   "seed": 995924090,
+   "version": 1,
+   "versionNonce": 529017683,
+   "isDeleted": false,
+   "boundElements": [
+    {
+     "type": "text",
+     "id": "voice-talk.ai:label"
+    },
+    {
+     "type": "arrow",
+     "id": "voice-talk._4"
+    },
+    {
+     "type": "arrow",
+     "id": "voice-talk._5"
+    }
+   ],
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   }
+  },
+  {
+   "id": "voice-talk.ai:label",
+   "type": "text",
+   "x": 1402.5,
+   "y": 493.75,
+   "width": 145.0,
+   "height": 62.5,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "voice-talk.frame",
+   "roundness": null,
+   "seed": 941140016,
+   "version": 1,
+   "versionNonce": 145529165,
+   "isDeleted": false,
+   "boundElements": null,
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   },
+   "text": "My server\nand Claude",
+   "originalText": "My server\nand Claude",
+   "fontSize": 25,
+   "fontFamily": 1,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "containerId": "voice-talk.ai",
+   "lineHeight": 1.25,
+   "autoResize": true
+  },
+  {
+   "id": "voice-talk.out",
+   "type": "rectangle",
+   "x": 30,
+   "y": 630,
+   "width": 1160,
+   "height": 230,
+   "angle": 0,
+   "strokeColor": "#2f9e44",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "dashed",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "voice-talk.frame",
+   "roundness": {
+    "type": 3
+   },
+   "seed": 1080147968,
+   "version": 1,
+   "versionNonce": 1118584829,
+   "isDeleted": false,
+   "boundElements": [],
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   }
+  },
+  {
+   "id": "voice-talk.out:title",
+   "type": "text",
+   "x": 44,
+   "y": 592,
+   "width": 115.99999999999999,
+   "height": 31.25,
+   "angle": 0,
+   "strokeColor": "#2f9e44",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "voice-talk.frame",
+   "roundness": null,
+   "seed": 2086937522,
+   "version": 1,
+   "versionNonce": 1723660766,
+   "isDeleted": false,
+   "boundElements": null,
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   },
+   "text": "Speaking",
+   "originalText": "Speaking",
+   "fontSize": 25,
+   "fontFamily": 1,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "containerId": null,
+   "lineHeight": 1.25,
+   "autoResize": true
+  },
+  {
+   "id": "voice-talk.spk",
+   "type": "rectangle",
+   "x": 55,
+   "y": 690,
+   "width": 230,
+   "height": 140,
+   "angle": 0,
+   "strokeColor": "#2f9e44",
+   "backgroundColor": "#b2f2bb",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "voice-talk.frame",
+   "roundness": {
+    "type": 3
+   },
+   "seed": 622992477,
+   "version": 1,
+   "versionNonce": 65980039,
+   "isDeleted": false,
+   "boundElements": [
+    {
+     "type": "text",
+     "id": "voice-talk.spk:label"
+    },
+    {
+     "type": "arrow",
+     "id": "voice-talk._7"
+    },
+    {
+     "type": "arrow",
+     "id": "voice-talk._8"
+    }
+   ],
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   }
+  },
+  {
+   "id": "voice-talk.spk:label",
+   "type": "text",
+   "x": 90.25,
+   "y": 744.375,
+   "width": 159.5,
+   "height": 31.25,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "voice-talk.frame",
+   "roundness": null,
+   "seed": 1249335318,
+   "version": 1,
+   "versionNonce": 155412632,
+   "isDeleted": false,
+   "boundElements": null,
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   },
+   "text": "Loudspeaker",
+   "originalText": "Loudspeaker",
+   "fontSize": 25,
+   "fontFamily": 1,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "containerId": "voice-talk.spk",
+   "lineHeight": 1.25,
+   "autoResize": true
+  },
+  {
+   "id": "voice-talk.tts",
+   "type": "rectangle",
+   "x": 465,
+   "y": 690,
+   "width": 270,
+   "height": 140,
+   "angle": 0,
+   "strokeColor": "#2f9e44",
+   "backgroundColor": "#b2f2bb",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "voice-talk.frame",
+   "roundness": {
+    "type": 3
+   },
+   "seed": 1466783630,
+   "version": 1,
+   "versionNonce": 1677550816,
+   "isDeleted": false,
+   "boundElements": [
+    {
+     "type": "text",
+     "id": "voice-talk.tts:label"
+    },
+    {
+     "type": "arrow",
+     "id": "voice-talk._6"
+    },
+    {
+     "type": "arrow",
+     "id": "voice-talk._7"
+    }
+   ],
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   }
+  },
+  {
+   "id": "voice-talk.tts:label",
+   "type": "text",
+   "x": 505.75,
+   "y": 728.75,
+   "width": 188.5,
+   "height": 62.5,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "voice-talk.frame",
+   "roundness": null,
+   "seed": 2121132431,
+   "version": 1,
+   "versionNonce": 1963025129,
+   "isDeleted": false,
+   "boundElements": null,
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   },
+   "text": "Supertonic\ntext to sound",
+   "originalText": "Supertonic\ntext to sound",
+   "fontSize": 25,
+   "fontFamily": 1,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "containerId": "voice-talk.tts",
+   "lineHeight": 1.25,
+   "autoResize": true
+  },
+  {
+   "id": "voice-talk.cut",
+   "type": "rectangle",
+   "x": 895,
+   "y": 690,
+   "width": 270,
+   "height": 140,
+   "angle": 0,
+   "strokeColor": "#2f9e44",
+   "backgroundColor": "#b2f2bb",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "voice-talk.frame",
+   "roundness": {
+    "type": 3
+   },
+   "seed": 1232815772,
+   "version": 1,
+   "versionNonce": 39775810,
+   "isDeleted": false,
+   "boundElements": [
+    {
+     "type": "text",
+     "id": "voice-talk.cut:label"
+    },
+    {
+     "type": "arrow",
+     "id": "voice-talk._5"
+    },
+    {
+     "type": "arrow",
+     "id": "voice-talk._6"
+    },
+    {
+     "type": "arrow",
+     "id": "voice-talk._10"
+    }
+   ],
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   }
+  },
+  {
+   "id": "voice-talk.cut:label",
+   "type": "text",
+   "x": 921.25,
+   "y": 713.125,
+   "width": 217.49999999999997,
+   "height": 93.75,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "voice-talk.frame",
+   "roundness": null,
+   "seed": 1069676584,
+   "version": 1,
+   "versionNonce": 1045285141,
+   "isDeleted": false,
+   "boundElements": null,
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   },
+   "text": "voice.ts\ncuts the answer\ninto sentences",
+   "originalText": "voice.ts\ncuts the answer\ninto sentences",
+   "fontSize": 25,
+   "fontFamily": 1,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "containerId": "voice-talk.cut",
+   "lineHeight": 1.25,
+   "autoResize": true
+  },
+  {
+   "id": "voice-talk._1",
+   "type": "arrow",
+   "x": 285.0,
+   "y": 320.0,
+   "width": 60.0,
+   "height": 0.0,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "voice-talk.frame",
+   "roundness": {
+    "type": 2
+   },
+   "seed": 522803907,
+   "version": 1,
+   "versionNonce": 1512143696,
+   "isDeleted": false,
+   "boundElements": [],
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   },
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     60.0,
+     0.0
+    ]
+   ],
+   "lastCommittedPoint": null,
+   "startBinding": {
+    "elementId": "voice-talk.mic",
+    "focus": 0,
+    "gap": 6
+   },
+   "endBinding": {
+    "elementId": "voice-talk.vad",
+    "focus": 0,
+    "gap": 6
+   },
+   "startArrowhead": null,
+   "endArrowhead": "arrow"
+  },
+  {
+   "id": "voice-talk._2",
+   "type": "arrow",
+   "x": 585.0,
+   "y": 320.0,
+   "width": 60.0,
+   "height": 0.0,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "voice-talk.frame",
+   "roundness": {
+    "type": 2
+   },
+   "seed": 102763386,
+   "version": 1,
+   "versionNonce": 719343696,
+   "isDeleted": false,
+   "boundElements": [],
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   },
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     60.0,
+     0.0
+    ]
+   ],
+   "lastCommittedPoint": null,
+   "startBinding": {
+    "elementId": "voice-talk.vad",
+    "focus": 0,
+    "gap": 6
+   },
+   "endBinding": {
+    "elementId": "voice-talk.moon",
+    "focus": 0,
+    "gap": 6
+   },
+   "startArrowhead": null,
+   "endArrowhead": "arrow"
+  },
+  {
+   "id": "voice-talk._3",
+   "type": "arrow",
+   "x": 865.0,
+   "y": 320.0,
+   "width": 60.0,
+   "height": 0.0,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "voice-talk.frame",
+   "roundness": {
+    "type": 2
+   },
+   "seed": 1898396656,
+   "version": 1,
+   "versionNonce": 403874704,
+   "isDeleted": false,
+   "boundElements": [],
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   },
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     60.0,
+     0.0
+    ]
+   ],
+   "lastCommittedPoint": null,
+   "startBinding": {
+    "elementId": "voice-talk.moon",
+    "focus": 0,
+    "gap": 6
+   },
+   "endBinding": {
+    "elementId": "voice-talk.conv",
+    "focus": 0,
+    "gap": 6
+   },
+   "startArrowhead": null,
+   "endArrowhead": "arrow"
+  },
+  {
+   "id": "voice-talk._4",
+   "type": "arrow",
+   "x": 1165,
+   "y": 320,
+   "width": 310,
+   "height": 120,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "voice-talk.frame",
+   "roundness": null,
+   "seed": 1866706510,
+   "version": 1,
+   "versionNonce": 182043682,
+   "isDeleted": false,
+   "boundElements": [
+    {
+     "type": "text",
+     "id": "voice-talk._4:label"
+    }
+   ],
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   },
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     310,
+     0
+    ],
+    [
+     310,
+     120
+    ]
+   ],
+   "lastCommittedPoint": null,
+   "startBinding": {
+    "elementId": "voice-talk.conv",
+    "focus": 0,
+    "gap": 6
+   },
+   "endBinding": {
+    "elementId": "voice-talk.ai",
+    "focus": 0,
+    "gap": 6
+   },
+   "startArrowhead": null,
+   "endArrowhead": "arrow"
+  },
+  {
+   "id": "voice-talk._4:label",
+   "type": "text",
+   "x": 1243.44,
+   "y": 305.0,
+   "width": 153.11999999999998,
+   "height": 30.0,
+   "angle": 0,
+   "strokeColor": "#495057",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "voice-talk.frame",
+   "roundness": null,
+   "seed": 1784504599,
+   "version": 1,
+   "versionNonce": 1754113952,
+   "isDeleted": false,
+   "boundElements": null,
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   },
+   "text": "my sentence",
+   "originalText": "my sentence",
+   "fontSize": 24,
+   "fontFamily": 1,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "containerId": "voice-talk._4",
+   "lineHeight": 1.25,
+   "autoResize": true
+  },
+  {
+   "id": "voice-talk._5",
+   "type": "arrow",
+   "x": 1475,
+   "y": 610,
+   "width": 310,
+   "height": 150,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "voice-talk.frame",
+   "roundness": null,
+   "seed": 407150300,
+   "version": 1,
+   "versionNonce": 702568447,
+   "isDeleted": false,
+   "boundElements": [
+    {
+     "type": "text",
+     "id": "voice-talk._5:label"
+    }
+   ],
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   },
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     150
+    ],
+    [
+     -310,
+     150
+    ]
+   ],
+   "lastCommittedPoint": null,
+   "startBinding": {
+    "elementId": "voice-talk.ai",
+    "focus": 0,
+    "gap": 6
+   },
+   "endBinding": {
+    "elementId": "voice-talk.cut",
+    "focus": 0,
+    "gap": 6
+   },
+   "startArrowhead": null,
+   "endArrowhead": "arrow"
+  },
+  {
+   "id": "voice-talk._5:label",
+   "type": "text",
+   "x": 1250.4,
+   "y": 745.0,
+   "width": 139.2,
+   "height": 30.0,
+   "angle": 0,
+   "strokeColor": "#495057",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "voice-talk.frame",
+   "roundness": null,
+   "seed": 1277848228,
+   "version": 1,
+   "versionNonce": 355003002,
+   "isDeleted": false,
+   "boundElements": null,
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   },
+   "text": "the answer",
+   "originalText": "the answer",
+   "fontSize": 24,
+   "fontFamily": 1,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "containerId": "voice-talk._5",
+   "lineHeight": 1.25,
+   "autoResize": true
+  },
+  {
+   "id": "voice-talk._6",
+   "type": "arrow",
+   "x": 895.0,
+   "y": 760.0,
+   "width": 160.0,
+   "height": 0.0,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "voice-talk.frame",
+   "roundness": {
+    "type": 2
+   },
+   "seed": 21876579,
+   "version": 1,
+   "versionNonce": 153136047,
+   "isDeleted": false,
+   "boundElements": [],
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   },
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     -160.0,
+     0.0
+    ]
+   ],
+   "lastCommittedPoint": null,
+   "startBinding": {
+    "elementId": "voice-talk.cut",
+    "focus": 0,
+    "gap": 6
+   },
+   "endBinding": {
+    "elementId": "voice-talk.tts",
+    "focus": 0,
+    "gap": 6
+   },
+   "startArrowhead": null,
+   "endArrowhead": "arrow"
+  },
+  {
+   "id": "voice-talk._7",
+   "type": "arrow",
+   "x": 465.0,
+   "y": 760.0,
+   "width": 180.0,
+   "height": 0.0,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "voice-talk.frame",
+   "roundness": {
+    "type": 2
+   },
+   "seed": 1984626681,
+   "version": 1,
+   "versionNonce": 1007484879,
+   "isDeleted": false,
+   "boundElements": [],
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   },
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     -180.0,
+     0.0
+    ]
+   ],
+   "lastCommittedPoint": null,
+   "startBinding": {
+    "elementId": "voice-talk.tts",
+    "focus": 0,
+    "gap": 6
+   },
+   "endBinding": {
+    "elementId": "voice-talk.spk",
+    "focus": 0,
+    "gap": 6
+   },
+   "startArrowhead": null,
+   "endArrowhead": "arrow"
+  },
+  {
+   "id": "voice-talk._8",
+   "type": "arrow",
+   "x": 170.0,
+   "y": 690.0,
+   "width": 0.0,
+   "height": 300.0,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "dashed",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "voice-talk.frame",
+   "roundness": {
+    "type": 2
+   },
+   "seed": 1727390311,
+   "version": 1,
+   "versionNonce": 1354313936,
+   "isDeleted": false,
+   "boundElements": [],
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   },
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     -300.0
+    ]
+   ],
+   "lastCommittedPoint": null,
+   "startBinding": {
+    "elementId": "voice-talk.spk",
+    "focus": 0,
+    "gap": 6
+   },
+   "endBinding": {
+    "elementId": "voice-talk.mic",
+    "focus": 0,
+    "gap": 6
+   },
+   "startArrowhead": null,
+   "endArrowhead": "arrow"
+  },
+  {
+   "id": "voice-talk._9",
+   "type": "text",
+   "x": 190,
+   "y": 455,
+   "width": 431.52,
+   "height": 90.0,
+   "angle": 0,
+   "strokeColor": "#495057",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "voice-talk.frame",
+   "roundness": null,
+   "seed": 301126385,
+   "version": 1,
+   "versionNonce": 2107884689,
+   "isDeleted": false,
+   "boundElements": null,
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   },
+   "text": "Echo: the microphone hears\nDayGoof, too. The call mode and\nour own check filter it out.",
+   "originalText": "Echo: the microphone hears\nDayGoof, too. The call mode and\nour own check filter it out.",
+   "fontSize": 24,
+   "fontFamily": 1,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "containerId": null,
+   "lineHeight": 1.25,
+   "autoResize": true
+  },
+  {
+   "id": "voice-talk._10",
+   "type": "arrow",
+   "x": 1042.6136363636363,
+   "y": 390.0,
+   "width": 10.22727272727252,
+   "height": 300.0,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "dashed",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "voice-talk.frame",
+   "roundness": {
+    "type": 2
+   },
+   "seed": 28202473,
+   "version": 1,
+   "versionNonce": 197417305,
+   "isDeleted": false,
+   "boundElements": [],
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   },
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     -10.22727272727252,
+     300.0
+    ]
+   ],
+   "lastCommittedPoint": null,
+   "startBinding": {
+    "elementId": "voice-talk.conv",
+    "focus": 0,
+    "gap": 6
+   },
+   "endBinding": {
+    "elementId": "voice-talk.cut",
+    "focus": 0,
+    "gap": 6
+   },
+   "startArrowhead": null,
+   "endArrowhead": "arrow"
+  },
+  {
+   "id": "voice-talk._11",
+   "type": "text",
+   "x": 640,
+   "y": 455,
+   "width": 403.67999999999995,
+   "height": 90.0,
+   "angle": 0,
+   "strokeColor": "#495057",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "voice-talk.frame",
+   "roundness": null,
+   "seed": 1990813043,
+   "version": 1,
+   "versionNonce": 1050789413,
+   "isDeleted": false,
+   "boundElements": null,
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   },
+   "text": "I interrupt: the voice stops,\nand the rest of the old\nanswer is never spoken.",
+   "originalText": "I interrupt: the voice stops,\nand the rest of the old\nanswer is never spoken.",
+   "fontSize": 24,
+   "fontFamily": 1,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "containerId": null,
+   "lineHeight": 1.25,
+   "autoResize": true
+  },
+  {
+   "id": "voice-talk._12",
+   "type": "text",
+   "x": 30,
+   "y": 885,
+   "width": 1600.8,
+   "height": 30.0,
+   "angle": 0,
+   "strokeColor": "#495057",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "voice-talk.frame",
+   "roundness": null,
+   "seed": 1872770252,
+   "version": 1,
+   "versionNonce": 224489876,
+   "isDeleted": false,
+   "boundElements": null,
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   },
+   "text": "It starts to understand after 0.32 seconds of silence, and answers after 0.64. While Claude thinks, it says \"Okay\".",
+   "originalText": "It starts to understand after 0.32 seconds of silence, and answers after 0.64. While Claude thinks, it says \"Okay\".",
+   "fontSize": 24,
+   "fontFamily": 1,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "containerId": null,
+   "lineHeight": 1.25,
+   "autoResize": true
+  },
+  {
+   "id": "voice-talk.tag:A27:12",
+   "type": "rectangle",
+   "x": 519,
+   "y": 231,
+   "width": 58,
+   "height": 34,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "#1e1e1e",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "strokeStyle": "solid",
+   "roughness": 0,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "voice-talk.frame",
+   "roundness": {
+    "type": 3
+   },
+   "seed": 1588220892,
+   "version": 1,
+   "versionNonce": 380128003,
+   "isDeleted": false,
+   "boundElements": [
+    {
+     "type": "text",
+     "id": "voice-talk.tag:A27:12:label"
+    }
+   ],
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true,
+    "tag": "A27"
+   }
+  },
+  {
+   "id": "voice-talk.tag:A27:12:label",
+   "type": "text",
+   "x": 530.675,
+   "y": 234.875,
+   "width": 34.650000000000006,
+   "height": 26.25,
+   "angle": 0,
+   "strokeColor": "#ffffff",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "voice-talk.frame",
+   "roundness": null,
+   "seed": 521699763,
+   "version": 1,
+   "versionNonce": 1504414688,
+   "isDeleted": false,
+   "boundElements": null,
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   },
+   "text": "A27",
+   "originalText": "A27",
+   "fontSize": 21,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "containerId": "voice-talk.tag:A27:12",
+   "lineHeight": 1.25,
+   "autoResize": true
+  },
+  {
+   "id": "voice-talk.tag:A26:13",
+   "type": "rectangle",
+   "x": 1099,
+   "y": 231,
+   "width": 58,
+   "height": 34,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "#1e1e1e",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "strokeStyle": "solid",
+   "roughness": 0,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "voice-talk.frame",
+   "roundness": {
+    "type": 3
+   },
+   "seed": 286327850,
+   "version": 1,
+   "versionNonce": 2004294944,
+   "isDeleted": false,
+   "boundElements": [
+    {
+     "type": "text",
+     "id": "voice-talk.tag:A26:13:label"
+    }
+   ],
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true,
+    "tag": "A26"
+   }
+  },
+  {
+   "id": "voice-talk.tag:A26:13:label",
+   "type": "text",
+   "x": 1110.675,
+   "y": 234.875,
+   "width": 34.650000000000006,
+   "height": 26.25,
+   "angle": 0,
+   "strokeColor": "#ffffff",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "voice-talk.frame",
+   "roundness": null,
+   "seed": 1454235965,
+   "version": 1,
+   "versionNonce": 1589717161,
+   "isDeleted": false,
+   "boundElements": null,
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   },
+   "text": "A26",
+   "originalText": "A26",
+   "fontSize": 21,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "containerId": "voice-talk.tag:A26:13",
+   "lineHeight": 1.25,
+   "autoResize": true
+  },
+  {
+   "id": "voice-talk.tag:A15:14",
+   "type": "rectangle",
+   "x": 1099,
+   "y": 671,
+   "width": 58,
+   "height": 34,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "#1e1e1e",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "strokeStyle": "solid",
+   "roughness": 0,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "voice-talk.frame",
+   "roundness": {
+    "type": 3
+   },
+   "seed": 1516258486,
+   "version": 1,
+   "versionNonce": 2023874808,
+   "isDeleted": false,
+   "boundElements": [
+    {
+     "type": "text",
+     "id": "voice-talk.tag:A15:14:label"
+    }
+   ],
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true,
+    "tag": "A15"
+   }
+  },
+  {
+   "id": "voice-talk.tag:A15:14:label",
+   "type": "text",
+   "x": 1110.675,
+   "y": 674.875,
+   "width": 34.650000000000006,
+   "height": 26.25,
+   "angle": 0,
+   "strokeColor": "#ffffff",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "voice-talk.frame",
+   "roundness": null,
+   "seed": 1642005176,
+   "version": 1,
+   "versionNonce": 756617991,
+   "isDeleted": false,
+   "boundElements": null,
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   },
+   "text": "A15",
+   "originalText": "A15",
+   "fontSize": 21,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "containerId": "voice-talk.tag:A15:14",
+   "lineHeight": 1.25,
+   "autoResize": true
+  },
+  {
+   "id": "voice-talk.tag:A28:15",
+   "type": "rectangle",
+   "x": 669,
+   "y": 671,
+   "width": 58,
+   "height": 34,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "#1e1e1e",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "strokeStyle": "solid",
+   "roughness": 0,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "voice-talk.frame",
+   "roundness": {
+    "type": 3
+   },
+   "seed": 414045744,
+   "version": 1,
+   "versionNonce": 750836555,
+   "isDeleted": false,
+   "boundElements": [
+    {
+     "type": "text",
+     "id": "voice-talk.tag:A28:15:label"
+    }
+   ],
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true,
+    "tag": "A28"
+   }
+  },
+  {
+   "id": "voice-talk.tag:A28:15:label",
+   "type": "text",
+   "x": 680.675,
+   "y": 674.875,
+   "width": 34.650000000000006,
+   "height": 26.25,
+   "angle": 0,
+   "strokeColor": "#ffffff",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "voice-talk.frame",
+   "roundness": null,
+   "seed": 733275316,
+   "version": 1,
+   "versionNonce": 837959912,
+   "isDeleted": false,
+   "boundElements": null,
+   "updated": 1,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "generated": true
+   },
+   "text": "A28",
+   "originalText": "A28",
+   "fontSize": 21,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "containerId": "voice-talk.tag:A28:15",
+   "lineHeight": 1.25,
+   "autoResize": true
+  }
+ ],
+ "appState": {
+  "viewBackgroundColor": "#ffffff",
+  "gridSize": null
+ },
+ "files": {}
+}

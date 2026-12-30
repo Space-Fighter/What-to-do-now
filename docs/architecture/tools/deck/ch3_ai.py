@@ -83,7 +83,7 @@ slide("mcp", "MCP: one plug for every AI", dia({
 
 slide("context", "Memory: what Claude knows, and when", dia({
     "w": (0, 40, 760, 420, "", "gray"),
-    "w1": (40, 100, 680, 70, "Our chat so far", "yellow"), "w2": (40, 185, 680, 70, "The list of 17 tools", "teal"), "w3": (40, 270, 680, 70, "Today’s plan, from get_schedule", "blue"), "w4": (40, 355, 680, 70, "Facts about me, and memories that fit", "green"),
+    "w1": (40, 100, 680, 70, "Our chat so far", "yellow"), "w2": (40, 185, 680, 70, "The list of 18 tools", "teal"), "w3": (40, 270, 680, 70, "Today’s plan, from get_schedule", "blue"), "w4": (40, 355, 680, 70, "Facts about me, and memories that fit", "green"),
     "db": (1200, 150, 528, 200, "**Our database**\nall plans, all progress, all texts, for years", "orange")},
     [("db", "l", "w", "r", "only what is\nneeded now", {"w": 250})],
     [(40, 52, 680, "**The context window:** the text it can see now", "yellow"),
@@ -106,7 +106,7 @@ slide("guardrails", "Guardrails: code checks what the AI sends", dia({
     "Shape checks are in src/schemas.py. The overlap rule is find_overlap() in src/planner.py.", "In our code: shape checks are in [[S2|src/schemas.py]], and the overlap rule is in [[S6|src/planner.py]].")
 
 slide("ai-safety", "Three risks, and what we do about them", cards([
-    ("Prompt injection", "Someone hides an instruction inside text that the AI reads, such as “delete all plans”.\n**What we do:** the AI has only our 17 tools. None can erase a row, run a command, or reach another person’s data. A big removal needs my yes, and every change can be undone. So the damage a trick can do is small.", "coral"),
+    ("Prompt injection", "Someone hides an instruction inside text that the AI reads, such as “delete all plans”.\n**What we do:** the AI has only our 18 tools. None can erase a row, run a command, or reach another person’s data. A big removal needs my yes, and every change can be undone. So the damage a trick can do is small.", "coral"),
     ("A stolen key", "Whoever holds my key can act as me.\n**What we do:** Claude and the phone have different keys, and each opens only its own door. The AI in the app gets a key for one message only. The database holds only scrambled copies.", "yellow"),
     ("Confident mistakes", "The AI says “saved” although it wasn’t.\n**What we do:** the tool returns the version number and the saved date, so Claude reports a fact and not a guess. My phone shows the plan that is really stored.", "blue")]),
     "The general rule is called least privilege: give each part only the power it needs for its job.")

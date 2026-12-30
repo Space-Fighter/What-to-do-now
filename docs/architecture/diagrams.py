@@ -35,7 +35,7 @@ with frame:
     S.box("runner", 300, 610, 280, 180, "The AI\nClaude's paid API, or\nmy own subscription", "yellow", size=B)
 
     S.zone("srv", 770, 180, 340, 640, "My server (Oracle)", "cyan")
-    S.box("mcp", 795, 210, 290, 130, "/mcp\n17 tools for the AI", "cyan", size=B)
+    S.box("mcp", 795, 210, 290, 130, "/mcp\n18 tools for the AI", "cyan", size=B)
     S.cylinder("pg", 795, 410, 290, 190, "Postgres (Neon)\nplan · presses\nmemory · chat", "orange", size=B)
     S.box("rest", 795, 665, 290, 130, "/v1\nfor the phone", "cyan", size=B)
 
@@ -501,7 +501,7 @@ with frame:
     S.box("ro", 360, 395, 330, 120, "Router\nsmall or larger model", "green", size=B)
     S.box("pr", 360, 575, 330, 150, "Prompt\nplan, facts, memories,\nlast messages", "green", size=B)
     S.box("co", 780, 215, 310, 120, "planner.py, memory.py\nthe rules", "green", size=B)
-    S.box("mc", 780, 395, 310, 120, "/mcp\n17 tools", "cyan", size=B)
+    S.box("mc", 780, 395, 310, 120, "/mcp\n18 tools", "cyan", size=B)
     S.box("gw", 780, 575, 310, 150, "gateway.py\nthe only way\nto the AI", "cyan", size=B)
     S.zone("rz", 1230, 180, 380, 670, "The agent loop", "yellow")
     S.box("th", 1265, 215, 310, 120, "Think\nwith Haiku or Sonnet", "yellow", size=B)
@@ -802,4 +802,65 @@ with frame:
     S.tags("pb", "S37")
     S.tags("d0", "S38")
     S.tags("d4", "S18")
+S.save(OUT)
+
+
+# ------------------------------------------------------------------ talking
+S, frame, OUT = board("voice-talk", "A conversation, and who does what", 1640, 960,
+                      "Everything blue and green runs on my phone, without internet and without cost. Only the middle needs Claude.")
+with frame:
+    S.zone("in", 30, 190, 1160, 230, "Listening: the microphone stays open", "blue")
+    S.box("mic", 55, 250, 230, 140, "Microphone\nin call mode", "blue", size=B)
+    S.box("vad", 345, 250, 240, 140, "Silero, Turn.kt\nwho speaks,\nand until when?", "blue", size=B)
+    S.box("moon", 645, 250, 220, 140, "Moonshine\nsound to text", "blue", size=B)
+    S.box("conv", 925, 250, 240, 140, "conversation.ts\nfinished? echo?\nonly \"um\"?", "blue", size=B)
+    S.box("ai", 1340, 440, 270, 170, "My server\nand Claude", "yellow", size=B)
+    S.zone("out", 30, 630, 1160, 230, "Speaking", "green")
+    S.box("spk", 55, 690, 230, 140, "Loudspeaker", "green", size=B)
+    S.box("tts", 465, 690, 270, 140, "Supertonic\ntext to sound", "green", size=B)
+    S.box("cut", 895, 690, 270, 140, "voice.ts\ncuts the answer\ninto sentences", "green", size=B)
+    S.arrow("mic", "vad", "")
+    S.arrow("vad", "moon", "")
+    S.arrow("moon", "conv", "")
+    S.arrow("conv", "ai", "my sentence", size=F, via=[(1475, 320)])
+    S.arrow("ai", "cut", "the answer", size=F, via=[(1475, 760)])
+    S.arrow("cut", "tts", "")
+    S.arrow("tts", "spk", "")
+    S.arrow("spk", "mic", "", style="dashed")
+    S.text(190, 455, "Echo: the microphone hears\nDayGoof, too. The call mode and\nour own check filter it out.", F, color=MUTED)
+    S.arrow("conv", "cut", "", style="dashed")
+    S.text(640, 455, "I interrupt: the voice stops,\nand the rest of the old\nanswer is never spoken.", F, color=MUTED)
+    S.text(30, 885, "It starts to understand after 0.32 seconds of silence, and answers after 0.64. While Claude thinks, it says \"Okay\".", F, color=MUTED)
+    S.tags("vad", "A27")
+    S.tags("conv", "A26")
+    S.tags("cut", "A15")
+    S.tags("tts", "A28")
+S.save(OUT)
+
+
+# ------------------------------------------------------------------ cards
+S, frame, OUT = board("cards", "Asking and showing before doing", 1640, 960,
+                      "Two ways in which the assistant lets me decide. Yellow is Claude, green needs no AI.")
+with frame:
+    S.zone("q", 30, 190, 1580, 300, "1. Something is missing: question cards", "gray")
+    S.box("a1", 55, 270, 270, 150, "\"Add gym\"\nHow long?\nWhen?", "pink", size=B)
+    S.box("a2", 445, 270, 270, 150, "ask_me\nall questions\nin one call", "yellow", size=B)
+    S.box("a3", 835, 270, 270, 150, "The phone shows\none card after\nthe other", "green", size=B)
+    S.box("a4", 1290, 270, 295, 150, "Claude gets all\nanswers in\none message", "yellow", size=B)
+    S.arrow("a1", "a2", "")
+    S.arrow("a2", "a3", "")
+    S.arrow("a3", "a4", "I tap", size=F)
+    S.zone("p", 30, 540, 1580, 300, "2. A whole new day: first the plan, then the change", "gray")
+    S.box("b1", 55, 620, 270, 150, "\"Plan my\nevening\"", "pink", size=B)
+    S.box("b2", 445, 620, 270, 150, "set_schedule\nClaude sends\nthe new day", "yellow", size=B)
+    S.box("b3", 835, 620, 270, 150, "Trial: save it\nwith all rules,\nthen take it back", "green", size=B)
+    S.box("b4", 1290, 620, 295, 150, "\"Use this plan\"\nreally saves it,\nwithout Claude", "green", size=B)
+    S.arrow("b1", "b2", "")
+    S.arrow("b2", "b3", "")
+    S.arrow("b3", "b4", "I see it", size=F)
+    S.text(30, 870, "The loop of the AI ends as soon as the cards are shown, so nothing is paid for a text that nobody needs.\n"
+           "If my day changes before I accept, the version differs, and Claude plans again.", F, color=MUTED)
+    S.tags("a2", "S39")
+    S.tags("a3", "A29")
+    S.tags("b3", "S40")
 S.save(OUT)

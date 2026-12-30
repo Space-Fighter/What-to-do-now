@@ -21,7 +21,7 @@ slide("client-server", "Client, server, database: like a restaurant", dia({
     [(0, 490, 520, "**A client** is a program that asks. In a restaurant it is the customer. It never walks into the kitchen."),
      (604, 490, 520, "**A server** is a program that waits for requests and answers them. It is the waiter: it checks the order and says no to a bad one."),
      (1208, 490, 520, "**A database** is a program that stores data safely. It is the kitchen store: only the staff may enter."),
-     (0, 720, 1728, "**An API is the menu:** the exact list of things a client may ask for. **An endpoint is one line on that menu**, such as GET /v1/sync. Our API has seven addresses for the plan, the chat and the memory, nine for signing in, and one for the AI, /mcp, with 17 tools behind it.")]),
+     (0, 720, 1728, "**An API is the menu:** the exact list of things a client may ask for. **An endpoint is one line on that menu**, such as GET /v1/sync. Our API has seven addresses for the plan, the chat and the memory, nine for signing in, and one for the AI, /mcp, with 18 tools behind it.")]),
     "Clients never touch the database directly. That way every rule is checked in one place, the server.")
 
 

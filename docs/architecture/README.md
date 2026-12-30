@@ -17,6 +17,8 @@
 | The assistant | [excalidraw](assistant.excalidraw) | [png](assistant.png) |
 | The secretary: what happens after Skip | [excalidraw](secretary.excalidraw) | [png](secretary.png) |
 | Step by step: I ask the assistant | [excalidraw](sequence-chat.excalidraw) | [png](sequence-chat.png) |
+| Asking and showing before doing | [excalidraw](cards.excalidraw) | [png](cards.png) |
+| A conversation, and who does what | [excalidraw](voice-talk.excalidraw) | [png](voice-talk.png) |
 | The memory | [excalidraw](memory.excalidraw) | [png](memory.png) |
 | “Okay DayGoof” | [excalidraw](okay-daygoof.excalidraw) | [png](okay-daygoof.png) |
 | The timer and the alarm | [excalidraw](timer.excalidraw) | [png](timer.png) |

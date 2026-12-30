@@ -2,7 +2,7 @@
 
 ## The assistant (`python -m evals.run`)
 
-71 cases with 82 messages. The first two rows of the table are from before the secretary, with 63 cases. Each case has its own user and a clock that stands still. The check compares the plan in the database.
+83 cases with 102 messages. The first two rows of the table are from before the secretary, with 63 cases. Each case has its own user and a clock that stands still. The check compares the plan in the database.
 
 | Quick model, planning model | Right plan | Half of the quick answers under | 95% under | Output tokens |
 |---|---|---|---|---|
@@ -10,6 +10,8 @@
 | Haiku medium, Sonnet medium | 62 of 63 (held out: 19 of 19) | 2.3 s | 5.5 s | 399 |
 
 With the secretary (30 Dec), Haiku low and Sonnet low: **70 of 71** (held out: 21 of 21), half under 3.8 s, 95% under 6.3 s. The run before it had 69. The 8 cases of the secretary alone, three times each: 24 of 24. "Clear my whole day" and then "yes" sometimes leaves a task behind: 2 of 28.
+
+With question cards and the preview of a new day (30 Dec), the same models: **82 of 83** (held out: 27 of 27), half under 2.7 s, 95% under 4.9 s. A plan of a whole day: half under 5.7 s, 95% under 6.6 s. The run before it had 79. It asked for the length of a dropped task instead of bringing it back. Now Claude sees what was dropped in the last hour, and the undo cases are right in 15 of 15.
 
 More effort is not better here, only slower. One run for each setting, on a cloud computer, not on Oracle. The answers differ a little from run to run, so 63 of 63 doesn't mean that it is never wrong. An earlier run of the used setting had 62 right.
 

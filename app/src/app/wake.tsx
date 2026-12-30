@@ -67,7 +67,7 @@ export default function WakeScreen() {
     setCanUndo(false);
     const reply = await ask(text, { aloud: true, skip: skipped, open: turn.open, onSpoken: spoken => {
       if (!turn.open()) return;
-      if (skip && !spoken.text.endsWith('?')) return close();  // all is said, so back to my day
+      if (skip && !spoken.choices.length && !spoken.text.endsWith('?')) return close();  // all is said, so back to my day
       turn.onSpoken();
     } });
     clearTimeout(timer.current);

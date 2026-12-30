@@ -658,10 +658,10 @@
   "color": "orange",
   "tags": [
    "S17",
-   "S37"
+   "S40"
   ],
   "about": "One row for each message of the chat inside the app, mine and the assistant's.",
-  "purpose": "It keeps the conversation. The assistant reads the last eight, so it understands \"the other one\". It also makes sure that a message sent twice is carried out once.",
+  "purpose": "It keeps the conversation. The assistant reads the last eight messages, so it understands \"the other one\".",
   "links": [
    [
     "users",
@@ -681,19 +681,19 @@
    [
     "id",
     "random id",
-    "The permanent name of this message. For my messages the phone makes it, so a copy is recognised.",
+    "The permanent name of this message. For mine, the phone makes it.",
     "91be5f..."
    ],
    [
     "user_id",
     "id of a user",
-    "The person this row belongs to. Nobody can see another person's rows.",
+    "The person this row belongs to.",
     "7f3a9c..."
    ],
    [
     "role",
     "text",
-    "Who wrote it. The word \"me\" means me, and \"assistant\" means the answer.",
+    "Who wrote it: \"me\", or \"assistant\" for the answer.",
     "me"
    ],
    [
@@ -705,13 +705,13 @@
    [
     "reply_to",
     "id of a message",
-    "For an answer: the message it answers. No message can be answered twice. It is empty for my messages.",
+    "For an answer: the message it answers. Otherwise empty.",
     "91be5f..."
    ],
    [
     "needs_yes",
     "yes or no",
-    "Whether this answer asks me to confirm a big removal. Only then does \"yes\" count as permission.",
+    "Whether this answer asks me to confirm. Only then does \"yes\" count as permission.",
     "no"
    ],
    [
@@ -723,14 +723,26 @@
    [
     "about",
     "id of a block",
-    "For an answer: the skipped task that the secretary and I still talk about. Otherwise it is empty.",
+    "For an answer: the skipped task that we still talk about.",
     "a88d17..."
    ],
    [
     "choices",
     "JSON list",
-    "The answers that I can tap instead of typing. Usually the list is empty.",
+    "The answers that I can tap instead of typing.",
     "[\"Skip it\", ...]"
+   ],
+   [
+    "questions",
+    "JSON list",
+    "The question cards of this answer, each with its choices.",
+    "[{\"question\": ...}]"
+   ],
+   [
+    "plan",
+    "JSON list",
+    "A new plan that I haven't accepted yet. \"Use this plan\" saves it from here.",
+    "[{\"date\": ...}]"
    ],
    [
     "at",

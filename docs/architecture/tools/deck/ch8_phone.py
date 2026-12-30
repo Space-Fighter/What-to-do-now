@@ -46,7 +46,7 @@ slide("sync-order", "Idea: send first, then fetch", dia({
      (908, 270, 820, "**Sending first** teaches the server what I did. The plan that comes back then already includes it."),
      (0, 500, 820, "**The server owns the plan, the phone owns my presses.** Each fact has exactly one owner. When two copies disagree, the owner is right. This is called having a **single source of truth**."),
      (908, 500, 820, "**If step 1 fails**, the whole sync stops there and is tried again later. Nothing is lost, because the presses are still in the outbox."),
-     (0, 750, 1728, "**Two syncs at the same moment** could undo each other’s work: I open the app while the background job is running. So the second one joins the first and waits for the same promise.")]),
+     (0, 750, 1728, "**Two syncs at the same moment** could undo each other’s work, so they take turns. The second doesn’t simply join the first: the first may have fetched the plan before my change. That was a real mistake of ours, and a new task was missing in Today.")]),
     "Most sync bugs come from not deciding who owns which fact.")
 code_slide("A3")
 
@@ -141,23 +141,84 @@ slide("voice-path", "Idea: from my voice to an answer I can hear", dia({
     "a": (0, 60, 300, 130, "**I speak**\n“I’m late, move everything”", "gray"), "b": (357, 60, 300, 130, "**ears.ts**\nmakes a text", "blue"), "c": (714, 60, 300, 130, "**My server**\nand the AI", "yellow"),
     "d": (1071, 60, 300, 130, "**assistant.ts**\ncollects the pieces", "teal"), "e": (1428, 60, 300, 130, "**voice.ts**\nspeaks", "green")},
     [("a", "r", "b", "l", ""), ("b", "r", "c", "l", ""), ("c", "r", "d", "l", ""), ("d", "r", "e", "l", "")],
-    [(0, 270, 820, "**The AI only sees text.** The phone turns my voice into text, and the answer back into a voice. Both are built into every phone, so they cost nothing."),
-     (908, 270, 820, "**The other way** would be an AI that listens and speaks by itself. It sounds more natural, but it needs a paid key and sends the sound of my room to a company."),
-     (0, 500, 820, "**Where the time goes:** the phone waits for me to finish, then the AI thinks, then the voice starts. The AI is by far the slowest part."),
-     (908, 500, 820, "**So we never wait for the whole answer.** The first sentence is spoken while the AI still writes the second."),
+    [(0, 270, 820, "**The AI only sees text.** The phone turns my voice into text, and the answer back into a voice. Both happen on the phone, so they cost nothing and have no limit."),
+     (908, 270, 820, "**I tap the microphone once.** Then DayGoof listens, answers and listens again, until I say “that’s all” or stay silent. conversation.ts leads this."),
+     (0, 500, 820, "**Where the time goes:** the phone waits until I have finished, then the AI thinks, then the voice starts. The AI is by far the slowest part."),
+     (908, 500, 820, "**So we never wait for the whole answer.** A short “Okay” comes first. The first sentence is spoken while the AI still writes the second."),
      (0, 700, 1728, "**Typing uses the same path**, only without the first and the last box. So there is one conversation, whether I type, tap the microphone, or say “Okay DayGoof”.")]),
     "The phone does the cheap work at both ends, and the AI does only what needs an AI.")
+slide("d-voice", "A conversation on one page", picture("voice-talk", 96, 130, 1728, 880, "Microphone, Silero, Moonshine and conversation.ts lead to Claude, and voice.ts, Supertonic and the loudspeaker lead back to me"),
+      "Everything except Claude runs on the phone.")
+slide("voice-models", "Three small AI models inside the phone", '<div class="cols">' + table([("Model", 330, "teal"), ("What it does", 560, ""), ("Size", 250, ""), ("Why this one", 588, "")], [
+    ["Silero VAD", "Answers one question, 31 times a second: is somebody speaking now?", "0.6 MB, inside the app", "It is tiny, so it may run all the time. It is trained to tell a voice from a fan or a car."],
+    ["Moonshine (base)", "Turns the sound of my sentence into text.", "111 MB to download", "In our test it wrote 3 to 4 of 100 words wrong. Its work grows with the length of my sentence, so a short sentence is quick."],
+    ["Supertonic 3", "Turns a sentence into a natural voice. We offer six of its voices.", "129 MB to download", "On our test computer it made 3 seconds of voice in about 0.7 seconds."]], 1728) + "</div>",
+    "All three run through the library sherpa-onnx, which also finds the words “Okay DayGoof”.", "The library: [[p-kws|sherpa-onnx]], which also hears “Okay DayGoof”.")
+slide("voice-choice", "Which other ways did we look at?", '<div class="cols">' + table([("Way", 500, "teal"), ("Good", 560, ""), ("Not so good", 668, "")], [
+    ["What every phone has", "Free, and already there. Nothing to download.", "The voice sounds like a robot, and it can’t be interrupted. The recognition is weak with names."],
+    ["Our own models on the phone (used)", "Free without limit, private, natural, and it works without internet up to the AI.", "One download of 240 MB. An old phone may be too slow."],
+    ["A service that only listens, such as Deepgram", "Understands accents very well.", "Costs money for each minute, and hears my room."],
+    ["A service that listens, thinks and speaks", "The most natural talk of all.", "The most expensive way. And it would replace Claude, who plans well with our tools."]], 1728) + "</div>",
+    "If a phone is too slow for one of the models, the phone’s own voice or recognition does that part. On iPhone it always does, for now.", "Too slow for a model? Then the phone’s own voice or recognition does that part, as on iPhone for now.")
+slide("turn-end", "Idea: how does it know that I have finished?", dia({
+    "s": (0, 60, 640, 90, "**I speak:** “move gym to seven”", "blue"), "q": (660, 60, 340, 90, "silence", "gray"), "e": (1020, 60, 340, 90, "still silence", "gray"), "x": (1380, 60, 348, 90, "**It answers**", "green")},
+    [], [(660, 165, 340, "0.32 s: it starts to understand"), (1020, 165, 340, "0.64 s: my turn is over"),
+     (0, 280, 820, "**A person hears the end of a sentence.** A program only sees sound. So it counts the silence. If it waits too little, it interrupts me. If it waits too long, it feels slow."),
+     (908, 280, 820, "**It works ahead.** After 0.32 seconds of silence, Moonshine already turns the sound into text. If I stay silent, the text is ready at 0.64 seconds. If I go on, it is thrown away."),
+     (0, 510, 820, "**Half sentences:** I say “move it to…” and think. The text ends with “to”, so more must come. Then it waits up to 1.3 seconds longer and joins both parts."),
+     (908, 510, 820, "**A cough or a click** is shorter than 0.2 seconds, so it doesn’t count as speaking. A lonely “um” isn’t sent to the AI either."),
+     (0, 730, 1728, "**No AI decides this.** It is a small class that gets one number for each 32 milliseconds of sound. So we can read it, test it and change it.")]),
+    "This is called end-of-turn detection. It decides if a conversation feels natural.")
+slide("barge-in", "Idea: I can interrupt, but it must not hear itself", dia({
+    "v": (0, 60, 400, 120, "**The loudspeaker**\nDayGoof’s voice", "green"), "i": (0, 220, 400, 120, "**Me**\n“wait, not today”", "blue"), "m": (660, 140, 400, 120, "**The microphone**\nhears both", "orange"), "o": (1328, 140, 400, 120, "**Only my words**", "teal")},
+    [("v", "r", "m", "l", ""), ("i", "r", "m", "l", ""), ("m", "r", "o", "l", "3 filters")],
+    [(0, 390, 820, "**The problem:** if the microphone stays open while DayGoof speaks, it hears its own voice. It would answer itself for ever. If it is closed, I can’t interrupt."),
+     (908, 390, 820, "**Filter 1: the phone.** We use the phone’s call mode. In a call, Android knows what the loudspeaker plays and takes it out of what the microphone hears."),
+     (0, 600, 820, "**Filter 2: more proof.** While DayGoof speaks, it needs a clearer and longer voice than usual before it believes that it is me. Then it first gets quieter."),
+     (908, 600, 820, "**Filter 3: the words.** If at least 7 of 10 words that it heard are words that it just said, then it was the echo. Otherwise it stops speaking and listens to me."),
+     (0, 810, 1728, "**The old answer is dropped, but the work isn’t.** Each message has a number. A sentence that belongs to an older number is never spoken.")]),
+    "Interrupting is called barge-in.")
+file_slide("f-conversation")
+code_slide("A26")
 file_slide("f-voice")
-params("p-ears", "The function: Ears.start(), which turns speech into text", "**The library:** expo-speech-recognition. It uses the speech recognition of the phone itself: Google’s on Android, Apple’s on iPhone.",
-       "Ears.start({ lang: 'en-IN', interimResults: true, continuous: false });\nuseSpeechRecognitionEvent('result', e => setHeard(e.results[0].transcript));",
+params("p-ears", "The function: Phone.start(), the phone’s own speech recognition", "**The library:** expo-speech-recognition. It uses the recognition of the phone itself: Google’s on Android, Apple’s on iPhone. We use it when our own model isn’t there.",
+       "Phone.start({ lang: 'en-IN', interimResults: true, continuous: false, contextualStrings: titles });\nPhone.addListener('result', e => ...);",
        [["lang", "Which language and accent to expect. The right accent gives fewer mistakes.", "A code. We take it from the phone’s settings, such as en-IN."],
         ["interimResults", "Sends guesses while I am still speaking, so I see my words at once.", "true or false."],
         ["continuous", "Goes on after a pause. We say no: a short silence means that I have finished.", "true or false."],
+        ["contextualStrings", "Words that I probably say. We give it the names of my tasks, so it writes LeetCode and not “leaked code”.", "A list of texts."],
         ["'result' event", "Arrives with each new guess. The last one is the best.", "A function that receives e.results."],
-        ["'end' event", "Arrives once, when the phone has stopped listening.", "A function."],
-        ["'error' event", "Nothing was heard, there is no internet, or the microphone isn’t allowed.", "A function that receives e.error."]],
-       "**Good to know:** many phones send the sound to Google or Apple to understand it, so this step may need internet.")
+        ["'end' event", "Arrives once, when the phone has stopped listening.", "A function."]],
+       "**Good to know:** many phones send the sound to Google or Apple to understand it. Our own model never does.")
 code_slide("A13")
+file_slide("f-native-voice")
+params("p-mic", "Android: AudioRecord, the microphone in a call", "**What it does:** gives us the sound of the microphone as numbers. One setting turns on the filters that phones have for calls.",
+       "AudioRecord(MediaRecorder.AudioSource.VOICE_COMMUNICATION, 16_000,\n  AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT, size)",
+       [["audioSource", "Which kind of microphone. VOICE_COMMUNICATION means a call: the echo of the loudspeaker and some noise are taken out.", "A constant of Android."],
+        ["sampleRateInHz", "How many numbers for each second. Speech models want 16,000. Music uses 44,100.", "A number."],
+        ["channelConfig", "One microphone or two. Mono is one.", "A constant."],
+        ["audioFormat", "How exact each number is: 16 bits, from -32,768 to 32,767.", "A constant."],
+        ["bufferSizeInBytes", "How much sound may wait until we read it. Too small, and sound gets lost.", "A number, at least what getMinBufferSize() says."],
+        ["read(piece, from, count)", "Waits for new sound and puts it into the piece.", "Our list of 512 numbers, which is 32 milliseconds."]])
+code_slide("A27")
+params("p-tts", "The function: generateWithConfig(), which makes the voice", "**The library:** sherpa-onnx, with the model Supertonic 3. It gets a sentence and gives back sound as a long list of numbers.",
+       "mouth().generateWithConfig(text, GenerationConfig(\n  sid = voice, speed = 1.05f * speed, numSteps = 5, extra = mapOf(\"lang\" to \"en\")))",
+       [["text", "One sentence. voice.ts has already turned 14:30 into 2:30 PM, because nobody says “fourteen colon thirty”.", "A text."],
+        ["sid", "Which speaker. The model knows several, and all come from the same file.", "A number, such as 0 for voice 1."],
+        ["speed", "How fast it speaks. I can change it in Settings.", "A number. 1 is normal."],
+        ["numSteps", "The model begins with noise and makes it clearer in several rounds. More rounds sound better but take longer. With 3, words went wrong in our test. 5 is good.", "A number."],
+        ["lang", "Which language to pronounce.", "A code, such as en."]],
+       "**Then we cut the silence.** The model puts almost a second of silence around each sentence, which would sound choppy.")
+code_slide("A28")
+file_slide("f-engine")
+slide("voice-download", "Idea: a large download that can break off", cards([
+    ("Not inside the app", "Both models are 240 MB. Inside the app, everybody would have to download them again with every update. So the app is small, and the voice comes once.", "teal"),
+    ("I decide", "The app asks before it downloads, and says how large it is. In Settings I can remove the voice again. Until then, the phone’s own voice speaks.", "blue"),
+    ("Go on, don’t start again", "If the internet breaks off, the part that is there stays. The next request asks only for the rest: “Range: bytes=50000000-”.", "green"),
+    ("Is it really the right file?", "We know the fingerprint (SHA-256) of the right file. If one single letter differs, the fingerprint is another one, and the file is thrown away.", "orange"),
+    ("Never half finished", "The files are unpacked into a folder with another name. Only at the very end it gets its real name. So a half folder is never used.", "yellow"),
+    ("Measure, don’t guess", "At the end the phone speaks one sentence, listens to it and measures the time. Then it knows if it is fast enough.", "coral")]),
+    "The same ideas work for every large file that an app has to fetch.")
 
 slide("read-pieces", "Idea: the pieces are cut in the wrong places", dia({
     "a": (0, 60, 820, 80, '`data: {"type":"text","text":"Do`', "blue"), "b": (0, 160, 820, 80, '`ne."}` (empty line) `data: {"ty`', "blue"), "c": (0, 260, 820, 80, '`pe":"done", ...}` (empty line)', "blue"),
@@ -193,6 +254,8 @@ code_slide("A15")
 file_slide("f-assistant")
 code_slide("A16")
 file_slide("f-talk")
+file_slide("f-cards")
+code_slide("A29")
 
 # ---------------------------------------------------------------- okay daygoof
 slide("wake-word", "Idea: a small ear that is always awake", dia({
@@ -233,7 +296,7 @@ slide("wake-screens", "What I see on the locked phone", photo("wake-screens", 96
 
 # ---------------------------------------------------------------- the look
 slide("look", "How the app looks", cards([
-    ("Liquid glass", "A photo fills the screen. The cards are pieces of glass, and the photo bends at their edges. It is the look of your Gymodoros website.", "teal"),
+    ("Liquid glass", "A picture or a colour fills the screen. The cards are pieces of glass, and the photo bends at their edges. It is the look of your Gymodoros website.", "teal"),
     ("Chroma", "Red, green and blue bend by different amounts. That gives the rainbow at the edges, like in a real prism.", "orange"),
     ("Light and dark", "Each has its own photo and colours. The app follows the phone, or I choose. Alarms are always dark, because they often ring at night.", "blue"),
     ("Settings without searching", "Cards open and close. All sounds and voices are in one list, each with a play button. I can listen, compare and go back.", "green"),
@@ -266,6 +329,15 @@ params("p-shader", "The function: Skia.RuntimeEffect.Make()", "**The library:** 
        foot="You can change these numbers in `app/frontend-controls.json`.")
 file_slide("f-glass")
 code_slide("A20")
+slide("backgrounds", "Backgrounds: pictures, colours and my own photo", cards([
+    ("13 pictures", "Five photos, and eight pictures that a Python program of ours draws: mountains, northern lights, dunes and more. So nobody else has rights to these eight.", "teal"),
+    ("12 colours", "Six dark ones and six light ones. One colour is simply a picture of 2 × 2 dots, so the glass works on it without any new code.", "blue"),
+    ("My own photo", "The phone shows its own window for choosing a photo. DayGoof only receives the one that I pick, and can’t look at the others.", "green"),
+    ("A smaller copy", "A camera photo has about 12 million dots, too many to blur. So we keep a copy whose longer side is 1800 dots. It stays inside the app.", "orange"),
+    ("One for light, one for dark", "Each mode has its own background. If the phone changes to dark in the evening, the picture changes, too.", "yellow"),
+    ("One word says it all", "The setting is a short text: “alps”, “solid:#123a4a” or “own:” with a file name. If a picture is gone, the usual one is shown.", "coral")]),
+    "The drawing program is docs/setup/scenes/make.py.", "The program that draws the pictures: `docs/setup/scenes/make.py`")
+code_slide("A30")
 file_slide("f-parts")
 
 slide("onboarding", "Idea: the first minutes decide", cards([
