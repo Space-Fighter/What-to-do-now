@@ -42,6 +42,13 @@ export function useEars(onText: (text: string) => void, onProblem: (words: strin
     Ears.start({ lang: language(), interimResults: true, continuous: false });
   }
 
+  /** Listens only if I allowed it before, so nobody is asked at a bad moment. */
+  async function listenIfAllowed() {
+    const allowed = Ears.isRecognitionAvailable() && (await Ears.getPermissionsAsync()).granted;
+    if (allowed) await listen();
+    return allowed;
+  }
+
   function cancel() {
     if (!mine.current) return;
     mine.current = false;
@@ -49,5 +56,5 @@ export function useEars(onText: (text: string) => void, onProblem: (words: strin
     Ears.abort();
   }
 
-  return { hearing, heard, listen, cancel };
+  return { hearing, heard, listen, listenIfAllowed, cancel };
 }

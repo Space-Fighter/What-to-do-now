@@ -1,10 +1,10 @@
 """The rules. Both doors, /mcp and /v1, use these functions."""
 from datetime import date, datetime, time, timedelta
-from uuid import UUID
+from uuid import UUID, uuid4
 from zoneinfo import ZoneInfo
 
 from pydantic import ValidationError
-from sqlalchemy import event, func, select, update
+from sqlalchemy import delete, event, func, select, update
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import joinedload, selectinload
@@ -218,6 +218,38 @@ async def add_blocks(session: AsyncSession, user_id, day: date, new: list[BlockI
     return result
 
 
+def after_presses(block: Block, now: datetime) -> datetime:
+    """The newest press counts, and the phone's clock may be ahead of mine. So mine comes after all of them."""
+    return max([now, *(p.at + timedelta(milliseconds=1) for p in block.presses)])
+
+
+async def reopen_block(session: AsyncSession, user_id, block_id: UUID, minutes: int | None = None):
+    """Takes back a done or a skip. With minutes, the task ends that many minutes from now,
+    or earlier if the next one starts."""
+    plan, block = await open_day_of(session, user_id, block_id)
+    now = await local_now(session, user_id)
+    others = [b for b in plan.blocks if b is not block]
+    still_open = [b for b in others if not b.status]
+    start, end = block.start, block.end
+    if minutes:
+        if plan.day != now.date():
+            raise PlanError(f"{block.title} was on another day. Tell me when you want to do it.")
+        this_minute = now.time().replace(second=0, microsecond=0)
+        start = min(start, this_minute) if this_minute < end else this_minute
+        coming = [b.start for b in still_open if b.start >= this_minute]
+        end = min([later(this_minute, minutes), *coming])
+        if end <= this_minute:
+            raise PlanError("The next task starts now, so there is no time left. Tell me when you want to do it.")
+
+    remember(session, plan, f"a change to {block.title}")
+    block.start, block.end = start, end
+    check_free([*still_open, block], [b for b in others if b.status])
+    session.add(ProgressLog(id=uuid4(), user_id=user_id, block_id=block.id, action="reopen",
+                            at=after_presses(block, now)))
+    return {"id": str(block.id), "title": block.title, "status": None,
+            "start": f"{start:%H:%M}", "end": f"{end:%H:%M}"}
+
+
 async def hide_block(session: AsyncSession, user_id, block_id: UUID):
     plan, block = await open_day_of(session, user_id, block_id)
     if not block.status:
@@ -227,9 +259,19 @@ async def hide_block(session: AsyncSession, user_id, block_id: UUID):
     return {"deleted": str(block_id)}
 
 
+async def ask_before_skipping(session: AsyncSession, user_id, block_id: UUID):
+    """Skipping many tasks clears the day just like removing them."""
+    block = await session.scalar(
+        select(Block).join(Schedule, Schedule.id == Block.schedule_id)
+        .where(Block.id == block_id, Block.deleted_at.is_(None), Schedule.user_id == user_id)
+        .options(joinedload(Block.presses)))
+    if block and not block.status:
+        ask_before_removing([block])
+
+
 def ask_before_removing(tasks):
     """In the app's chat, the server itself makes sure that I said yes before one message
-    removes three open tasks or more, all at once or one by one. When it has to ask,
+    removes or skips three open tasks or more, all at once or one by one. When it has to ask,
     chat.py takes back everything that the message changed."""
     turn = current_turn.get()
     if turn is None or turn.said_yes:
@@ -237,8 +279,9 @@ def ask_before_removing(tasks):
     turn.removed += [b.title for b in tasks]
     if tasks and len(turn.removed) >= BIG_REMOVAL:
         turn.needs_yes = True
-        raise PlanError(f"This would remove {', '.join(turn.removed)}. Nothing is changed yet. "
-                        "Stop here, name them, and ask me whether I really want that.")
+        raise PlanError(f"This would remove {', '.join(turn.removed)}. Nothing is changed yet: "
+                        "every task that this message removed or skipped is back in the plan. Stop here, name every task "
+                        "that would go, those too, and ask me whether I really want that.")
 
 
 def mark_changed(session: AsyncSession, turn):
@@ -368,6 +411,18 @@ async def undo_change(session: AsyncSession, user_id, message_id: UUID | None = 
     return {"dates": sorted(days), "undone": " and ".join(c.what for c in reversed(changes))}
 
 
+async def take_back(session: AsyncSession, turn):
+    """Takes back everything that one chat message did: its Done and Skip, and its changes."""
+    blocks = (await session.scalars(
+        delete(ProgressLog).where(ProgressLog.id.in_(turn.presses), ProgressLog.user_id == turn.user_id)
+        .returning(ProgressLog.block_id))).all()
+    await session.execute(
+        update(Schedule).where(Schedule.id.in_(select(Block.schedule_id).where(Block.id.in_(blocks))))
+        .values(version=Schedule.version + 1).execution_options(synchronize_session=False))
+    if await session.scalar(select(PlanChange.id).where(PlanChange.message_id == turn.message_id).limit(1)):
+        await undo_change(session, turn.user_id, turn.message_id)
+
+
 async def put_back(session: AsyncSession, day_id: UUID, copy: list[dict]) -> str:
     """Makes a day look like the copy again. Answers that I gave since then stay."""
     plan = await session.scalar(
@@ -384,14 +439,16 @@ async def put_back(session: AsyncSession, day_id: UUID, copy: list[dict]) -> str
         .options(joinedload(Block.presses)))
     known = {b.id: b for b in rows.unique()}
 
-    answered = [b for b in known.values() if b.status and b.deleted_at is None]
+    answered = [b for b in known.values() if b.status and (b.deleted_at is None or b.id in before)]
     reopened = {i: values for i, values in before.items() if not known[i].status}
     check_free(list(reopened.values()), answered)
     for block in known.values():
         if block.id in reopened:
             change(block, reopened[block.id].model_dump())
-        if not block.status:
-            block.deleted_at = None if block.id in before else func.now()
+        if block.id in before:
+            block.deleted_at = None
+        elif not block.status:
+            block.deleted_at = func.now()
     mark_changed(session, current_turn.get())
     return plan.day.isoformat()
 

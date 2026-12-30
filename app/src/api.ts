@@ -85,11 +85,11 @@ export type ChatEvent =
   | { type: 'working'; tool: string }
   | { type: 'text'; text: string }
   | { type: 'restart' }
-  | { type: 'done'; text: string; needs_yes: boolean; changed: boolean }
+  | { type: 'done'; text: string; needs_yes: boolean; changed: boolean; choices?: string[] }
   | { type: 'failed'; text: string };
 
 export type OldMessage = {
-  id: string; role: 'me' | 'assistant'; text: string; changed: boolean; needs_yes: boolean; at: string;
+  id: string; role: 'me' | 'assistant'; text: string; changed: boolean; needs_yes: boolean; choices?: string[]; at: string;
 };
 
 /** Cuts a stream into events. A piece from the network can end in the middle of one. */
@@ -100,13 +100,13 @@ export function readEvents(waiting: string): [events: ChatEvent[], rest: string]
 }
 
 /** Sends one message and reports everything that happens, until "done" or "failed". */
-export async function chat(id: string, text: string, onEvent: (e: ChatEvent) => void) {
+export async function chat(id: string, text: string, onEvent: (e: ChatEvent) => void, skip?: string) {
   const { url, key } = await loadSettings();
   // Expo's fetch hands over the answer piece by piece. React Native's own waits for the end.
   const reply = await streamingFetch(url + '/v1/chat', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${key}` },
-    body: JSON.stringify({ id, text }),
+    body: JSON.stringify({ id, text, skip }),
     signal: AbortSignal.timeout(150_000),
   });
   if (reply.status === 401) throw new BadKey('Token not accepted');

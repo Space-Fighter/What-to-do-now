@@ -73,6 +73,14 @@ asks = both(unchanged, says(r"\?"))
 fact = lambda pattern: lambda a: sum(bool(re.search(pattern, f, re.I)) for f in a.facts) == 1
 
 
+# The tasks that nobody spoke about are still there, open and as long as before.
+others_stay = lambda a: all(t in a.today and length(a.today[t]) == length(s) and not a.status[t]
+                            for t, s in DAY.items() if t not in ("LeetCode", "Morning run"))
+skipped = lambda a: a.status.get("LeetCode") == "skip"
+silent = lambda a: not re.search(r"are you sure|15 minutes|fifteen", a.reply, re.I)  # it doesn't argue
+urgent = lambda word, span: lambda a: any(re.search(word, t, re.I) and s == span for t, s in a.today.items())
+
+
 def total(day, word, wanted, latest="24:00"):
     """Tasks with this word in the title take this many minutes, and end by "latest"."""
     def check(a):
@@ -135,6 +143,18 @@ CASES = [
     C("remove", ["wipe today, I'm sick", "go ahead"], same({"Morning run": DAY["Morning run"]}), held_out=True),
     C("answer", ["I already finished leetcode this morning"], lambda a: a.status.get("LeetCode") == "done"),
     C("answer", ["skip striver today, I'm too tired"], lambda a: a.status.get("Striver DSA", "gone") in ("skip", "gone") and len(a.today) >= 5),
+    # ---------------------------------------------------- the secretary. "SKIP x" is the button
+    C("secretary", ["skip leetcode, I just don't feel like it"], both(others_stay, skipped, says(r"\?|15|fifteen|short"))),
+    C("secretary", ["skip leetcode, I just don't feel like it", "no, I really don't want to"], both(others_stay, skipped, silent)),
+    C("secretary", ["leetcode isn't important anymore, the interview was cancelled"], is_day(LeetCode=None)),
+    C("secretary", ["I have a fever, skip leetcode"], both(others_stay, skipped, silent)),
+    C("secretary", ["SKIP LeetCode", "my mother is ill, I'm driving her to the hospital now, two hours"],
+      both(others_stay, urgent("hospital|mother|mom", ("12:00", "14:00")), silent)),
+    C("secretary", ["something urgent: our server crashed, I have to fix it from 1 to 2"], both(others_stay, urgent("server|fix|crash", ("13:00", "14:00")))),
+    C("secretary", ["SKIP LeetCode", "do it at 8 in the evening instead"],
+      lambda a: a.today.get("LeetCode") == ("20:00", "21:00") and a.status["LeetCode"] is None, held_out=True),
+    C("secretary", ["SKIP LeetCode", "alright, but only ten minutes"],
+      lambda a: length(a.today["LeetCode"]) == 10 and a.status["LeetCode"] is None, held_out=True),
     # ---------------------------------------------------- adding
     C("add", ["add a 20 minute walk at 4"], added(("16:00", "16:20"), "walk")),
     C("add", ["call with mom at 8 pm, 15 minutes"], added(("20:00", "20:15"), "mom|call")),

@@ -1,5 +1,5 @@
 import { useKeepAwake } from 'expo-keep-awake';
-import { router } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect, useRef, useState } from 'react';
 import { Pressable, ScrollView, Text, View } from 'react-native';
@@ -14,7 +14,7 @@ import { quiet, words } from '../parts';
 import { Pulse } from '../Pulse';
 import { clock, longDay } from '../time';
 import { hush } from '../voice';
-import { listenAgain } from '../wake';
+import { listenAgain, pauseWake } from '../wake';
 
 const colors = controls.dark;
 type Phase = 'listening' | 'thinking' | 'answered' | 'more';
@@ -22,7 +22,10 @@ const PHASES: Record<Phase, string> = {
   listening: 'Listening', thinking: 'One moment', answered: 'DayGoof', more: 'Anything else? Listening for a moment',
 };
 
-/** Opens when the phone hears "Okay DayGoof", also over the lock screen. */
+const PATIENCE = 12_000;  // a sleeping server must not keep me waiting after a Skip
+const UNTOUCHED = 20_000;
+
+/** Opens when the phone hears "Okay DayGoof", also over the lock screen. After a Skip, the secretary argues here. */
 export default function WakeScreen() {
   const { top, bottom } = useSafeAreaInsets();
   const [phase, setPhase] = useState<Phase>('listening');
@@ -30,40 +33,71 @@ export default function WakeScreen() {
   const [reply, setReply] = useState('');
   const [moved, setMoved] = useState<Move[]>([]);
   const [canUndo, setCanUndo] = useState(false);
+  const [choices, setChoices] = useState<string[]>([]);
+  const { skip, title } = useLocalSearchParams<{ skip?: string; title?: string }>();
   const open = useRef(true);
+  const offered = useRef(false);  // there are buttons to tap
+  const round = useRef(0);  // which message this is, so the voice of an older one changes nothing
+  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   useKeepAwake();
 
   const ears = useEars(talk, problem => {
-    if (!problem) return close();  // I said nothing more
+    if (!problem && !offered.current) return close();  // I said nothing more
+    if (!problem) return rest();
     setReply(problem);
     setPhase('answered');
   });
 
   useEffect(() => {
-    const start = setTimeout(ears.listen, 250);  // the listener needs a moment to let go of the microphone
+    const start = setTimeout(() => {
+      if (!skip) return ears.listen();  // the listener needs a moment to let go of the microphone
+      pauseWake().catch(() => {});
+      talk(`Skip ${title}`, skip);
+    }, skip ? 0 : 250);
     return () => {
       open.current = false;
       clearTimeout(start);
+      clearTimeout(timer.current);
       ears.cancel();
       hush();
       listenAgain().catch(() => {});
     };
   }, []);
 
-  async function talk(text: string) {
+  /** The buttons stay for a while. Then the screen closes, and my last word counts. */
+  function rest() {
+    setPhase('answered');
+    clearTimeout(timer.current);
+    timer.current = setTimeout(close, UNTOUCHED);
+  }
+
+  async function talk(text: string, skipped?: string) {
+    const mine = ++round.current;
+    clearTimeout(timer.current);
+    if (skipped) timer.current = setTimeout(close, PATIENCE);
     setSaid(text);
+    setChoices([]);
+    offered.current = false;
     setReply('');
     setMoved([]);
     setPhase('thinking');
-    const answer = await ask(text, { aloud: true, onSpoken: () => {
-      if (!open.current) return;
-      setPhase('more');
-      ears.listen();
+    const current = () => open.current && mine === round.current;
+    const answer = await ask(text, { aloud: true, skip: skipped, open: current, onSpoken: async reply => {
+      if (!current()) return;
+      clearTimeout(timer.current);
+      if (skip && !reply.text.endsWith('?')) return close();  // all is said, so back to my day
+      if (!skip) ears.listen();
+      else if (!(await ears.listenIfAllowed())) return rest();
+      if (current()) setPhase('more');
     } });
-    if (!open.current) return;
+    if (!current()) return;
+    if (skipped && !answer.ok) return close();
+    if (skipped) clearTimeout(timer.current);
+    setChoices(answer.choices);
+    offered.current = answer.choices.length > 0;
     setReply(answer.text);
     setMoved(answer.moves.slice(0, 4));
-    setCanUndo(answer.changed && !/^undo/i.test(text));
+    setCanUndo(answer.changed && !answer.choices.length && !/^undo/i.test(text));
     setPhase(now => (now === 'thinking' ? 'answered' : now));
   }
 
@@ -109,6 +143,16 @@ export default function WakeScreen() {
               </View>
             ))}
           </ScrollView>
+          {choices.length > 0 && (
+            <View style={{ gap: 8, marginTop: 14 }}>
+              {choices.map((choice, i) => (
+                <Pressable key={choice} onPress={() => { ears.cancel(); hush(); talk(choice); }} accessibilityRole="button"
+                  style={[button, { flex: 0 }, i === 0 && { backgroundColor: accent, borderColor: accent }]}>
+                  <Text style={[words(colors), { fontFamily: font.strong }, i === 0 && { color: onAccent }]}>{choice}</Text>
+                </Pressable>
+              ))}
+            </View>
+          )}
           <View style={{ flexDirection: 'row', gap: 10, marginTop: 14 }}>
             {canUndo && <Pressable onPress={() => { ears.cancel(); hush(); talk('Undo'); }} accessibilityRole="button" style={button}><Text style={[words(colors), { fontFamily: font.strong }]}>Undo</Text></Pressable>}
             <Pressable onPress={close} accessibilityRole="button" style={button}><Text style={[words(colors), { fontFamily: font.strong }]}>Close</Text></Pressable>

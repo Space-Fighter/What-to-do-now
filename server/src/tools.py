@@ -70,14 +70,21 @@ async def delete_block(id: UUID) -> dict:
 
 
 @mcp.tool()
-async def answer_task(id: UUID, answer: Literal["done", "skip"]) -> dict:
+async def answer_task(id: UUID, answer: Literal["done", "skip", "reopen"]) -> dict:
     """Mark a task as done or skipped, when I say so. Skipping frees its time,
-    and it stays in my history. For a task that I no longer want, use delete_block."""
+    and it stays in my history. For a task that I no longer want, use delete_block.
+    "reopen" takes back a done or a skip, so the task is open again."""
     async with Session.begin() as session:
+        if answer == "reopen":
+            return await planner.reopen_block(session, current_user.get(), id)
         now = await planner.local_now(session, current_user.get())
-        await planner.save_answer(session, current_user.get(),
-                                  Answer(id=uuid4(), block_id=id, action=answer, at=now))
-        planner.mark_changed(session, current_turn.get())
+        if answer == "skip":
+            await planner.ask_before_skipping(session, current_user.get(), id)
+        press = Answer(id=uuid4(), block_id=id, action=answer, at=now)
+        await planner.save_answer(session, current_user.get(), press)
+        if turn := current_turn.get():
+            turn.presses.append(press.id)
+        planner.mark_changed(session, turn)
     return {"id": str(id), "status": answer}
 
 

@@ -194,7 +194,7 @@ async def talk(
     user_id = await require_token(authorization, "device")
     if not chats.take(user_id):
         raise HTTPException(429, "Too many messages. Try again in a minute")
-    events = chat.talk(user_id, message.id, message.text)
+    events = chat.talk(user_id, message.id, message.text, message.skip)
     try:
         first = await anext(events)
     except PlanError as e:

@@ -85,7 +85,8 @@ export default function TalkScreen() {
     ask(words.trim());
   }
 
-  const quick = last?.needsYes ? ['Yes', 'No']
+  const quick = last?.choices?.length ? last.choices
+    : last?.needsYes ? ['Yes', 'No']
     : last?.changed ? ['Undo', ...IDEAS.slice(1)] : IDEAS;
 
   return (

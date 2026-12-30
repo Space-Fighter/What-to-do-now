@@ -120,6 +120,7 @@ class ChatIn(BaseModel):
     """One message to the assistant. The phone makes the id, so sending it twice does no harm."""
     id: UUID
     text: str = Field(min_length=1, max_length=20_000)
+    skip: UUID | None = None  # I pressed Skip on this task
 
 
 class Answer(BaseModel):

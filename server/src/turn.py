@@ -13,7 +13,11 @@ class Turn:
     said_yes: bool = False   # I just confirmed a big removal
     needs_yes: bool = False  # the server refused one, so the answer is a question
     changed: bool = False    # the plan looks different now
-    removed: list[str] = field(default_factory=list)  # titles of open tasks it took out, or wanted to
+    just_skipped: UUID | None = None  # my last answer was about this skipped task
+    about: UUID | None = None  # and this answer still is
+    choices: list[str] = field(default_factory=list)  # answers that I can tap
+    removed: list[str] = field(default_factory=list)  # titles of open tasks it took out or skipped, or wanted to
+    presses: list[UUID] = field(default_factory=list)  # each Done and Skip that it saved
 
 
 # Set while a tool runs for the app's chat. None means: Claude's own app is calling.

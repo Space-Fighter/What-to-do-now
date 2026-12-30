@@ -8,6 +8,8 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { leaveIfLocked, sentenceFor, snooze, stopRinging, testBlock, testWasAnswered } from '../alarms';
 import { useBlock } from '../database';
 import { answer } from '../sync';
+import { isSample } from '../sample';
+import { loadSettings } from '../settings';
 import { Glass, Scene } from '../Glass';
 import { Icon } from '../Icon';
 import { accent, font, halo, onAccent } from '../look';
@@ -37,6 +39,10 @@ export default function AlarmScreen() {
     if (block) {
       if (action === 'snooze') await snooze(block, 10);  // first, so it can't get lost
       if (!isTest) await answer(id, action);
+    }
+    // The secretary may argue once. The skip already counts, whatever happens there.
+    if (action === 'skip' && block && !isTest && !isSample(id) && (await loadSettings()).url) {
+      return router.replace({ pathname: '/wake', params: { skip: id, title: block.title } });
     }
     if (isTest) testWasAnswered();
     if (isTest && router.canGoBack()) router.back();  // to the welcome or to Settings

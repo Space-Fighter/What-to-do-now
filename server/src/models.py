@@ -124,9 +124,10 @@ class Block(Base):
 
     @property
     def status(self) -> str | None:
-        """The newest Done or Skip. None means: not answered yet."""
+        """The newest Done or Skip. None means: not answered yet, or opened again."""
         final = [p for p in self.presses if p.action != "snooze"]
-        return max(final, key=lambda p: p.at).action if final else None
+        newest = max(final, key=lambda p: p.at).action if final else None
+        return None if newest == "reopen" else newest
 
 
 class PlanChange(Base):
@@ -147,7 +148,7 @@ class PlanChange(Base):
 class ProgressLog(Base):
     __tablename__ = "progress_log"
     __table_args__ = (
-        CheckConstraint("action in ('done', 'snooze', 'skip')", name="action_is_known"),
+        CheckConstraint("action in ('done', 'snooze', 'skip', 'reopen')", name="action_is_known"),
         Index("progress_by_block", "block_id", "at"),
     )
 
@@ -241,6 +242,8 @@ class Message(Base):
     reply_to: Mapped[UUID | None] = mapped_column(ForeignKey("messages.id"), unique=True)
     needs_yes: Mapped[bool] = mapped_column(server_default="false")
     changed: Mapped[bool] = mapped_column(server_default="false")
+    about: Mapped[UUID | None]  # the task that I skipped, while we still talk about it
+    choices: Mapped[list] = mapped_column(JSONB, server_default="[]")  # answers that I can tap
     at: Mapped[datetime] = mapped_column(server_default=func.clock_timestamp())
 
 

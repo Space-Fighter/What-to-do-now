@@ -68,6 +68,12 @@ async def prepare(case: Case):
         return me.id
 
 
+async def find(user_id, title):
+    async with Session.begin() as session:
+        return await session.scalar(select(Block.id).join(Schedule, Schedule.id == Block.schedule_id)
+                                    .where(Schedule.user_id == user_id, Block.title == title))
+
+
 async def look(user_id, last) -> After:
     async with Session.begin() as session:
         days = (await session.scalars(select(Schedule).where(Schedule.user_id == user_id)
@@ -85,7 +91,8 @@ async def ask(case: Case, places: asyncio.Semaphore):
     async with places:
         user_id = await prepare(case)
         for text_ in case.says:
-            async for event in chat.talk(user_id, uuid4(), text_):
+            pressed = text_.startswith("SKIP ") and await find(user_id, text_[5:])
+            async for event in chat.talk(user_id, uuid4(), text_, pressed or None):
                 last = event
         after = await look(user_id, last)
         async with Session.begin() as session:

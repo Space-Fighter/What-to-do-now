@@ -3,7 +3,7 @@
     "name": "DayGoof",
     "slug": "daygoof",
     "scheme": "daygoof",
-    "version": "2.3.0",
+    "version": "2.4.0",
     "orientation": "portrait",
     "userInterfaceStyle": "automatic",
     "icon": "./assets/icon.png",
@@ -16,7 +16,7 @@
     },
     "android": {
       "package": "app.daygoof",
-      "versionCode": 5,
+      "versionCode": 6,
       "adaptiveIcon": { "foregroundImage": "./assets/icon-front.png", "backgroundColor": "#123A4A" }
     },
     "plugins": [

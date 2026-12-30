@@ -46,6 +46,31 @@ test('the answer is spoken while it is written, and then I can speak again', asy
   expect(again).toHaveBeenCalledOnce();
 });
 
+const pushBack = 'LeetCode is skipped. But are you sure? You skipped it yesterday too. How about just 15 minutes now?';
+
+test('after a skip the answer brings buttons', async () => {
+  events = [{ type: 'done', text: pushBack, needs_yes: false, changed: true, choices: ['15 minutes now', 'Skip it anyway'] }];
+  const spokenAll = vi.fn();
+  const reply = await ask('Skip LeetCode', { aloud: true, skip: 'b', onSpoken: spokenAll });
+  expect(reply.choices).toEqual(['15 minutes now', 'Skip it anyway']);
+  await vi.waitFor(() => expect(spoken).toHaveLength(1));
+  spoken[0].onDone();
+  expect(spokenAll).toHaveBeenCalledWith(expect.objectContaining({ text: pushBack }));
+});
+
+test('a skip without internet stays silent, because it already counts', async () => {
+  events = [];
+  expect(await ask('Skip LeetCode', { aloud: true, skip: 'b' })).toMatchObject({ ok: false, choices: [] });
+  expect(spoken).toEqual([]);
+});
+
+test('an answer that comes after I left is not spoken', async () => {
+  events = [{ type: 'done', text: pushBack, needs_yes: false, changed: false }];
+  await ask('Skip LeetCode', { aloud: true, open: () => false });
+  await new Promise(done => setTimeout(done, 5));
+  expect(spoken).toEqual([]);
+});
+
 test('without a server it says what to do', async () => {
   url = '';
   expect(await ask('Hello')).toMatchObject({ ok: false, text: 'Please sign in first. You find it in Settings.' });
