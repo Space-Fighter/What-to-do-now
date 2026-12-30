@@ -106,7 +106,7 @@
   ],
   "points": [
    "new_key() in src/signin.py adds a row for each sign-in, so each phone has its own key. With my own server, create_tokens.py makes them.",
-    "sign_out() in src/accounts.py fills in revoked_at for this one phone.",
+   "sign_out() in src/accounts.py fills in revoked_at for this one phone.",
    "require_token() in src/auth.py looks here when a key arrives. It remembers a good key for 60 seconds, so most requests don't need this question."
   ]
  },
@@ -250,9 +250,10 @@
   "name": "progress_log",
   "color": "orange",
   "tags": [
-   "S8"
+   "S8",
+   "S38"
   ],
-  "about": "One row for each time I press Done, Snooze or Skip on my phone.",
+  "about": "One row for each time I press Done, Snooze or Skip on my phone, or open a task again.",
   "purpose": "It stores what really happened. Claude reads it to learn what I finished, and it is also where my streak comes from.",
   "links": [
    [
@@ -286,7 +287,7 @@
    [
     "action",
     "text",
-    "Which button I pressed. It is always one of three words: done, snooze or skip.",
+    "What I pressed. It is always one of four words: done, snooze, skip or reopen. The word reopen takes back a skip, when the secretary has convinced me.",
     "snooze"
    ],
    [
@@ -300,7 +301,7 @@
    "finishWith() in alarm.tsx runs when I press a button. sendAnswers() in api.ts sends it to POST /v1/progress.",
    "save_answer() in src/planner.py adds the row. The answer_task tool uses the same function, when I tell the assistant that I finished something.",
    "read_progress() in the same file reads it when Claude calls get_progress.",
-   "Rows are only added. Nothing edits or removes them."
+   "Rows are only added. The one exception: if I haven't said yes to clearing a day, the server removes the skips of that one message."
   ]
  },
  {
@@ -656,7 +657,8 @@
   "name": "messages",
   "color": "orange",
   "tags": [
-   "S17"
+   "S17",
+   "S37"
   ],
   "about": "One row for each message of the chat inside the app, mine and the assistant's.",
   "purpose": "It keeps the conversation. The assistant reads the last eight, so it understands \"the other one\". It also makes sure that a message sent twice is carried out once.",
@@ -679,13 +681,13 @@
    [
     "id",
     "random id",
-    "The permanent name of this message. For my messages, the phone makes it, so the server recognises a copy.",
+    "The permanent name of this message. For my messages the phone makes it, so a copy is recognised.",
     "91be5f..."
    ],
    [
     "user_id",
     "id of a user",
-    "The person this row belongs to. Every question to the database checks it, so nobody can see another person's rows.",
+    "The person this row belongs to. Nobody can see another person's rows.",
     "7f3a9c..."
    ],
    [
@@ -703,20 +705,32 @@
    [
     "reply_to",
     "id of a message",
-    "For an answer: the message it answers. No two answers may have the same one, so a message can't be answered twice. It is empty for my messages.",
+    "For an answer: the message it answers. No message can be answered twice. It is empty for my messages.",
     "91be5f..."
    ],
    [
     "needs_yes",
     "yes or no",
-    "Whether this answer asks me to confirm a big removal. Only then does \"yes\" in my next message count as permission.",
+    "Whether this answer asks me to confirm a big removal. Only then does \"yes\" count as permission.",
     "no"
    ],
    [
     "changed",
     "yes or no",
-    "Whether the plan was changed. The phone then syncs at once and shows an Undo button.",
+    "Whether the plan was changed. The phone then syncs at once.",
     "yes"
+   ],
+   [
+    "about",
+    "id of a block",
+    "For an answer: the skipped task that the secretary and I still talk about. Otherwise it is empty.",
+    "a88d17..."
+   ],
+   [
+    "choices",
+    "JSON list",
+    "The answers that I can tap instead of typing. Usually the list is empty.",
+    "[\"Skip it\", ...]"
    ],
    [
     "at",

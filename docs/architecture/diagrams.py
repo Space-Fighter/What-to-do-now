@@ -775,3 +775,31 @@ with frame:
     S.tags("l1", "S31")
     S.tags("l2", "S34")
 S.save(OUT)
+
+# ------------------------------------------------------------------ 19
+S, frame, OUT = board("secretary", "The secretary: what happens after Skip", 1640, 960,
+                      "It argues once, with a true reason. Then I decide. Green needs no AI, yellow is Claude.")
+with frame:
+    S.box("al", 30, 215, 280, 130, "The alarm rings\nI press Skip", "red", size=B)
+    S.box("sk", 410, 215, 320, 130, "Skipped at once\nmy word counts", "orange", size=B)
+    S.box("pb", 830, 215, 350, 130, "push_back()\none true reason", "green", size=B)
+    S.box("me", 1290, 215, 320, 130, "I answer\ntap or speak", "blue", size=B)
+    S.arrow("al", "sk", "1", size=F)
+    S.arrow("sk", "pb", "2", size=F)
+    S.arrow("pb", "me", "3", size=F)
+    S.zone("az", 30, 430, 1580, 425, "4. Four answers with one clear meaning, or my own words", "gray")
+    for i, (words, what, color) in enumerate([
+            ("\"15 minutes\nnow\"", "Open again,\nends in 15\nminutes", "green"), ("\"Skip it\nanyway\"", "Stays skipped,\nno more\nquestions", "green"),
+            ("\"It's not\nimportant\"", "Taken out,\nundo brings\nit back", "green"), ("\"Something\nurgent\"", "\"What is it?\nHow long?\"", "green"),
+            ("My own\nwords", "Claude adds,\nmoves and\nremoves tasks", "yellow")]):
+        x = 55 + i * 312
+        S.box(f"w{i}", x, 475, 282, 120, words, "pink", size=B)
+        S.box(f"d{i}", x, 675, 282, 150, what, color, size=B)
+        S.arrow(f"w{i}", f"d{i}", "")
+    S.arrow("me", "az", "")
+    S.arrow("d3", "d4", "")
+    S.text(30, 880, "No internet, or no answer from me? The task stays skipped. It never argues about a break, an appointment or a task that is over.", F, color=MUTED)
+    S.tags("pb", "S37")
+    S.tags("d0", "S38")
+    S.tags("d4", "S18")
+S.save(OUT)

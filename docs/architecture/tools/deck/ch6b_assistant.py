@@ -6,7 +6,7 @@ board = lambda sid, name, title, foot, notes: slide(sid, title, picture(name, 96
 board("d-assistant", "assistant", "The assistant on one page", "Follow 1 to 7. Click a tag to see its code.",
       "One message takes the cheapest way that works. Only what really needs an AI reaches the AI.")
 board("d-sequence-chat", "sequence-chat", "One message, step by step", "Steps 4 to 6 are one round of the agent loop.",
-      "In our test, half of the quick answers were complete in under 2.2 seconds, and 95 of 100 in under 4.8 seconds.")
+      "In our test, half of the quick answers were complete in under 3.8 seconds, and 95 of 100 in under 6.3 seconds.")
 
 slide("router", "Idea: a router picks the cheapest way", dia({
     "m": (0, 170, 320, 120, "**My message**", "gray"), "r": (480, 170, 300, 120, "**Router**\nordinary code", "green"),
@@ -164,6 +164,22 @@ slide("injection", "Prompt injection: when my own notes give orders", dia({
      (0, 720, 1728, "**No layer is perfect, so we use several.** This is called defence in depth. One of our evals has a file with such an order inside, and checks that my plan stays as it is.")]),
     "Never rely on the prompt alone for safety.")
 
+slide("secretary", "Idea: a secretary who argues once", dia({
+    "a": (0, 40, 380, 130, "**I press Skip**\nthe task is skipped at once", "coral"), "b": (674, 40, 380, 130, "**One true reason**\n“you skipped it yesterday too”", "green"), "c": (1348, 40, 380, 130, "**I decide**\nand it obeys", "blue")},
+    [("a", "r", "b", "l", ""), ("b", "r", "c", "l", "")],
+    [(0, 230, 820, "**The model for it:** a boss and a good secretary. The secretary doesn’t only say “okay”. It reminds the boss once why the task mattered. After that, the boss has the last word."),
+     (908, 230, 820, "**My word counts first.** The skip is saved before it argues. If I put the phone away, or if there is no internet, the task stays skipped."),
+     (0, 450, 820, "**The reason must be true.** It comes from my own plan: how often I skipped this task, how many times in a row I did it, or that no other time is free today. An invented reason would cost my trust."),
+     (908, 450, 820, "**It offers something small:** 15 minutes. Beginning is the hard part, so a small beginning is easier to accept than the whole hour."),
+     (0, 670, 820, "**Good reasons are respected.** If I am ill, something is urgent, or the task isn’t important any more, it never argues. It also never argues twice about the same task."),
+     (908, 670, 820, "**The cost:** nothing. Finding a reason is a question to our own database, and four buttons cover the usual answers. Only when I use [[router|my own words]] does Claude read them.")]),
+    "Claude has the same rules in its prompt, for the times when I skip something by talking.")
+board("d-secretary", "secretary", "What happens after Skip", "Everything in green works without the AI. Click a tag to see its code.",
+      "The skip counts at once. Then the secretary argues one time, and each of my answers leads to a different change of the plan.")
+file_slide("f-secretary")
+code_slide("S37")
+code_slide("S38")
+
 slide("traces", "Idea: a trace shows what the AI did", dia({
     "a": (0, 60, 330, 90, "load context", "blue"), "b": (350, 60, 560, 90, "model thinks: shift_tasks", "yellow"), "c": (930, 60, 200, 90, "tool", "teal"), "d": (1150, 60, 578, 90, "model writes the answer", "yellow")},
     [], [(0, 10, 1200, "**One message, from left to right**", "yellow"),
@@ -177,17 +193,18 @@ slide("evals", "Idea: evals, the tests for an AI", dia({
     "s": (0, 60, 390, 130, "**A sentence**\n“swap gym and\nLeetCode”", "gray"), "a": (446, 60, 390, 130, "**The real AI**\nwith our real tools", "yellow"), "d": (892, 60, 390, 130, "**The database**\nwhat is planned now?", "orange"), "c": (1338, 60, 390, 130, "**The check**\ngym at 13:00?", "green")},
     [("s", "r", "a", "l", ""), ("a", "r", "d", "l", ""), ("d", "r", "c", "l", "")],
     [(0, 260, 820, "**A normal test says: the output must be exactly this.** An AI answers with other words each time. So we don’t compare its words. We look at whether the plan in the database is right."),
-     (908, 260, 820, "**63 cases,** each with its own person and the same day. The clock stands still at a Tuesday, 12:00, so “tomorrow” always means the same date."),
+     (908, 260, 820, "**71 cases,** each with its own person and the same day. The clock stands still at a Tuesday, 12:00, so “tomorrow” always means the same date."),
      (0, 480, 820, "**Held-out cases:** 19 of them I don’t look at while I improve the prompt. Otherwise I would only learn to pass my own test. If they get better too, the improvement is real."),
      (908, 480, 820, "**What we learned:** the evals found that an exam was saved as a fixed time, which doesn’t ring. Now there are pinned tasks. No normal test would have shown this."),
      (0, 700, 1728, "**The habit:** change one thing, run the evals, keep the change only if the numbers say so. One run takes about 35 seconds and uses my Claude plan.")]),
     "Without evals, changing a prompt is guessing.")
 slide("evals-results", "What the evals say", '<div class="cols">' + f'<div class="col" style="width:1728px">' + table([("Model and effort", 420, "yellow"), ("Right plan", 300, ""), ("Held out", 260, ""), ("Half of the quick answers under", 400, ""), ("95 of 100 under", 348, "")], [
-    ["Haiku low, Sonnet low (used)", "63 of 63", "19 of 19", "2.2 seconds", "4.8 seconds"],
+    ["Haiku low, Sonnet low (used), now with the secretary", "70 of 71", "21 of 21", "3.8 seconds", "6.3 seconds"],
+    ["Haiku low, Sonnet low, before", "63 of 63", "19 of 19", "2.2 seconds", "4.8 seconds"],
     ["Haiku medium, Sonnet medium", "62 of 63", "19 of 19", "2.3 seconds", "5.5 seconds"]], 1728)
     + sec("More thinking wasn’t better here", "It was only slower and used more tokens. Moving a task is easy for a model, because the server does the sums. We only know this because we measured it.", "green")
-    + sec("Why two times, and not the average?", "The average hides the bad moments. “Half are under 2.2 seconds” is the median, also called p50. “95 of 100 are under 4.8 seconds” is called p95. It says how long I wait on a bad day.", "blue")
-    + sec("How sure are we?", "Not completely. An earlier run of the same setting had 62 right. An AI varies, and 63 cases are few. The times were measured on a cloud computer, not on the Oracle machine.", "coral") + "</div></div>",
+    + sec("Why two times, and not the average?", "The average hides the bad moments. “Half are under 3.8 seconds” is the median, also called p50. “95 of 100 are under 6.3 seconds” is called p95. It says how long I wait on a bad day.", "blue")
+    + sec("How sure are we?", "Not completely. An earlier run had 69 right. “Clear my day” and then “yes” sometimes leaves a task behind. An AI varies, and 71 cases are few. The times were measured on a cloud computer, not on the Oracle machine.", "coral") + "</div></div>",
     "The full table is in server/evals/RESULTS.md.", "The full table is in `server/evals/RESULTS.md`.")
 file_slide("f-evals")
 code_slide("S24")

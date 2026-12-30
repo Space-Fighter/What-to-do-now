@@ -74,9 +74,9 @@
    "answer() in the same file finds the answer.",
    "src/main.py passes each event on at once."
   ],
-  "send": "{ \"id\": \"91be5f...\",\n  \"text\": \"Move everything by 30 minutes\" }",
-  "back": "data: {\"type\": \"working\", \"tool\": \"shift_tasks\"}\ndata: {\"type\": \"text\", \"text\": \"Done. LeetCode\"}\ndata: {\"type\": \"done\", \"text\": \"...\", \"changed\": true}\n\n409  I am still working on this message   429  too many",
-  "says": "Each event goes out as soon as it happens. The word data: at the start and the empty line at the end are the rules of [[sse|server-sent events]].",
+  "send": "{ \"id\": \"91be5f...\",\n  \"text\": \"Skip LeetCode\",\n  \"skip\": \"a88d17...\" }",
+  "back": "data: {\"type\": \"done\",\n  \"text\": \"LeetCode is skipped. But ...\",\n  \"changed\": true,\n  \"choices\": [\"15 minutes now\", ...]}\n\n409  I am still working on this message",
+  "says": "With an AI answer, events of the types working and text come first. The field skip is only there when I pressed that button. The word data: and the empty line are the rules of [[sse|server-sent events]].",
   "tag": "S17",
   "take": [
    "    async def stream():",
@@ -483,11 +483,12 @@
  {
   "name": "answer_task",
   "door": "claude",
-  "does": "Marks a task as done or skipped, as if I had pressed the button.",
+  "does": "Marks a task as done or skipped, as if I had pressed the button. With the word reopen, it opens the task again.",
   "caller": "The AI, when I say \"I finished LeetCode\".",
   "tables": "It adds a row to progress_log and raises version in schedules.",
   "path": [
    "The tool in src/tools.py receives the data.",
+   "For a skip, ask_before_skipping() counts it. The third one in one message needs my yes.",
    "save_answer() in src/planner.py stores it, the same function that the phone's button uses."
   ],
   "send": "{ \"id\": \"a88d17...\", \"answer\": \"done\" }",
@@ -495,8 +496,8 @@
   "says": "The server makes the id of the press here, because no phone did it. After that, it is the same as a button press.",
   "tag": "S9",
   "take": [
-   "        await planner.save_answer(",
-   "action=answer, at=now"
+   "        press = Answer(",
+   "await planner.save_answer("
   ],
   "src": "src/tools.py"
  },
@@ -576,7 +577,7 @@
   "tag": "S8",
   "take": [
    "final = [p for",
-   "return max("
+   "return None if"
   ],
   "src": "src/models.py"
  },

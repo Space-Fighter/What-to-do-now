@@ -193,10 +193,10 @@ Caddy is the only part that can be reached from outside. It handles HTTPS and pa
 
 | Part | Status |
 |---|---|
-| Server and runner | 51 and 3 tests pass, with a real Postgres and a real MCP client. They run on GitHub after each change |
-| Assistant | 63 of 63 evals give the right plan with the real Claude (an earlier run: 62). Half of the quick answers take under 2.2 seconds, 95 of 100 under 4.8 seconds, on a cloud computer |
+| Server and runner | 101 and 3 tests pass, with a real Postgres and a real MCP client. They run on GitHub after each change |
+| Assistant | 70 of 71 evals give the right plan with the real Claude (an earlier run: 69). Half of the quick answers take under 3.8 seconds, 95 of 100 under 6.3 seconds, on a cloud computer |
 | Search | The right piece is among the first five for 95 of 100 questions |
-| App logic, sync and chat | 19 tests pass, types are correct |
+| App logic, sync and chat | 32 tests pass, types are correct |
 | "Okay DayGoof" | Tested with 60 computer voices: it heard 110 of 120 calls in a quiet room and 68 of 120 with noise. Similar sentences woke it 8 times in 180 tries, 7 of them "Okay, they goofed it up". In the emulator the listener starts and runs, but the emulator is too slow to follow speech. Not tried with real voices or on a real phone |
 | New screens | Looked at in an Android 14 emulator, dark and light: sample day, alarm, sounds, Talk with the keyboard, Settings |
 | Android ringing (Kotlin) | The app builds. In an Android 14 emulator it rang on time with the screen off, with the app closed, without internet, with two alarms close together and after a restart, and stopped on Done. A press made without a server arrived later. The voice and the lock screen need a real phone |

@@ -177,35 +177,37 @@ C("S15", SV + "src/memory.py", "Searching by meaning and by words", ("build_prom
    ("best = sorted", "The most points win.")])
 
 C("S16", SV + "src/chat.py", "One message, from start to end", ("talk()", "chat.py", "gateway.py, planner.py"),
-  [("    async with waiting_for", "    async with waiting_for"), ("        try:\n            async with Session.begin() as session:\n                reply = await shortcut", "turn.needs_yes and turn.changed"), ("                async with Session.begin() as session:\n                    await planner.undo", "turn.changed = False"), ("        async with Session.begin() as session:\n            session.add(Message(id=uuid4(), user_id=turn.user_id, role=\"assistant\"", "            session.add(trace)")],
+  [("    async with waiting_for", "    async with waiting_for"), ("                if skip:", "turn.needs_yes and turn.changed"), ("                    await planner.take_back", "turn.changed = False"), ("        async with Session.begin() as session:\n            session.add(Message(id=uuid4(), user_id=turn.user_id, role=\"assistant\"", "            session.add(trace)")],
   [("waiting_for", "One message at a time for each person, in order."),
+   ("push_back", "I pressed Skip, so [[secretary|the secretary]] argues once."),
    ("shortcut(", "First the way without AI."),
    ("except PlanError", "A broken rule is an answer too."),
    ("ask_claude", "Only if that found nothing, the AI works."),
    ("turn.needs_yes and turn.changed", "The server had to ask, but something was already changed."),
-   ("undo_change", "Then all of it is taken back until I say yes."),
+   ("take_back", "Then all of it is taken back until I say yes."),
    ('role="assistant"', "Saves the answer."),
    ("session.add(trace)", "Saves what happened, in the same transaction.")])
 
 C("S17", SV + "src/chat.py", "A message is carried out once", ("POST /v1/chat", "chat.py", "messages"),
-  [("                insert(Message)", "on_conflict"), ("            old = await", "            old = await"), ("    async def work():", "events.put_nowait)"), ("            events.put_nowait(None)", "    task = asyncio"), ("    while (event :=", "        yield event")],
+  [("                insert(Message)", "on_conflict"), ("            old = await", "            old = await"), ("    async def work():", "events.put_nowait, skip)"), ("            events.put_nowait(None)", "    task = asyncio"), ("    while (event :=", "        yield event")],
   [("insert(Message)", "The phone made the id of the message."),
    ("on_conflict_do_nothing", "The same id again: no second row."),
    ("old = await", "Is there an answer already? Then the phone gets that one, and nothing is done twice."),
    ("async def work", "The work is a task of its own."),
-   ("events.put_nowait)", "Every step goes into a queue."),
+   ("events.put_nowait, skip)", "Every step goes into a queue."),
    ("put_nowait(None)", "None means: finished."),
    ("create_task", "Starts it. If the phone loses the connection, it runs on."),
    ("yield event", "Passes each event to the phone as soon as it is there.")])
 
 C("S18", SV + "src/chat.py", "Which model, and what does it see?", ("ask_claude()", "chat.py", "planner.py, memory.py"),
-  [("def choose", 'return "quick"'), ("    today = await planner.read_schedule", "limit=6 if"), ("    context = {", '    return f"<context>')],
+  [("def choose", 'return "quick"'), ("    today = await planner.read_schedule", "day.date(),"), ("    context = {", '"facts": today'), ('        "memories": [m', '"conversation": ['), ("    if turn.just_skipped and", 'context["just_skipped"]'), ("    inside = json", '    return f"<context>')],
   [("def choose", "The router. Long texts and planning words need the better model."),
    ("read_schedule", "Loads today's plan before the AI starts. That saves a whole round of the loop."),
    ("memory.search", "Finds the texts that fit my message."),
    ('"facts":', "Everyday facts, always."),
    ('"memories":', "The pieces that the search found."),
    ('"conversation":', "The last eight messages, each cut to 500 letters."),
+   ('context["just_skipped"]', "The task that I just skipped, so Claude knows what “it” means."),
    ("u003c", "Hides the sign <, so no note can close the box early."),
    ('return f"<context>', "First the data, then my words.")])
 
@@ -370,7 +372,7 @@ C("A9", IOS + "RepeatingRing.swift", "Older iPhones: sounds in a row", ("alarms.
   [("The honest limit", "The silent switch still mutes these sounds, and they end after about 90 seconds.")])
 
 C("A10", AP + "src/app/alarm.tsx", "The alarm screen", ("the alarm opens it", "alarm.tsx", "alarms.ts and sync.ts"),
-  [("const { id } = useLocal", "const block"), ("if (block && Platform.OS", "say("), ("async function finishWith", "^  }"), ("    router.replace({ pathname: '/talk'", "listen: '1'")],
+  [("const { id } = useLocal", "const block"), ("if (block && Platform.OS", "say("), ("async function finishWith", "await answer(id"), ("    if (action === 'skip'", "pathname: '/wake'"), ("    leaveIfLocked().catch", "    leaveIfLocked().catch"), ("    router.replace({ pathname: '/talk'", "listen: '1'")],
   [("useLocalSearchParams", "Which task rang? The id is in the address of this screen."),
    ("useBlock", "Reads the task from the phone's own copy."),
    ("isTest ?", "The test alarm isn't in the plan, so it has a task of its own."),
@@ -378,6 +380,7 @@ C("A10", AP + "src/app/alarm.tsx", "The alarm screen", ("the alarm opens it", "a
    ("stopRinging", "First of all: silence."),
    ("await snooze", "Snooze: rings again in 10 minutes. This comes before the sync, so it can't get lost."),
    ("await answer", "Saves the press on the phone, then sends it."),
+   ("pathname: '/wake'", "After a Skip, [[secretary|the secretary]] speaks on the lock screen."),
    ("leaveIfLocked", "If the phone was locked, the lock screen comes back."),
    ("listen: '1'", "“Tell me instead”: opens Talk, which starts to listen at once.")])
 
@@ -418,7 +421,7 @@ C("A14", AP + "src/api.ts", "Reading the answer in pieces", ("assistant.ts", "ap
    ("parts.pop()", "The last part may be only half an event. We keep it for the next round."),
    ("JSON.parse", "Takes away “data: ” and turns the text into an object."),
    ("streamingFetch", "Expo's own fetch. The normal one waits until everything is there."),
-   ("{ id, text }", "The id makes sure that the message is carried out only once."),
+   ("{ id, text, skip }", "The id makes sure that the message is carried out only once. `skip` is the task that I skipped, if I pressed that button."),
    ("getReader", "Opens the reply as something to read from, bit by bit."),
    ("reader.read()", "Waits for the next piece. `done` means: that was all."),
    ("decoder.decode", "Turns bytes into letters, and waits if a letter was cut in half."),
@@ -436,7 +439,7 @@ C("A15", AP + "src/voice.ts", "Speaking before the answer is complete", ("assist
    ("this.open--", "One is finished. When none is left, the phone can listen to me again.")])
 
 C("A16", AP + "src/assistant.ts", "One message and its answer", ("Talk and the lock screen", "assistant.ts", "api.ts, voice.ts, sync.ts"),
-  [("const id = again", "const id = again"), ("await chat(id, text", "const done"), ("speaker?.end(last.text)", "moves(before")],
+  [("const id = again", "const id = again"), ("await chat(id, text", "speaker?.restart"), ("const done", "const done"), ("await sync()", "moves(before")],
   [("again ?? randomUUID", "A new id for a new message. If I tap “try again”, the old id is used."),
    ("await chat(", "Sends it. The function inside runs once for each event."),
    ("'working'", "Shows what the assistant is doing: “Changing your plan…”."),
@@ -472,14 +475,16 @@ C("A18", WK + "WakeService.kt", "The small model that listens", ("WakeService", 
    ("keywordsScore", "These two numbers decide how easily it wakes up.")])
 
 C("A19", AP + "src/app/wake.tsx", "The conversation on the lock screen", ("“Okay DayGoof” opens it", "wake.tsx", "ears.ts, assistant.ts"),
-  [("const ears = useEars", "return close()"), ("const start = setTimeout", "const start"), ("listenAgain()", "listenAgain()"), ("async function talk", "setCanUndo")],
+  [("const ears = useEars", "return close()"), ("const start = setTimeout", "skip ? 0 : 250"), ("listenAgain()", "listenAgain()"), ("const answer = await ask", "const answer = await ask"), ("if (skip && !reply", "if (!skip) ears.listen"), ("setChoices(answer.choices)", "setChoices(answer.choices)"), ("setMoved(answer", "setCanUndo")],
   [("useEars(talk", "When my sentence is complete, `talk` runs."),
    ("return close()", "I said nothing more, so the screen closes."),
-   ("setTimeout(ears.listen", "Starts to listen after a quarter of a second. The other listener needs a moment to let go of the microphone."),
+   ("return ears.listen()", "Starts to listen after a quarter of a second. The other listener needs a moment to let go of the microphone."),
+   ("`Skip ${title}`", "I came here with the Skip button. So the secretary speaks first, not me."),
    ("listenAgain()", "However this screen closes, the phone listens for “Okay DayGoof” again."),
-   ("setPhase('thinking')", "Shows “One moment”."),
    ("await ask(", "The same function as in Talk, but the answer is spoken."),
+   ("endsWith", "After a Skip: no question any more, so the screen closes."),
    ("ears.listen()", "The answer has been spoken. Now it listens for my next sentence."),
+   ("setChoices", "The answers that I can tap instead of speaking."),
    ("setMoved", "Shows at most four tasks that moved."),
    ("setCanUndo", "If the plan changed, there is a button that undoes it.")])
 
@@ -666,3 +671,26 @@ C("A25", AP + "src/signin.ts", "Signing out, and deleting the account", ("Accoun
    ("await sync()", "My last presses still go out."),
    (".catch(", "Without internet, at least this phone forgets the key."),
    ("await ask('/v1/account'", "Deleting has no such catch. If the server can't be reached, the account still exists, and the app must say so.")])
+
+C("S37", SV + "src/secretary.py", "The strongest true reason", ("push_back()", "reason()", "blocks, progress_log"),
+  [("def reason", "def reason"), ("    before = [", "yesterday ="), ("    in_a_row = next", "Don’t stop now"), ("    need =", "    done = sum"), ("    return f\"It is only", "    return f\"It is only")],
+  [("before = [", "How it went with this task on the seven days before, the newest day first."),
+   ("len(skipped) > 1", "I skip this again and again. That is the strongest reason."),
+   ("if skipped:", "I skipped it once: it says on which day."),
+   ("in_a_row = next", "How many times in a row did I do it? next() finds the first time I didn't."),
+   ("need =", "How long the task is."),
+   ("has_room(", "Is there another free gap before 22:00? If not, now is the last chance."),
+   ("done = sum", "What I finished today can give me a push, too."),
+   ("return f\"It is only", "The weakest reason, but it is still true.")])
+
+C("S38", SV + "src/planner.py", "Opening a skipped task again", ("settle(), answer_task", "reopen_block()", "blocks, progress_log"),
+  [("    plan, block = await open_day_of(session, user_id, block_id)\n    now = await", "still_open = "), ("    if minutes:", "    if minutes:"), ("        this_minute =", "end = min("), ("    remember(session, plan, f\"a change to {block.title}\")\n    block.start", "after_presses(block, now)")],
+  [("open_day_of", "Finds the task only if it is mine, and locks its day."),
+   ("if minutes:", "I agreed to the short version."),
+   ("start = min(", "The task began a moment ago, so its start stays. If it is over, it begins now."),
+   ("coming =", "The next task must not be pushed away."),
+   ("end = min(", "15 minutes, or fewer if something else starts."),
+   ("remember(", "Undo works here, too."),
+   ("check_free(", "Did I give its time to something else meanwhile? Then this refuses."),
+   ("action=\"reopen\"", "A new row. The old Skip stays in the history, because it happened."),
+   ("after_presses", "The newest press counts. The phone's clock may be ahead, so this makes sure that ours is the newest.")])

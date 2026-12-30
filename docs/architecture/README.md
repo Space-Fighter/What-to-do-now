@@ -15,6 +15,7 @@
 | The ring on Android | [excalidraw](alarm-android.excalidraw) | [png](alarm-android.png) |
 | The ring on iPhone | [excalidraw](alarm-iphone.excalidraw) | [png](alarm-iphone.png) |
 | The assistant | [excalidraw](assistant.excalidraw) | [png](assistant.png) |
+| The secretary: what happens after Skip | [excalidraw](secretary.excalidraw) | [png](secretary.png) |
 | Step by step: I ask the assistant | [excalidraw](sequence-chat.excalidraw) | [png](sequence-chat.png) |
 | The memory | [excalidraw](memory.excalidraw) | [png](memory.png) |
 | “Okay DayGoof” | [excalidraw](okay-daygoof.excalidraw) | [png](okay-daygoof.png) |

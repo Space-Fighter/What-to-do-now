@@ -10,7 +10,7 @@ F("f-models", "server/src/models.py", "File: models.py", "server",
   "It describes our sixteen database tables as Python classes. One class is one table. Everything else in the server uses these classes and never writes table names as text.",
   "All sixteen. This file defines them.", "Alembic compares it with the real database and writes the migration. planner.py, memory.py, chat.py and auth.py use the classes.", "No. It only describes how data is stored.",
   [["User, ApiToken", "The person, and the scrambled secret keys that belong to them."], ["Schedule", "One day's plan, with its version number. Its `blocks` list gives the visible tasks in order."],
-   ["Block", "One task: times, title, category, notes, and whether it is pinned."], ["Block.status", "Looks at the presses and returns the newest Done or Skip, or None when I haven't answered."],
+   ["Block", "One task: times, title, category, notes, and whether it is pinned."], ["Block.status", "Looks at the presses and returns the newest Done or Skip, or None when I haven't answered or opened the task again."],
    ["ProgressLog", "One button press."], ["PlanChange", "How a day looked before a change, so the change can be undone."], ["Fact, Commitment", "An everyday fact about me, and a time of the week that I can't move."],
    ["Document, Chunk", "A longer text, and one piece of it that search can find."], ["Message, Trace", "One message of the chat, and what the assistant did for it."], ["Identity, SignIn, EmailCode", "How a customer signs in."], ["Usage", "What a customer cost on one day."]], ["S1"])
 F("f-migrations", "server/migrations/", "Folder: migrations", "server",
@@ -19,6 +19,7 @@ F("f-migrations", "server/migrations/", "Folder: migrations", "server",
   [["alembic.ini, env.py", "The settings, and the start: it connects to the database and hands over our classes."],
    ["versions/0001_init.py", "The first six tables."], ["versions/0002_key_expiry.py", "Adds expires_at, so a key stops working after a year."], ["versions/0003_undo.py", "Adds plan_changes for undo."],
    ["versions/0004_memory.py", "Adds the memory tables. It moves my old notes into documents and then removes the old notes table, so nothing is lost."], ["versions/0005_chat.py", "Adds messages and traces."], ["versions/0006_customers.py", "Adds the four tables for customers, and two columns to users."],
+   ["versions/0007_secretary.py", "Allows the word reopen in progress_log, and adds about and choices to messages."],
    ["upgrade()", "Goes one step forward."], ["downgrade()", "Goes one step back."]], [])
 F("f-schemas", "server/src/schemas.py", "File: schemas.py", "server",
   "It describes what may come in and what goes out. Wrong data is refused here, before it reaches our rules or the database.",
@@ -49,11 +50,11 @@ F("f-planner", "server/src/planner.py", "File: planner.py", "server", "It holds 
   [["find_overlap(), check_overlap(), check_free()", "Find two tasks at the same time. The time of an answered task counts as free."], ["clock(), local_now()", "The time where I live. Tests can stop this clock."],
    ["read_schedule()", "One day, with everything that matters for planning it."], ["save_schedule(), add_blocks()", "Replace a day, or add tasks to it."], ["change_block(), hide_block()", "Change or hide one task."],
    ["shift_blocks(), swap_blocks(), move()", "Work out new times and check the whole day."], ["remember(), undo_change(), put_back()", "Keep a copy of a day, and put it back."], ["ask_before_removing()", "Makes the AI ask me before a big removal."],
-   ["taken_times(), read_progress()", "What can't move, and what I finished."], ["read_sync(), read_history()", "The two answers for the phone."], ["save_answer()", "Stores a press, and ignores copies."]], ["S6", "S7", "S8"])
+   ["taken_times(), read_progress()", "What can't move, and what I finished."], ["read_sync(), read_history()", "The two answers for the phone."], ["save_answer()", "Stores a press, and ignores copies."], ["reopen_block(), after_presses()", "Open a skipped task again."], ["ask_before_skipping(), take_back()", "Skipping most of a day needs my yes, too."]], ["S6", "S7", "S8"])
 F("f-tools", "server/src/tools.py", "File: tools.py", "server", "It lists the seventeen actions that an AI may use, with a description of each.",
   "None directly. planner.py and memory.py do that.", "The MCP library reads this file. Each tool calls one function in planner.py or memory.py.", "Yes, it is what stands behind /mcp.",
   [["mcp", "The MCP server object that collects our tools."], ["current_user", "Whose plan is it? main.py fills this in for each request."], ["get_schedule, get_progress, get_fixed_times", "Read the plan, what I finished, and what can't move."],
-   ["set_schedule, add_tasks, update_block, delete_block", "Build a day, or change single tasks."], ["shift_tasks, swap_tasks", "Move tasks. The server does the sums."], ["answer_task", "Marks a task as done or skipped."], ["undo_last_change", "Takes back the last change."],
+   ["set_schedule, add_tasks, update_block, delete_block", "Build a day, or change single tasks."], ["shift_tasks, swap_tasks", "Move tasks. The server does the sums."], ["answer_task", "Marks a task as done or skipped, or opens it again."], ["undo_last_change", "Takes back the last change."],
    ["remember_fact, add_note, add_fixed_times, save_document", "Save something into the four kinds of memory."], ["search_memory, forget", "Find something in the memory, or remove it."]], ["S9"])
 F("f-tokens", "server/scripts/", "Files: create_tokens.py, replace_key.py, first_start.py", "server", "I run the first one once. It adds me as a user and shows my two secret keys: one for Claude, one for my phone. The second one makes a new key when an old one is lost. The third does the work of the first where I have no terminal.",
   "The first adds one row to users and two rows to api_tokens. The second adds a new key and switches the old one off.", "It uses scramble() from auth.py and the session from db.py.", "No. I start it myself in a terminal.",
@@ -61,9 +62,14 @@ F("f-tokens", "server/scripts/", "Files: create_tokens.py, replace_key.py, first
 
 F("f-chat", "server/src/chat.py", "File: chat.py", "server", "It is the assistant inside the app. It takes my message, finds the cheapest way to carry it out, and streams the answer.",
   "It writes messages and traces, and reads plan_changes. planner.py and memory.py read the rest.", "main.py calls it. It uses planner.py, memory.py, turn.py for the one-message key, and gateway.py for the AI.", "It stands behind POST /v1/chat and GET /v1/chat.",
-  [["SYSTEM", "The rules for the AI. They never change, so they can be cached."], ["plain()", "Makes a sentence simple: small letters, no commas, no “please”."], ["shortcut()", "Carries out commands with only one meaning, such as “undo”, without any AI."], ["open_today()", "The tasks of today that are still open."],
+  [["SYSTEM", "The rules for the AI. They never change, so they can be cached."], ["plain()", "Makes a sentence simple: small letters, no commas, no “please”."], ["shortcut()", "Carries out commands with only one meaning, such as “undo”, without any AI."], ["open_today(), still_about()", "The tasks of today that are still open, and the task that I skipped a moment ago."],
    ["choose()", "Picks the model: quick or planning."], ["build_prompt()", "Collects what the AI must know for this message."], ["answer()", "One message from start to end."], ["ask_claude()", "Runs the agent loop and passes its events on."],
    ["talk()", "Makes sure that a message is carried out once, and streams what happens."], ["read_chat()", "The newest messages for the screen."]], ["S16", "S17", "S18"])
+F("f-secretary", "server/src/secretary.py", "File: secretary.py", "server", "It is the secretary who doesn't let me waste my time. When I skip a task, it argues once with a true reason. Then it does what I say.",
+  "It reads schedules, blocks, progress_log and commitments. Its answers change the plan through planner.py.", "chat.py calls it, before it asks the AI. It uses planner.py for all changes.", "No, but it answers POST /v1/chat when I skip something.",
+  [["push_back()", "Saves the skip, then argues. It never argues about a break, an appointment or a task that is over."], ["reason()", "Finds the strongest true reason in my own plan."], ["has_room()", "Is there another free gap of this length today?"], ["left()", "How many minutes of the task are left."],
+   ["settle()", "Carries out my answer: 15 minutes now, skip it anyway, something urgent, or not important any more."], ["LESS, YES, BACK, NO, UNIMPORTANT, SOMETHING_URGENT", "The sentences it understands without the AI. Everything else goes to Claude."]], ["S37", "S38"])
+
 F("f-turn", "server/src/turn.py", "File: turn.py", "server", "A “turn” is one message of the chat while it is being worked on. This file knows whose message it is, and makes a key that only works for this message.",
   "None. It lives in memory for a few seconds.", "chat.py makes the turn and the key. main.py checks the key at /mcp. planner.py asks the turn whether I said yes.", "No.",
   [["Turn", "The facts of one message: whose it is, whether I confirmed something, whether the plan changed, and which tasks were removed."], ["current_turn", "The turn of this request. None means that Claude's own app is calling."],
@@ -87,7 +93,7 @@ F("f-embed", "server/src/embed.py", "File: embed.py", "server", "It turns a text
    ["embed()", "Takes several texts and returns one list of 384 numbers for each."]], ["S21"])
 F("f-evals", "server/evals/", "Folder: evals", "server", "It measures how good the assistant and the search are. Without it, I would only have a feeling.",
   "All of them, but in a database of their own that is emptied before each run.", "It starts our real server and the real runner, and sends real sentences.", "No. I start it by hand after I change the prompt, a tool or the model.",
-  [["cases.py", "63 cases: what I say, and a small check of how the plan must look afterwards."], ["run.py", "Asks the real AI all of them, and prints how many plans are right and how long it took."], ["prepare()", "Makes the same person with the same day for each case."], ["ask()", "Sends the sentences and checks the plan."],
+  [["cases.py", "71 cases: what I say, and a small check of how the plan must look afterwards."], ["run.py", "Asks the real AI all of them, and prints how many plans are right and how long it took."], ["prepare()", "Makes the same person with the same day for each case."], ["ask()", "Sends the sentences and checks the plan."],
    ["standing_clock()", "Stops the time at a Tuesday, 12:00, so “tomorrow” always means the same day."], ["search_cases.py", "40 questions about 20 notes and 5 texts, each with the right piece."], ["search.py", "Measures the search. It needs no AI, so it also runs in GitHub's tests."], ["RESULTS.md", "The numbers of every important run."]], ["S24"])
 
 F("f-database", "app/src/database.ts", "File: database.ts", "phone", "It keeps my plan on the phone, so the app works without internet.",

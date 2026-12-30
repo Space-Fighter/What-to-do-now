@@ -3,9 +3,9 @@ from kinds import *
 chapter(11, "ch-build", "Running it", "What is finished, how the server gets onto the internet, how the app gets onto your phone, how we test, and what you need to decide.")
 
 slide("order", "What is finished, and what comes next", '<div class="cols">' + table([("Step", 440, "yellow"), ("Where we are", 700, ""), ("What is still missing", 588, "")], [
-    ["1. The server", "Written, now for many customers. 83 tests pass, with a real Postgres and a real MCP client. They also run on GitHub after each change. The whole server starts in Docker.", "It hasn’t run on your PC, at Render or on the Oracle machine yet."],
-    ["2. The assistant and its memory", "Written. With the real Claude, 63 of 63 test cases gave the right plan. The search finds the right piece in 95 of 100 cases.", "A try from the app on your phone. The speed on the Oracle machine."],
-    ["3. The app’s screens and sync", "Written: the welcome with its guides, the glass design, Talk, and “Okay DayGoof”, signing in and the account. 29 tests pass. It runs in an Android 14 emulator, and the finished app is on GitHub.", "Your phone and your voice. The iPhone version."],
+    ["1. The server", "Written, now for many customers. 101 tests pass, with a real Postgres and a real MCP client. They also run on GitHub after each change. The whole server starts in Docker.", "It hasn’t run on your PC, at Render or on the Oracle machine yet."],
+    ["2. The assistant and its memory", "Written. With the real Claude, 70 of 71 test cases gave the right plan. The search finds the right piece in 95 of 100 cases.", "A try from the app on your phone. The speed on the Oracle machine."],
+    ["3. The app’s screens and sync", "Written: the welcome with its guides, the glass design, Talk, and “Okay DayGoof”, signing in, the account, and the secretary after a Skip. 32 tests pass. It runs in an Android 14 emulator, and the finished app is on GitHub.", "Your phone and your voice. The iPhone version."],
     ["4. The ring on Android (Kotlin)", "It rang in an Android 14 emulator: screen off, app closed, no internet, two alarms close together, and after a restart.", "The voice and the locked screen need a real phone."],
     ["5. The ring on iPhone (Swift)", "Written, but not compiled. That needs Apple’s tools, which Expo has in the cloud.", "An Apple developer account ($99 a year), then a first build."],
     ["6. Everything together", "It works on my computer: a real MCP client saved a plan, the emulator rang, and the press reached the database.", "The same with your own Claude, your phone and the Oracle machine."],
@@ -101,7 +101,7 @@ slide("customers-setup", "Opening DayGoof for customers: what only you can do", 
     "Numbers 1 to 3 are enough to let the first customers in. The app shows only the buttons that are set up.", "1 to 3 are enough to begin. The exact clicks are in docs/setup/customers.md.")
 slide("testing", "How we know that it works", cards([
     ("The rules", "83 server tests run in about 35 seconds: overlaps, wrong keys, the same press twice, two agents at once, a chat message sent twice.", "green"),
-    ("The assistant", "Here a normal test isn’t enough, because an AI doesn’t say the same thing twice. So we have [[evals|evals]]: 63 sentences for the real AI, and a check of the plan.", "orange"),
+    ("The assistant", "Here a normal test isn’t enough, because an AI doesn’t say the same thing twice. So we have [[evals|evals]]: 71 sentences for the real AI, and a check of the plan.", "orange"),
     ("The sync", "The app’s tests use a pretend server that can be “offline”. A press must wait in the outbox and be sent later.", "blue"),
     ("All parts together", "A test program played Claude and saved a plan. The emulator fetched it, rang and sent my press back. Then I looked into the tables. Still to try: your own Claude.", "yellow"),
     ("The ring", "In an Android emulator it rang with the screen off and the app closed, until I pressed Done. The screen also lit up by itself. Still to try on a phone: locked screen, silent mode, voice.", "coral"),
