@@ -90,6 +90,7 @@ DayGoof is for many customers. That is settled.
 - [x] Drawings: customers, sequence-sign-in, cost-guard, data-model-customers.
 - [x] Live deck: 352 slides, new chapter 8 "Customers" (version 1798601270-38b4).
 - [x] Steps for the owner: [docs/setup/customers.md](docs/setup/customers.md).
+- [x] APK 2.3.0 in `downloads/`. Tried in the emulator with a pretend Google (its answer was sent back by a script, because the test browser there showed an empty page): signing in, also if Android closes the app meanwhile, Cancel, account card, sign out.
 - [ ] Never tried with the real Google, Apple, Resend or Claude API: that needs the owner's accounts.
 - [ ] Before a store: a privacy page, a web page for deleting an account, https app links instead of `daygoof://`.
 
