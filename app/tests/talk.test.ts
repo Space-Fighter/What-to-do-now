@@ -9,7 +9,7 @@ vi.mock('expo-crypto', () => ({ randomUUID: () => `id-${Math.random()}` }));
 vi.mock('expo/fetch', () => ({ fetch: vi.fn() }));
 vi.mock('expo-speech', () => ({ stop: vi.fn(), speak: (text: string, o: { onDone: () => void }) => { spoken.push({ text, ...o }); } }));
 vi.mock('../src/settings', () => ({ loadSettings: async () => ({ url, voice: null, rate: 1 }) }));
-vi.mock('../src/sync', () => ({ sync: async () => {} }));
+vi.mock('../src/sync', () => ({ syncSurely: async () => {} }));
 vi.mock('../src/database', () => ({ blocksOf: async () => [] }));
 vi.mock('../src/api', async original => ({
   ...(await original<object>()),

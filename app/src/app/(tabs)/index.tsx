@@ -1,5 +1,5 @@
-import { router } from 'expo-router';
-import { useEffect, useState } from 'react';
+import { router, useFocusEffect } from 'expo-router';
+import { useCallback, useEffect, useState } from 'react';
 import { AppState, Image, Pressable, Text, View } from 'react-native';
 import { useBlocks, type Block } from '../../database';
 import { Icon } from '../../Icon';
@@ -82,6 +82,9 @@ export default function TodayScreen() {
     const state = AppState.addEventListener('change', () => setNow(new Date()));
     return () => { clearInterval(timer); state.remove(); };
   }, []);
+
+  // Something else may have changed the plan. If nothing did, the server only says "same".
+  useFocusEffect(useCallback(() => { sync().catch(() => {}); }, []));
 
   async function refresh() {
     setRefreshing(true);

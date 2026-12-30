@@ -27,11 +27,27 @@ async function exchange() {
 }
 
 let running: Promise<void> | null = null;
+let next: Promise<void> | null = null;
 
-/** Two syncs at once would undo each other, so a second one joins the first. */
+/**
+ * Two syncs at once would undo each other, so they take turns. The one that runs may have
+ * fetched the plan before my change, so a later caller gets a new one. All who wait share it.
+ */
 export function sync(): Promise<void> {
-  running ??= syncNow().finally(() => { running = null; });
-  return running;
+  if (!running) {
+    running = syncNow().finally(() => { running = null; });
+    return running;
+  }
+  next ??= running.catch(() => {}).then(() => { next = null; return sync(); });
+  return next;
+}
+
+/** After a change on the server. A bad moment in the network gets two more tries. */
+export async function syncSurely() {
+  for (const wait of [0, 1500, 5000]) {
+    await pause(wait);
+    try { return await sync(); } catch (e) { if (e instanceof BadKey) throw e; }
+  }
 }
 
 async function syncNow() {
@@ -63,7 +79,7 @@ export async function waitFor(url: string, onWaiting = () => {}) {
 
 /** A sync with the old key must not mix with what comes next. */
 export async function stopSync() {
-  await running?.catch(() => {});
+  while (running) await (next ?? running).catch(() => {});
 }
 
 /** Moves the phone to this server and key, but only if they work. */

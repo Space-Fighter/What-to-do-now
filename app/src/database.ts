@@ -39,6 +39,11 @@ export const upcoming = () =>
   db.getAllAsync<Block>(
     'select * from blocks where status is null order by day, start');
 
+// SQLite reports a change before the transaction is saved. A screen that reads at that
+// moment still gets the old rows. So each writer here also tells the screens afterwards.
+const readers = new Set<() => void>();
+const saved = () => readers.forEach(read => read());
+
 export async function replaceAll(blocks: Block[]) {
   await db.withExclusiveTransactionAsync(async (tx) => {
     await tx.execAsync(WAIT);
@@ -50,6 +55,7 @@ export async function replaceAll(blocks: Block[]) {
         b.title, b.category, b.notes, b.status);
     }
   });
+  saved();
 }
 
 export const setStatus = (id: string, status: string) =>
@@ -84,11 +90,14 @@ export async function replaceDays(days: Day[]) {
         d.day, d.total, d.done, d.percent_done);
     }
   });
+  saved();
 }
 
 /** For the next person on this phone. */
-export const clearAll = () =>
-  db.execAsync('delete from blocks; delete from outbox; delete from days');
+export async function clearAll() {
+  await db.execAsync('delete from blocks; delete from outbox; delete from days');
+  saved();
+}
 
 // ---- live answers: the screen updates when the table does
 
@@ -96,13 +105,15 @@ function useLive<T>(ask: () => Promise<T>, first: T, key: string): T {
   const [answer, setAnswer] = useState(first);
 
   useEffect(() => {
-    let current = true;
+    let newest = 0;  // an older, slower read must not overwrite a newer one
     const load = () => {
-      ask().then(a => { if (current) setAnswer(a); });
+      const mine = ++newest;
+      ask().then(a => { if (mine === newest) setAnswer(a); });
     };
     load();
+    readers.add(load);
     const listener = SQLite.addDatabaseChangeListener(load);
-    return () => { current = false; listener.remove(); };
+    return () => { newest = -1; readers.delete(load); listener.remove(); };
   }, [key]);
 
   return answer;

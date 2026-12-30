@@ -94,12 +94,30 @@ DayGoof is for many customers. That is settled.
 - [ ] Never tried with the real Google, Apple, Resend or Claude API: that needs the owner's accounts.
 - [ ] Before a store: a privacy page, a web page for deleting an account, https app links instead of `daygoof://`.
 
+## Secretary (30 Dec)
+
+After Skip, DayGoof acts like a secretary with a boss: it argues once with a true reason and offers 15 minutes, then it does what the owner says.
+
+- [x] Server: `secretary.py`, migration 0007, `reopen`, a yes before removing or skipping most of a day. 101 tests.
+- [x] Evals with the real Claude: 70 of 71, the 8 secretary cases 24 of 24 in three rounds. Weak point: "clear my whole day" and "yes" left a task behind in 2 of 28.
+- [x] App 2.4.0: after an alarm's Skip the lock screen speaks and shows four buttons. 32 tests.
+- [x] Slides and drawing written (357 slides). [ ] Live deck not updated yet, APK 2.4.0 not built, emulator test of Skip not finished.
+
+## The owner's feedback on 2.3.0 (30 Dec), in this order
+
+1. [ ] Voice conversation must feel like ChatGPT's or Claude's voice mode. Now it uses the phone's own recognition and voice: hears badly, sounds robotic. All options are allowed. Measured here (2 threads of a cloud computer, made-up voices, so not real accents):
+   - listening: Moonshine base 135 MB, 3.4% wrong words, 4.1% with noise, 0.19 s. Parakeet 631 MB, 3.1%, 0.44 s. Nemotron 11.8%, Zipformer 21.6%.
+   - speaking: Supertonic 92 MB (version 3: 142 MB), 0.2 s for a short sentence. Pocket 0.9 s.
+   - paid: Gemini Live about $0.005 a minute in, $0.018 out. Deepgram Flux listening $0.0065 a minute (from search results, not from the official pages).
+2. [x] Today didn't show a new task until the app was opened again (`database.ts`, `sync.ts`). Fixed with tests, not in an APK yet.
+3. [ ] Like Claude Code for scheduling: question cards to tap, asks how long a task takes, shows the plan before big changes, visible steps, undo.
+4. [ ] Backgrounds: solid colours, more pictures, an own photo.
+
 ## Next step
 
 With the owner:
 
 0. Hear what they think of the new app.
-1. Decide: should the app ask for a reason after Skip? (The time of a done or skipped task is free again: finished.)
-2. Install the app on a phone and go through the checklist in `app/README.md`.
-3. The owner wants both: Oracle with Neon as the real one, their own PC as a test copy with its own data. PC: `python server/setup_pc.py`, steps in `server/README.md`. Tested in Docker with a stand-in for Tailscale.
-4. Answer the questions on the last slide.
+1. Install the app on a phone and go through the checklist in `app/README.md`.
+2. The owner wants both: Oracle with Neon as the real one, their own PC as a test copy with its own data. PC: `python server/setup_pc.py`, steps in `server/README.md`. Tested in Docker with a stand-in for Tailscale.
+3. Answer the questions on the last slide.

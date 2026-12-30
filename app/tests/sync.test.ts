@@ -55,9 +55,17 @@ test('an unchanged plan is not written again', async () => {
   expect(log).toEqual(['fetch', 'alarms']);
 });
 
-test('two syncs at once become one', async () => {
-  await Promise.all([sync(), sync()]);
-  expect(log.filter(l => l === 'fetch')).toHaveLength(1);
+test('a change during a sync gets a sync of its own', async () => {
+  const first = sync();
+  await vi.waitFor(() => expect(log).toContain('fetch'));
+  await sync();  // the first one fetched the plan before my change
+  await first;
+  expect(log.filter(l => l === 'fetch')).toHaveLength(2);
+});
+
+test('syncs take turns, and all who wait share one', async () => {
+  await Promise.all([sync(), sync(), sync(), sync()]);
+  expect(log).toEqual(['fetch', 'replace', 'alarms', 'fetch', 'replace', 'alarms']);
 });
 
 test('a press without internet waits in the outbox', async () => {

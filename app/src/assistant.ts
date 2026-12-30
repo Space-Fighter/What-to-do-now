@@ -5,7 +5,7 @@ import { BadKey, chat, fetchChat, Refused } from './api';
 import { blocksOf, type Block } from './database';
 import { loadSettings } from './settings';
 import { keyProblem } from './shared';
-import { sync } from './sync';
+import { syncSurely } from './sync';
 import { today } from './time';
 import { Speaker } from './voice';
 
@@ -97,6 +97,7 @@ export async function ask(text: string, { aloud = false, onSpoken, again, skip, 
     if (!last.text) throw new Error('The answer broke off.');
   } catch (e) {
     speaker?.stop();
+    syncSurely().catch(() => {});  // the line may have broken after the plan was changed
     if (skip) {  // the skip itself is saved on the phone, so there is nothing to repeat
       set(lines.filter(l => l.id !== id && l.id !== answerId));
       return last;
@@ -114,7 +115,7 @@ export async function ask(text: string, { aloud = false, onSpoken, again, skip, 
   else speaker?.stop();
   change(answerId, { text: last.text, state: undefined, changed: last.changed, needsYes: last.needsYes, choices: last.choices });
   if (last.changed && !skip) {  // the button already started a sync after a skip
-    await sync().catch(() => {});  // new times also mean new alarms
+    await syncSurely().catch(() => {});  // new times also mean new alarms
     last.moves = moves(before, await blocksOf(today()));
   }
   return last;
